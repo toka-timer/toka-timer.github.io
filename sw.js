@@ -1,6 +1,6 @@
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v42';
+var CACHE_NAME = 'toka-timer-v43';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 var EXTRA = [
   './ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5',
@@ -57,6 +57,7 @@ self.addEventListener('fetch', function(e){
   if (e.request.url.indexOf(self.location.origin) !== 0) return;
   // Quran audio: never cached by the app cache; the page manages its own cache and streams from the network
   if (new URL(e.request.url).pathname.indexOf('/quran/') !== -1) return;
+  if (new URL(e.request.url).pathname.indexOf('/mushaf/') !== -1) return;
   e.respondWith(
     caches.match(e.request).then(function(r){
       return r || fetch(e.request);
@@ -65,4 +66,24 @@ self.addEventListener('fetch', function(e){
       return Response.error();
     })
   );
+});
+
+// ---- reminders push (empty push; the text is written here from reminders stored on this device) ----
+function remList(){return new Promise(function(res){try{var q=indexedDB.open('rafeeq-rem',1);q.onupgradeneeded=function(){q.result.createObjectStore('k');};q.onsuccess=function(){try{var g=q.result.transaction('k').objectStore('k').get('list');g.onsuccess=function(){res(g.result||[]);};g.onerror=function(){res([]);};}catch(e){res([]);}};q.onerror=function(){res([]);};}catch(e){res([]);}});}
+self.addEventListener('push', function(e){
+  e.waitUntil(remList().then(function(list){
+    var n=new Date(),now=n.getHours()*60+n.getMinutes(),due=list.filter(function(x){var m=/^(\d\d):(\d\d)$/.exec(x.t||'');if(!m)return false;var t=+m[1]*60+ +m[2];return now>=t-2&&now<=t+15;});
+    if(!due.length)due=[{l:'',t:'g'}];
+    return Promise.all(due.slice(0,3).map(function(x){
+      var body=x.t==='g'?'عندك تذكير في رفيق الدرب.':'رفيق الدرب يذكرك ب '+(x.w?'ورد القرآن اليومي':x.l);
+      return self.registration.showNotification('رفيق الدرب',{body:body,tag:'rafeeq-'+x.t+(x.w?'w':''),icon:'./icon.svg',badge:'./icon.svg',lang:'ar',dir:'rtl'});
+    }));
+  }));
+});
+self.addEventListener('notificationclick', function(e){
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
+    for(var i=0;i<cs.length;i++){if('focus' in cs[i])return cs[i].focus();}
+    return self.clients.openWindow('./');
+  }));
 });
