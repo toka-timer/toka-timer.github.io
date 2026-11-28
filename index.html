@@ -151,6 +151,20 @@
   #tabTimer { min-height: calc(100dvh - 150px); }
   #tabTimer .panel { min-height: calc(100dvh - 150px); margin-bottom:0; display:flex; }
   #tabTimer .inner { flex:1; width:100%; }
+
+  #roadScene3 { width:100%; }
+  #roadScene3 svg { width:100%; height:auto; display:block; border-radius:14px; }
+  .fig3 { display:none; }
+  .road3-on .fig3-show { display:inline; }
+  .r3stripe { transform-origin:200px 98px; transform:scale(.05); opacity:0; }
+  .road3-run .r3stripe { animation: r3go 1.4s linear infinite; will-change:transform; }
+  .road3-run .r3stripe:nth-child(2){ animation-delay:-.28s } .road3-run .r3stripe:nth-child(3){ animation-delay:-.56s }
+  .road3-run .r3stripe:nth-child(4){ animation-delay:-.84s } .road3-run .r3stripe:nth-child(5){ animation-delay:-1.12s }
+  @keyframes r3go { 0%{transform:scale(.05);opacity:0} 15%{opacity:1} 100%{transform:scale(1.25);opacity:1} }
+  .road3-run .fig3-show { animation: r3bob .42s ease-in-out infinite alternate; }
+  @keyframes r3bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+  #r3goal { transition: transform .8s linear; transform-origin:200px 98px; }
+  @media (prefers-reduced-motion: reduce) { .road3-run .r3stripe, .road3-run .fig3-show { animation:none; transform:scale(.6); opacity:1 } }
   #roadScene { width:100%; }
   #roadScene svg { width:100%; height:auto; display:block; }
   .fig { display:none; }
@@ -340,7 +354,7 @@
 
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
-  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٥</p>
+  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٦</p>
 </div>
 
 <div id="tabTimer" style="display:none">
@@ -348,6 +362,102 @@
     <div class="inner">
       <div class="deco" id="deco"></div>
       <div class="clock" id="clock">25:00</div>
+      <div id="roadScene3" style="display:none">
+        <svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="r3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9fe0"/><stop offset="1" stop-color="#fde6c4"/></linearGradient>
+            <linearGradient id="r3road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8e97"/><stop offset=".5" stop-color="#555862"/><stop offset="1" stop-color="#34363e"/></linearGradient>
+            <linearGradient id="r3grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5cf9b"/><stop offset="1" stop-color="#3a7345"/></linearGradient>
+          </defs>
+          <rect width="400" height="98" fill="url(#r3sky)"/>
+          <circle cx="310" cy="46" r="15" fill="#fff6cf" opacity=".95"/>
+          <ellipse cx="90" cy="38" rx="30" ry="8" fill="#fff" opacity=".75"/><ellipse cx="120" cy="32" rx="20" ry="7" fill="#fff" opacity=".75"/><ellipse cx="250" cy="24" rx="26" ry="6" fill="#fff" opacity=".6"/>
+          <path d="M0,98 L50,66 L100,90 L145,72 L200,98 L255,64 L310,88 L360,68 L400,98 Z" fill="#a7bdd2"/>
+          <path d="M0,98 L70,80 L130,96 L200,98 L280,82 L340,96 L400,84 L400,98 Z" fill="#8aa7a0"/>
+          <rect y="98" width="400" height="192" fill="url(#r3grass)"/>
+          <polygon points="196,98 204,98 440,290 -40,290" fill="#b9a98a"/>
+          <polygon points="196,98 204,98 396,290 4,290" fill="url(#r3road)"/>
+          <polygon points="196,98 197.5,98 30,290 8,290" fill="#e6c34a"/>
+          <polygon points="204,98 202.5,98 370,290 392,290" fill="#e6c34a"/>
+          <polygon points="197,98 203,98 215,150 185,150" fill="#fff" opacity=".12"/>
+          <g transform="translate(150,100) scale(0.45)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#3f7d45"/><circle cx="-6" cy="-20" r="9" fill="#4d8f52"/><circle cx="7" cy="-21" r="9" fill="#4d8f52"/></g><g transform="translate(250,100) scale(0.45)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#3f7d45"/><circle cx="-6" cy="-20" r="9" fill="#4d8f52"/><circle cx="7" cy="-21" r="9" fill="#4d8f52"/></g><g transform="translate(110,112) scale(0.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#38753f"/><circle cx="-6" cy="-20" r="9" fill="#47874c"/><circle cx="7" cy="-21" r="9" fill="#47874c"/></g><g transform="translate(292,112) scale(0.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#38753f"/><circle cx="-6" cy="-20" r="9" fill="#47874c"/><circle cx="7" cy="-21" r="9" fill="#47874c"/></g><g transform="translate(52,140) scale(1.1)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2f6a38"/><circle cx="-6" cy="-20" r="9" fill="#3e7c46"/><circle cx="7" cy="-21" r="9" fill="#3e7c46"/></g><g transform="translate(352,140) scale(1.1)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2f6a38"/><circle cx="-6" cy="-20" r="9" fill="#3e7c46"/><circle cx="7" cy="-21" r="9" fill="#3e7c46"/></g><g transform="translate(12,190) scale(1.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2a6032"/><circle cx="-6" cy="-20" r="9" fill="#386f40"/><circle cx="7" cy="-21" r="9" fill="#386f40"/></g><g transform="translate(392,190) scale(1.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2a6032"/><circle cx="-6" cy="-20" r="9" fill="#386f40"/><circle cx="7" cy="-21" r="9" fill="#386f40"/></g>
+          <g>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+          </g>
+          <g id="r3goal">
+            <line x1="200" y1="98" x2="200" y2="54" stroke="#fff" stroke-width="3"/>
+            <path d="M200,54 L226,61 L200,69 Z" fill="#e9c46a"/>
+            <text x="200" y="49" font-size="14" text-anchor="middle">⭐</text>
+            <text id="dreamLabel3" x="200" y="114" font-size="12" fill="#fff" text-anchor="middle" style="text-shadow:0 1px 5px rgba(0,0,0,.8)"></text>
+          </g>
+          <g transform="translate(200,262)"><g class="fig3" id="figGirl3">
+              <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".28"/>
+              <path d="M-15,-64 L-1,-64 L-2,-8 L-16,-8 Z" fill="#3f5a8a"/>
+              <path d="M1,-64 L15,-64 L17,-8 L3,-8 Z" fill="#3f5a8a"/>
+              <path d="M-1,-64 L1,-64 L1.5,-30 L-1.5,-30 Z" fill="#000" opacity=".25"/>
+              <path d="M-18,-8 h16 l1,8 h-20 z" fill="#f4f4f4"/>
+              <path d="M3,-8 h16 l2,8 h-19 z" fill="#f4f4f4"/>
+              <path d="M-20,-124 Q0,-132 20,-124 L17,-60 Q0,-55 -17,-60 Z" fill="#d8789a"/>
+              <path d="M0,-128 L0,-58" stroke="#a8567a" stroke-width="1.5" opacity=".55"/>
+              <path d="M-20,-124 Q-4,-130 0,-128 L0,-58 Q-8,-56 -17,-60 Z" fill="#fff" opacity=".07"/>
+              <path d="M2,-128 L20,-124 L17,-60 Q8,-56 2,-58 Z" fill="#000" opacity=".16"/>
+              
+              <path d="M-19,-122 Q-30,-100 -27,-70" fill="none" stroke="#d8789a" stroke-width="10" stroke-linecap="round"/>
+              <path d="M19,-122 Q30,-100 27,-72" fill="none" stroke="#d8789a" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-27" cy="-65" r="5" fill="#f0c19c"/><circle cx="27" cy="-67" r="5" fill="#e8b78f"/>
+              <rect x="-5" y="-136" width="10" height="12" fill="#e8b78f"/>
+              <ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f0c19c"/>
+              <ellipse cx="-12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/><ellipse cx="12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/>
+              <path d="M-13,-146 Q-14,-163 0,-163 Q14,-163 13,-146 Q12,-136 0,-134 Q-12,-136 -13,-146 Z" fill="#4a2f22"/><path d="M-4,-160 Q2,-164 6,-158" stroke="#6b4533" stroke-width="2" fill="none"/><path d="M0,-156 Q22,-150 16,-124 Q14,-112 8,-104 Q10,-122 6,-136 Z" fill="#4a2f22"/><rect x="-2" y="-158" width="6" height="4" rx="2" fill="#e8a0b4" transform="rotate(20 1 -156)"/>
+              
+            </g></g><g transform="translate(200,262)"><g class="fig3" id="figBoy3">
+              <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".28"/>
+              <path d="M-15,-64 L-1,-64 L-2,-8 L-16,-8 Z" fill="#2f333d"/>
+              <path d="M1,-64 L15,-64 L17,-8 L3,-8 Z" fill="#2f333d"/>
+              <path d="M-1,-64 L1,-64 L1.5,-30 L-1.5,-30 Z" fill="#000" opacity=".25"/>
+              <path d="M-18,-8 h16 l1,8 h-20 z" fill="#222"/>
+              <path d="M3,-8 h16 l2,8 h-19 z" fill="#222"/>
+              <path d="M-20,-124 Q0,-132 20,-124 L17,-60 Q0,-55 -17,-60 Z" fill="#3d5a80"/>
+              <path d="M0,-128 L0,-58" stroke="#2a4060" stroke-width="1.5" opacity=".55"/>
+              <path d="M-20,-124 Q-4,-130 0,-128 L0,-58 Q-8,-56 -17,-60 Z" fill="#fff" opacity=".07"/>
+              <path d="M2,-128 L20,-124 L17,-60 Q8,-56 2,-58 Z" fill="#000" opacity=".16"/>
+              <rect x="-17" y="-64" width="34" height="3" fill="#1b1b1b" opacity=".6"/>
+              <path d="M-19,-122 Q-30,-100 -27,-70" fill="none" stroke="#3d5a80" stroke-width="10" stroke-linecap="round"/>
+              <path d="M19,-122 Q30,-100 27,-72" fill="none" stroke="#3d5a80" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-27" cy="-65" r="5" fill="#f0c19c"/><circle cx="27" cy="-67" r="5" fill="#e8b78f"/>
+              <rect x="-5" y="-136" width="10" height="12" fill="#e8b78f"/>
+              <ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f0c19c"/>
+              <ellipse cx="-12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/><ellipse cx="12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/>
+              <path d="M-13,-147 Q-14,-163 0,-163 Q14,-163 13,-147 Q12,-141 8,-139 L-8,-139 Q-12,-141 -13,-147 Z" fill="#2a2420"/>
+              
+            </g></g><g transform="translate(200,262)"><g class="fig3" id="figNeut3">
+              <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".28"/>
+              <path d="M-15,-64 L-1,-64 L-2,-8 L-16,-8 Z" fill="#16171b"/>
+              <path d="M1,-64 L15,-64 L17,-8 L3,-8 Z" fill="#16171b"/>
+              <path d="M-1,-64 L1,-64 L1.5,-30 L-1.5,-30 Z" fill="#000" opacity=".25"/>
+              <path d="M-18,-8 h16 l1,8 h-20 z" fill="#0a0a0a"/>
+              <path d="M3,-8 h16 l2,8 h-19 z" fill="#0a0a0a"/>
+              <path d="M-20,-124 Q0,-132 20,-124 L17,-60 Q0,-55 -17,-60 Z" fill="#16171b"/>
+              <path d="M0,-128 L0,-58" stroke="#000" stroke-width="1.5" opacity=".55"/>
+              <path d="M-20,-124 Q-4,-130 0,-128 L0,-58 Q-8,-56 -17,-60 Z" fill="#fff" opacity=".07"/>
+              <path d="M2,-128 L20,-124 L17,-60 Q8,-56 2,-58 Z" fill="#000" opacity=".16"/>
+              <path d="M-17,-60 Q0,-54 17,-60 L17,-56 Q0,-50 -17,-56 Z" fill="#0a0a0a"/>
+              <path d="M-19,-122 Q-30,-100 -27,-70" fill="none" stroke="#16171b" stroke-width="10" stroke-linecap="round"/>
+              <path d="M19,-122 Q30,-100 27,-72" fill="none" stroke="#16171b" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-27" cy="-65" r="5" fill="#f0c19c"/><circle cx="27" cy="-67" r="5" fill="#e8b78f"/>
+              <rect x="-5" y="-136" width="10" height="12" fill="#e8b78f"/>
+              <ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f0c19c"/>
+              <ellipse cx="-12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/><ellipse cx="12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/>
+              <path d="M-13,-147 Q-14,-163 0,-163 Q14,-163 13,-147 Q12,-141 8,-139 L-8,-139 Q-12,-141 -13,-147 Z" fill="#1f1b18"/>
+              <path d="M-5,-130 L0,-126 L5,-130" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M-20,-124 L-6,-129 L0,-90 L-8,-60 L-17,-60 Z" fill="#000" opacity=".25"/>
+            </g></g>
+        </svg>
+        <p class="dist" id="distText3"></p>
+      </div>
       <div id="roadScene" style="display:none">
         <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
           <path d="M0,150 Q100,128 200,140 T400,132 L400,210 L0,210 Z" fill="rgba(0,0,0,.22)"/>
@@ -760,7 +870,19 @@ function render() {
   $('quote').textContent = currentQuote();
   var road = timerStyle === 'road';
   $('roadScene').style.display = road ? 'block' : 'none';
-  $('deco').style.display = road ? 'none' : 'block';
+  var r3 = timerStyle === 'road3d';
+  $('roadScene3').style.display = r3 ? 'block' : 'none';
+  $('deco').style.display = (road || r3) ? 'none' : 'block';
+  if (r3) {
+    var f3 = minutes > 0 ? Math.min(1, Math.max(0, 1 - remaining / (minutes * 60))) : 0;
+    if (finished) f3 = 1;
+    $('r3goal').style.transform = 'scale(' + (0.35 + 0.95 * f3).toFixed(3) + ')';
+    $('dreamLabel3').textContent = userDream || 'حلمك';
+    var fg = userGender === 'f' ? 'figGirl3' : (userGender === 'm' ? 'figBoy3' : 'figNeut3');
+    ['figGirl3','figBoy3','figNeut3'].forEach(function(id){ $(id).classList.toggle('fig3-show', id === fg); });
+    var lm = Math.ceil(remaining / 60);
+    $('distText3').textContent = finished ? 'وصلت لحلمك في الجلسة دي 🏁' : (f3 === 0 ? 'الطريق قدامك ناحية ' + (userDream || 'حلمك') + '...' : 'باقي ' + lm + ' دقيقة — قطعت ' + Math.round(f3*100) + '% من الطريق');
+  }
   if (road) {
     var frac = minutes > 0 ? Math.min(1, Math.max(0, 1 - remaining / (minutes * 60))) : 0;
     if (finished) frac = 1;
@@ -778,7 +900,7 @@ function render() {
   }
   themeBackground();
   $('deco').textContent = userGender === 'f' ? '🎀  🌸  🌙' : (userGender === 'm' ? '⭐  ⚡  🏔️' : (userGender === 'n' ? '🌿  🍃  🏞️' : ''));
-  $('panel').className = 'panel' + (road ? ' road-on' : '') + (font === 'default' ? '' : ' f-' + font);
+  $('panel').className = 'panel' + (road ? ' road-on' : '') + (r3 ? ' road3-on' : '') + (r3 && running && !finished ? ' road3-run' : '') + (font === 'default' ? '' : ' f-' + font);
   markChips('presets', String(minutes));
   markChips('themes', theme);
   markChips('tstyles', timerStyle);
@@ -911,7 +1033,7 @@ function makeChips(id, items, cb) {
 makeChips('presets', PRESETS.map(function(m){ return { v:String(m), l:String(m) }; }), function(v){ minutes = +v; remaining = minutes*60; running = false; finished = false; stopTick(); store('timer-minutes.v1', minutes); render(); });
 makeChips('themes', THEMES, function(v){ theme = v; store('timer-theme.v1', theme); render(); });
 makeChips('fonts', FONTS, function(v){ font = v; store('timer-font.v1', font); render(); });
-makeChips('tstyles', [ {v:'classic', l:'عادي'}, {v:'road', l:'طريق الحلم 🏁'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
+makeChips('tstyles', [ {v:'classic', l:'عادي'}, {v:'road', l:'طريق الحلم 🏁'}, {v:'road3d', l:'طريق الحلم - من عينك 🏃'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; store('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
@@ -1706,7 +1828,7 @@ $q('qVol').addEventListener('input', function(){ qvol = Math.max(0, Math.min(1, 
 window.renderQuran = function() { refreshHave().then(function(){ render(); var r = $q('qr' + cur); }); };
 var last = read('quran-last.v1', 0); if (last >= 1 && last <= 114) { cur = last; }
 window.__qa = audio;
-try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٢٥'; } catch(e) {}
+try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٢٦'; } catch(e) {}
 render(); refreshHave().then(render);
 })();
 </script>
@@ -1773,7 +1895,7 @@ render(); refreshHave().then(render);
         var w2 = reg.installing || reg.waiting;
         if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
-        say('إنتي على آخر نسخة ✓ (الإصدار ٢٥)');
+        say('إنتي على آخر نسخة ✓ (الإصدار ٢٦)');
       }, 1500);
     }).catch(function(){
       if (done) return;
