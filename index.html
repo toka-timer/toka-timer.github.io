@@ -271,6 +271,11 @@
   #tcelMsg{position:absolute;top:34%;left:8%;right:8%;text-align:center;background:rgba(255,255,255,.95);border-radius:16px;padding:16px;font-size:18px;font-weight:700;color:#251f21;box-shadow:0 8px 30px rgba(0,0,0,.2)}
   #remBan{position:fixed;top:10px;left:10px;right:10px;z-index:220;background:#e8f3ef;border:1px solid var(--teal);border-radius:12px;padding:12px;font-size:14px;line-height:1.8;display:none;color:#251f21;box-shadow:0 6px 20px rgba(0,0,0,.2)}
   #remBan button{border:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 12px;margin:6px 6px 0 0;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chips button{background:#fff;border:1px solid var(--hair);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+  .remrow{flex-wrap:wrap}.remrow span{flex:1 1 100%!important}.calbtn{flex:none;min-width:96px;background:var(--ink)!important;color:#fff!important;border:none;border-radius:10px;padding:6px 10px!important;font-size:12px!important;white-space:nowrap}
+  #calSheet{position:fixed;inset-inline:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:16px;z-index:9999;display:none}
+  #calSheet .cr{display:flex;gap:8px;margin:10px 0}#calSheet .cr input{flex:1;min-width:0;width:50%}
   .remrow{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
   .remrow span{flex:1} .remrow button{background:none;border:none;font-size:18px;color:var(--ink2)}
   .rmcard{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px;margin:10px 0}
@@ -633,32 +638,34 @@
 <div id="tabRemind" style="display:none">
   <section>
     <h2>تذكيراتي ⏰</h2>
-    <p class="cap">حددي وقت وكلمة، ولما تفتحي التطبيق بعد الوقت ده يظهرلك التذكير مرة في اليوم. لو التطبيق مفتوح بيظهر جوه التطبيق. ولو شغّلتي الإشعارات من تحت، بيجيلك إشعار على الموبايل حتى والتطبيق مقفول (محتاج نت).</p>
+    <p class="cap">اكتبي التذكير واختاري الوقت. بيظهرلك جوه التطبيق، ولو شغّلتي الإشعارات بيجيلك إشعار كمان.</p>
+    <div class="chips" id="rChips"><button data-l="ورد القرآن">📖 ورد القرآن</button><button data-l="المذاكرة">📚 المذاكرة</button><button data-l="الأذكار">🤲 الأذكار</button><button data-l="مراجعة اليوم">📝 مراجعة اليوم</button></div>
     <div class="taskadd"><input class="field" id="rLbl" type="text" maxlength="50" placeholder="التذكير، مثل: مراجعة الفيزياء"><input type="time" class="field" id="rTime" value="20:00" style="max-width:120px"><button id="rAdd">ضيف</button></div>
     <div id="rList"></div>
     <button class="outline" id="rWird" style="width:100%;margin-top:10px">📜 ورد القرآن اليومي (من تبويب اقرأ كتاب ربك)</button>
-    <button class="outline" data-cal="wird" style="width:100%">📅 ضيفي الورد في تقويم جوجل (اختياري)</button>
-    <p class="cap">زرار 📅 جنب كل تذكير بيفتحلك Google Calendar بحدث يومي وإنتي اللي بتأكدي. اسم التذكير بيتسجّل في تقويمك، والتنبيه بيتحدد من إعدادات التقويم.</p>
+    <button class="outline" data-cal="wird" style="width:100%">📅 ورد القرآن في التقويم</button>
+    <p class="cap">زرار «📅 تقويم» بيفتحلك تطبيق التقويم بالتذكير جاهز، وإنتي بتدوسي حفظ بس. (لو التقويم ما اتفتحش، بيفتح في المتصفح.)</p>
   </section>
     <section>
     <h2>إشعارات على الموبايل 🔔</h2>
     <p class="cap" id="pStat">بيتأكد...</p>
     <div class="rmbtns"><button id="pOn" style="background:var(--ink);color:#fff;border:none">🔔 شغّلي إشعارات التذكير</button><button id="pOff">🔕 وقّفي الإشعارات</button></div>
-    <div class="note"><b>خطوات تشغيل الإشعارات (مرة واحدة)</b>
+    <details class="note"><summary><b style="display:inline">إزاي أشغّل الإشعارات؟ (خطوات)</b></summary>
       <ol style="padding-inline-start:20px;margin:6px 0">
         <li>افتحي التطبيق من كروم على أندرويد (أو سفاري على آيفون).</li>
         <li>ثبّتيه على الشاشة الرئيسية: من قايمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية» (آيفون: زرار المشاركة ثم «إضافة إلى الشاشة الرئيسية»). وافتحيه من الأيقونة.</li>
         <li>اضغطي «شغّلي إشعارات التذكير» فوق، ووافقي لما الموبايل يسألك عن السماح بالإشعارات.</li>
         <li>ضيفي تذكير بميعاد فوق. لما يجي الميعاد هيوصلك إشعار حتى والتطبيق مقفول.</li>
-      </ol></div>
-    <div class="note"><b>إزاي بيشتغل وإيه اللي بيتخزن</b>
+      </ol></details>
+    <details class="note"><summary><b style="display:inline">إزاي بيشتغل وإيه اللي بيتخزن؟</b></summary>
       إشعار فاضي بيتبعت لجهازك في الميعاد، والتطبيق هو اللي بيكتب نص التذكير على جهازك. الخادم مش بيعرف أسماء التذكيرات ولا اسمك. بيتخزن عليه بس: عنوان تقني لجهازك + ميعاد كل تذكير + منطقتك الزمنية. بتقدري توقّفيه في أي وقت من الزرار وبيتمسح من الخادم.
       <br>لازم: نت وقت الإرسال، التطبيق متثبّت على الشاشة الرئيسية، وإذن الإشعارات مسموح. على أندرويد مع توفير بطارية شديد ممكن الإشعار يتأخر أو ميوصلش. الإشعار بيوصل من خلال خدمة إشعارات جوجل.
-    </div>
+    </details>
   </section>
 
 </div>
 <div id="remBan"></div>
+<div id="calSheet"><b id="csT"></b><div class="cr"><input type="date" class="field" id="csD"><input type="time" class="field" id="csH"></div><div class="rmbtns"><button id="csGo" style="background:var(--ink);color:#fff;border:none">📅 افتحي التقويم</button><button id="csX">إلغاء</button></div><p class="cap" id="csN"></p></div>
 <div id="tabRooms" style="display:none">
   <section>
     <h2>ذاكر مع صاحبك 🤝</h2>
@@ -2248,7 +2255,7 @@ function completeTask(t){if(t.done)return;if(t.id===activeTaskId&&running){tick(
  if(tasks.length>0&&tasks.every(function(x){return x.done;}))setTimeout(function(){try{celebrate();}catch(e){}},300);}
 // tasks list (replaces old renderTasks, same storage)
 renderTasks=function(){ensureIds();var list=$t('taskList');
- list.innerHTML=tasks.map(function(t,i){return '<div class="taskrow'+(t.done?' done':'')+'"><button class="tcheck" data-c="'+i+'" aria-label="علّمها خلصت">'+(t.done?'✓':'○')+'</button><span class="ttext">'+esc(t.t)+'</span><span class="tmin">'+AR(t.mins||0)+' د</span><button class="tgo" data-o="'+i+'">'+(t.id===activeTaskId?'مفتوحة':'افتحي')+'</button><button data-i="'+i+'" aria-label="امسحي المهمة">✕</button></div>';}).join('');
+ list.innerHTML=tasks.map(function(t,i){return '<div class="taskrow'+(t.done?' done':'')+'"><button class="tcheck" data-c="'+i+'" aria-label="علّمها خلصت">'+(t.done?'✓':'○')+'</button><span class="ttext">'+esc(t.t)+'</span><span class="tmin">'+AR(t.mins||0)+' د</span><button class="tgo" data-o="'+i+'">'+(t.id===activeTaskId?'مفتوحة':'افتحي')+'</button><button class="tcal" data-t="'+i+'" aria-label="ضيفيها في التقويم">📅</button><button data-i="'+i+'" aria-label="امسحي المهمة">✕</button></div>';}).join('');
  var q=list.querySelectorAll('button[data-i]');for(var i=0;i<q.length;i++)q[i].onclick=function(){var k=+this.dataset.i;if(tasks[k].id===activeTaskId){activeTaskId='';store('active-task.v1','');}tasks.splice(k,1);store('session-tasks.v1',tasks);render();};
  q=list.querySelectorAll('button[data-o]');for(var j=0;j<q.length;j++)q[j].onclick=function(){openTask(tasks[+this.dataset.o].id);};
  q=list.querySelectorAll('button[data-c]');for(var k2=0;k2<q.length;k2++)q[k2].onclick=function(){var t=tasks[+this.dataset.c];if(t.done){t.done=false;store('session-tasks.v1',tasks);render();}else completeTask(t);};
@@ -2260,7 +2267,7 @@ var _st=showTab;showTab=function(t){_st(t);$t('tabTasks').style.display=t==='tas
  try{var di=document.querySelectorAll('.dritem');for(var k=0;k<di.length;k++)di[k].classList.toggle('sel',di[k].getAttribute('data-go')===t);}catch(e){}};
 // reminders (in-app only)
 var RK='reminders.v1';function R(){var r=read(RK,[]);return Array.isArray(r)?r:[];}
-function rem(){var h='';R().forEach(function(r,i){h+='<div class="remrow"><span>'+esc(r.l)+' <small>'+AR(r.t)+'</small></span><label><input type="checkbox" data-r="'+i+'"'+(r.on?' checked':'')+'> شغّال</label><button data-cal="'+i+'" title="ضيفيه في التقويم">📅</button><button data-x="'+i+'">✕</button></div>';});
+function rem(){var h='';R().forEach(function(r,i){h+='<div class="remrow"><span>'+esc(r.l)+' <small>'+AR(r.t)+'</small></span><label><input type="checkbox" data-r="'+i+'"'+(r.on?' checked':'')+'> شغّال</label><button class="calbtn" data-cal="'+i+'">📅 تقويم</button><button data-x="'+i+'">✕</button></div>';});
  $t('rList').innerHTML=h||'<p class="cap">لسه مفيش تذكيرات.</p>';}
 $t('rAdd').onclick=function(){var l=$t('rLbl').value.trim(),tm=$t('rTime').value;if(!l||!tm)return;var r=R();r.push({id:uid(),l:l,t:tm,on:true,d:''});store(RK,r);$t('rLbl').value='';rem();chk();};
 $t('rList').onclick=function(e){var r=R(),x=e.target.getAttribute('data-x'),c=e.target.getAttribute('data-r');if(x!==null){r.splice(+x,1);store(RK,r);rem();}else if(c!==null){r[+c].on=e.target.checked;r[+c].d='';store(RK,r);chk();}};
@@ -2369,11 +2376,24 @@ $p('pOn').onclick=function(){if(!navigator.onLine){stat('محتاجة نت عش�
 $p('pOff').onclick=function(){var ep=read('push-ep.v1','');
  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){return s&&s.unsubscribe();}).then(function(){return ep&&PUSH_URL?post('DELETE',{e:ep}).catch(function(){}):null;}).then(function(){_s('push-on.v1',false);_s('push-ep.v1','');ui();});};
 // calendar link
-function calUrl(label,t){var m=/^(\d\d):(\d\d)$/.exec(t);if(!m)return '';var n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+m[1],+m[2]);if(d<=n)d.setDate(d.getDate()+1);var e=new Date(d.getTime()+15*60000);
- var f=function(x){return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';};
- return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('رفيق الدرب يذكرك ب '+label)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz())+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('تذكير من تطبيق رفيق الدرب');}
-window.addToCal=function(label,t){if(!confirm('هيفتح Google Calendar بحدث يومي اسمه «رفيق الدرب يذكرك ب '+label+'». إنتي اللي بتأكدي الحفظ هناك. اسم التذكير هيتسجّل في تقويمك. وهل التقويم هيرن بتنبيه ولا لأ بيتحدد من إعدادات التقويم عندك، مش من التطبيق. تكملي؟'))return;var u=calUrl(label,t);if(u)window.open(u,'_blank','noopener');};
+function isAnd(){return /Android/i.test(navigator.userAgent);}
+function pad(n){return String(n).padStart(2,'0');}
+function fdt(x){return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';}
+function calWeb(title,d,daily){var e=new Date(d.getTime()+15*60000);var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+fdt(d)+'/'+fdt(e)+'&ctz='+encodeURIComponent(tz())+(daily?'&recur='+encodeURIComponent('RRULE:FREQ=DAILY'):'')+'&details='+encodeURIComponent('من تطبيق رفيق الدرب');return u;}
+function calOpen(label,d,daily){var title='رفيق الدرب يذكرك ب '+label,web=calWeb(title,d,daily);
+ if(isAnd()){var q=web.slice('https://'.length);location.href='intent://'+q+'#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url='+encodeURIComponent(web)+';end';}
+ else window.open(web,'_blank','noopener');}
+function nextAt(t){var m=/^(\d\d):(\d\d)$/.exec(t);if(!m)return null;var n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+m[1],+m[2]);if(d<=n)d.setDate(d.getDate()+1);return d;}
+window.addToCal=function(label,t){var d=nextAt(t);if(d)calOpen(label,d,true);};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cal]');if(!b)return;var k=b.getAttribute('data-cal');if(k==='wird'){var w=read('mushaf-wird.v1',null);if(!w||!w.t){alert('حدّدي وقت الورد الأول من تبويب اقرأ كتاب ربك.');return;}addToCal('ورد القرآن اليومي',w.t);}else{var r=read('reminders.v1',[])[+k];if(r)addToCal(r.l,r.t);}});
+// reminder chips
+document.getElementById('rChips').onclick=function(e){var b=e.target.closest('button');if(!b)return;document.getElementById('rLbl').value=b.getAttribute('data-l');document.getElementById('rTime').focus();};
+// task calendar sheet
+var csTask=null,CS=function(i){return document.getElementById(i);};
+function openSheet(t){csTask=t;var n=new Date(),h=new Date(n.getTime()+3600000);h.setMinutes(0,0,0);CS('csT').textContent='ضيفي «'+t.t+'» في التقويم';CS('csD').value=h.getFullYear()+'-'+pad(h.getMonth()+1)+'-'+pad(h.getDate());CS('csH').value=pad(h.getHours())+':00';CS('csN').textContent='مرة واحدة في الميعاد ده. بيفتح التقويم وإنتي بتدوسي حفظ.';CS('calSheet').style.display='block';}
+document.getElementById('taskList').addEventListener('click',function(e){var b=e.target.closest('button.tcal');if(!b)return;var t=tasks[+b.getAttribute('data-t')];if(t)openSheet(t);});
+CS('csX').onclick=function(){CS('calSheet').style.display='none';};
+CS('csGo').onclick=function(){var dv=CS('csD').value,tv=CS('csH').value;if(!dv||!tv||!csTask)return;var p=dv.split('-'),q=tv.split(':');var d=new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]);CS('calSheet').style.display='none';calOpen(csTask.t,d,false);};
 idbPut(items());ui();
 })();
 </script>
