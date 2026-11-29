@@ -299,6 +299,7 @@
   <div class="sname">رفيق الدرب</div>
   <div class="stag">مساعدتك للوصول للحلم</div>
 </div>
+<div id="ownerNote" style="display:none;margin:8px 12px 0;padding:10px 74px 10px 40px;background:#fff6dd;color:#4a3b10;border:1px solid #ecd9a0;border-radius:12px;font-size:14px;line-height:1.7;position:relative"><span>📢 الدكتورة خديجة (الأونر) مش هتبقى موجودة يوم الأحد ويوم الاتنين بسبب الإنترنت، وهتكون موجودة يوم التلات إن شاء الله.</span><button id="ownerNoteX" aria-label="إخفاء" style="position:absolute;top:6px;left:6px;border:none;background:transparent;font-size:20px;line-height:1;color:#4a3b10;padding:4px 8px">×</button></div>
 <main>
 <div id="tabSetup">
   <h1>رفيق الدرب</h1>
@@ -415,6 +416,7 @@
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
   <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٧</p>
+  <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
 </div>
 
 <div id="tabTimer" style="display:none">
@@ -2428,6 +2430,12 @@ g.addEventListener('click',function(e){var t=e.target;if(!t.classList||!t.classL
  box.innerHTML='';box.appendChild(v);try{v.play();}catch(x){}});
 var rs=document.querySelector('#tabRemind .cap');if(rs){var a=document.createElement('button');a.className='gbtn';a.textContent='🔔 ازاي أشغّل التذكيرات؟';a.style.margin='6px 0';a.onclick=function(){showTab('guide');};rs.parentNode.insertBefore(a,rs.nextSibling);}
 })();
+
+// owner notice (v47): shows until end of Tuesday Dec 1 2026 (device time), dismissible
+(function(){try{var n=document.getElementById('ownerNote');if(!n)return;
+var end=new Date(2026,11,2,0,0,0).getTime();var k='owner-note-x.v1';
+if(Date.now()<end&&!localStorage.getItem(k)){n.style.display='block';}
+document.getElementById('ownerNoteX').onclick=function(){n.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};}catch(e){}})();
 </script>
 </body>
 </html>
