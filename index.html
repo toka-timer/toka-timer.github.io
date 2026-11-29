@@ -94,6 +94,8 @@
   .calnav, .calgrid, #calDetail { max-width:460px; margin-left:auto; margin-right:auto; }
   .calnav { direction:rtl; display:flex; align-items:center; justify-content:space-between; margin:8px 0; font-size:16px; }
   .calbtn { width:44px; height:44px; border:1px solid var(--hair); background:#fff; border-radius:10px; font-size:22px; color:var(--ink); }
+  .gbtn{width:auto;height:auto;min-height:44px;border:none;border-radius:10px;background:var(--ink);color:#fff;font-size:15px;padding:8px 14px;font-family:inherit;white-space:normal}
+  body.dark .gbtn{background:#d9d3e3;color:#1c1a22}
   .calbtn:disabled { opacity:.3; }
   .calgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; direction:rtl; }
   .calwd { text-align:center; font-size:11px; color:var(--ink2); padding:4px 0; }
@@ -635,6 +637,7 @@
 <div id="tabTasks" style="display:none">
   <section style="padding-bottom:0"><h2>مهامي 📚</h2><p class="cap">دوسي على اسم المهمة تفتحلها تايمرها الخاص. تايمر واحد بس شغال في نفس الوقت: لما تفتحي مهمة تانية، التايمر الشغال بيقف ومكانه بيتحفظ.</p></div>
 </div>
+<div id="tabGuide" style="display:none"><section><h2>ازاي أشغّل التذكيرات 🔔</h2><p class="cap">اتبعي الخطوات دي بالترتيب عشان الإشعارات توصلك.</p><h3 style="margin:14px 0 6px">أولًا: شغّلي إشعارات Chrome</h3><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>١.</b> دوّسي مطوّلًا (اضغطي واستني) على أيقونة Chrome في الشاشة الرئيسية.</p><img src="./guide/g1.jpg" alt="خطوة ١" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٢.</b> هتطلعلك قايمة. اختاري «تفاصيل التطبيق» (عليها دايرة حمرا).</p><img src="./guide/g2.jpg" alt="خطوة ٢" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٣.</b> في صفحة Chrome اختاري «الإشعارات» (عليها دايرة حمرا).</p><img src="./guide/g3.jpg" alt="خطوة ٣" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٤.</b> هتلاقي مفاتيح الإشعارات. اتأكدي إن «السماح بالإشعارات» شغّال.</p><img src="./guide/g4.jpg" alt="خطوة ٤" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٥.</b> دوري على موقع toka-timer.github.io وتأكدي إن المفتاح اللي جنبه شغّال، وعليه جرس.</p><img src="./guide/g5.jpg" alt="خطوة ٥" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><h3 style="margin:18px 0 6px">ثانيًا: الفيديوهات (شرح بالصوت والصورة)</h3><p class="cap">الفيديوهات دي جزء أساسي من الشرح. كل فيديو مش بيتحمّل غير لما تدوسي تشغيل، وحجمه مكتوب على الزرار.</p><div class="gvid" style="margin:14px 0"><p style="margin:0 0 4px"><b>إزاي تضيفي مهمة في Google Calendar</b></p><p class="cap" style="margin:0 0 6px">من زرار التقويم اللي جنب المهمة، وبعدين تحفظيها في تطبيق التقويم.</p><div class="gbox" data-v="v1"><img src="./guide/v1.jpg" alt="" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"><button class="gbtn gplay" data-v="v1" style="display:block;margin:8px auto 0">▶ شغّلي الفيديو (٥٫٠ ميجا، ٢:١٨)</button></div></div><div class="gvid" style="margin:14px 0"><p style="margin:0 0 4px"><b>إزاي تضبطي تذكير من التطبيق</b></p><p class="cap" style="margin:0 0 6px">افتحي القايمة، اختاري «تذكيراتي»، اكتبي التذكير، اختاري الوقت، وأضيفيه. وبعدها زرار التقويم والمهام.</p><div class="gbox" data-v="v2"><img src="./guide/v2.jpg" alt="" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"><button class="gbtn gplay" data-v="v2" style="display:block;margin:8px auto 0">▶ شغّلي الفيديو (٧٫١ ميجا، ٠:٥٨)</button></div></div></section></div>
 <div id="tabRemind" style="display:none">
   <section>
     <h2>تذكيراتي ⏰</h2>
@@ -2412,6 +2415,18 @@ document.getElementById('actSync').onclick=function(){var b=document.getElementB
 setTimeout(function(){if(read('push-on.v1',false))later();},3000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&read('push-dirty.v1',false))later();});
 idbPut(items());ui();
+})();
+
+// guide tab (v46)
+(function(){var g=document.getElementById('tabGuide');
+var _s=showTab;showTab=function(t){_s(t);g.style.display=t==='guide'?'block':'none';if(t==='guide')window.scrollTo(0,0);
+ try{var di=document.querySelectorAll('.dritem');for(var k=0;k<di.length;k++)di[k].classList.toggle('sel',di[k].getAttribute('data-go')===t);}catch(e){}};
+var dr=document.getElementById('drawer'),ref=dr.querySelector('[data-go=remind]');
+var b=document.createElement('button');b.className='dritem';b.setAttribute('data-go','guide');b.innerHTML='<span class="dri">🔔</span>ازاي أشغّل التذكيرات';ref.parentNode.insertBefore(b,ref.nextSibling);
+g.addEventListener('click',function(e){var t=e.target;if(!t.classList||!t.classList.contains('gplay'))return;var k=t.getAttribute('data-v'),box=t.parentNode;
+ var v=document.createElement('video');v.controls=true;v.preload='none';v.setAttribute('playsinline','');v.style.cssText='max-width:100%;max-height:70vh;display:block;margin:0 auto;border-radius:10px';v.src='./guide/'+k+'.mp4';
+ box.innerHTML='';box.appendChild(v);try{v.play();}catch(x){}});
+var rs=document.querySelector('#tabRemind .cap');if(rs){var a=document.createElement('button');a.className='gbtn';a.textContent='🔔 ازاي أشغّل التذكيرات؟';a.style.margin='6px 0';a.onclick=function(){showTab('guide');};rs.parentNode.insertBefore(a,rs.nextSibling);}
 })();
 </script>
 </body>

@@ -1,11 +1,12 @@
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v45';
+var CACHE_NAME = 'toka-timer-v46';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 var EXTRA = [
   './ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5',
   './ypt2.p0','./ypt2.p1',
-  './rain.p0','./rain.p1','./rain.p2'];
+  './rain.p0','./rain.p1','./rain.p2',
+  './guide/g1.jpg','./guide/g2.jpg','./guide/g3.jpg','./guide/g4.jpg','./guide/g5.jpg','./guide/v1.jpg','./guide/v2.jpg'];
 
 // fetch with a hard ceiling so a hung request can never stall the install
 function timeoutFetch(u, ms){
@@ -58,6 +59,8 @@ self.addEventListener('fetch', function(e){
   // Quran audio: never cached by the app cache; the page manages its own cache and streams from the network
   if (new URL(e.request.url).pathname.indexOf('/quran/') !== -1) return;
   if (new URL(e.request.url).pathname.indexOf('/mushaf/') !== -1) return;
+  // guide videos: never cached, straight from the network when tapped
+  if (/\.mp4$/.test(new URL(e.request.url).pathname)) return;
   e.respondWith(
     caches.match(e.request).then(function(r){
       return r || fetch(e.request);
