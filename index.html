@@ -649,6 +649,7 @@
     <section>
     <h2>إشعارات على الموبايل 🔔</h2>
     <p class="cap" id="pStat">بيتأكد...</p>
+    <button class="outline" id="pWhat" style="width:100%;margin-bottom:8px">📋 إيه اللي شغّال دلوقتي؟</button>
     <div class="rmbtns"><button id="pOn" style="background:var(--ink);color:#fff;border:none">🔔 شغّلي إشعارات التذكير</button><button id="pOff">🔕 وقّفي الإشعارات</button></div>
     <details class="note"><summary><b style="display:inline">إزاي أشغّل الإشعارات؟ (خطوات)</b></summary>
       <ol style="padding-inline-start:20px;margin:6px 0">
@@ -665,6 +666,7 @@
 
 </div>
 <div id="remBan"></div>
+<div id="actSheet" style="position:fixed;inset-inline:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:16px;z-index:9999;display:none;max-height:75vh;overflow:auto"><b>التذكيرات الشغّالة دلوقتي</b><div id="actBody" style="margin:10px 0;font-size:14px;line-height:1.9"></div><div class="rmbtns"><button id="actSync" style="background:var(--ink);color:#fff;border:none">🔄 حدّثي المواعيد دلوقتي</button><button id="actX">قفل</button></div><p class="cap" id="actN"></p></div>
 <div id="calSheet"><b id="csT"></b><div class="cr"><input type="date" class="field" id="csD"><input type="time" class="field" id="csH"></div><div class="rmbtns"><button id="csGo" style="background:var(--ink);color:#fff;border:none">📅 افتحي التقويم</button><button id="csX">إلغاء</button></div><p class="cap" id="csN"></p></div>
 <div id="tabRooms" style="display:none">
   <section>
@@ -2267,10 +2269,11 @@ var _st=showTab;showTab=function(t){_st(t);$t('tabTasks').style.display=t==='tas
  try{var di=document.querySelectorAll('.dritem');for(var k=0;k<di.length;k++)di[k].classList.toggle('sel',di[k].getAttribute('data-go')===t);}catch(e){}};
 // reminders (in-app only)
 var RK='reminders.v1';function R(){var r=read(RK,[]);return Array.isArray(r)?r:[];}
-function rem(){var h='';R().forEach(function(r,i){h+='<div class="remrow"><span>'+esc(r.l)+' <small>'+AR(r.t)+'</small></span><label><input type="checkbox" data-r="'+i+'"'+(r.on?' checked':'')+'> شغّال</label><button class="calbtn" data-cal="'+i+'">📅 تقويم</button><button data-x="'+i+'">✕</button></div>';});
+function rem(){var h='';var _w=read('mushaf-wird.v1',null);if(_w&&_w.on&&_w.t)h+='<div class="remrow"><span>ورد القرآن اليومي <small>'+AR(_w.t)+'</small> <small>(من تبويب اقرأ كتاب ربك)</small></span><button class="calbtn" data-wx="1">إيقاف الورد</button></div>';R().forEach(function(r,i){h+='<div class="remrow"><span>'+esc(r.l)+' <small>'+AR(r.t)+'</small></span><label><input type="checkbox" data-r="'+i+'"'+(r.on?' checked':'')+'> شغّال</label><button class="calbtn" data-cal="'+i+'">📅 تقويم</button><button data-x="'+i+'">✕</button></div>';});
  $t('rList').innerHTML=h||'<p class="cap">لسه مفيش تذكيرات.</p>';}
+window.__remRender=function(){rem();};
 $t('rAdd').onclick=function(){var l=$t('rLbl').value.trim(),tm=$t('rTime').value;if(!l||!tm)return;var r=R();r.push({id:uid(),l:l,t:tm,on:true,d:''});store(RK,r);$t('rLbl').value='';rem();chk();};
-$t('rList').onclick=function(e){var r=R(),x=e.target.getAttribute('data-x'),c=e.target.getAttribute('data-r');if(x!==null){r.splice(+x,1);store(RK,r);rem();}else if(c!==null){r[+c].on=e.target.checked;r[+c].d='';store(RK,r);chk();}};
+$t('rList').onclick=function(e){if(e.target.getAttribute('data-wx')){var w=read('mushaf-wird.v1',null);if(w){w.on=false;store('mushaf-wird.v1',w);}rem();return;}var r=R(),x=e.target.getAttribute('data-x'),c=e.target.getAttribute('data-r');if(x!==null){r.splice(+x,1);store(RK,r);rem();}else if(c!==null){r[+c].on=e.target.checked;r[+c].d='';store(RK,r);chk();}};
 $t('rWird').onclick=function(){showTab('mushaf');};
 var ban=$t('remBan');
 function chk(){var r=R(),n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),tk=todayKey(),due=r.filter(function(x){return x.on&&hm>=x.t&&x.d!==tk;});
@@ -2366,7 +2369,7 @@ function ui(){var ok='serviceWorker' in navigator&&'PushManager' in window&&'Not
  stat(on?'الإشعارات شغّالة على الجهاز ده ✓ ('+(window.__pushN||items().length)+' ميعاد).':(Notification.permission==='denied'?'الإشعارات مقفولة من إعدادات الموبايل للتطبيق. شغّليها من هناك الأول.':'الإشعارات مش شغّالة.'));}
 function post(method,body){return fetch(PUSH_URL+'/sub',{method:method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});});}
 function sync(){var list=items();idbPut(list);var on=read('push-on.v1',false),ep=read('push-ep.v1','');if(!on||!ep||!PUSH_URL)return Promise.resolve();
- return post('POST',{e:ep,tz:tz(),times:list.map(function(x){return x.t;})}).then(function(r){if(r.s===200){window.__pushN=r.j.n;ui();}else if(r.s===429){setTimeout(function(){sync();},35000);}else if(r.s===503){stat('الخادم مليان دلوقتي. جرّبي بعدين.');}else{stat('حصلت مشكلة في تحديث المواعيد.');}}).catch(function(){stat('مفيش نت دلوقتي، المواعيد هتتحدّث لما النت يرجع.');});}
+ return post('POST',{e:ep,tz:tz(),times:list.map(function(x){return x.t;})}).then(function(r){if(r.s===200){window.__pushN=r.j.n;window.__pushAt=Date.now();store('push-dirty.v1',false);ui();}else if(r.s===429){store('push-dirty.v1',true);setTimeout(function(){sync();},35000);}else if(r.s===503){stat('الخادم مليان دلوقتي. جرّبي بعدين.');}else{stat('حصلت مشكلة في تحديث المواعيد.');}}).catch(function(){store('push-dirty.v1',true);stat('مفيش نت دلوقتي، المواعيد هتتحدّث لما النت يرجع.');});}
 function later(){clearTimeout(timer);timer=setTimeout(sync,1500);}
 var _s=store;store=function(k,v){var r=_s(k,v);if(k==='reminders.v1'||k==='mushaf-wird.v1')later();return r;};
 $p('pOn').onclick=function(){if(!navigator.onLine){stat('محتاجة نت عشان تشغّلي الإشعارات.');return;}
@@ -2394,6 +2397,20 @@ function openSheet(t){csTask=t;var n=new Date(),h=new Date(n.getTime()+3600000);
 document.getElementById('taskList').addEventListener('click',function(e){var b=e.target.closest('button.tcal');if(!b)return;var t=tasks[+b.getAttribute('data-t')];if(t)openSheet(t);});
 CS('csX').onclick=function(){CS('calSheet').style.display='none';};
 CS('csGo').onclick=function(){var dv=CS('csD').value,tv=CS('csH').value;if(!dv||!tv||!csTask)return;var p=dv.split('-'),q=tv.split(':');var d=new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]);CS('calSheet').style.display='none';calOpen(csTask.t,d,false);};
+function actOpen(){var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');},AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};var on=read('push-on.v1',false),L=items(),h='';
+ h+='<div>الإشعارات على الجهاز ده: <b>'+(on?'شغّالة ✓':'مش شغّالة')+'</b></div>';
+ if(!L.length)h+='<div>مفيش أي تذكير شغّال (لا في تذكيراتي ولا ورد القرآن).</div>';
+ else{h+='<div>اللي شغّال عندك:</div><ul style="margin:4px 0;padding-inline-start:20px">';L.forEach(function(x){h+='<li>'+esc(x.l)+' — '+AR(x.t)+(x.w?' (ورد القرآن، بيتقفل من تبويب اقرأ كتاب ربك أو من تذكيراتي)':'')+'</li>';});h+='</ul>';}
+ if(on){var n=window.__pushN;h+='<div>المواعيد عند الخادم: <b>'+(n===undefined?'لسه ما اتزامنتش في الجلسة دي':AR(n))+'</b>'+(n!==undefined&&n!==new Set(L.map(function(x){return x.t;})).size?' <span style="color:#b00">(مختلفة عن اللي عندك، دوسي حدّثي)</span>':'')+'</div>';}
+ if(read('push-dirty.v1',false))h+='<div style="color:#b00">فيه تحديث مواعيد لسه ما وصلش للخادم، هيتبعت أول ما النت يتاح.</div>';
+ h+='<p class="cap">ملحوظة: الخادم بيخزّن الأوقات بس (بدون عدد المرات)، فلو فيه ميعادين في نفس الوقت بيتحسبوا مرة واحدة.</p>';
+ document.getElementById('actBody').innerHTML=h;document.getElementById('actN').textContent='';document.getElementById('actSheet').style.display='block';}
+document.getElementById('pWhat').onclick=actOpen;
+document.getElementById('actX').onclick=function(){document.getElementById('actSheet').style.display='none';};
+document.getElementById('actSync').onclick=function(){var b=document.getElementById('actN');if(!read('push-on.v1',false)){b.textContent='الإشعارات مش شغّالة، مفيش حاجة تتحدّث.';return;}b.textContent='بيحدّث...';sync().then(function(){setTimeout(function(){actOpen();document.getElementById('actN').textContent=window.__pushAt&&Date.now()-window.__pushAt<5000?'اتحدّثت ✓':'لسه ما اتحدّثتش (ممكن تكون بعد دقيقة لو لسه محدّثة قبل شوية)';},300);});};
+// reconcile once on open and when returning, if an update is pending or push is on
+setTimeout(function(){if(read('push-on.v1',false))later();},3000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&read('push-dirty.v1',false))later();});
 idbPut(items());ui();
 })();
 </script>
