@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <!-- Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission. -->
 <html lang="ar" dir="rtl">
-<head>
+<head><script>window.__dbg={raw:0,rawE:0,err:[],ch:[],open:0,sent:0};(function(){try{
+function hk(ch){var r={l:ch.label,s:ch.readyState,n:0};window.__dbg.ch.push(r);ch.addEventListener('message',function(){window.__dbg.raw++;r.n++;});ch.addEventListener('error',function(){window.__dbg.rawE++;});ch.addEventListener('open',function(){window.__dbg.open++;});ch.addEventListener('close',function(){r.closed=1;});r.ref=ch;}
+var PC=window.RTCPeerConnection;if(PC)window.RTCPeerConnection=new Proxy(PC,{construct:function(t,a){var pc=new t(...a);pc.addEventListener('datachannel',function(e){hk(e.channel);});var cd=pc.createDataChannel.bind(pc);pc.createDataChannel=function(){var c=cd.apply(null,arguments);hk(c);return c;};return pc;}});
+window.addEventListener('error',function(e){window.__dbg.err.push(String(e.message||'err').slice(0,70));});
+window.addEventListener('unhandledrejection',function(e){window.__dbg.err.push('rej:'+String(e.reason&&e.reason.message||e.reason).slice(0,70));});
+}catch(x){window.__dbg.err.push('hook:'+x.message);}})();</script>
+
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d4f47">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +29,22 @@
   .fact { color:var(--teal); font-weight:600; font-size:14px; margin-bottom:10px; }
   .intro { color:var(--ink2); font-size:14px; line-height:1.9; margin-bottom:20px; }
   .panel { border-radius:24px; overflow:hidden; background-size:cover; background-position:center; margin-bottom:28px; }
+  .panel.ph-f { background-color:#ecd8d9; background-image:url(bg-girl.jpg); background-size:cover; background-position:center 45%; }
+  .panel.ph-m { background-color:#000; background-image:url(bg-boy.jpg); background-size:cover; background-position:center 50%; }
+  .panel.ph-f .inner { background:rgba(255,246,247,.55); color:#3a1f2c; }
+  .panel.ph-f .clock { text-shadow:0 1px 8px rgba(255,255,255,.8); }
+  .panel.ph-f .quote, .panel.ph-f .streakcap { color:#3a1f2c; text-shadow:0 1px 6px rgba(255,255,255,.9); }
+  .panel.ph-f .hint { color:#7a2f4a; text-shadow:0 1px 6px rgba(255,255,255,.9); }
+  .panel.ph-m .inner { background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.40)); color:#fff; justify-content:flex-start; }
+  .panel.ph-m .clock { text-shadow:0 2px 12px #000,0 0 3px #000; }
+  .panel.ph-m .quote { margin-top:auto; text-shadow:0 1px 8px #000,0 0 3px #000; }
+  .panel.ph-m .streakcap { text-shadow:0 1px 8px #000,0 0 3px #000; }
+  .panel.ph-m .deco { display:none !important; }
+  @media (orientation:landscape) and (min-width:700px) {
+    .panel.ph-m { background-size:auto 100%; background-repeat:no-repeat; background-position:left 12px center; }
+    .panel.ph-m .inner { background:none; justify-content:center; padding-left:340px; }
+    .panel.ph-m .quote { margin-top:0; }
+  }
   .inner { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:44px 20px; min-height:380px; background:rgba(15,12,25,.18); color:#fff; text-align:center; }
   .clock { font-size:72px; line-height:1; font-weight:600; letter-spacing:.02em; text-shadow:0 2px 14px rgba(0,0,0,.45); font-variant-numeric:tabular-nums; direction:ltr; }
   .quote { font-size:18px; line-height:1.7; max-width:30ch; text-shadow:0 1px 10px rgba(0,0,0,.5); }
@@ -69,7 +93,7 @@
   #splash.hide { opacity:0; pointer-events:none; }
   #splash .sname { font-size:34px; font-weight:800; }
   #splash .stag { font-size:16px; opacity:.92; }
-  #splash svg { width:110px; height:110px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.3)); }
+  #splash .slogo { width:110px; height:110px; border-radius:28px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.3)); }
   .hist { display:flex; flex-direction:column; border-top:1px solid var(--hair); margin-bottom:10px; }
   .histday { border-bottom:1px solid var(--hair); padding:10px 0; font-size:14px; color:var(--ink2); }
   .histday .hd { display:flex; justify-content:space-between; font-weight:700; color:var(--ink); margin-bottom:2px; }
@@ -284,19 +308,64 @@
   .rmcard{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px;margin:10px 0}
   body.dark .rmcard{background:#2a2531}
   .rmcode{font-family:ui-monospace,monospace;letter-spacing:4px;font-size:20px;direction:ltr;text-align:center;background:#f4efec;border-radius:10px;padding:8px;margin:6px 0}
+.rmshare{margin-top:8px;border-top:1px dashed #d9c4ba;padding-top:8px}
+.rmshare label{display:flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer}
+.rmshare small{display:block;font-size:11px;color:#8a7a70;margin-top:2px}
+body.dark .rmshare small{color:#b0a6bd}
+
   body.dark .rmcode{background:#1c1822}
   .rmbtns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
   .rmbtns button{border:1px solid var(--hair);background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
   body.dark .rmbtns button{background:#2a2531}
-  .rmmem{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--hair);font-size:15px}
+  #stOv{position:fixed;inset:0;z-index:9990;overflow:auto;background:var(--page);padding:14px 14px 90px;direction:rtl}
+  body.dark #stOv{background:#1c1822;color:#eee}
+  .sthd{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:8px}
+  .sthd button,.stsheet>button{border:1px solid var(--hair);background:transparent;border-radius:50%;width:34px;height:34px;font-size:16px;color:inherit}
+  .stmo{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin:8px 0}
+  .stmo button{border:1px solid var(--hair);background:transparent;border-radius:10px;width:40px;height:36px;font-size:20px;color:inherit}
+  .stgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .stdn{font-size:11px;text-align:center;color:var(--ink2);padding-bottom:2px}
+  .stc{height:58px;border:1px solid var(--hair);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 0;font-size:13px;color:var(--ink);font-family:inherit}
+  body.dark .stc{background:#2a2531;color:#eee}
+  .stc b{font-weight:600}.stc .m,.stleg i.m{color:#c2708e}.stc .p,.stleg i.p{color:#4f8c7c}
+  .stc span{font-size:11px;line-height:1.15}
+  .stc.t{outline:2px solid #e9c46a}.stc.sel{background:#f6e3ea}body.dark .stc.sel{background:#4a3340}
+  .stleg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;margin:10px 0}
+  .stleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;background:currentColor}
+  .stchips{display:flex;gap:6px;margin:6px 0}.stchips button{border:1px solid var(--hair);border-radius:99px;padding:6px 14px;background:transparent;color:inherit}.stchips button.on{background:#c2708e;color:#fff;border-color:#c2708e}
+  .stsheet{position:fixed;inset-inline:0;bottom:0;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:16px 14px 28px;z-index:9995;max-height:60vh;overflow:auto}
+  body.dark .stsheet{background:#2a2531;color:#eee}
+  .stsheet>button{position:absolute;inset-inline-end:12px;top:12px}
+  .strow{display:flex;gap:8px;margin-top:10px}.stpc{flex:1;border-radius:14px;padding:10px}.stpc.m{background:#fbe9ef}.stpc.p{background:#e4f2ee}
+  body.dark .stpc.m{background:#4a3340}body.dark .stpc.p{background:#28423b}
+  .stpc h3{margin:0 0 6px;font-size:15px}.stpc .l{display:flex;justify-content:space-between;gap:6px;font-size:14px;padding:2px 0}
+  .stbar{height:8px;border-radius:5px;background:rgba(0,0,0,.12);margin-top:8px;overflow:hidden}.stbar i{display:block;height:100%;background:#c2708e}.stpc.p .stbar i{background:#4f8c7c}
+  .stsw{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}
+  .rmmem{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--hair);font-size:15px}
   .rmmem small{color:var(--ink2)}
+  .rmmem.stale{opacity:.78}
+  .rmwarn{flex-basis:100%;font-size:12px;color:var(--ink2)}
   .rmst{font-weight:700} .rmst.s{color:#2b6a5f} .rmst.b{color:#b0455a}
   #rmErr{color:#b0455a;font-size:13px;min-height:18px}
+  /* app-wide gender backgrounds (test): image fixed behind, page layer semi-opaque so text stays readable; timer panel keeps its own look */
+  body.g-f::before, body.g-m::before { content:''; position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; }
+  body.g-f::before { background-color:#fdf3f5; background-image:url(app-f-l.jpg); }
+  body.g-m::before { background-color:#efe9df; background-image:url(app-m-l.jpg); background-position:center 6%; }
+  body.dark.g-f::before { background-color:#150f22; background-image:url(app-f-d.jpg); background-position:center 40%; }
+  body.dark.g-m::before { background-color:#7a4a3a; background-image:url(app-m-d.jpg); background-position:center 85%; }
+  body.g-f, body.g-m { background:transparent; }
+  body.g-f main { background:rgba(255,255,255,.66); }
+  body.g-m main { background:rgba(255,255,255,.70); }
+  body.dark.g-f main { background:rgba(24,18,34,.74); }
+  body.dark.g-m main { background:rgba(26,18,16,.85); }
+  body.g-f .tabbar, body.g-m .tabbar { background:rgba(255,255,255,.94); }
+  body.dark.g-f .tabbar, body.dark.g-m .tabbar { background:rgba(26,20,30,.95); }
 </style>
 </head>
 <body>
+<div id="rainDbg" style="display:none;position:fixed;bottom:72px;right:12px;left:12px;z-index:95;background:#20242a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
 <div id="splash">
-  <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6a5f"/><stop offset="1" stop-color="#1d4f47"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#sg)"/><path d="M60,440 C150,400 120,330 210,300 C300,270 270,200 360,170" stroke="rgba(255,255,255,.30)" stroke-width="52" fill="none" stroke-linecap="round"/><path d="M60,440 C150,400 120,330 210,300 C300,270 270,200 360,170" stroke="#fff" stroke-width="10" fill="none" stroke-dasharray="28 26" stroke-linecap="round"/><line x1="392" y1="176" x2="392" y2="96" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M392,96 L462,116 L392,140 Z" fill="#e9c46a"/><path d="M392,40 l10,22 24,3 -17,16 5,24 -22,-12 -21,12 5,-24 -18,-16 24,-3 z" fill="#ffd97a"/></svg>
+  <img class="slogo" src="icon-maskable-512.png" alt="">
   <div class="sname">رفيق الدرب</div>
   <div class="stag">مساعدتك للوصول للحلم</div>
 </div>
@@ -416,7 +485,7 @@
 
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
-  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٧</p>
+  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٨</p>
   <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
 </div>
 
@@ -586,6 +655,18 @@
       <p class="hint" id="startHint" style="display:none">ضيف مهمة من تبويب الإعداد الأول عشان تبدأ (اضغط هنا).</p>
     </div>
   </div>
+  <div class="note" id="brkCard" style="display:none;margin-top:12px">
+    <b>وقت الاستراحة ☕</b>
+    <span id="brkTxt"></span>
+    <div id="brkOfferBtns" style="display:flex;gap:8px;margin-top:8px">
+      <button class="gbtn" id="brkGo">ابدأ الاستراحة</button>
+      <button class="outline" id="brkSkip">مش دلوقتي</button>
+    </div>
+    <div id="brkRunBox" style="display:none;margin-top:8px;text-align:center">
+      <div id="brkClock" style="font-size:34px;font-weight:700;letter-spacing:1px">0:00</div>
+      <button class="outline" id="brkEnd" style="margin-top:6px">إنهاء الاستراحة بدري</button>
+    </div>
+  </div>
 </div>
 
 </div>
@@ -596,8 +677,19 @@
   <p class="intro">الرسم ده بيعدّ المهام اللي علّمت عليها ✓ كل يوم، مش وقت المذاكرة، عشان تشوف إذا كنت طالع ولا نازل.</p>
   <section>
     <div class="chips" id="rangeSeg"></div>
-    <div class="chart" id="chart"></div>
-    <div class="chartlbl" id="chartLbl"></div>
+    <div class="chips" style="margin-top:-6px"><button class="chip sel" id="rvSegT">✓ المهام</button><button class="chip" id="rvSegH">⏱ الساعات</button></div>
+    <div id="rvSwipe">
+      <div id="rvTasks">
+        <div class="chart" id="chart"></div>
+        <div class="chartlbl" id="chartLbl"></div>
+      </div>
+      <div id="rvHours" style="display:none">
+        <div class="chart" id="hchart"></div>
+        <div class="chartlbl" id="hchartLbl"></div>
+        <div class="note" id="hDayMsg" style="margin-top:10px;display:none"></div>
+      </div>
+    </div>
+    <p class="cap" id="rvSwipeHint" style="text-align:center;margin:6px 0 0;display:none">قلّب بصباعك بين المهام والساعات ⇄</p>
   </section>
   <section>
     <div class="note" id="trendMsg"></div>
@@ -612,6 +704,11 @@
     <div class="calgrid" id="calGrid"></div>
     <div class="note" id="calDetail" style="margin-top:12px"></div>
   </section>
+</div>
+<div id="tabHimma" style="display:none">
+  <h1>خلّص بدري 🏁</h1>
+  <p class="cap">متأخرة في محاضرات يوتيوب؟ علّمي على اللي خلصتيه، ووزّعي الباقي على أيامك. الفيديوهات بتشتغل جوه التطبيق — والتشغيل محتاج نت. (معاينة تجريبية)</p>
+  <div id="hmRoot"></div>
 </div>
 <div id="tabMushaf" style="display:none">
   <section>
@@ -685,11 +782,16 @@
     <div class="taskadd"><input class="field" id="rmCode" type="text" maxlength="8" placeholder="الكود" style="direction:ltr;text-transform:uppercase"><button id="rmJoin">ادخلي</button></div>
     <p id="rmErr"></p>
     <div id="rmList"></div>
+    <div class="rmcard" id="stBox"><b>📊 إحصائيات المذاكرة</b>
+      <p class="cap">تقويم بساعات مذاكرتك. ساعات أي حد في غرفتك بتظهر لو هو شغّل المشاركة من الغرفة دي — وإنتي كمان بتختاري لكل غرفة لوحدها.</p>
+      <div class="rmbtns"><button id="stOpen">📅 الإحصائيات</button></div>
+    </div>
     <div class="note" style="margin-top:10px"><b>اقري قبل ما تدخلي</b>
-      الاتصال مباشر بين الأجهزة من غير سيرفر عندنا. ده معناه: (١) عنوان الإنترنت (IP) بتاع جهازك بيبان لأعضاء الغرفة اللي بتدخليها، فخليها مع ناس تعرفيهم. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت، والتطبيق لازم يكون مفتوح. (٤) حد الـ٣ أعضاء بيتفرض من أجهزة الأعضاء نفسهم، مش حماية قوية. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
+      الاتصال مباشر بين الأجهزة من غير سيرفر عندنا. ده معناه: (١) عنوان الإنترنت (IP) بتاع جهازك بيبان لأعضاء الغرفة اللي بتدخليها، فخليها مع ناس تعرفيهم. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت. حالتك (مذاكرة أو استراحة ووقت بدايتها) بتتحفظ على جهازك، فلو خرجتي من التطبيق ورجعتي الوقت بيكمل صح. لكن التحديث الحي لصاحبك محتاج التطبيق مفتوح ومتصل: لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٤) حد الـ٣ أعضاء بيتفرض من أجهزة الأعضاء نفسهم، مش حماية قوية. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
     </div>
   </section>
 </div>
+<div id="stOv" style="display:none"></div>
 <div id="tabQuran" style="display:none">
   <section>
     <h2>القرآن الكريم 📖</h2>
@@ -776,6 +878,7 @@
   <button class="dritem" data-go="setup"><span class="dri">⚙️</span>الإعداد</button>
   <button class="dritem" data-go="review"><span class="dri">📈</span>المراجعة</button>
   <button class="dritem" data-go="cal"><span class="dri">📅</span>التقويم</button>
+<button class="dritem" data-go="himma"><span class="dri">🏁</span>خلّص بدري</button>
   <button class="dritem" data-go="hudoo"><span class="dri">🌿</span>ركن هدوء</button>
   <button class="dritem" data-go="deen"><span class="dri">🕌</span>اعرف دينك أكتر</button>
 </aside>
@@ -940,8 +1043,10 @@ function personalQuote() {
   return null;
 }
 
+function photoOn() { return timerStyle === 'photo' && (userGender === 'f' || userGender === 'm'); }
 function themeBackground() {
   var p = $('panel');
+  if (photoOn()) { p.style.backgroundImage = ''; return; }
   if (IMGS[theme]) p.style.backgroundImage = 'linear-gradient(rgba(15,12,25,.30), rgba(15,12,25,.45)), url(' + IMGS[theme] + ')';
   else if (theme === 'teal') p.style.backgroundImage = 'linear-gradient(160deg, #1d4f47 0%, #73a89a 60%, #2b6a5f 100%)';
   else if (theme === 'rose') p.style.backgroundImage = 'linear-gradient(160deg, #8e4470 0%, #c2708e 55%, #e8a0b4 100%)';
@@ -1041,7 +1146,7 @@ function render() {
   }
   themeBackground();
   $('deco').textContent = userGender === 'f' ? '🎀  🌸  🌙' : (userGender === 'm' ? '⭐  ⚡  🏔️' : (userGender === 'n' ? '🌿  🍃  🏞️' : ''));
-  $('panel').className = 'panel' + (road ? ' road-on' : '') + (r3 ? ' road3-on' : '') + (r3 && running && !finished ? ' road3-run' : '') + (font === 'default' ? '' : ' f-' + font);
+  $('panel').className = 'panel' + (road ? ' road-on' : '') + (r3 ? ' road3-on' : '') + (photoOn() ? (userGender === 'f' ? ' ph-f' : ' ph-m') : '') + (r3 && running && !finished ? ' road3-run' : '') + (font === 'default' ? '' : ' f-' + font);
   markChips('presets', String(minutes));
   markChips('themes', theme);
   markChips('tstyles', timerStyle);
@@ -1174,7 +1279,7 @@ function makeChips(id, items, cb) {
 makeChips('presets', PRESETS.map(function(m){ return { v:String(m), l:String(m) }; }), function(v){ minutes = +v; remaining = minutes*60; running = false; finished = false; stopTick(); store('timer-minutes.v1', minutes); render(); });
 makeChips('themes', THEMES, function(v){ theme = v; store('timer-theme.v1', theme); render(); });
 makeChips('fonts', FONTS, function(v){ font = v; store('timer-font.v1', font); render(); });
-makeChips('tstyles', [ {v:'classic', l:'عادي'}, {v:'road', l:'طريق الحلم 🏁'}, {v:'road3d', l:'طريق الحلم - من عينك 🏃'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
+makeChips('tstyles', [ {v:'classic', l:'عادي'}, {v:'photo', l:'خلفية صورة 🖼️'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; store('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
@@ -1367,6 +1472,8 @@ var ambVol = read('timer-ambient-vol.v1', 0.3);
 var ambCtx = null, ambNodes = [], ambBufs = {};
 
 function stopAmbient() {
+  try { rainSay(''); } catch(e) {}
+  try { if (rainEl) rainEl.pause(); } catch(e) {}
   var nodes = ambNodes; ambNodes = [];
   if (!nodes.length) return;
   try {
@@ -1377,7 +1484,7 @@ function stopAmbient() {
     }, 450);
   } catch(e) {}
 }
-function startAmbient() {
+function startAmbientWA() {
   if (ambient !== 'rain') return;
   try {
     if (!ambCtx) ambCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1399,7 +1506,8 @@ function startAmbient() {
     };
     if (ambBufs.rain) { playBuf(ambBufs.rain); return; }
     var fetches = [];
-    for (var i = 0; i < 3; i++) fetches.push(fetch('rain.p' + i).then(function(r){ if (!r.ok) throw new Error('net'); return r.text(); }));
+    var waF = rainFmt() === 'o' ? 'rain.p' : 'rainm.p';
+    for (var i = 0; i < 3; i++) fetches.push(fetch(waF + i).then(function(r){ if (!r.ok) throw new Error('net'); return r.text(); }));
     Promise.all(fetches).then(function(txts) {
       var bin = atob(txts.join('').replace(/\s+/g, ''));
       var bytes = new Uint8Array(bin.length);
@@ -1408,9 +1516,97 @@ function startAmbient() {
     }).then(function(buf) {
       ambBufs.rain = buf;
       playBuf(buf);
-    }).catch(function() { stopAmbient(); });
+    }).catch(function() { stopAmbient(); rainSay('فك ترميز الصوت فشل على الجهاز ده'); });
   } catch(e) {}
 }
+var rainEl = null, rainUrl = null, rainLoading = false, rainTryOgg = false, rainRetries = 0;
+function rainSay(t) {
+  try { var el = $('rainDbg'); if (el) { el.textContent = t || ''; el.style.display = t ? 'block' : 'none'; } } catch(e) {}
+}
+function rainFmt() {
+  if (rainTryOgg) return 'o';
+  try { var a = document.createElement('audio'); if (a.canPlayType && a.canPlayType('audio/mpeg')) return 'm'; } catch(e) {}
+  try { var b = document.createElement('audio'); if (b.canPlayType && (b.canPlayType('audio/ogg; codecs="opus"') || b.canPlayType('audio/ogg; codecs="vorbis"'))) return 'o'; } catch(e) {}
+  return '';
+}
+function rainPlay(el) {
+  var p = el.play();
+  if (p && p.catch) p.catch(function(err) {
+    if (!running || ambient !== 'rain') return;
+    rainSay('المتصفح مانع التشغيل لوحده (' + (err && err.name ? err.name : '؟') + ') — اضغطي أي حتة في الشاشة وهيشتغل');
+  });
+}
+function startAmbient() {
+  if (ambient !== 'rain') return;
+  var rf = rainFmt();
+  if (!rf) { startAmbientWA(); return; }
+  var rfPre = rf === 'm' ? 'rainm.p' : 'rain.p', rfType = rf === 'm' ? 'audio/mpeg' : 'audio/ogg';
+  try {
+    if (rainEl) {
+      rainEl.volume = Math.min(1, ambVol * 0.65);
+      if (rainEl.error) {
+        try { rainEl.src = ''; } catch(e) {}
+        rainEl = null; rainUrl = null; rainTryOgg = rf === 'm';
+        rainSay('ملف الصوت اضرب — بيحاول بصيغة تانية...');
+        startAmbient();
+        return;
+      }
+      rainPlay(rainEl);
+      return;
+    }
+    if (rainLoading) return;
+    rainLoading = true;
+    rainSay('بيجهّز صوت المطر...');
+    var go = function(url) {
+      rainLoading = false;
+      if (ambient !== 'rain') return;
+      rainEl = new Audio(); rainEl.loop = true; rainEl.src = url;
+      rainEl.volume = Math.min(1, ambVol * 0.65);
+      rainEl.addEventListener('playing', function() { rainSay(''); });
+      rainEl.addEventListener('error', function() {
+        var code = rainEl && rainEl.error ? rainEl.error.code : '?';
+        try { if (rainEl) rainEl.src = ''; } catch(e) {}
+        rainEl = null; rainUrl = null;
+        if (rf === 'm') { rainTryOgg = true; rainSay('صيغة mp3 مشتغلتش (خطأ ' + code + ') — بيحاول بصيغة ogg...'); }
+        else rainSay('ملف الصوت فيه مشكلة (خطأ ' + code + ')');
+        if (ambient === 'rain') startAmbient();
+      });
+      if (running) rainPlay(rainEl);
+      else rainSay('صوت المطر جاهز ✓ هيشتغل لوحده أول ما تبدأ الجلسة');
+    };
+    if (rainUrl) { go(rainUrl); return; }
+    var fetches = [];
+    for (var i = 0; i < 3; i++) fetches.push(fetch(rfPre + i).then(function(r){ if (!r.ok) throw new Error('net ' + r.status); return r.text(); }));
+    Promise.all(fetches).then(function(txts) {
+      var bin = atob(txts.join('').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+      rainUrl = URL.createObjectURL(new Blob([bytes], { type: rfType }));
+      rainRetries = 0;
+      go(rainUrl);
+    }).catch(function(err) {
+      rainLoading = false; rainRetries++;
+      if (ambient !== 'rain') return;
+      if (rainRetries <= 3) {
+        rainSay('تحميل صوت المطر وقف (' + (err && err.message ? err.message : 'نت') + ') — محاولة ' + rainRetries + ' من 3...');
+        setTimeout(function() { if (ambient === 'rain' && !rainUrl) { rainLoading = false; startAmbient(); } }, 5000);
+      } else {
+        rainSay('مقدرتش أحمّل صوت المطر — النت ضعيفة. افتحي التطبيق على نت أحسن مرة وبعدين جرّبي.');
+      }
+    });
+  } catch(e) { rainLoading = false; rainSay('خطأ غير متوقع: ' + (e && e.message ? e.message : '?')); }
+}
+function ambDead() {
+  if (rainEl) return rainEl.paused || !!rainEl.error;
+  if (rainLoading) return false;
+  if (ambCtx) return ambCtx.state !== 'running' || ambNodes.length === 0;
+  return true;
+}
+function ambRevive() {
+  if (running && ambient === 'rain' && ambDead()) { startAmbient(); lastMediaBucket = null; try { updateMedia(); } catch(e) {} }
+}
+document.addEventListener('visibilitychange', function() { if (!document.hidden) ambRevive(); });
+window.addEventListener('pageshow', ambRevive);
 function applyAmbient() {
   markChips('ambChips', ambient);
   $('ambVol').style.display = ambient === 'off' ? 'none' : 'block';
@@ -1421,7 +1617,7 @@ function applyAmbient() {
 }
 makeChips('ambChips', AMBIENTS, function(v) {
   ambient = v; store('timer-ambient.v1', ambient); applyAmbient();
-  if (running) { if (v === 'off') stopAmbient(); else startAmbient(); }
+  if (v === 'off') stopAmbient(); else { rainRetries = 0; startAmbient(); }
 });
 $('ambVol').addEventListener('change', function() {
   ambVol = Math.max(0.05, Math.min(1, +this.value / 100));
@@ -1460,7 +1656,7 @@ if (mediaOn) {
   } catch(e) {}
 }
 document.addEventListener('pointerdown', function() {
-  if (running && ambient !== 'off' && ambNodes.length === 0) { startAmbient(); lastMediaBucket = null; updateMedia(); }
+  ambRevive();
 });
 
 var wakeOn = read('keep-screen.v1', true);
@@ -1607,6 +1803,7 @@ $('oInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('
 $('editWho').onclick = function() { openOnboarding(1); };
 
 var timerStyle = read('timer-style.v1', 'classic');
+if (timerStyle === 'road' || timerStyle === 'road3d') { timerStyle = 'photo'; store('timer-style.v1', timerStyle); }
 var darkMode = read('ui-dark.v1', false);
 function applyMode() {
   document.body.classList.toggle('dark', darkMode);
@@ -1726,6 +1923,9 @@ function showTab(t) {
   $('tabBtnReview').classList.toggle('sel', t === 'review');
   $('tabCal').style.display = t === 'cal' ? 'block' : 'none';
   $('tabBtnCal').classList.toggle('sel', t === 'cal');
+  $('tabHimma').style.display = t === 'himma' ? 'block' : 'none';
+  document.querySelector('main').classList.toggle('himmain', t === 'himma');
+  if (t === 'himma') { try { hmRender(); } catch (e) {} window.scrollTo(0, 0); }
   $('tabQuran').style.display = t === 'quran' ? 'block' : 'none';
   $('tabMushaf').style.display = t === 'mushaf' ? 'block' : 'none';
   if (t === 'mushaf') { try { renderMushaf(); } catch (e) {} window.scrollTo(0, 0); }
@@ -1779,7 +1979,7 @@ document.addEventListener('visibilitychange', function() { if (!document.hidden 
 window.addEventListener('focus', function() { if (running) tick(); });
 if (!userName) openOnboarding(1);
 else if (!userGender) openOnboarding(3);
-showTab(activeTab === 'setup' || activeTab === 'timer' || activeTab === 'review' || activeTab === 'cal' || activeTab === 'quran' || activeTab === 'hudoo' || activeTab === 'deen' || activeTab === 'tasks' || activeTab === 'remind' || activeTab === 'mushaf' || activeTab === 'rooms' ? activeTab : (tasks.length ? 'timer' : 'setup'));
+showTab(activeTab === 'setup' || activeTab === 'timer' || activeTab === 'review' || activeTab === 'cal' || activeTab === 'quran' || activeTab === 'hudoo' || activeTab === 'deen' || activeTab === 'tasks' || activeTab === 'remind' || activeTab === 'mushaf' || activeTab === 'rooms' || activeTab === 'himma' ? activeTab : (tasks.length ? 'timer' : 'setup'));
 render();
 } catch(startErr) {
   try { localStorage.setItem('timer-last-error.v1', JSON.stringify({ t: new Date().toISOString(), msg: 'بدء التشغيل: ' + String(startErr && startErr.message || startErr) })); } catch(x) {}
@@ -1971,7 +2171,7 @@ $q('qVol').addEventListener('input', function(){ qvol = Math.max(0, Math.min(1, 
 window.renderQuran = function() { refreshHave().then(function(){ render(); var r = $q('qr' + cur); }); };
 var last = read('quran-last.v1', 0); if (last >= 1 && last <= 114) { cur = last; }
 window.__qa = audio;
-try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٢٧'; } catch(e) {}
+try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٢٨'; } catch(e) {}
 render(); refreshHave().then(render);
 })();
 </script>
@@ -2038,7 +2238,7 @@ render(); refreshHave().then(render);
         var w2 = reg.installing || reg.waiting;
         if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
-        say('إنتي على آخر نسخة ✓ (الإصدار ٢٧)');
+        say('إنتي على آخر نسخة ✓ (الإصدار ٢٨)');
       }, 1500);
     }).catch(function(){
       if (done) return;
@@ -2079,7 +2279,7 @@ render(); refreshHave().then(render);
 <script>
 /* offline-ready indicator: true only if the service worker controls the page and every core + media file is in the app cache */
 (function(){
-  var FILES = ['./','./index.html','./manifest.webmanifest','./icon.svg','./ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5','./ypt2.p0','./ypt2.p1','./rain.p0','./rain.p1','./rain.p2'];
+  var FILES = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5','./ypt2.p0','./ypt2.p1','./rain.p0','./rain.p1','./rain.p2'];
   var el = document.getElementById('offState');
   function say(t, ok){ if (!el) return; el.textContent = t; el.style.color = ok ? '#1d5a4e' : '#8f2d42'; el.style.background = ok ? '#e0f2ec' : '#fbe4e8'; el.style.borderColor = ok ? '#8fc9b9' : '#e3a4b2'; }
   function check(){
@@ -2304,11 +2504,59 @@ if(!Array.isArray(rooms))rooms=[];
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=ALPHA[a[i]%ALPHA.length];return s;}
 function err(m){$r('rmErr').textContent=m||'';}
-function loadLib(){if(lib)return Promise.resolve(lib);if(libP)return libP;libP=new Promise(function(res,rej){var s=document.createElement('script');s.src='rooms/ty.js';s.onload=function(){lib=window.TY;lib&&lib.joinRoom?res(lib):rej(new Error('lib'));};s.onerror=function(){libP=null;rej(new Error('net'));};document.head.appendChild(s);});return libP;}
-var lastRun=!!window.running,lastChange=Date.now();
-function myStatus(){var s=window.running?'s':'b';return {n:myName||'صاحبك',s:s,a:Math.max(0,Math.round((Date.now()-lastChange)/1000))};}
-setInterval(function(){var r=!!window.running;if(r!==lastRun){lastRun=r;lastChange=Date.now();pushAll();}},1000);
+function syncClock(){return new Promise(function(done){var fin=false;function ok(){if(!fin){fin=true;done();}}setTimeout(ok,4000);try{var t0=Date.now();fetch(location.pathname+'?clk='+t0,{method:'HEAD',cache:'no-store'}).then(function(r){var d=r.headers.get('date');var t1=Date.now();if(d){var sv=new Date(d).getTime();if(sv>0)window.__tyOff=Math.round((sv+500)-(t0+t1)/2);}ok();}).catch(ok);}catch(e){ok();}});}
+function loadLib(){if(lib)return Promise.resolve(lib);if(libP)return libP;libP=syncClock().then(function(){return new Promise(function(res,rej){var s=document.createElement('script');s.src='rooms/ty.js';s.onload=function(){lib=window.TY;lib&&lib.joinRoom?res(lib):rej(new Error('lib'));};s.onerror=function(){libP=null;rej(new Error('net'));};document.head.appendChild(s);});});return libP;}
+var DEV=read('rooms-dev.v1',null);if(!DEV||typeof DEV!=='string'){DEV=Math.random().toString(36).slice(2,10)+Date.now().toString(36);store('rooms-dev.v1',DEV);}
+var lastRun=!!window.running,lastChange=Date.now(),curE=0,STALE_MS=45000;
+(function(){var ph=read('rooms-phase.v1',null),cur=window.running?'s':'b',now=Date.now();
+ if(ph&&ph.s===cur&&ph.t>0&&ph.t<=now)lastChange=ph.t;
+ else if(ph&&ph.s==='s'&&cur==='b'&&ph.e>0&&ph.e<=now&&ph.e>=ph.t)lastChange=ph.e;
+ if(window.running)curE=window.endAt||0;})();
+function savePh(){store('rooms-phase.v1',{s:window.running?'s':'b',t:lastChange,e:window.running?(window.endAt||0):0});}
+savePh();
+function myStatus(){var s=window.running?'s':'b';return {n:myName||'صاحبك',s:s,a:Math.max(0,Math.round((Date.now()-lastChange)/1000)),t:lastChange,d:DEV};}
+function chk(){var r=!!window.running,now=Date.now();if(r)curE=window.endAt||curE;
+ if(r!==lastRun){var wasS=lastRun;if(!wasS&&r)recBreak(lastChange,now);lastRun=r;lastChange=(wasS&&!r&&curE>0&&now>=curE-1500&&curE<=now)?curE:now;savePh();pushAll();}
+ else if(r){savePh();}}
+setInterval(chk,1000);
+/* ===== stats: calendar + partner history (local, numbers only) ===== */
+var roomShare=read('rooms-share.v1',{});if(!roomShare||typeof roomShare!=='object')roomShare={};
+var partnerDays=read('partner-days.v1',{});if(!partnerDays||typeof partnerDays!=='object')partnerDays={};
+function myDaysPayload(){var days={};var ks=Object.keys(studyDays).sort().slice(-90);ks.forEach(function(k){var e=studyDays[k];if(e&&(e.m>0||e.br>0))days[k]={m:e.m||0,br:e.br||0,n:e.n||0};});return {n:myName||'صاحبك',days:days};}
+function pushDays(){Object.keys(live).forEach(function(c){var o=live[c];if(!o||!o.st2)return;try{o.st2.set(roomShare[c]?myDaysPayload():null);}catch(e){}});}
+function forgetPeer(code,uid){if(partnerDays[code]){delete partnerDays[code][uid];store('partner-days.v1',partnerDays);}}
+function dkey(ms){var n=new Date(ms);return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+function recBreak(t0,t1){try{var g=t1-t0;if(!(g>=60000&&g<=3600000))return;var d=dkey(t1);if(typeof studyDays==='undefined')return;var e=studyDays[d]||(studyDays[d]={m:0,n:0,f:0});e.br=(e.br||0)+Math.round(g/60000);store('study-days.v1',studyDays);}catch(x){}}
+var ST={y:0,m:0,p:'',sel:''};
+var WD=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fh(m){if(!(m>0))return '';var h=Math.round(m/6)/10;return AR(String(h).replace('.','٫'))+'س';}
+function fdur(m){m=Math.round(m||0);var h=Math.floor(m/60),r=m%60;if(h&&r)return AR(h)+' س '+AR(r)+' د';if(h)return AR(h)+' س';return AR(r)+' د';}
+function stMe(d){var e=(typeof studyDays!=='undefined'&&studyDays[d])||null;return e?[e.m||0,e.br||0,e.n||0]:null;}
+function stRender(){var ov=$r('stOv');if(!ov)return;
+ var first=new Date(ST.y,ST.m,1),off=(first.getDay()+1)%7,dim=new Date(ST.y,ST.m+1,0).getDate(),tk=todayKey(),h='';
+ h+='<div class="sthd"><b>📊 إحصائيات المذاكرة</b><button id="stX" aria-label="إغلاق">✕</button></div>';
+ h+='<div class="stmo"><button id="stPrev" aria-label="الشهر اللي فات">›</button><b>'+MN[ST.m]+' '+AR(ST.y)+'</b><button id="stNext" aria-label="الشهر الجاي">‹</button></div><div class="stgrid">';
+ WD.forEach(function(w){h+='<div class="stdn">'+w+'</div>';});
+ for(var i=0;i<off;i++)h+='<div></div>';
+ for(var d=1;d<=dim;d++){var k=ST.y+'-'+String(ST.m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),me=stMe(k);
+  h+='<button class="stc'+(k===tk?' t':'')+(k===ST.sel?' sel':'')+'" data-d="'+k+'"><b>'+AR(d)+'</b>'+(me&&me[0]>0?'<span class="m">'+fh(me[0])+'</span>':'')+'</button>';}
+ h+='</div><div class="stleg"><span><i class="m"></i>'+esc(myName||'أنا')+'</span><span>الرقم = ساعات المذاكرة</span></div>';
+ if(ST.sel){var me2=stMe(ST.sel),dt=ST.sel.split('-'),dd=new Date(+dt[0],+dt[1]-1,+dt[2]);
+  var col=function(nm,a,cls,note){var s=a?a[0]:0,b=a?a[1]:0,n=a?a[2]:0,tot=s+b;return '<div class="stpc '+cls+'"><h3>'+esc(nm)+'</h3>'+(a?'<div class="l"><span>مذاكرة</span><b>'+fdur(s)+'</b></div><div class="l"><span>راحة</span><b>'+(b>0?fdur(b):'مش متسجلة')+'</b></div><div class="l"><span>جلسات</span><b>'+AR(n)+'</b></div>'+(tot>0?'<div class="stbar"><i style="width:'+Math.round(s/tot*100)+'%"></i></div>':''):'<p class="cap">مفيش مذاكرة متسجلة في اليوم ده.</p>')+'</div>';};
+  var pcols='';var seen={};
+  rooms.forEach(function(r){var pd=partnerDays[r.c];if(!pd)return;Object.keys(pd).forEach(function(u){if(seen[u])return;seen[u]=1;var en=pd[u];var e=en.days&&en.days[ST.sel];pcols+=col(en.n||'صاحبك',e?[e.m||0,e.br||0,e.n||0]:null,'p');});});
+  h+='<div class="stsheet"><button id="stSX" aria-label="إغلاق">✕</button><b>'+WD[(dd.getDay()+1)%7]+' '+AR(dt[2]*1)+' '+MN[dd.getMonth()]+'</b><div class="strow">'+col(myName||'أنا',me2,'m')+pcols+'</div><p class="cap">الراحة بتتسجل من الإصدار ده فصاعدًا. الأيام قبل كده من غير راحة.'+(pcols?'':' ساعات أصحابك بتظهر هنا لما يشغّلوا مشاركة الساعات من غرفتهم.')+'</p></div>';}
+ ov.innerHTML=h;
+ $r('stX').onclick=function(){ov.style.display='none';document.body.style.overflow='';};
+ $r('stPrev').onclick=function(){ST.m--;if(ST.m<0){ST.m=11;ST.y--;}ST.sel='';stRender();};
+ $r('stNext').onclick=function(){ST.m++;if(ST.m>11){ST.m=0;ST.y++;}ST.sel='';stRender();};
+ ov.querySelectorAll('.stc').forEach(function(b){b.onclick=function(){ST.sel=ST.sel===this.getAttribute('data-d')?'':this.getAttribute('data-d');stRender();};});
+ var sx=$r('stSX');if(sx)sx.onclick=function(){ST.sel='';stRender();};
+}
+function stOpen(){var ov=$r('stOv');if(!ov)return;var n=new Date();ST.y=n.getFullYear();ST.m=n.getMonth();ST.sel='';ov.style.display='block';document.body.style.overflow='hidden';stRender();}
+(function(){var b=$r('stOpen');if(b)b.onclick=stOpen;})();
 function pushAll(){Object.keys(live).forEach(function(c){try{live[c].st.set(myStatus());}catch(e){}});}
+setInterval(pushDays,20000);
 setInterval(pushAll,15000);
 function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==8){err('الكود لازم يكون ٨ حروف وأرقام.');return;}
  if(live[code]){err('إنتي في الغرفة دي بالفعل.');return;}
@@ -2318,22 +2566,33 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  loadLib().then(function(L){
   var room=L.joinRoom({appId:APP,password:code,maxUsers:3},code),o=live[code];if(!o)return room.leave();o.room=room;
   var st=room.makeUserState('st',null);o.st=st;
+  var st2=room.makeUserState('days',null);o.st2=st2;
+  st2.onChange(function(v,ctx){if(!ctx||ctx.self)return;var uid=ctx.userId;
+   if(ctx.removed||!v||!v.days){forgetPeer(code,uid);}
+   else{var days=v.days,clean={};Object.keys(days).forEach(function(k){var e=days[k];if(e&&typeof e==='object')clean[k]={m:+e.m||0,br:+e.br||0,n:+e.n||0};});
+    if(!partnerDays[code])partnerDays[code]={};partnerDays[code][uid]={n:String(v.n||'صاحبك').slice(0,20),days:clean,at:Date.now()};store('partner-days.v1',partnerDays);}
+   var ov=$r('stOv');if(ov&&ov.style.display==='block')stRender();});
   room.onError(function(e){if(e&&e.code==='room-full'){o.state='full';err('الغرفة دي فيها ٣ أشخاص بالفعل.');drop(code,true);}});
   var upd=function(){var all=st.getAll();var m={};Object.keys(all).forEach(function(u){var v=all[u];if(v&&typeof v==='object'){m[u]={v:v,at:(o.members[u]&&o.members[u].v===v)?o.members[u].at:Date.now()};}});o.members=m;draw();};
-  st.onChange(function(v,ctx){if(ctx&&ctx.removed){delete o.members[ctx.userId];}else if(v&&typeof v==='object'){var p=o.members[ctx.userId];o.members[ctx.userId]={v:v,at:Date.now(),self:!!ctx.self};}draw();});
-  room.onUserJoin(function(){o.state='ok';draw();pushAll();});room.onUserLeave(function(c){delete o.members[c.userId];draw();});
+  st.onChange(function(v,ctx){var D=o.dbg=o.dbg||{c:0,r:0,j:0,l:0,self:0,t:0};if(ctx&&ctx.self)D.self++;else if(ctx&&ctx.removed)D.r++;else{D.c++;D.t=Date.now();}if(ctx&&ctx.removed){var rm=o.members[ctx.userId];if(rm){rm.off=true;rm.offAt=Date.now();}}else if(v&&typeof v==='object'){var p=o.members[ctx.userId];o.members[ctx.userId]={v:v,at:Date.now(),self:!!ctx.self};}draw();});
+  room.onUserJoin(function(){(o.dbg=o.dbg||{c:0,r:0,j:0,l:0,self:0,t:0}).j++;o.state='ok';draw();pushAll();});room.onUserLeave(function(c){(o.dbg=o.dbg||{c:0,r:0,j:0,l:0,self:0,t:0}).l++;var m=o.members[c.userId];if(m&&!m.self){m.off=true;m.offAt=Date.now();}draw();});
   room.ready&&room.ready.then(function(){o.state='ok';draw();}).catch(function(){});
   st.set(myStatus());draw();
  }).catch(function(){delete live[code];err('مقدرتش أحمّل جزء الغرف. اتأكدي من النت وجرّبي تاني.');draw();});}
-function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave();}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);}draw();}
+function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave();}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);if(roomShare[code]){delete roomShare[code];store('rooms-share.v1',roomShare);}if(partnerDays[code]){delete partnerDays[code];store('partner-days.v1',partnerDays);}}draw();}
 function link(c){return location.origin+location.pathname+'#room='+c;}
 function fmtS(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),x=s%60;return AR(m)+':'+AR(String(x).padStart(2,'0'));}
-function memRow(name,v,at,me){var s=v.s==='s';var age=(v.a||0)+(Date.now()-at)/1000;return '<div class="rmmem"><span>'+esc(name)+(me?' (إنتي)':'')+'</span><span class="rmst '+(s?'s':'b')+'">'+(s?'📖 بيذاكر':'☕ استراحة <small>'+fmtS(age)+'</small>')+'</span></div>';}
-function draw(){var h='';rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بتتصل...'));
- var mem=Object.keys(o?o.members:{});var cnt=1+mem.filter(function(u){return !o.members[u].self;}).length;
- h+='<div class="rmcard"><div><b>غرفة'+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٣':'')+'</small></div><div class="rmcode">'+r.c+'</div><div class="rmbtns"><button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
- var me=myStatus();h+=memRow(myName||'أنا',me,Date.now()-me.a*1000,true);
- if(o)mem.forEach(function(u){var m=o.members[u];if(m.self)return;h+=memRow(m.v.n||'صاحبك',m.v,m.at,false);});
+function agoT(ms){var m=Math.floor(ms/60000);if(m<1)return 'أقل من دقيقة';if(m<60)return AR(m)+' دقيقة';var h=Math.floor(m/60);return AR(h)+' ساعة';}
+function memRow(name,v,at,me,stale){var s=v.s==='s';var age=(v.a||0)+(Date.now()-at)/1000;return '<div class="rmmem'+(stale?' stale':'')+'"><span>'+esc(name)+(me?' (إنتي)':'')+'</span><span class="rmst '+(s?'s':'b')+'">'+(s?'📖 بيذاكر':'☕ استراحة')+' <small>'+fmtS(age)+'</small></span>'+(stale?'<div class="rmwarn">آخر حالة معروفة. آخر تحديث من '+agoT(Date.now()-at)+'، الاتصال مش متحدث.</div>':'')+'</div>';}
+function peers(o){var arr=[],now=Date.now();Object.keys(o?o.members:{}).forEach(function(u){var m=o.members[u];if(m.self)return;arr.push({u:u,m:m,stale:!!m.off||now-m.at>STALE_MS});});
+ var best={};arr.forEach(function(x){var d=x.m.v&&x.m.v.d;if(!d)return;var c=best[d];if(!c||(c.stale&&!x.stale)||(c.stale===x.stale&&x.m.at>c.m.at))best[d]=x;});
+ return arr.filter(function(x){var d=x.m.v&&x.m.v.d;return !d||best[d]===x;});}
+function draw(){var h='';rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بيحاول يرجع...')));
+ var pl=peers(o);var cnt=1+pl.filter(function(x){return !x.stale;}).length;
+ h+='<div class="rmcard"><div><b>غرفة'+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٣':'')+'</small></div><div class="rmcode">'+r.c+'</div>'+''+'<div class="rmbtns"><button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
+ h+='<div class="rmshare"><label><input type="checkbox" data-shr="'+r.c+'"'+(roomShare[r.c]?' checked':'')+'> 📊 شاركي ساعات مذاكرتي مع الغرفة دي بس</label><small>'+(roomShare[r.c]?'شغالة — أعضاء الغرفة دي بس اللي شايفين ساعاتك (مذاكرة وراحة، أرقام بس). شيليها في أي وقت وهيتمسحت من عندهم أول ما يتصلوا.':'مقفولة — محدش في الغرفة شايف ساعاتك.')+'</small></div>';
+ var me=myStatus();h+=memRow(myName||'أنا',me,Date.now(),true,false);
+ pl.forEach(function(x){h+=memRow(x.m.v.n||'صاحبك',x.m.v,x.m.at,false,x.stale);});
  h+='</div>';});
  $r('rmList').innerHTML=h||'<p class="cap">لسه مفيش غرف.</p>';}
 setInterval(function(){if($r('tabRooms').style.display==='block')draw();},1000);
@@ -2341,6 +2600,9 @@ $r('rmName').value=myName;
 $r('rmName').onchange=function(){myName=this.value.trim().slice(0,20);store('rooms-name.v1',myName);pushAll();draw();};
 $r('rmCreate').onclick=function(){if(!myName){err('اكتبي الاسم اللي هيظهر الأول.');return;}join(newCode(),true);};
 $r('rmJoin').onclick=function(){if(!myName){err('اكتبي الاسم اللي هيظهر الأول.');return;}join($r('rmCode').value,false);$r('rmCode').value='';};
+$r('rmList').onchange=function(e){var b=e.target.closest('input[data-shr]');if(!b)return;var c=b.getAttribute('data-shr');
+ if(b.checked){roomShare[c]=true;}else{delete roomShare[c];}
+ store('rooms-share.v1',roomShare);pushDays();draw();};
 $r('rmList').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=b.getAttribute('data-c'),a=b.getAttribute('data-a');
  if(a==='copy'){try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}
  else if(a==='share'){if(navigator.share)navigator.share({title:'ذاكر معايا',text:'ادخلي غرفة المذاكرة في رفيق الدرب',url:link(c)}).catch(function(){});else{try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}}
@@ -2355,7 +2617,20 @@ function fromHash(){var m=/[#&]room=([A-Za-z0-9]{8})/.exec(location.hash);if(!m)
 window.addEventListener('hashchange',fromHash);
 if(rooms.length&&navigator.onLine)setTimeout(function(){rooms.forEach(function(r){if(!live[r.c])join(r.c,r.mine);});},1500);
 setTimeout(fromHash,800);draw();
-window.__rooms={live:live,rooms:function(){return rooms;},join:join};
+var hiddenAt=0;
+function reconnect(c){var o=live[c];if(!o||!navigator.onLine)return;var prev={};Object.keys(o.members).forEach(function(u){var m=o.members[u];if(!m.self){m.off=true;m.offAt=m.offAt||Date.now();prev[u]=m;}});
+ var mine=rooms.some(function(r){return r.c===c&&r.mine;});try{o.room&&o.room.leave();}catch(e){}delete live[c];join(c,mine);if(live[c]){live[c].members=prev;live[c].state='retry';draw();}}
+function onReturn(force){chk();pushAll();var ts=Date.now(),away=hiddenAt?ts-hiddenAt:0;hiddenAt=0;
+ Object.keys(live).forEach(function(c){var o=live[c];if(!o)return;o.ret=ts;if(force){reconnect(c);return;}
+  if(away<20000)return;
+  setTimeout(function(){var o2=live[c];if(!o2||o2.ret!==ts)return;var heard=Object.keys(o2.members).some(function(u){var m=o2.members[u];return !m.self&&!m.off&&m.at>=ts;});if(!heard)reconnect(c);},8000);});
+ draw();}
+document.addEventListener('visibilitychange',function(){if(document.hidden){hiddenAt=Date.now();chk();pushAll();}else onReturn(false);});
+window.addEventListener('pageshow',function(e){if(e.persisted)onReturn(true);});
+window.addEventListener('online',function(){onReturn(true);});
+window.addEventListener('offline',function(){draw();});
+window.addEventListener('pagehide',function(){chk();pushAll();});
+window.__rooms={live:live,chk:chk,reconnect:reconnect,onReturn:onReturn,status:myStatus,rooms:function(){return rooms;},join:join};
 })();
 </script>
 <script>
@@ -2438,5 +2713,588 @@ var end=new Date(2026,11,2,0,0,0).getTime();var k='owner-note-x.v1';
 if(Date.now()<end&&!localStorage.getItem(k)){n.style.display='block';}
 document.getElementById('ownerNoteX').onclick=function(){n.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};}catch(e){}})();
 </script>
+<script>
+/* live build */</script>
+
+<script>
+/* ---- v58: hours view in review + break timer ---- */
+(function(){
+function $57(i){return document.getElementById(i);}
+function fmtH(m){ m=Math.round(m); if(m<60) return arNum(m)+' د'; var h=Math.floor(m/60), r=m%60; return arNum(h)+' س'+(r?' '+arNum(r)+' د':''); }
+/* review pages */
+var rvPage='t';
+function rvShow(p){
+  rvPage=p;
+  $57('rvTasks').style.display=p==='t'?'block':'none';
+  $57('rvHours').style.display=p==='h'?'block':'none';
+  $57('rvSegT').classList.toggle('sel',p==='t');
+  $57('rvSegH').classList.toggle('sel',p==='h');
+  if(p==='h'){ renderHours(); renderHoursTrend(); } else { try{renderReview();}catch(x){} }
+}
+function renderHours(){
+  var el=$57('hchart'); if(!el) return;
+  var now=new Date(), days=[], i, d;
+  for(i=reviewRange-1;i>=0;i--){
+    d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    var k=dayKeyOf(d), e=studyDays[k]||{};
+    days.push({d:d,k:k,m:Math.round(e.m||0)});
+  }
+  var max=Math.max(1,Math.max.apply(null,days.map(function(x){return x.m;})));
+  el.innerHTML=days.map(function(x){
+    var h=Math.round(x.m/max*100), lbl='';
+    if(x.m){ if(x.m>=60){ lbl=arNum(String(Math.round(x.m/6)/10)).replace('.','٫')+' س'; } else { lbl=arNum(x.m)+' د'; } }
+    return '<div class="barcol" data-d="'+x.k+'" style="cursor:pointer"><span class="barval">'+lbl+'</span><div class="bar" style="height:'+Math.max(3,h)+'%"></div></div>';
+  }).join('');
+  $57('hchartLbl').innerHTML=days.map(function(x,idx){
+    var l=reviewRange===7?x.d.toLocaleDateString('ar-EG',{weekday:'short'}):(idx%5===0?String(x.d.getDate()):'');
+    return '<span>'+l+'</span>';
+  }).join('');
+  var cols=el.querySelectorAll('.barcol');
+  for(i=0;i<cols.length;i++) cols[i].onclick=function(){ showHDay(this.getAttribute('data-d')); };
+}
+function showHDay(k){
+  var box=$57('hDayMsg'); if(!box) return;
+  var inf=dayInfo(k), e=studyDays[k]||{}, doneC=0;
+  inf.tasks.forEach(function(t){ if(t.done) doneC++; });
+  var dt=new Date(k+'T12:00:00');
+  var dn=dt.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  var t=dn+': '+(inf.m>0?fmtH(inf.m)+' مذاكرة':'مفيش مذاكرة مسجلة');
+  if(inf.n>0) t+=' · '+arNum(inf.n)+(inf.n===1?' جلسة':inf.n===2?' جلستين':' جلسات');
+  if(e.br>0) t+=' · استراحة '+arNum(Math.round(e.br))+' د';
+  if(doneC>0) t+=' · '+arNum(doneC)+' مهمة ✓';
+  box.textContent=t; box.style.display='block';
+}
+function renderHoursTrend(){
+  var now=new Date(), cur=0, prev=0, i, d;
+  for(i=0;i<reviewRange;i++){ d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i); cur+=(studyDays[dayKeyOf(d)]||{}).m||0; }
+  for(i=reviewRange;i<reviewRange*2;i++){ d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i); prev+=(studyDays[dayKeyOf(d)]||{}).m||0; }
+  cur=Math.round(cur); prev=Math.round(prev);
+  var lbl=reviewRange===7?'٧ أيام':'٣٠ يوم', msg;
+  if(cur===0&&prev===0) msg='لسه مفيش ساعات مسجلة. شغّل التايمر وهتلاقي ساعاتك بتتجمّع هنا يوم ورا يوم. دوس على أي عمود تشوف تفاصيل يومه.';
+  else if(cur>prev) msg='طالع ↑ '+hqGender('ذاكرت{|ي}')+' '+fmtH(cur)+' في آخر '+lbl+'، أكتر بـ '+fmtH(cur-prev)+' من الفترة اللي قبلها. '+hqGender('استمر{|ي}')+' 💪';
+  else if(cur<prev) msg='نازل ↓ '+hqGender('ذاكرت{|ي}')+' '+fmtH(cur)+' في آخر '+lbl+'، أقل بـ '+fmtH(prev-cur)+' من الفترة اللي قبلها. يوم جديد بكرة، ونرجع أقوى.';
+  else msg='ثابت = نفس المدة ('+fmtH(cur)+') في آخر '+lbl+' زي الفترة اللي قبلها.';
+  $57('trendMsg').textContent=msg;
+}
+var _rr57=renderReview;
+renderReview=function(){ _rr57(); try{ renderHours(); if(rvPage==='h') renderHoursTrend(); }catch(x){} };
+$57('rvSegT').onclick=function(){ rvShow('t'); };
+$57('rvSegH').onclick=function(){ rvShow('h'); };
+(function(){
+  var sw=$57('rvSwipe'); if(!sw) return;
+  var x0=null;
+  sw.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  sw.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) rvShow(rvPage==='t'?'h':'t');
+  },{passive:true});
+  if('ontouchstart' in window){ var h=$57('rvSwipeHint'); if(h) h.style.display='block'; }
+})();
+/* break timer */
+var brkOffer=read('break-offer.v1',null), brkRun=read('break-run.v1',null), brkIv=null;
+function brkFor(mins){ return Math.max(1,Math.round(mins/12)); } /* 5 دقايق لكل ساعة */
+var _logS57=logSession;
+logSession=function(mins,partial){
+  _logS57(mins,partial);
+  if(!partial&&mins>=5){ brkOffer={sess:Math.round(mins),brk:brkFor(mins),d:todayKey()}; store('break-offer.v1',brkOffer); try{renderBrk();}catch(x){} }
+};
+var _saveRun57=saveRun;
+saveRun=function(){
+  if(running&&brkOffer){ brkOffer=null; store('break-offer.v1',null); }
+  _saveRun57(); try{renderBrk();}catch(x){}
+};
+function renderBrk(){
+  var card=$57('brkCard'); if(!card) return;
+  if(brkRun){
+    card.style.display='block';
+    $57('brkTxt').textContent='';
+    $57('brkOfferBtns').style.display='none';
+    $57('brkRunBox').style.display='block';
+    if(!brkIv) brkIv=setInterval(brkTick,500);
+    brkTick();
+  } else if(brkOffer && !running){
+    card.style.display='block';
+    $57('brkTxt').textContent=hqGender('ذاكرت{|ي}')+' '+fmtH(brkOffer.sess)+hqGender(' — خد{|ي} استراحة ')+arNum(brkOffer.brk)+' دقيقة على راحتك.';
+    $57('brkOfferBtns').style.display='flex';
+    $57('brkRunBox').style.display='none';
+    if(brkIv){ clearInterval(brkIv); brkIv=null; }
+  } else {
+    card.style.display='none';
+    if(brkIv){ clearInterval(brkIv); brkIv=null; }
+  }
+}
+function brkTick(){
+  if(!brkRun){ if(brkIv){clearInterval(brkIv);brkIv=null;} return; }
+  var left=Math.max(0,Math.round((brkRun.endAt-Date.now())/1000));
+  $57('brkClock').textContent=fmt(left);
+  if(left<=0) finishBrk(true,true);
+}
+function finishBrk(done,notify){
+  if(!brkRun) return;
+  var leftS=Math.max(0,Math.round((brkRun.endAt-Date.now())/1000));
+  var elapsedMin=Math.round((brkRun.total*60-leftS)/60);
+  if(elapsedMin>=1){
+    var k=todayKey(), e=studyDays[k]||(studyDays[k]={m:0,n:0,f:0});
+    e.br=(e.br||0)+elapsedMin; store('study-days.v1',studyDays);
+  }
+  brkRun=null; store('break-run.v1',null);
+  if(brkIv){ clearInterval(brkIv); brkIv=null; }
+  renderBrk();
+  if(done&&notify){
+    try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(x){}
+    try{ if(typeof Notification!=='undefined'&&Notification.permission==='granted') new Notification('خلصت الاستراحة ☕',{body:'يلا نرجع للمذاكرة 💪'}); }catch(x){}
+  }
+  try{ render(); }catch(x){}
+}
+$57('brkGo').onclick=function(){
+  if(!brkOffer) return;
+  brkRun={endAt:Date.now()+brkOffer.brk*60000,total:brkOffer.brk,d:brkOffer.d};
+  store('break-run.v1',brkRun);
+  brkOffer=null; store('break-offer.v1',null);
+  renderBrk();
+};
+$57('brkSkip').onclick=function(){ brkOffer=null; store('break-offer.v1',null); renderBrk(); };
+$57('brkEnd').onclick=function(){ finishBrk(false,false); };
+if(brkRun){ if(brkRun.endAt>Date.now()){ renderBrk(); } else { finishBrk(true,false); } }
+else if(brkOffer){ if(brkOffer.d!==todayKey()){ brkOffer=null; store('break-offer.v1',null); } renderBrk(); }
+})();
+</script>
+<script>
+var HIMMA_SUBJECTS=[{"id":"ar","n":"عربي","ic":"✍️","teachers":[{"id":"ar_wal","n":"وليد محسن","note":"شرح المنهج كامل — مقسّم بالوحدات على قد فهرس الكتاب","chapters":[{"n":"الوحدة الأولى — النطق والإملاء","flag":"❓ درس (ألَّا وإلَّا) ملقتوش في نسخة الفيديو. التوقيتات متقدّرة من ترجمة يوتيوب التلقائية","vids":[["03hsHuIXLQE&t=0s","مقدمة الوحدة الأولى"],["03hsHuIXLQE&t=395s","ألف الوصل وهمزة القطع"],["03hsHuIXLQE&t=6409s","الهمزة المتوسطة والمتطرفة"],["03hsHuIXLQE&t=5897s","الفرق بين ثُمَّ وثَمَّة"],["03hsHuIXLQE&t=7977s","أنواع الواو (عمر وعمرو)"],["03hsHuIXLQE&t=9946s","❓ الهاء والتاء المربوطة"],["03hsHuIXLQE&t=11022s","❓ اللام القمرية والشمسية"]]},{"n":"الوحدة الثانية — الاسمية والمشتقات","flag":"❓ ترتيب الفيديو مش ترتيب الكتاب — دروس المصادر متفرقة جوه الشرح. آخر ساعة ونص من الفيديو مراجعة عامة + درس ضمائر زيادة","vids":[["03hsHuIXLQE&t=11227s","اسم الفاعل"],["03hsHuIXLQE&t=13232s","صيغة المبالغة"],["03hsHuIXLQE&t=15247s","اسم المفعول"],["03hsHuIXLQE&t=15567s","بناء الفعل للمجهول"],["03hsHuIXLQE&t=18505s","اسم التفضيل"],["03hsHuIXLQE&t=19776s","❓ المصدر الصريح — أول ذكر، جوه شرح اسم التفضيل"],["03hsHuIXLQE&t=23775s","اسما الزمان والمكان"],["03hsHuIXLQE&t=24777s","❓ المصدر الميمي — أول ذكر"],["03hsHuIXLQE&t=24925s","اسم الآلة"],["03hsHuIXLQE&t=25735s","❓ المصدر الصناعي — أول ذكر"],["03hsHuIXLQE&t=29489s","المصدر المؤول"],["03hsHuIXLQE&t=33645s","اسما المرة والهيئة"],["03hsHuIXLQE&t=36045s","المقصور والمنقوص والممدود (٣ في ١)"]]},{"n":"الوحدة الثالثة — النواسخ","flag":"❓ درسا (المحل الإعرابي للضمائر) و(المحل الإعرابي للجمل) مش واضحين في نسخة الفيديو","vids":[["gbst-g9OMdw&t=0s","المبتدأ والخبر"],["gbst-g9OMdw&t=8718s","كان وأخواتها"],["gbst-g9OMdw&t=9619s","❓ كاد وأخواتها"],["gbst-g9OMdw&t=12976s","❓ إن وأخواتها"],["gbst-g9OMdw&t=15063s","لا النافية للجنس (ختام الوحدة)"]]},{"n":"الوحدة الرابعة — إعراب الأسماء","flag":"❓ (المفعول معه) و(الأسماء الخمسة) مش متأكدة من توقيتهم جوه الفيديو","vids":[["gbst-g9OMdw&t=16890s","المفعول به"],["gbst-g9OMdw&t=20082s","❓ المفعول المطلق"],["gbst-g9OMdw&t=22971s","المفعول لأجله"],["gbst-g9OMdw&t=25189s","❓ ظرفا الزمان والمكان"],["gbst-g9OMdw&t=27039s","❓ الحال"],["gbst-g9OMdw&t=28671s","التمييز"],["gbst-g9OMdw&t=31648s","❓ كتابة العدد وكم"],["gbst-g9OMdw&t=34046s","❓ الاستثناء"],["gbst-g9OMdw&t=36853s","المنادى"]]},{"n":"الوحدة الخامسة — إعراب الفعل","vids":[["e6b5sf6E_Ss&t=0s","بناء الأفعال"],["e6b5sf6E_Ss&t=1194s","❓ توكيد الفعل بالنون — جوه درس بناء الأفعال"],["e6b5sf6E_Ss&t=2112s","رفع الفعل المضارع"],["e6b5sf6E_Ss&t=5558s","❓ نصب الفعل المضارع"],["e6b5sf6E_Ss&t=7025s","❓ جواب الطلب"],["e6b5sf6E_Ss&t=7450s","❓ جواب الشرط بالفاء"],["e6b5sf6E_Ss&t=9024s","تأنيث الفعل"],["e6b5sf6E_Ss&t=9817s","إسناد الفعل لضمائر الرفع"],["e6b5sf6E_Ss&t=10226s","❓ أنواع الفعل (الصحة والاعتلال)"]]},{"n":"الوحدة السادسة — الأدوات","flag":"❓ (الإضافة) مش متأكدة من توقيتها جوه الجزء ده","vids":[["e6b5sf6E_Ss&t=15318s","أنواع ما"],["e6b5sf6E_Ss&t=16491s","أنواع من"],["e6b5sf6E_Ss&t=17002s","❓ حروف الجر"],["e6b5sf6E_Ss&t=17740s","أنواع لا"]]},{"n":"الوحدة السابعة — الممنوع من الصرف","vids":[["e6b5sf6E_Ss&t=20613s","الممنوع من الصرف"]]},{"n":"الأدب والبلاغة والنصوص","vids":[["NkZJPPDq3Ik","المحاضرة الرابعة أدب المدارس الشعرية (الإحياء والبعث - الاتجاه الوجداني - الديوان)"],["miiwqq_hotI","المحاضرة الخامسة أدب (أبولو - المهاجر - الواقعية)"],["P7SVYAPcmKU","المحاضرة السادسة الأدب النثري (المقال - الرواية - القصة القصيرة - المسرحية)"],["3u9ouCX9cBQ","المحاضرة السابعة (نواتج تعلم النصوص الشعرية والنثرية) النصوص كلها"],["r4M3eJOX07E","شرح البلاغة كاملة في فيديو واحد"]]}]},{"id":"ar_has","n":"حسن الشيخ","note":"منهج ٢٠٢٦","chapters":[{"n":"محاضرات السنة بالترتيب","vids":[["NXPLq08mI0E","أساسيات البلاغة في ساعتين | الكورس التأسيسي"],["GuMpDLoacNU","المحاضرة الأولى | أدب تلاميذ البارودي"],["doGi4Z6BLCM","المحاضرة الأولى | متفرقات نحوية | نحو الوحدة الأولى"],["trblQhok8QA","المحاضرة الأولى | همزة القطع والوصل | نحو الوحدة الأولى"],["0aZjdlGay8k","المحاضرة الثانية | تابع نحو الوحدة الأولى"],["h4zIPD2yKt4","المحاضرة الثانية | الهمزات نحو الوحدة الأولى"],["ui6GG18Cey8","المحاضرة الثالثة | بلاغة التجربة الشعرية"],["om3ILKEOJtg","المحاضرة الثالثة | صيغ المبالغة واسم المفعول"],["fInOOrLPA7w","المحاضرة الثالثة | اسم الفاعل"],["8QKHNHYmU5c","المحاضرة الرابعة | المشتقات غير العاملة"],["JhaZZRLqabc","المحاضرة الرابعة | اسم التفضيل"],["fyDEVbhdAvw","المحاضرة الخامسة | تابع التجربة الشعرية"],["QZSTwkUtcRQ","المحاضرة الخامسة | تكملة المصادر"],["zZlskFh167s","المحاضرة الخامسة | المصدر الميمي والصريح"],["wq8jz5ZMrwE","المحاضرة 6 | الاسم المنقوص والاسم الممدود"],["lNEAI-qNXfA","المحاضرة السادسة | الاسم المقصور"],["AV-A5FfxQ3g","المحاضرة السادسة | الأدب الوجداني"],["r8DjDUir25w","الحصة السابعة | أحكام المبتدأ والخبر"],["JuFXURYR9zs","المحاضرة 7 | الجملة الاسمية"],["ricRQ8F2JvI","المحاضرة الثامنة | أدب المقال + نصوص نثرية"],["aK7tlzR4L-Q","المحاضرة الثامنة | الأفعال الناسخة كاملة"],["2C2J1tSa-W8","المحاضرة التاسعة | لا النافية للجنس"],["Jl5LeAUVhiY","المحاضرة التاسعة | إن وأخواتها"],["WKqH2NavkNQ","المحاضرة التاسعة | الضمائر"],["R1en4iZtLy8","المحاضرة 10 | جماعة الديوان"],["T9JFEDMSr2w","المحاضرة العاشرة | إعراب الجمل"],["d3VVnUwUn8U","المحاضرة الحادية عشر | المفعول به"],["T9P8v8HaYKA","المحاضرة الحادية عشر | المفاعيل كاملة"],["jj475hXc3mY","المحاضرة 12 | تكملة المفاعيل"],["zECLwyIvSjA","المحاضرة 13 | فن القصة القصيرة"],["mrVaAfBve5s","المحاضرة الثالثة عشر | الظروف والتوكيد"],["UUdEwGAdEdE","المحاضرة 14 | الاستثناء"],["zeKZDEht_fY","المحاضرة 15 | فن الرواية"],["6n30ZHOAZjY","المحاضرة 15 | التمييز"],["T3ir6rC1Mrk","المحاضرة السادسة عشر | نصب المضارع"],["KBFxQ4nohnI","المحاضرة 16 | إعراب الأفعال"],["AlVrzVz4Qr8","المحاضرة السادسة عشر | جماعة أبولو"],["yidPyyqb17o","المحاضرة العشرون | استعمالات من ولا + الكشف في المعجم | الوحدة السادسة"],["cNRDH9VrZkw","المحاضرة العشرون | استعمالات ما واللام | الوحدة السادسة"],["ojrfRnfGcMI","المحاضرة 21 | فن المسرحية"],["_1_gFPAdPIY","المحاضرة 21 | أسلوب العطف"],["6kLGZHT9aNE","المحاضرة الواحدة والعشرين | المنادى | الوحدة السادسة"],["0U0WUWsRssI","المحاضرة الثانية والعشرون | الأسماء المبنية | الوحدة السابعة كاملة"],["bDygwTRqKeA","المحاضرة الثالثة والعشرين | النعت كاملا"],["pOakWzMu5lA","المحاضرة 23 | البدل وأنواعه"],["Lu6ktU4_EZ0","المحاضرة الرابعة والعشرين | أدب الواقعية"],["WHYurKT4EBk","المحاضرة الرابعة والعشرين | أسلوب الاختصاص | منصة 2025"],["fGIU6FGcBRg","المحاضرة الرابعة والعشرين | أسلوب التعجب"],["SeSxiCTk95A","المحاضرة الخامسة والعشرين | أسلوبا المدح والذم"],["icM52kw4fuY","المحاضرة السادسة والعشرين | الملحقات وأسماء الأفعال"],["6QaI-R4F3qo","المحاضرة الأخيرة | تصريف الأفعال مع الضمائر"],["FB5JV0iT2g8","قصة الأيام | الفصول 7-11 (الجزء الأول) + أسئلة"],["-qAECEo0U2g","كيفية التعامل مع سؤال التعبير المقالي"],["b5T726A3mxg","مراجعة الأيام | الفصول الستة الأولى | حل أسئلة"]]}],"flag":"✅ اترتّبوا على حسب أرقام المحاضرات (كانت معكوسة الأحدث أولًا) — ❓ اللي من غير رقم محاضرة سايباه في الآخر"},{"id":"ar_she","n":"عبدالله الشهاوي","note":"مراجعة النحو وحدة وحدة — متقسمة بالدروس زي كتاب المدرسة","chapters":[{"n":"الوحدة الأولى — النطق والإملاء","flag":"❓ درس (لَمْ ولَمَّا) مش موجود في فهرس الفيديو","vids":[["1WTZFYjDZ8o&t=10s","ألف الوصل وهمزة القطع"],["1WTZFYjDZ8o&t=1129s","حذف ألف ابن"],["1WTZFYjDZ8o&t=1770s","كلمة امرؤ"],["1WTZFYjDZ8o&t=2144s","ثبوت ألف ابن"],["1WTZFYjDZ8o&t=2505s","اللام القمرية واللام الشمسية"],["1WTZFYjDZ8o&t=2665s","الفرق بين (ألا - إلا)"],["1WTZFYjDZ8o&t=3368s","تطبيق ١"],["1WTZFYjDZ8o&t=4255s","الهمزة المتوسطة"],["1WTZFYjDZ8o&t=5740s","الهمزة المتطرفة"],["1WTZFYjDZ8o&t=6068s","تطبيق ٢"],["1WTZFYjDZ8o&t=7991s","الفرق بين التاء والهاء"],["1WTZFYjDZ8o&t=8500s","الفرق بين (ثُمَّ - ثَمَّة)"],["1WTZFYjDZ8o&t=8860s","أنواع الواو في الكلمة (عُمر وعَمرو)"],["1WTZFYjDZ8o&t=10585s","تطبيق ٣ — تدريبات شاملة"]]},{"n":"الوحدة الثانية — الاسمية والمشتقات","vids":[["mqoT8Rt35Vg&t=87s","اسم الفاعل"],["mqoT8Rt35Vg&t=1224s","صيغة المبالغة"],["mqoT8Rt35Vg&t=1987s","إعمال اسم الفاعل وصيغة المبالغة"],["mqoT8Rt35Vg&t=3615s","بناء الفعل للمجهول ونائب الفاعل"],["mqoT8Rt35Vg&t=5776s","تطبيق على البناء للمجهول"],["mqoT8Rt35Vg&t=6380s","اسم المفعول وإعماله"],["mqoT8Rt35Vg&t=7473s","اسم التفضيل"],["mqoT8Rt35Vg&t=9777s","اسم الآلة"],["mqoT8Rt35Vg&t=9916s","اسما الزمان والمكان"],["mqoT8Rt35Vg&t=10864s","المصادر (الصريح - الميمي - المؤول - المرة - الهيئة)"],["mqoT8Rt35Vg&t=14336s","الاسم المقصور"],["mqoT8Rt35Vg&t=15367s","الاسم المنقوص"],["mqoT8Rt35Vg&t=15923s","الاسم الممدود"]]},{"n":"الوحدة الثالثة — النواسخ","vids":[["xS52UFViSOw&t=47s","المبتدأ وأنواع الخبر"],["xS52UFViSOw&t=2403s","أحكام المبتدأ والخبر"],["xS52UFViSOw&t=4245s","الأفعال الناسخة (كان وأخواتها - كاد وأخواتها)"],["xS52UFViSOw&t=6932s","الحروف الناسخة (إنَّ وأخواتها)"],["xS52UFViSOw&t=8743s","لا النافية للجنس"],["xS52UFViSOw&t=11272s","الجمل التي لها محل من الإعراب"],["xS52UFViSOw&t=12453s","الجمل التي ليس لها محل من الإعراب"],["xS52UFViSOw&t=13135s","المحل الإعرابي للضمائر"]]},{"n":"الوحدة الرابعة — إعراب الأسماء","flag":"❓ المنادى والأسماء الخمسة مش موجودين في الفيديو ده","vids":[["8x9WBlrQee4&t=146s","المفعول به"],["8x9WBlrQee4&t=2467s","المفعول لأجله"],["8x9WBlrQee4&t=2827s","المفعول معه"],["8x9WBlrQee4&t=3354s","تطبيقات ١"],["8x9WBlrQee4&t=4755s","ظرفا الزمان والمكان (المفعول فيه)"],["8x9WBlrQee4&t=5965s","المفعول المطلق ونائبه"],["8x9WBlrQee4&t=7132s","تطبيقات ٢"],["8x9WBlrQee4&t=7860s","التمييز"],["8x9WBlrQee4&t=9660s","تمييز العدد (كتابة العدد - كم الاستفهامية والخبرية)"],["8x9WBlrQee4&t=12364s","تطبيقات ٣"],["8x9WBlrQee4&t=13149s","الحال"],["8x9WBlrQee4&t=13960s","تطبيقات ٤"],["8x9WBlrQee4&t=14677s","أسلوب الاستثناء"]]},{"n":"الوحدة الخامسة — إعراب الفعل","flag":"❓ الفيديو ده مفيهوش فهرس دروس ولا نسخة نصية — مش قادر أقسّمه توقيتات. لو عندك توقيتاته ابعتهالي أضيفها","vids":[["rHId7IaLtpM","ليلة الامتحان — الوحدة الخامسة كاملة (ملخص + تركات)"]]},{"n":"الوحدتان السادسة والسابعة — الأدوات والممنوع من الصرف","flag":"❓ الفيديو ده مفيهوش فهرس دروس ولا نسخة نصية — مش قادر أقسّمه توقيتات. لو عندك توقيتاته ابعتهالي أضيفها","vids":[["kiaPVZ_0oaI","ليلة الامتحان — الوحدتين ٦ و٧ كاملتين (ملخص + تركات)"]]}]}]},{"id":"ch","n":"كيمياء","ic":"🧪","teachers":[{"id":"ch_hab","n":"عبدالله الحبشي","note":"شرح ٢٠٢٦ — مترتب على تسلسل الكتاب","chapters":[{"n":"الباب الأول","vids":[["azojKDgdn2Y","أفضل شرح كيمياء الباب الأول ثانوي عام 2026 | الجدول الدوري الحديث والعناصر الانتقالية د/…"],["oNyLDdg74VU","أعداد التأكسد وخصائص العناصر الانتقالية د/عبد الله حبشي"],["JzFyxR2FLcU","السبائك واستخلاص الحديد د/عبد الله حبشي"],["zooUOh8WVeY","معادلات الحديد وأسهل طريقة لفهمها كيمياء الثانوية العامة 2026 مع د/ عبدالله حبشي"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الثاني","vids":[["9l3MaeipyKQ","التحليل الكيميائي مع د/ عبد الله حبشي"],["mHPzpzlli1E","الحساب الكيميائي كاملًا مع د/ عبدالله حبشي"],["90GSWcGsWHQ","شرح نظري الباب الثاني بالكامل في محاضرة واحدة"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الثالث — الاتزان","vids":[["gDnb3_-MgGo","الدرس الأول من الاتزان الكيميائي"],["JHC6yQClWnk","أقوى شرح للاتزان الكيميائي الدرس الثاني قاعدة لوشاتليه"],["4kX8BcNjuxk","أقوى شرح في الاتزان الأيوني بالكامل"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الرابع — الكهربية","vids":[["ZL4RgsTCoTQ","مقدمة الكيمياء الكهربية وخلية دانيال"],["8dV_O9VPF2I","قطب الهيدروجين ومتسلسلة الجهود"],["V33shEVVFjI","أقوى شرح في الخلايا الأولية والثانوية وتآكل المعادن"],["jN9Xd4_zQHw","أقوى شرح في الخلايا التحليلية وقانون فاراداي"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الخامس — العضوية","vids":[["za84RO8j1-A","كتالوج العضوية"],["rTgMhQgrweg","الألكانات والميثان"],["VhrTzcl_gsY","شرح الألكينات كاملة"],["wle9t-K5ZJ8","شرح درس الألكاينات كامل"],["mg8hZ0swT4s","تسمية الأيوباك | الكيمياء العضوية للثانوية العامة 2026 مع د/ عبدالله حبشي"],["PR3saRYLGrM","الهيدروكربونات الحلقية والبنزين — التسمية | كيمياء عضوية"],["GxvAxSGFJNI","البنزين الأروماتي | شرح الكيمياء العضوية للثانوية العامة 2026"],["G1c9-jUh5UM","مشتقات الهيدروكربونات"],["kFf0xqurLMs","أقوى شرح في الكحولات | شرح الكيمياء العضوية كاملة"],["Ax1sLVi0vUI","شرح الفينولات كامل | كيمياء عضوية للثانوية العامة 2026"],["D2Gg98wY1U4","شرح الأحماض الكربوكسيلية | كيمياء عضوية للثانوية العامة"],["DiMitSdBwsA","شرح الإسترات كامل | كيمياء عضوية للثانوية العامة"]],"flag":"✅ الترتيب اتعدّل على تسلسل الكتاب (ألكانات ← ألكينات ← ألكاينات ← أروماتية ← كحولات/فينولات ← أحماض ← إسترات) — كان معكوس"}]},{"id":"ch_shen","n":"عمر الشناوي","note":"شرح — فيديو لكل باب","chapters":[{"n":"الباب الأول — العناصر الانتقالية","vids":[["XPi47C-WVWo","شرح الباب الأول — العناصر الانتقالية"]]},{"n":"الباب الثاني — التحليل الكيميائي","vids":[["FrELnx0OUvs","شرح الباب الثاني كاملًا — التحليل الكيميائي"]]},{"n":"الباب الثالث — الاتزان الكيميائي","vids":[["QeRcyK4D4Gk","شرح الباب الثالث كاملًا — الاتزان الكيميائي"]]},{"n":"الباب الرابع — الكيمياء الكهربية","vids":[["74vqatu2SLo","شرح الباب الرابع كاملًا — الكيمياء الكهربية"]]},{"n":"الباب الخامس — العضوية","vids":[["TyxVqxyMebE","ملخص العضوية — حتى ما قبل البنزين"],["TllpFFyn40Y","مشتقات الهيدروكربونات كاملًا"]]}]},{"id":"ch_gawad","n":"عبدالجواد","note":"شرح بالنظام الحديث","chapters":[{"n":"الباب الأول — العناصر الانتقالية","vids":[["MS4UYrP_KO4","شرح الباب الأول كاملًا بالنظام الحديث"]]},{"n":"الباب الثاني — التحليل الكيميائي","vids":[["VcC2MrVu4tc","شرح الباب الثاني كاملًا بالنظام الحديث"]]},{"n":"الباب الثالث — الاتزان الكيميائي","vids":[["9IPMyJCzq9I","شرح الباب الثالث كاملًا بالنظام الحديث"]]},{"n":"الباب الرابع — الكيمياء الكهربية","flag":"اللينك ده مرشح مش مأكد — جربيه وقوليلي","vids":[["rAYL1e3asJI","شرح الباب الرابع كامل في حصة واحدة"]]},{"n":"الباب الخامس — العضوية","flag":"الجزء الأول بس (حتى الهيدروكربونات الحلقية)","vids":[["0KTo-rHvMgc","العضوية كاملة — الجزء الأول"]]}]},{"id":"ch_seifi","n":"عمرو الصيفي","note":"مراجعات نهائية لكل باب (مش شرح)","chapters":[{"n":"مراجعة الباب الأول","vids":[["1yhzsPa5oCI","مراجعة الباب الأول — العناصر الانتقالية ٢٠٢٦"]]},{"n":"مراجعة الباب الثاني","vids":[["qOhozGSHEAA","مراجعة الباب الثاني — التحليل ٢٠٢٥"]]},{"n":"مراجعة الباب الثالث","vids":[["VSgUKxvz7S0","مراجعة الباب الثالث — الاتزان ٢٠٢٥"]]},{"n":"مراجعة الباب الرابع","vids":[["ICrqMjKLe8Y","مراجعة الباب الرابع — الكهربية ٢٠٢٥"]]},{"n":"مراجعة الباب الخامس","vids":[["AR15Oi2mzc0","مراجعة الباب الخامس — العضوية ٢٠٢٤"]]}]}]},{"id":"ph","n":"فيزياء","ic":"⚛️","teachers":[{"id":"ph_far","n":"فارس عامر","note":"منهج ٢٠٢٦","chapters":[{"n":"الفصل الأول","vids":[["8-2UjKYoK-M","الفصل الأول | المحاضرة (1) | شدة التيار الكهربي"],["S4cu1JSZ5n8","الفصل الأول | المحاضرة (2) | فرق الجهد وقانون أوم"],["PR2NclyL6wA","الفصل الأول | المحاضرة (3) | حساب المقاومة الكهربية"],["y-AVfqB045s","الفصل الأول | المحاضرة (4) | توصيل المقاومات (1)"],["VkyoamfuaiY","الفصل الأول | المحاضرة (5) | توصيل المقاومات (2)"],["O_oC-rYHkHY","الفصل الأول | المحاضرة (6) | قانون أوم للدوائر المغلقة"],["nkiedyuj6K0","الفصل الأول | المحاضرة (7) | قراءة الأميتر والفولتميتر"],["mlFwlLGnac4","الفصل الأول | مراجعة الفصل الأول - ما قبل كيرشوف"],["YopCtfMJlBQ","الفصل الأول | المحاضرة (8) | قانونا كيرشوف"],["WdacYVE37vo","الفصل الأول | مراجعة الفصل الأول"]]},{"n":"الفصل الثاني","vids":[["WiZEZWKRzJE","الفصل الثاني | المحاضرة (9) | مقدمة عن المغناطيسية"],["rG-Bspvybxo","الفصل الثاني | المحاضرة (10) | السلك المستقيم"],["Sjra2RakTyg","الفصل الثاني | المحاضرة (11) | الملف الدائري"],["3zsA4Qwrtao","الفصل الثاني | المحاضرة (12) | الملف اللولبي"],["_AZIWc-i7PM","الفصل الثاني | المحاضرة (13) | القوة المغناطيسية"],["aVUljttie1I","الفصل الثاني | المحاضرة (14) | عزم الإزدواج المغناطيسي"],["SKGCVgxy9os","الفصل الثاني | المحاضرة (15) | الجلفانومتر"],["mCyJ9kFL8TU","الفصل الثاني | المحاضرة (16) | أميتر التيار المستمر"],["bCdmIE8jaUs","الفصل الثاني | المحاضرة (17) | فولتميتر التيار المستمر"],["aQKQzjczrh0","الفصل الثاني | المحاضرة (18) | الأوميتر"]]},{"n":"الفصل الثالث","vids":[["JWbfMs48klM","الفصل الثالث | المحاضرة (19) | قانون فاراداي وقاعدة لنز"],["4Tnh8wmSTz4","الفصل الثالث | المحاضرة (20) | الحث المتبادل و الذاتي"],["h-bsEJ06e2k","الفصل الثالث | المحاضرة (21) | ق.د.ك في سلك مستقيم"],["kFpDxjrYrwA","الفصل الثالث | المحاضرة (22) | الدينامو"],["DAhkZIC3yak","الفصل الثالث | المحاضرة (23) | الموتور والمحول الكهربي"]]},{"n":"الفصل الرابع","vids":[["zku3IIyAVio","الفصل الرابع | المحاضرة (24) | دائرة (R) - دائرة (L)"],["AT9r-C4P_gA","الفصل الرابع | المحاضرة (25) | المكثف الكهربي"],["YciXg_15xfw","الفصل الرابع | المحاضرة (26) | دوائر التيار المتردد"]]},{"n":"الفيزياء الحديثة","vids":[["cVcWy446wSw","الفصل الخامس | المحاضرة (27) | إشعاع الجسم الأسود"],["NNv50nc-XqA","الفصل الخامس | المحاضرة (28) | التأثير الكهروضوئي"],["uKNbvn68AKA","الفصل الخامس | المحاضرة (29) | تأثير كومتون"],["eUxm6rbKQZU","الفصل السادس | المحاضرة (30) | الأطياف الذرية"],["CRbHG40ayAA","الفصل السابع | المحاضرة (31) | الليزر"],["FiAkaOupuqU","الفصل الثامن | المحاضرة (32) | الإلكترونيات الحديثة"]]}],"flag":"❓ قناة فارس عامر قافلة التشغيل المضمّن — فيديوهاته مش هتشتغل جوه التطبيق، هيظهرلك بدلها زرار يفتح يوتيوب"},{"id":"ph_ali","n":"علي مصطفى","note":"شرح","chapters":[{"n":"الفصل الأول","vids":[["XyYqOBFjiVQ","التيار الكهربي وقانون اوم"],["Jl0vNoKkiMw","توصيل المقاومات والتعامل مع الأسلاك"],["jTN6YYAOSjM","قراءة الأميتر وقراءة الفولتيميتر وإضاءة المصابيح"],["aMtEwVhEn_c","قانون اوم للدائرة المغلقة"],["uUDI7aSe84A","قانونا كيرشوف"],["F0slsqKvO20","حل معادلات كيرشوف باستخدام الالة الحاسبة .. مع م/علي مصطفي"]]},{"n":"الفصل الثاني","vids":[["-2G4EMMCsdk","فيزياء الصف الثالث الثانوي التاثير المغناطيسي للتيار الكهربي _"],["xGhOiDDHa1k","فيزياء 3ث: الملف الدائري | م/ علي مصطفى"],["zIqaiAwy3ms","فيزياء 3ث: الملف اللولبي | م/ علي مصطفى"],["Chmu1FnECZU","القوة المغناطيسية وعزم الإزدواج"],["HmqcFbC1IVg","فيزياء الصف الثالث الثانوي _ أجهزة القياس  الكهربي"]]},{"n":"الفصل الثالث","vids":[["MBOFTHzFzQo","الحث الكهرومغناطيسي ، قاعدة لنز ، قانون فارادى ، السلك"],["uBmfnK_ywUs","فيزياء 3ث | الحث المتبادل والحث الذاتي | م/ علي مصطفى"],["yBIzceUQy9Q","الدينامو _"],["MAF554EsOtk","فيزياء 3ث | المحول الكهربي والموتور | م/ علي مصطفى"]]},{"n":"الفصل الرابع","vids":[["yjPt5pQxoyY","الدائرة المهتزة ودائرة الرنين"],["Fv6Ld-3o4eg","تابع دوائر التيار المتردد RLو RCو RLC"],["csqUOm-ItSk","الاميتر الحراري و دوائر التيار المتررد_"]]},{"n":"الفيزياء الحديثة","vids":[["P3KCXl2yfnE","اشعاع الجسم الاسود و الانبعاث الكهروحراري والكهروضوئي | فيزياء تالتة ثانوي"],["ZlUBuxXUOAQ","تأثير كومبتون والطبيعة الموجية للجسيم | فيزياء 3ث"],["nLr-ydIxAF8","الفصل السادس كاملا- الاطياف الذرية - فيزياء تالتة ثانوي | م. علي مصطفى"],["kip8iNniats","الفصل السابع كامل — الليزر | فيزياء 3ث | م/ علي مصطفى"],["1eHnBykL3yI","أشباه الموصلات و الوصلة الثنائية (الدايود) - فيزياء تالتة ثانوي | م. علي مصطفى"],["mo107uLOYFo","الترانزستور و البوابات المنطقية - فيزياء تالتة ثانوي | م. علي مصطفى"]]}]},{"id":"ph_mab","n":"محمد عبد المعبود","note":"شرح","chapters":[{"n":"الفصل الأول — التيار وقانون أوم وكيرشوف","vids":[["Zv4ixwSauE0","فرق الجهد الكهربي وقانون أوم"],["v2-ttZcXXo0","الفصل الأول الجزء الثاني(المقاومة الكهربية والنوعية والتوصيلية)فيزياء محمد عبد المعبود"],["EbXopGUOUtU","مشكلة التوالي والتوازي | مادة الفيزياء | 11-10-2017"],["Tb9vkEwnAmQ","مشكلة قراءة القولتيميتر ودائرة الشحن | حلقة رقم 2 | 18-10-2017"],["jUiU_NordcY","ازاي تقارن بين إضاءة المصابيح"],["xijbXinR73M","البرامج العليمية | مادة الفيزياء أ/محمد عبد المعبود | 25-10-2017"]]},{"n":"الفصل الثاني — التأثير المغناطيسي","vids":[["ejv-a5-qlyo","عزم الازدواج - الأستاذ محمد عبد المعبود"],["6vWrX9-qfiw","عزم ثنائي القطب - الأستاذ محمد عبد المعبود"],["yujwkoaRlgE","الجلفانومتر والأميتر - الأستاذ محمد عبد المعبود"],["TEYKbVfONy8","الأوميتر | الأستاذ محمد عبد المعبود"]]},{"n":"الفصل الثالث — الحث الكهرومغناطيسي","vids":[["2MHeg2nRJWc","مقدمة عن ظاهرة الحث الكهرومغناطيسي"],["uyeGY1hl1h4","الدينامو | الفيزياء | أ./ محمد عبد المعبود | 27-12-2017"],["uLrO1qjC5cg","تكملة الدينامو والدخول على الماتور | البرامج التعليمية مادة الفيزياء | أ./ محمد عبد المع…"]]},{"n":"الفصل الرابع — دوائر التيار المتردد","vids":[["YJfVYcM1yd0","الدائرة المهتزة | الأستاذ محمد عبد المعبود"],["uvAb17UoluI","دائرة الرنين | الأستاذ محمد عبد المعبود"]]},{"n":"الفصل الخامس — ازدواجية الموجة والجسيم","flag":"جزئي — حتى بداية الطبيعة الموجية للجسيم","vids":[["wcXg5JhD_pc","أنبوبة أشعة الكاثود"]]}],"flag":"❓ 32 لينك من المحاضرات المرقّمة القديمة اتشالت من يوتيوب — شيلناهم. اللي فضل شغال، وبعضه معاد رفعه على قنوات تانية — واترتّب الباقي على تسلسل الكتاب ❓ راجعيه"},{"id":"ph_mag","n":"محمود مجدي","flag":"المحتوى ده منهج ٢٠٢٢ — لو عايزة أحدث قوليلي","note":"٨ فصول (Physics Society)","chapters":[{"n":"الفصل الأول — الكهربية","vids":[["lmpW-QHVSws","محاضرة ١ - مقدمة التيار الكهربي"],["diGCqj8ftEI","محاضرة ٢ - المقارنة بين مقاومتين والمقاومة النوعية"],["hjke0spoLpA","محاضرة ٣ - شرح التوالي والتوازي"],["IbEVS-7eBvg","محاضرة ٤ - التوالي و التوازي الجزء الثاني مستويات عليا"],["jn33MhaN9z8","الفصل 1 — محاضرة 5 — تقسيم التيار | فيزياء 3ث | محمود مجدي"],["DOw3Up1NGcs","محاضرة ٦ - الدرس الثالث قانون أوم للدائرة المغلقة"],["4MZMUWW3WLk","محاضرة ٧ - اسئلة الافكار العليا على قانون أوم"],["M9BCi6qCuIs","محاضرة ٨ -قوانين كيرشوف الجزء الأول"],["1XSiE5nz8Jw","محاضرة ٩ - كيرشوف الجزء الثاني مستويات عليا"],["zS8t-gO2TuI","محاضرة 10 ❓ (يوتيوب قافل تضمينها — هتفتح كلينك)"],["uY8SfZtLY88","اختبر نفسك - امتحان الفصل الأول"]]},{"n":"الفصل الثاني","vids":[["Oj5Kh6HdwU8","محاضرة ١ -الفيض المغناطيسي والسلك المستقيم الجزء الاول"],["2517j8vXF5w","محاضرة ٢ -السلك المستقيم الجزء الثاني مستويات عليا"],["qLBrJ5-4Afc","محاضرة ٣  - الملف الدائري و اللولبي"],["yJs0g6examU","الفصل 2 — محاضرة 4 — القوة المغناطيسية على سلك | فيزياء 3ث"],["D8CjQrv6zkk","محاضرة ٥ -عزم الازدواج و الجلفانومتر الحساس"],["0U58-bYWwDk","محاضرة ٦  - الاميتر و الفولتميتر"],["yTPSs3uB18c","محاضرة ٧  - جهاز الاوميتر"]]},{"n":"الفصل الثالث","vids":[["B73JoA2A3BA","الفصل 3 — محاضرة 1 — قانون فاراداي وقانون لنز | فيزياء 3ث"],["et0R5ZBYN4Q","الفصل 3 — محاضرة 2 — رسم القوة الدافعة المستحثة والتيار | فيزياء 3ث"],["_bADuUrLzaU","محاضرة ٣ - الحث المتبادل والحث الذاتي"],["Tp0Lh4Xhy0o","محاضرة ٤- دينامو التيار المتردد"],["1cqhF6_Rmy8","محاضرة ٥-  دينامو التيار المستمر والمحرك الكهربي"],["Fmc3Gf4diWM","الفصل 3 — محاضرة 6 — المحول الكهربي | فيزياء 3ث"]]},{"n":"الفصل الرابع","vids":[["1F4dQ-anwL4","الفصل 4 — محاضرة 1 | فيزياء 3ث | محمود مجدي 2022"],["U2ij7hozpE4","محاضره ٢ | محمود مجدي٢٠٢٢"],["_Xcp4nBlHsQ","محاضره ٣ | محمود مجدي٢٠٢٢"]]},{"n":"الفصل الخامس — الحديثة","vids":[["75al7nNii6M","المحاضره ١- ظاهره اشعاع الجسم الاسود - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["VJpe_J0_ZK0","المحاضره ٢- الظاهره الكهروضوئية - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["-jm3x7hN_oY","المحاضره ٣- ظاهره كومتون - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل السادس — الحديثة","vids":[["9bAlB7M4JwY","المحاضره ١- اطياف الهيدروجين - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["zlVp29KrbA4","المحاضره ٢- الاشعه السينية - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل السابع — الحديثة","vids":[["Zdu4ixBfeUQ","المحاضره ١- الليزر- الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل الثامن — الحديثة","vids":[["MztJcQIbqik","المحاضره ١-  التطعيم و الوصله الثنائيه - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["gXLZV-8IMXw","المحاضره ٢-  الترانزيستور  - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["xcChBNvd8Dw","الفصل 8 — محاضرة 3 (الأخيرة) — البوابات الرقمية | فيزياء حديثة 3ث"]]}]}]},{"id":"bio","n":"أحياء","ic":"🌱","teachers":[{"id":"bio_goh","n":"د. أحمد الجوهري","flag":"✅ اترتّبوا على حسب ترقيم المحاضرات بتاعته — ❓ فيديوهات من غير ترقيم حطيتها جنب موضوعها، راجعي مكانها","chapters":[{"n":"شرح الأحياء كامل","vids":[["KaphclKpf54","تفاصيل بداية الأحياء وعلوم الأرض للثانوية العامة والأزهرية ٢٠٢٧ | د.أحمد الجوهري 📍"],["YWYd55yT3gQ","منصة الجوهري — دخول الكورسات والدعم الفني"],["t_exQS4Fjno","02- أول محاضرة سنتر — الدعامة في النبات | أحياء 3ث"],["9aUBJVOOg60","03- الدعامة في الإنسان"],["wQggCx7S3wM","4- الدعامة في الإنسان"],["jnZe3Z-8ezA","5- ختام الدعامة في الإنسان | غضاريف - مفاصل - أربطة - أوتار"],["H-Rlk7KuNXE","6-  الحركة فى النبات🪴"],["5yoo1bV9T9c","7- شرح الحركة في الإنسان — الجزء الأول | أحياء 3ث"],["ZULPFSmX76g","8- الحركة في الإنسان ٢ - الوحدة الحركية -الشد العضلي والإجهاد ✅⚠️ ختام الدعامة والحركة ♥️"],["FS9sGPzHozw","9- الأوكسينات ومقدمة الهرمونات 🌷💉"],["iCVNaVrbiXU","10- الغدة النخامية كاملةً | المحاضرة الثانية هرمونات ✅"],["TYXJJp5q5gY","11- الغدة الدرقية والجارات الدرقية والكظرية | المحاضرة الثالثة هرمونات ✅"],["SiO6Y1ruero","12- ختام التنسيق الهرموني | البنكرياس - القناة الهضمية - المناسل ✨✅"],["fXLPY0LLQuU","13- أول محاضرة تكاثر (1) (مقدمة عامة ومهمة)"],["1r05BxgxCgI","14- التكاثر ٢ | الإقتران - الأمشاج-  وتعاقب الاجيال  ✅"],["1pgrLfQFdA4","15- التكاثر ٣ | حكاية التكاثر في النباتات الزهرية 🌷💯"],["VZ1ZHWpLN78","16- الجهاز التناسلي الذكري | بداية التكاثر في الإنسان"],["vT4MU0FEu6Y","17- شرح الجهاز التناسلى الانثوى  ودورة الطمث - الإخصاب والحمل ✅"],["ylgeZ9t-kgY","18- ختام التكاثر | الإخصاب والحمل ، التوائم ، منع الحمل ، زراعة الأنوية وبنوك الامشاج ✨✅"],["-Inr6l2pOWo","إزاي تستفيد من معسكر مراجعة تلتين المنهج 🤔✅ لا تبدأ المعسكر قبل سماع هذا الفيديو 👌♥️"],["yyRea6pMX2s","19- المناعة في النبات كاملًا - من السنتر ✅"],["axALwCc-BBo","21- مسرحية المناعة في الإنسان 😁 (حتى الأجسام المضادة) ✅🔥 أحياء تالتة ثانوي"],["YpoPDq4_sPY","الجهاز المناعي في الإنسان | الأجسام المضادة | #ثانوية_عامة #احياء #المناعة"],["kheSykhdrSo","22- المناعة الدرس الثالث (آلية عمل الجهاز المناعي) ✅ بكل بساطة ♥️"],["1sZVL32aAZU","البيولوجيا الجزيئية كلها في ساعة إلا ربع 😳 | اسكيمة البيولوجيا الجزيئية كاملةً ✅"],["-Y01fWZQy44","23- الدرس الأول DNA | بداية جوهرية للبيولوجيا الجزيئية | اكتشاف المادة الوراثية 🧬"],["HtwGnLZLj3U","24- الدرس الثاني - تركيب DNA - أحياء #ثانوية_عامة"],["S1ArlzDmrNM","25- الدرس الثالث DNA كاملًا من  السنتر🧬♥️"],["8egweW4zQLw","26- الدرس الرابع | RNA وتخليق البروتين 🧬 متعة التعلُّم ✨♥️"],["bMfpnavQtOU","شرح عملية تخليق البروتين على مجسم ثلاثي الأبعاد 🤯"],["FxDaVyWCy28","خلاصة مسائل RNA 💯🔥"],["-elZDYWNcq0","27- الدرس الخامس | الهندسة الوراثية  - المحاضرة الأخيرة ♥️"],["2_shSnYAJig","13’- المحاضرة الأولى في التكاثر (٢)  (صور التكاثر اللاجنسي)  ✅"],["6qGbbWDfyak","24’- الدرس الثاني #DNA - أبسط شرح لتضاعف وإصلاح عيوب DNA"],["iALbSKcExUE","بودكاست مع أوائل الثانوية العامة والأزهرية 2026🎙️"]]}],"note":"٣٥ فيديو"}]},{"id":"en","n":"انجليزي","ic":"🔤","teachers":[{"id":"en_sakh","n":"عمر السخاوي","flag":"المحاضرة الكاملة (٧ ساعات و٥٥ دقيقة) متقسمة لـ ١٢ يونت بروابط بتبدأ من الدقيقة الصح — ٩ توقيتات ✅ متأكدين منها بجملة صريحة من المدرس في نسخة الفيديو، و٣ ❓ متعلّمين (يونت ٢ و٧ و٩)","note":"٢٠٢٦","chapters":[{"n":"يونت 1 — المضارع والأزمنة","vids":[["_y2A36A41Y4&t=0s","يونت 1 — المضارع والأزمنة"]]},{"n":"يونت 2","flag":"❓ التوقيت ده بعد جملة ختام الوحدة الأولى مباشرة (\"يلا بينا نبدأ\") — مش بإعلان باسم اليونت","vids":[["_y2A36A41Y4&t=3014s","يونت 2"]]},{"n":"يونت 3 — الاستنتاج — Modal verbs","vids":[["_y2A36A41Y4&t=7833s","يونت 3 — الاستنتاج — Modal verbs"]]},{"n":"يونت 4 — الصفة المركبة","vids":[["_y2A36A41Y4&t=10178s","يونت 4 — الصفة المركبة"]]},{"n":"يونت 5 — السببيه — Causative","vids":[["_y2A36A41Y4&t=11778s","يونت 5 — السببيه — Causative"]]},{"n":"يونت 6 — الكلام غير المباشر — Reported speech","vids":[["_y2A36A41Y4&t=14512s","يونت 6 — الكلام غير المباشر — Reported speech"]]},{"n":"يونت 7","flag":"❓ التوقيت ده بداية جزء مراجعة الأزمنة وتدريبات المبني للمجهول قبل يونت ٨ — مش متأكدين إنه بداية يونت ٧ رسميًا","vids":[["_y2A36A41Y4&t=16668s","يونت 7"]]},{"n":"يونت 8 — المبني للمجهول — Passive","vids":[["_y2A36A41Y4&t=18243s","يونت 8 — المبني للمجهول — Passive"]]},{"n":"يونت 9 — كلمات المستقبل","flag":"❓ التوقيت ده بعد جملة \"خلصنا اليونت\" مباشرة — مش بإعلان باسم اليونت","vids":[["_y2A36A41Y4&t=20902s","يونت 9 — كلمات المستقبل"]]},{"n":"يونت 10 — ضماير الوصل","vids":[["_y2A36A41Y4&t=21710s","يونت 10 — ضماير الوصل"]]},{"n":"يونت 11","flag":"❓ توقيت بداية اليونت ده تقدير من النسخة النصية للفيديو — لو لقيتيه مش مظبوط قوليلي","vids":[["_y2A36A41Y4&t=23414s","يونت 11"]]},{"n":"يونت 12 — السؤال المزين — Question tag","vids":[["_y2A36A41Y4&t=25967s","يونت 12 — السؤال المزين — Question tag"]]}]},{"id":"en_prof","n":"بروف انجلش — مستر سيد مصطفى","note":"منهج ٢٠٢٦ الجديد — مترتب يونت ١ لـ ١٢ + مراجعات","chapters":[{"n":"يونت 1","vids":[["7GPogUwhJ0g","شرح وحل يونت 1"],["7ClCmDVkDLs","كلمات يونت 1 كاملة"]]},{"n":"يونت 2","vids":[["FAgItF4h-5c","شرح يونت 2 كاملة"]]},{"n":"يونت 3","vids":[["7CB60RtH3gY","شرح وحل يونت 3 بالكامل"]]},{"n":"يونت 4","vids":[["4ySaLV_-Ysg","شرح وحل يونت 4 — الصفة المركبة"]]},{"n":"يونت 5","vids":[["yo7J8q6ubTc","شرح يونت 5 — الصيغة السببية"],["sjCr_M-6Mx0","يونت 5 — شرح السببية (Causative)"]]},{"n":"يونت 6","vids":[["JewWCTTGwM4","جرامر يونت 6 — الكلام المباشر وغير المباشر"]]},{"n":"يونت 7","vids":[["KCLxyAQIyPg","شرح يونت 7 بالكامل — زمن الماضي التام"]]},{"n":"يونت 8","vids":[["7YlLmlU2EeE","شرح يونت 8 كاملة — المبني للمجهول (Passive)"]]},{"n":"يونت 9","vids":[["GyWwpTCN2JM","شرح وحل يونت 9 كاملة"]]},{"n":"يونت 10","vids":[["f0CdQZ6DcIw","شرح يونت 10 كاملة"]]},{"n":"يونت 11","vids":[["TDvt9W7e8Pk","شرح جرامر يونت 11"]]},{"n":"يونت 12","vids":[["JNPVo89NUvA","جرامر يونت 12 — السؤال المزين (Question tag)"]]},{"n":"مراجعات وإضافات","vids":[["Le-RbB2cLNg","جرامر الترم الأول كامل — شرح وحل من الصفر"],["y3r77qns_TA","ورشة حل جرامر الترم الأول — 250 جملة امتحانات"],["Nv3gh9v5axo","ورشة مراجعة ربع المنهج — يونت 1 و2 و3"],["BG8objKtJO0","مراجعة رمضانية — يونت 1 و2 و5 و6 و7"],["3vEaA6E9Iw8","مراجعة يونت 1 — شرح وحل"],["N3woT5ms0AM","جرامر تالتة ثانوي كله في قصة — 30 دقيقة"],["CkQPZmuQXFg","مراجعة كلمات المنهج كامل"],["QMyFTMB5Xmc","مراجعة الرواية كاملة — The Count of Monte Cristo"],["ZBsCdm01lnQ","القصة كاملة — The Count of Monte Cristo"],["MBWGwNbuOPw","إزاي تحل القطعة والبرجراف بطريقة البروف"],["7KVNSTXQq24","إزاي تحل سؤال إعادة الصياغة (Rewrite)"],["9yeyC6t_kPw","شرح وحل النموذج الاسترشادي الأول 2026"],["RVKPCGb4EJw","مواصفات امتحان الانجليزي 2026"],["O7SnG-sRpP8","مراجعة المنهج كامل — جرامر وكلمات وسكيلز"],["zOU4K8OQlRY","مراجعة ليلة امتحان الانجليزي"],["inv7Iasxa2U","لو خايف قبل الامتحان اسمع ده"]]}]}]}];
+var HIMMA_DUR={"-2G4EMMCsdk":8340,"-Inr6l2pOWo":329,"-Y01fWZQy44":6270,"-elZDYWNcq0":7667,"-jm3x7hN_oY":5741,"-qAECEo0U2g":2365,"03hsHuIXLQE":47011,"0KTo-rHvMgc":37179,"0U0WUWsRssI":4420,"0U58-bYWwDk":6367,"0aZjdlGay8k":2620,"1F4dQ-anwL4":5983,"1WTZFYjDZ8o":11191,"1XSiE5nz8Jw":5147,"1cqhF6_Rmy8":5264,"1eHnBykL3yI":8561,"1pgrLfQFdA4":7957,"1r05BxgxCgI":10368,"1sZVL32aAZU":2675,"1yhzsPa5oCI":10439,"2517j8vXF5w":6469,"2C2J1tSa-W8":2587,"2MHeg2nRJWc":2454,"2_shSnYAJig":2690,"3u9ouCX9cBQ":19093,"3vEaA6E9Iw8":4644,"3zsA4Qwrtao":12150,"4MZMUWW3WLk":6421,"4Tnh8wmSTz4":14286,"4kX8BcNjuxk":8161,"4ySaLV_-Ysg":3539,"5yoo1bV9T9c":6697,"6QaI-R4F3qo":3515,"6kLGZHT9aNE":3238,"6n30ZHOAZjY":4574,"6qGbbWDfyak":1591,"6vWrX9-qfiw":1803,"74vqatu2SLo":12204,"75al7nNii6M":6863,"7CB60RtH3gY":2667,"7ClCmDVkDLs":4137,"7GPogUwhJ0g":3042,"7KVNSTXQq24":1985,"7YlLmlU2EeE":2189,"8-2UjKYoK-M":10220,"8QKHNHYmU5c":1846,"8dV_O9VPF2I":8747,"8egweW4zQLw":7429,"8x9WBlrQee4":17329,"90GSWcGsWHQ":19453,"9IPMyJCzq9I":30821,"9aUBJVOOg60":7902,"9bAlB7M4JwY":5718,"9l3MaeipyKQ":6201,"9yeyC6t_kPw":3698,"AR15Oi2mzc0":19136,"AT9r-C4P_gA":10892,"AV-A5FfxQ3g":2074,"AlVrzVz4Qr8":2064,"Ax1sLVi0vUI":2786,"B73JoA2A3BA":6036,"BG8objKtJO0":7747,"CRbHG40ayAA":9617,"Chmu1FnECZU":9176,"CkQPZmuQXFg":5297,"D2Gg98wY1U4":5706,"D8CjQrv6zkk":9319,"DAhkZIC3yak":24938,"DOw3Up1NGcs":4212,"DiMitSdBwsA":5012,"EbXopGUOUtU":3343,"F0slsqKvO20":361,"FAgItF4h-5c":1913,"FB5JV0iT2g8":5111,"FS9sGPzHozw":6557,"FiAkaOupuqU":17227,"Fmc3Gf4diWM":6027,"FrELnx0OUvs":9128,"Fv6Ld-3o4eg":6493,"FxDaVyWCy28":682,"G1c9-jUh5UM":5646,"GuMpDLoacNU":2868,"GxvAxSGFJNI":6659,"GyWwpTCN2JM":2722,"H-Rlk7KuNXE":5950,"HmqcFbC1IVg":14512,"HtwGnLZLj3U":2171,"ICrqMjKLe8Y":12842,"IbEVS-7eBvg":6900,"JHC6yQClWnk":7518,"JNPVo89NUvA":2358,"JWbfMs48klM":14373,"JewWCTTGwM4":3415,"JhaZZRLqabc":3263,"Jl0vNoKkiMw":8455,"Jl5LeAUVhiY":2880,"JuFXURYR9zs":2472,"JzFyxR2FLcU":7941,"KBFxQ4nohnI":3353,"KCLxyAQIyPg":3349,"KaphclKpf54":2940,"Le-RbB2cLNg":36828,"Lu6ktU4_EZ0":1361,"M9BCi6qCuIs":6693,"MAF554EsOtk":6337,"MBOFTHzFzQo":13291,"MBWGwNbuOPw":4600,"MS4UYrP_KO4":35199,"MztJcQIbqik":5080,"N3woT5ms0AM":1759,"NNv50nc-XqA":11526,"NXPLq08mI0E":7679,"NkZJPPDq3Ik":15339,"Nv3gh9v5axo":22451,"O7SnG-sRpP8":55586,"O_oC-rYHkHY":21449,"Oj5Kh6HdwU8":7450,"P3KCXl2yfnE":12582,"P7SVYAPcmKU":10776,"PR2NclyL6wA":14491,"PR3saRYLGrM":4590,"QMyFTMB5Xmc":1848,"QZSTwkUtcRQ":1530,"QeRcyK4D4Gk":10218,"R1en4iZtLy8":2072,"RVKPCGb4EJw":624,"S1ArlzDmrNM":9740,"S4cu1JSZ5n8":12439,"SKGCVgxy9os":10293,"SeSxiCTk95A":2519,"SiO6Y1ruero":6225,"Sjra2RakTyg":13427,"T3ir6rC1Mrk":2673,"T9JFEDMSr2w":3240,"T9P8v8HaYKA":2700,"TDvt9W7e8Pk":1857,"TEYKbVfONy8":3469,"TYXJJp5q5gY":7144,"Tb9vkEwnAmQ":2618,"TllpFFyn40Y":16154,"Tp0Lh4Xhy0o":7450,"TyxVqxyMebE":7756,"U2ij7hozpE4":6501,"UUdEwGAdEdE":4335,"V33shEVVFjI":11113,"VJpe_J0_ZK0":6255,"VSgUKxvz7S0":11203,"VZ1ZHWpLN78":6114,"VcC2MrVu4tc":25861,"VhrTzcl_gsY":8387,"VkyoamfuaiY":12995,"WHYurKT4EBk":1256,"WKqH2NavkNQ":1819,"WdacYVE37vo":29525,"WiZEZWKRzJE":10753,"XPi47C-WVWo":12020,"XyYqOBFjiVQ":11104,"YJfVYcM1yd0":2820,"YWYd55yT3gQ":356,"YciXg_15xfw":20320,"YopCtfMJlBQ":13401,"YpoPDq4_sPY":1252,"ZBsCdm01lnQ":345,"ZL4RgsTCoTQ":8006,"ZULPFSmX76g":6295,"Zdu4ixBfeUQ":5845,"ZlUBuxXUOAQ":6328,"Zv4ixwSauE0":7192,"_1_gFPAdPIY":1739,"_AZIWc-i7PM":12105,"_Xcp4nBlHsQ":5390,"_bADuUrLzaU":6399,"_y2A36A41Y4":28512,"aK7tlzR4L-Q":4615,"aMtEwVhEn_c":6467,"aQKQzjczrh0":10384,"aVUljttie1I":12517,"axALwCc-BBo":8356,"azojKDgdn2Y":11684,"b5T726A3mxg":5925,"bCdmIE8jaUs":7867,"bDygwTRqKeA":2763,"bMfpnavQtOU":993,"cNRDH9VrZkw":2843,"cVcWy446wSw":10271,"csqUOm-ItSk":12818,"d3VVnUwUn8U":2338,"diGCqj8ftEI":6777,"doGi4Z6BLCM":4285,"e6b5sf6E_Ss":24763,"eUxm6rbKQZU":15912,"ejv-a5-qlyo":2441,"et0R5ZBYN4Q":4707,"f0CdQZ6DcIw":2124,"fGIU6FGcBRg":3539,"fInOOrLPA7w":3361,"fXLPY0LLQuU":3982,"fyDEVbhdAvw":3638,"gDnb3_-MgGo":11374,"gXLZV-8IMXw":4851,"gbst-g9OMdw":41450,"h-bsEJ06e2k":7597,"h4zIPD2yKt4":2867,"hjke0spoLpA":7518,"iALbSKcExUE":5885,"iCVNaVrbiXU":7669,"icM52kw4fuY":3998,"inv7Iasxa2U":182,"jN9Xd4_zQHw":9336,"jTN6YYAOSjM":5529,"jUiU_NordcY":467,"jj475hXc3mY":4114};
+</script>
+<style>
+.hmgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hmcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:right;background:var(--card,#fff);border:1.5px solid var(--line,#e5e0ea);border-radius:14px;padding:14px;font:inherit;color:var(--ink,#2b2434);cursor:pointer;width:100%}
+.hmcard b{font-size:16px}
+.hmcard span{font-size:12.5px;color:var(--mut,#8a8496)}
+.hmdis{opacity:.6;cursor:default}
+.hmflag{background:#fff7e6;border:1px solid #f0d9a8;color:#8a6d1a;border-radius:10px;padding:8px 10px;font-size:12.5px;margin:8px 0;line-height:1.7;text-align:right}
+.hmback{background:none;border:none;color:var(--teal,#1f7a6d);font:inherit;font-weight:700;padding:6px 0;cursor:pointer}
+.hmt{margin:6px 0 10px;font-size:19px;color:var(--ink,#2b2434)}
+.hmrow{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card,#fff);border:1.5px solid var(--line,#e5e0ea);border-radius:12px;padding:13px 14px;margin-bottom:8px;font:inherit;color:var(--ink,#2b2434);cursor:pointer;text-align:right;gap:8px}
+.hmcnt{color:var(--mut,#8a8496);font-size:13px;white-space:nowrap}
+.hmvid{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line,#e5e0ea)}
+.hmnum{min-width:26px;height:26px;border-radius:50%;background:var(--soft,#e7f0ee);color:var(--ink,#2b2434);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.hmvt{flex:1;font-size:13.5px;line-height:1.5;color:var(--ink,#2b2434)}
+.hmplay{background:var(--teal,#1f7a6d);color:#fff;text-decoration:none;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hmplan{margin-top:16px;background:var(--card,#fff);border:1.5px solid var(--line,#e5e0ea);border-radius:14px;padding:14px;color:var(--ink,#2b2434)}
+.hmprow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.hmsel,.hminp{font:inherit;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line,#ddd);background:#fff;color:var(--ink,#2b2434)}
+.hmmode{display:flex;gap:6px;margin:10px 0}
+.hmmode button{flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--line,#ddd);background:#fff;font:inherit;cursor:pointer;color:var(--ink,#2b2434)}
+.hmmode button.on{background:var(--teal,#1f7a6d);color:#fff;border-color:var(--teal,#1f7a6d)}
+.hmgo{width:100%;padding:12px;border:none;border-radius:12px;background:var(--ink,#2b2434);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+.hmday{margin-top:14px}
+.hmdayb{font-weight:700;margin-bottom:6px;color:var(--ink,#2b2434)}
+.hmlitem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line,#eee)}
+.hmacts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.hmact{padding:12px;border-radius:12px;border:1.5px solid var(--teal,#1f7a6d);background:#fff;color:var(--teal,#1f7a6d);font:inherit;font-weight:700;cursor:pointer}
+.hmact.primary{background:var(--teal,#1f7a6d);color:#fff}
+.hmact:disabled{opacity:.6;cursor:default}
+body.dark .hmcard,body.dark .hmrow,body.dark .hmplan{background:#262030;border-color:#3a3444;color:#eee}
+.hmshsub{margin:16px 0 6px;font-size:15px;font-weight:700;color:var(--ink,#2b2434)}
+.hmmins{font-size:11px;color:#1d4d3b;font-weight:700;white-space:nowrap}
+.hmx{background:none;border:none;color:#a03040;cursor:pointer;font-size:14px;padding:2px 6px;flex-shrink:0}
+.hmshx{opacity:.8;margin:4px 0 10px;padding:8px 10px;border:1.5px dashed #b98;border-radius:10px;font-size:12px;color:var(--ink,#2b2434)}
+body.dark .hmshx{color:#eee;border-color:#655}
+
+body.dark .hmshsub{color:#eee}
+
+body.dark .hmsel,body.dark .hminp,body.dark .hmmode button{background:#201c26;color:#eee;border-color:#3a3444}
+body.dark .hmact{background:#201c26}
+body.dark .hmnum{background:#3a3444;color:#eee}
+body.dark .hmt,body.dark .hmdayb,body.dark .hmvt{color:#eee}
+body.dark .hmflag{background:#33290f;color:#e8c96a;border-color:#5c4a17}
+body.dark .hmlitem,body.dark .hmvid{border-color:#3a3444}
+.hmchk{min-width:34px;height:34px;border-radius:50%;border:2px solid var(--line,#ccc);background:#fff;font-size:17px;font-weight:800;color:#fff;cursor:pointer;flex-shrink:0}
+.hmchk.on{background:var(--teal,#1f7a6d);border-color:var(--teal,#1f7a6d)}
+.hmrow{padding:8px 10px;gap:10px}
+.hmrown{flex:1;display:flex;justify-content:space-between;align-items:center;background:none;border:none;font:inherit;color:inherit;cursor:pointer;text-align:right;gap:8px;padding:4px 0}
+.hmdone .hmrown b{text-decoration:line-through;opacity:.55}
+.hmdone .hmcnt{opacity:.45}
+.hmsummary{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--teal,#1f7a6d);text-align:center}
+.hmch{display:block;font-size:11.5px;color:var(--mut,#8a8496);margin-bottom:1px}
+body.dark .hmchk{background:#201c26;border-color:#3a3444}
+body.dark .hmchk.on{background:var(--teal,#1f7a6d);border-color:var(--teal,#1f7a6d)}
+button.hmplay{border:0;font:inherit;cursor:pointer}
+.hmovl{position:fixed;inset:0;background:rgba(20,15,25,.6);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.hmbox{background:var(--card,#fff);width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:12px 14px 18px;color:var(--ink,#2b2434)}
+.hmph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.hmph b{font-size:14.5px;line-height:1.5;flex:1}
+.hmpclose{background:var(--soft,#e7f0ee);border:0;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;color:var(--ink,#2b2434);flex-shrink:0}
+.hmpwrap{position:relative;width:100%;padding-bottom:56.25%;height:0;background:#000;border-radius:12px;overflow:hidden}
+.hmpwrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;z-index:1}
+.hmpload{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:7px 14px;border-radius:20px;text-align:center;z-index:2;pointer-events:none;white-space:nowrap}
+.hmpmsg{font-size:13px;line-height:2;color:var(--ink2,#5a5462);margin-top:10px;text-align:center}
+.hmpbtn{display:inline-block;margin:4px 4px 0;padding:8px 14px;border-radius:10px;border:1.5px solid var(--teal,#1f7a6d);background:#fff;color:var(--teal,#1f7a6d);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.hmpyt{border-color:#c9c2d2;color:var(--mut,#8a8496)}
+body.dark .hmbox{background:#262030;color:#eee}
+body.dark .hmpclose{background:#3a3444;color:#eee}
+body.dark .hmpbtn{background:#201c26}
+body.dark .hmpmsg{color:#b8b2c4}
+.hmpvid{position:absolute;inset:0}
+.hmpvid iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.hmpcover{position:absolute;inset:0;background:rgba(15,10,20,.86);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;cursor:pointer;font-size:15px;font-weight:700;text-align:center;padding:12px}
+.hmpend{position:absolute;inset:0;background:#14101c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:3;text-align:center;padding:14px}
+.hmpend b{font-size:17px}
+.hmpend span{font-size:13px;opacity:.85}
+main.himmain{background:rgba(255,255,255,.38)}
+body.dark main.himmain{background:rgba(22,16,30,.52)}
+</style>
+
+
+<script>
+(function(){
+var HMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var HWD=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+function hesc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function ARr(n){try{return ar(n);}catch(e){return String(n);}}
+function huid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+var HM=read('himma-plan.v1',{s:null,t:null,c:null,mode:'days',days:7,until:'',added:{},done:{}});
+if(!HM.added)HM.added={};
+if(!HM.done)HM.done={};
+var SH=read('himma-shared.v1',{sel:{},days:14,capType:'min',cap:120,plan:null,added:{}});
+if(!SH.sel)SH.sel={};if(!SH.added)SH.added={};if(!SH.excl)SH.excl={};if(!SH.exp)SH.exp={};
+function shsave(){store('himma-shared.v1',SH);}
+function shDur(id){var s=HIMMA_DUR[String(id||'').split('&')[0]];return s?Math.max(1,Math.round(s/60)):35;}
+function shRemItems(s,t){
+ var out=[];var dk=s.id+'.'+t.id;var dm=(HM.done&&HM.done[dk])||{};
+ var ex=(SH.excl&&SH.excl[dk])||[];
+ t.chapters.forEach(function(c,ci){if(dm[ci])return;c.vids.forEach(function(v){if(ex.indexOf(String(v[0]).split('&')[0])>=0)return;out.push({s:s.n,t:t.n,chap:c.n,v:v,dur:shDur(v[0])});});});
+ return out;
+}
+function shGen(){
+ var groups=[];
+ HIMMA_SUBJECTS.forEach(function(s){s.teachers.forEach(function(t){
+  if(t.disabled)return;var k=s.id+'.'+t.id;if(!SH.sel[k])return;
+  var items=shRemItems(s,t);if(items.length)groups.push({k:k,items:items,idx:0});
+ });});
+ if(!groups.length)return null;
+ var D=Math.max(1,Math.min(90,SH.days||14));
+ var cap=SH.capType==='cnt'?Math.max(1,SH.cap||3):Math.max(15,SH.cap||120);
+ var remaining=0;groups.forEach(function(g){remaining+=g.items.length;});
+ var days=[];var start=new Date();var di=0;
+ while(remaining>0&&di<120){
+  var day={date:hISO(new Date(start.getTime()+di*86400000)),items:[],mins:0};
+  var progress=true;
+  while(progress){
+   progress=false;
+   for(var gi=0;gi<groups.length;gi++){
+    var g=groups[gi];if(g.idx>=g.items.length)continue;
+    var it=g.items[g.idx];
+    var cost=SH.capType==='cnt'?1:it.dur;
+    var used=SH.capType==='cnt'?day.items.length:day.mins;
+    if(used+cost<=cap||day.items.length===0){day.items.push(it);day.mins+=it.dur;g.idx++;remaining--;progress=true;}
+   }
+  }
+  days.push(day);di++;
+ }
+ return days;
+}
+
+function hmsave(){store('himma-plan.v1',HM);}
+function hSubj(){for(var i=0;i<HIMMA_SUBJECTS.length;i++)if(HIMMA_SUBJECTS[i].id===HM.s)return HIMMA_SUBJECTS[i];return null;}
+function hTeach(){var s=hSubj();if(!s)return null;for(var i=0;i<s.teachers.length;i++)if(s.teachers[i].id===HM.t)return s.teachers[i];return null;}
+function hChap(){var t=hTeach();if(!t||HM.c==null)return null;return t.chapters[HM.c]||null;}
+function hFlag(f){return f?'<div class="hmflag">❓ '+hesc(f)+'</div>':'';}
+function hAddD(i){var t=new Date();t.setDate(t.getDate()+i);return t;}
+function hFmt(d){return HWD[(d.getDay()+1)%7]+' '+ARr(d.getDate())+' '+HMN[d.getMonth()];}
+function hISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function hDKey(){return HM.s+'.'+HM.t;}
+function hDoneMap(){var k=hDKey();if(!HM.done[k])HM.done[k]={};return HM.done[k];}
+function hIsDone(ci){var d=HM.done[hDKey()];return !!(d&&d[ci]);}
+function hItems(){
+ var t=hTeach();if(!t)return [];
+ var out=[];
+ t.chapters.forEach(function(c,ci){
+  if(hIsDone(ci))return;
+  c.vids.forEach(function(v){out.push({chap:c.n,v:v});});
+ });
+ return out;
+}
+function hDays(){
+ var items=hItems();if(!items.length)return [];
+ var D;
+ if(HM.mode==='date'&&HM.until){var diff=Math.round((new Date(HM.until+'T12:00:00')-new Date())/86400000);D=Math.max(1,Math.min(120,diff+1));}
+ else{D=Math.max(1,Math.min(90,HM.days||7));}
+ var out=[],i=0;
+ for(var d=0;d<D&&i<items.length;d++){var k=Math.ceil((items.length-i)/(D-d));out.push({date:hAddD(d),items:items.slice(i,i+k)});i+=k;}
+ return out;
+}
+function hItemHtml(it){
+ return '<div class="hmlitem"><span class="hmvt"><span class="hmch">'+hesc(it.chap)+'</span>'+hesc(it.v[1])+'</span><button class="hmplay" data-ha="play" data-v="'+hesc(it.v[0])+'" data-t="'+hesc(it.v[1])+'">▶</button></div>';
+}
+window.hmRender=function(){
+ var R=document.getElementById('hmRoot');if(!R)return;
+ var h='';
+ if(HM.sh){
+  h+='<button class="hmback" data-ha="bsh">‹ خلّص بدري</button><h2 class="hmt">🧮 خطة مشتركة</h2>';
+  h+='<p class="cap">اختاري المواد والمدرسين اللي لاحقة عليهم — والتطبيق يخلطهم في خطة واحدة بحد يومي، وينزّل مهامك يوم بيوم (النهارده وبكرة بس).<br>📌 دوسي على اسم المدرس عشان تشوفي محاضراته. <b>✕ جنب أي محاضرة معناه "أنا خلصتها" — بتتشال من الخطة</b> والدقايق بتتحسب من جديد، وتقدري ترجّعيها في أي وقت بـ ↩.</p>';
+  HIMMA_SUBJECTS.forEach(function(s){
+   var rows='';
+   s.teachers.forEach(function(t){
+    if(t.disabled)return;
+    var k=s.id+'.'+t.id;var items=shRemItems(s,t);var rem=items.length;
+    var mins=0;items.forEach(function(it){mins+=it.dur;});
+    var on=!!SH.sel[k];var exp=!!SH.exp[k];
+    rows+='<div class="hmrow"><button class="hmchk'+(on?' on':'')+'" data-ha="shsel" data-id="'+k+'">'+(on?'✓':'')+'</button><button class="hmrown" data-ha="shexp" data-id="'+k+'"><b>'+hesc(t.n)+'</b><span class="hmcnt">'+hesc(s.n)+' — '+ARr(rem)+' محاضرة باقية — ~'+ARr(mins)+' دقيقة '+(exp?'▴':'▾')+'</span></button></div>';
+    if(exp){
+     var exl=(SH.excl&&SH.excl[k])||[];
+     var dm2=(HM.done&&HM.done[k])||{};
+     t.chapters.forEach(function(c,ci){
+      if(dm2[ci])return;
+      c.vids.forEach(function(v){
+       var vid=String(v[0]).split('&')[0];
+       if(exl.indexOf(vid)>=0)return;
+       rows+='<div class="hmlitem"><span class="hmvt"><span class="hmch">'+hesc(c.n)+'</span>'+hesc(v[1])+'</span><span class="hmmins">'+ARr(shDur(v[0]))+' د</span><button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button><button class="hmx" data-ha="shx" data-id="'+k+'|'+vid+'" title="خلصتها — شيليها من الخطة">✕</button></div>';
+      });
+     });
+     if(exl.length){
+      var xmin=0;var xrows='';
+      t.chapters.forEach(function(c){c.vids.forEach(function(v){var vid=String(v[0]).split('&')[0];if(exl.indexOf(vid)>=0){xmin+=shDur(v[0]);xrows+='<div class="hmlitem"><span class="hmvt">'+hesc(v[1])+'</span><button class="hmx" data-ha="shx" data-id="'+k+'|'+vid+'" title="رجّعيها للخطة">↩</button></div>';}});});
+      rows+='<div class="hmshx">🗂 مستبعدة من الخطة: '+ARr(exl.length)+' محاضرة (~'+ARr(xmin)+' دقيقة) — دوسي ↩ للرجوع'+xrows+'</div>';
+     }
+    }
+   });
+   if(rows)h+='<h3 class="hmshsub">'+s.ic+' '+hesc(s.n)+'</h3>'+rows;
+  });
+  h+='<div class="hmplan"><b>⚙️ إعداد الخطة</b>';
+  h+='<div class="hmprow"><span>على مدى</span><input class="hminp" id="shDays" type="number" min="1" max="90" value="'+(SH.days||14)+'" style="width:70px"><span>يوم</span></div>';
+  h+='<div class="hmmode"><button data-ha="shct" data-id="min" class="'+(SH.capType!=='cnt'?'on':'')+'">⏱ بالدقايق</button><button data-ha="shct" data-id="cnt" class="'+(SH.capType==='cnt'?'on':'')+'">🔢 بعدد المحاضرات</button></div>';
+  h+='<div class="hmprow"><span>أقصى</span><input class="hminp" id="shCap" type="number" min="1" max="600" value="'+(SH.cap||(SH.capType==='cnt'?3:120))+'" style="width:80px"><span>'+(SH.capType==='cnt'?'محاضرات في اليوم':'دقيقة فيديو في اليوم')+'</span></div>';
+  h+='<button class="hmgo" data-ha="shgo">🧮 اعملي الخطة المشتركة</button>';
+  if(SH.plan&&SH.plan.length){
+   var today=hmToday();
+   if(SH.plan[0].date<today)h+='<p class="cap">📅 الخطة متوزعة من يوم '+SH.plan[0].date+' — لو أيام فاتتك دوسي "أعيدي التوزيع من النهارده" تحت.</p>';
+   h+='<div class="hmdays">';
+   SH.plan.slice(0,5).forEach(function(d,di){
+    var lbl=di===0?'اليوم':(di===1?'بكرة':'اليوم '+ARr(di+1));
+    h+='<div class="hmday"><div class="hmdayb">'+lbl+' — '+hFmt(new Date(d.date+'T12:00:00'))+' <span class="hmmins">'+ARr(d.mins)+' دقيقة</span></div>';
+    d.items.forEach(function(it){
+     h+='<div class="hmlitem"><span class="hmvt"><span class="hmch">'+hesc(it.s)+' — '+hesc(it.t)+'</span>'+hesc(it.v[1])+'</span><span class="hmmins">'+ARr(it.dur)+' د</span><button class="hmplay" data-ha="play" data-v="'+hesc(it.v[0])+'" data-t="'+hesc(it.v[1])+'">▶</button></div>';
+    });
+    h+='</div>';
+   });
+   if(SH.plan.length>5)h+='<p class="cap">… و'+ARr(SH.plan.length-5)+' يوم كمان في الخطة</p>';
+   h+='</div><div class="hmacts">';
+   var a0=SH.added[SH.plan[0].date],a1=SH.plan[1]&&SH.added[SH.plan[1].date];
+   h+='<button class="hmact primary" data-ha="shadd"'+((a0&&a1)?' disabled':'')+'>'+((a0&&a1)?'✓ مهام النهارده وبكرة اتضافت':'➕ ضيفي مهام النهارده وبكرة لقايمة المهام')+'</button>';
+   h+='<button class="hmact" data-ha="shre">🔄 أعيدي التوزيع من النهارده</button>';
+   h+='</div>';
+  }
+  h+='<p class="cap" id="hmMsg" style="margin-top:8px"></p></div>';
+  R.innerHTML=h;return;
+ }
+ if(!HM.s){
+  h+='<div class="hmgrid">';
+  for(var i=0;i<HIMMA_SUBJECTS.length;i++){var s=HIMMA_SUBJECTS[i],tv=0,v=0;
+   s.teachers.forEach(function(t){if(!t.disabled)tv++;t.chapters.forEach(function(c){v+=c.vids.length;});});
+   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+ARr(tv)+' مدرسين — '+ARr(v)+' محاضرة</span></button>';}
+  h+='<button class="hmcard" data-ha="sh"><b>🧮 خطة مشتركة</b><span>خلّطي كذا مادة في خطة واحدة بحد يومي</span></button>';
+ h+='</div>';
+ }else if(!HM.t){
+  var s=hSubj();
+  h+='<button class="hmback" data-ha="bs">‹ المواد</button><h2 class="hmt">'+s.ic+' '+hesc(s.n)+'</h2>';
+  s.teachers.forEach(function(t){
+   if(t.disabled){h+='<div class="hmcard hmdis"><b>⏳ '+hesc(t.n)+'</b></div>';return;}
+   var v=0;t.chapters.forEach(function(c){v+=c.vids.length;});
+   h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+ARr(t.chapters.length)+' أقسام — '+ARr(v)+' محاضرة</span></button>';
+  });
+ }else if(HM.c!=null){
+  var s=hSubj(),t=hTeach(),c=hChap();
+  h+='<button class="hmback" data-ha="bc">‹ '+hesc(t.n)+'</button><h2 class="hmt">'+hesc(c.n)+'</h2>';
+  h+='<p class="cap">'+hesc(s.n)+' — '+hesc(t.n)+' — '+ARr(c.vids.length)+' محاضرة</p>';
+  h+='<div class="hmvids">';
+  c.vids.forEach(function(v,i){
+   h+='<div class="hmvid"><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+'</span><button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button></div>';
+  });
+  h+='</div>';
+ }else{
+  var s=hSubj(),t=hTeach();
+  var tot=0,dn=0,rem=0,remCh=0;
+  t.chapters.forEach(function(c,ci){tot++;c.vids.forEach(function(v){if(hIsDone(ci))dn++;else rem++;});if(!hIsDone(ci))remCh++;});
+  h+='<button class="hmback" data-ha="bt">‹ '+hesc(s.n)+'</button><h2 class="hmt">'+hesc(t.n)+'</h2>';
+  h+='<p class="cap">علّمي ✓ على الأقسام اللي خلصتيها — والباقي هنوزّعه على أيامك. دوّسي على اسم القسم عشان تشوفي محاضراته.</p>';
+  t.chapters.forEach(function(c,i){
+   var done=hIsDone(i);
+   h+='<div class="hmrow'+(done?' hmdone':'')+'"><button class="hmchk'+(done?' on':'')+'" data-ha="cd" data-id="'+i+'" title="خلصته">'+(done?'✓':'')+'</button><button class="hmrown" data-ha="c" data-id="'+i+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+ARr(c.vids.length)+' محاضرة</span></button></div>';
+  });
+  h+='<p class="hmsummary">خلصتي '+ARr(tot-remCh)+' من '+ARr(tot)+' أقسام — الباقي '+ARr(rem)+' محاضرة في '+ARr(remCh)+' أقسام</p>';
+  h+='<div class="hmplan"><b>📅 وزّعي الباقي على أيامك</b>';
+  h+='<div class="hmmode"><button data-ha="md" data-id="days" class="'+(HM.mode==='days'?'on':'')+'">بعدد الأيام</button><button data-ha="md" data-id="date" class="'+(HM.mode==='date'?'on':'')+'">بتاريخ الخلاص</button></div>';
+  if(HM.mode==='days')h+='<div class="hmprow"><span>متاح لي</span><input class="hminp" id="hmDays" type="number" min="1" max="90" value="'+(HM.days||7)+'" style="width:70px"><span>يوم</span></div>';
+  else h+='<div class="hmprow"><span>عايزة أخلص يوم:</span><input class="hminp" id="hmUntil" type="date" value="'+hesc(HM.until||hISO(hAddD(7)))+'" min="'+hISO(hAddD(0))+'"></div>';
+  h+='<button class="hmgo" data-ha="plan">📅 اعملي الخطة</button>';
+  var days=hDays();
+  if(days.length){
+   h+='<div class="hmdays">';
+   days.forEach(function(d,di){
+    h+='<div class="hmday"><div class="hmdayb">'+(di===0?'اليوم':'اليوم '+ARr(di+1))+' — '+hFmt(d.date)+'</div>';
+    d.items.forEach(function(it){h+=hItemHtml(it);});
+    h+='</div>';
+   });
+   h+='</div><div class="hmacts">';
+   var tk='';try{tk=todayKey();}catch(e){tk=hISO(new Date());}
+   var added=HM.added[tk];
+   h+='<button class="hmact primary" data-ha="add"'+(added?' disabled':'')+'>'+(added?'✓ مهام النهاردة اتضافت':'➕ ضيفي مهام النهاردة لقايمة المهام')+'</button>';
+   h+='<button class="hmact" data-ha="ai">🤖 اسألي ChatGPT — البرومبت هيتنسخ</button>';
+   h+='</div>';
+  }else if(remCh===0){
+   h+='<p class="hmsummary" style="margin-top:10px">🎉 خلصتي كل الأقسام — برافو عليكي!</p>';
+  }
+  h+='<p class="cap" id="hmMsg" style="margin-top:8px"></p></div>';
+ }
+ R.innerHTML=h;
+};
+function hmMsg(t){var m=document.getElementById('hmMsg');if(m)m.textContent=t;}
+function hmToday(){try{return todayKey();}catch(e){return hISO(new Date());}}
+function hFbCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(e){}}
+var hmPTimer=null,hmPOk=false,hmPlayer=null,hmYTQ=null;
+function hmPClose(){clearTimeout(hmPTimer);try{if(hmPlayer&&hmPlayer.destroy)hmPlayer.destroy();}catch(e){}hmPlayer=null;var o=document.getElementById('hmOvl');if(o)o.remove();}
+function hmParseVid(v){var m=/^([\w-]{11})(?:&t=(\d+)s?)?$/.exec(String(v||''));if(!m)return null;return{id:m[1],t:m[2]?+m[2]:0};}
+function hmYTLoad(cb){
+ if(window.YT&&window.YT.Player)return cb();
+ if(!hmYTQ){hmYTQ=[];var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);window.onYouTubeIframeAPIReady=function(){var q=hmYTQ;hmYTQ='ready';q.forEach(function(f){try{f();}catch(e){}});};}
+ if(hmYTQ==='ready')return cb();
+ hmYTQ.push(cb);
+}
+function hmPlay(id,title,mode){
+ hmPClose();
+ var pv=hmParseVid(id);if(!pv)return;
+ var yt='https://www.youtube.com/watch?v='+pv.id+(pv.t?'&t='+pv.t+'s':'');
+ var o=document.createElement('div');o.className='hmovl';o.id='hmOvl';
+ var body='';
+ if(!navigator.onLine){
+  body='<div class="hmpmsg">مفيش نت دلوقتي. تشغيل الفيديو محتاج نت.</div>';
+ }else{
+  body='<div class="hmpwrap"><div class="hmpvid"></div><div class="hmpload">بيحمّل الفيديو... ممكن ياخد ثواني</div><div class="hmpcover" style="display:none"><span>⏸ وقّفتي مؤقتًا — دوسي هنا للتكميل ▶</span></div></div><div class="hmpmsg" style="display:none"></div>';
+ }
+ o.innerHTML='<div class="hmbox"><div class="hmph"><b>'+hesc(title)+'</b><button class="hmpclose" data-ha="pclose" aria-label="إغلاق">✕</button></div>'+body+'</div>';
+ document.body.appendChild(o);
+ o.addEventListener('click',function(e){if(e.target===o)hmPClose();});
+ if(!navigator.onLine)return;
+ hmPOk=false;
+ var wrap=o.querySelector('.hmpwrap'),load=o.querySelector('.hmpload'),cover=o.querySelector('.hmpcover'),msg=o.querySelector('.hmpmsg');
+ var fail=function(){
+  if(load)load.style.display='none';
+  if(hmPOk)return;
+  if(!msg)return;
+  msg.style.display='block';
+  msg.innerHTML='الفيديو مش ظاهر عندك. ممكن النت ضعيف، أو المتصفح بيمنع المشغّل.'
+   +(mode===0?'<br><button class="hmpbtn" data-ha="palt" data-v="'+hesc(id)+'" data-t="'+hesc(title)+'">جرّبي مشغّل بديل</button>':'')
+   +'<br><a class="hmpbtn hmpyt" href="'+yt+'" target="_blank" rel="noopener">افتحي على يوتيوب (هتروحي لصفحة يوتيوب)</a>';
+ };
+ cover.addEventListener('click',function(){cover.style.display='none';try{hmPlayer.playVideo();}catch(e){}});
+ hmYTLoad(function(){
+  if(!document.getElementById('hmOvl'))return;
+  try{
+   hmPlayer=new YT.Player(o.querySelector('.hmpvid'),{
+    host:(mode===1?'https://www.youtube.com':'https://www.youtube-nocookie.com'),
+    videoId:pv.id,
+    playerVars:{autoplay:1,rel:0,playsinline:1,iv_load_policy:3,start:pv.t,enablejsapi:1,origin:location.origin},
+    events:{
+     onReady:function(){hmPOk=true;clearTimeout(hmPTimer);if(load)load.style.display='none';},
+     onError:function(){hmPOk=false;fail();},
+     onStateChange:function(ev){
+      if(ev.data===0){
+       try{hmPlayer.destroy();}catch(e){}hmPlayer=null;
+       wrap.innerHTML='<div class="hmpend"><b>✅ الفيديو خلص</b><span>مفيش اقتراحات هنا — كمّلي على اللي بعده 👇</span><div><button class="hmpbtn" data-ha="preplay" data-v="'+hesc(id)+'" data-t="'+hesc(title)+'">🔁 إعادة الفيديو</button> <button class="hmpbtn" data-ha="pclose">✕ إغلاق</button></div></div>';
+      }else if(ev.data===2){ if(cover)cover.style.display='flex'; }
+      else if(ev.data===1){ if(cover)cover.style.display='none'; }
+     }
+    }
+   });
+  }catch(x){}
+ });
+ hmPTimer=setTimeout(fail,12000);
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-ha]'):null;if(!b)return;
+ var a=b.getAttribute('data-ha'),id=b.getAttribute('data-id');
+ if(a==='play'){hmPlay(b.getAttribute('data-v'),b.getAttribute('data-t')||'',0);return;}
+ if(a==='pclose'){hmPClose();return;}
+ if(a==='palt'){hmPClose();hmPlay(b.getAttribute('data-v'),b.getAttribute('data-t')||'',1);return;}
+ if(a==='preplay'){hmPlay(b.getAttribute('data-v'),b.getAttribute('data-t')||'',0);return;}
+ hmPClose();
+ if(a==='s'){HM.s=id;HM.t=null;HM.c=null;HM.added={};hmsave();hmRender();}
+ else if(a==='t'){HM.t=id;HM.c=null;HM.added={};hmsave();hmRender();}
+ else if(a==='c'){HM.c=+id;hmsave();hmRender();}
+ else if(a==='cd'){var dm=hDoneMap();if(dm[id])delete dm[id];else dm[id]=true;HM.added={};hmsave();hmRender();}
+ else if(a==='bs'){HM.s=null;HM.t=null;HM.c=null;hmsave();hmRender();}
+ else if(a==='bt'){HM.t=null;HM.c=null;hmsave();hmRender();}
+ else if(a==='bc'){HM.c=null;hmsave();hmRender();}
+ else if(a==='md'){HM.mode=id;hmsave();hmRender();}
+ else if(a==='sh'){HM.sh=true;hmsave();hmRender();}
+ else if(a==='bsh'){HM.sh=null;hmsave();hmRender();}
+ else if(a==='shsel'){if(SH.sel[id])delete SH.sel[id];else SH.sel[id]=true;shsave();hmRender();}
+ else if(a==='shexp'){if(SH.exp[id])delete SH.exp[id];else SH.exp[id]=true;shsave();hmRender();}
+ else if(a==='shx'){
+  var pr=id.split('|');var kk=pr[0],vv=pr[1];
+  if(!SH.excl[kk])SH.excl[kk]=[];
+  var ix=SH.excl[kk].indexOf(vv);
+  if(ix>=0)SH.excl[kk].splice(ix,1);else SH.excl[kk].push(vv);
+  if(SH.plan)SH.plan=shGen();
+  shsave();hmRender();
+ }
+ else if(a==='shct'){SH.capType=id;if(!SH.cap)SH.cap=id==='cnt'?3:120;shsave();hmRender();}
+ else if(a==='shgo'){
+  var sd=document.getElementById('shDays');if(sd)SH.days=Math.max(1,Math.min(90,+sd.value||14));
+  var sc2=document.getElementById('shCap');if(sc2)SH.cap=Math.max(1,+sc2.value||(SH.capType==='cnt'?3:120));
+  SH.plan=shGen();SH.added={};shsave();hmRender();
+  if(!SH.plan)hmMsg('اختاري مادة واحدة على الأقل فيها محاضرات باقية 🙂');
+  else setTimeout(function(){var p=document.querySelector('.hmdays');if(p)p.scrollIntoView({behavior:'smooth'});},50);
+ }
+ else if(a==='shre'){SH.plan=shGen();SH.added={};shsave();hmRender();hmMsg(SH.plan?'اتعاد التوزيع من النهارده ✅':'اختاري مواد الأول');}
+ else if(a==='shadd'){
+  if(!SH.plan||!SH.plan.length)return;
+  var addedN=0;
+  for(var di2=0;di2<2&&di2<SH.plan.length;di2++){
+   var d2=SH.plan[di2];
+   if(SH.added[d2.date])continue;
+   d2.items.forEach(function(it){tasks.push({id:huid(),t:'🏁 '+it.s+' — '+it.t+' — '+it.chap+' — '+it.v[1],done:false});});
+   SH.added[d2.date]=1;addedN+=d2.items.length;
+  }
+  try{store('session-tasks.v1',tasks);render();}catch(x){}
+  shsave();hmRender();
+  hmMsg(addedN?'اتضافت '+ARr(addedN)+' مهام لقايمة مهامك ✅':'مهام النهارده وبكرة متضافة قبل كده ✅');
+ }
+ else if(a==='plan'){
+   if(HM.mode==='days'){var dd=document.getElementById('hmDays');if(dd)HM.days=Math.max(1,Math.min(90,+dd.value||7));}
+   else{var u=document.getElementById('hmUntil');if(u&&u.value)HM.until=u.value;}
+   hmsave();hmRender();
+   setTimeout(function(){var p=document.querySelector('.hmdays');if(p)p.scrollIntoView({behavior:'smooth'});},50);
+ }
+ else if(a==='add'){
+   var s=hSubj(),t=hTeach();if(!t)return;
+   var days=hDays();if(!days.length)return;
+   var d0=days[0];
+   try{
+    d0.items.forEach(function(it){
+     tasks.push({id:huid(),t:'🏁 '+s.n+' — '+t.n+' — '+it.chap+' — '+it.v[1],done:false});
+    });
+    store('session-tasks.v1',tasks);render();
+    HM.added[hmToday()]=true;hmsave();hmRender();hmMsg('اتضافت '+ARr(d0.items.length)+' مهام لقايمة مهامك ✅');
+   }catch(x){hmMsg('حصلت مشكلة في الإضافة — جربي تاني.');}
+ }
+ else if(a==='ai'){
+   var s=hSubj(),t=hTeach();if(!t)return;
+   var days=hDays();var items=hItems();
+   var remCh=[];t.chapters.forEach(function(c,ci){if(!hIsDone(ci))remCh.push(c);});
+   var p='أنا طالبة ثانوية عامة وبذاكر من يوتيوب. المادة: '+s.n+'. المدرس: '+t.n+'. فاضل لي '+remCh.length+' أقسام ('+items.length+' محاضرة): '+remCh.map(function(c){return c.n;}).join('، ')+'. متاح لي '+days.length+' يوم ابتداءً من النهاردة. اعملي لي جدول يومي يوزع المحاضرات الفاضلة بالتساوي مع الحفاظ على ترتيب الأقسام، ومع كل يوم مراجعة سريعة ربع ساعة للي فاته، ويوم واحد أسبوعيًا راحة أو تجميعة. المحاضرات الفاضلة بالترتيب:\n';
+   var lastChap='';
+   items.forEach(function(it){if(it.chap!==lastChap){lastChap=it.chap;p+='\n['+it.chap+']\n';}p+='- '+it.v[1]+' — https://www.youtube.com/watch?v='+it.v[0]+'\n';});
+   var done=function(){hmMsg('البرومبت اتنسخ ✅ الصقيه في صفحة ChatGPT اللي هتفتح دلوقتي.');window.open('https://chatgpt.com/','_blank');};
+   try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(done,function(){hFbCopy(p);done();});}
+    else{hFbCopy(p);done();}
+   }catch(x){hFbCopy(p);done();}
+ }
+});
+})();
+</script>
+
+
 </body>
 </html>

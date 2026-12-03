@@ -1,13 +1,9 @@
 // Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission.
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v47';
-var CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
-var EXTRA = [
-  './ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5',
-  './ypt2.p0','./ypt2.p1',
-  './rain.p0','./rain.p1','./rain.p2',
-  './guide/g1.jpg','./guide/g2.jpg','./guide/g3.jpg','./guide/g4.jpg','./guide/g5.jpg','./guide/v1.jpg','./guide/v2.jpg'];
+var CACHE_NAME = 'toka-timer-v48';
+var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
+var EXTRA = ['./bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg'];
 
 // fetch with a hard ceiling so a hung request can never stall the install
 function timeoutFetch(u, ms){
@@ -80,7 +76,7 @@ self.addEventListener('push', function(e){
     if(!due.length)due=[{l:'',t:'g'}];
     return Promise.all(due.slice(0,3).map(function(x){
       var body=x.t==='g'?'عندك تذكير في رفيق الدرب.':'رفيق الدرب يذكرك ب '+(x.w?'ورد القرآن اليومي':x.l);
-      return self.registration.showNotification('رفيق الدرب',{body:body,tag:'rafeeq-'+x.t+(x.w?'w':''),icon:'./icon.svg',badge:'./icon.svg',lang:'ar',dir:'rtl'});
+      return self.registration.showNotification('رفيق الدرب',{body:body,tag:'rafeeq-'+x.t+(x.w?'w':''),icon:'./icon-192.png',badge:'./icon-192.png',lang:'ar',dir:'rtl'});
     }));
   }));
 });
