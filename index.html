@@ -788,7 +788,7 @@ body.dark .rmshare small{color:#b0a6bd}
       <div class="rmbtns"><button id="stOpen">📅 الإحصائيات</button></div>
     </div>
     <div class="note" style="margin-top:10px"><b>اقري قبل ما تدخلي</b>
-      الاتصال مباشر بين الأجهزة من غير سيرفر عندنا. ده معناه: (١) عنوان الإنترنت (IP) بتاع جهازك بيبان لأعضاء الغرفة اللي بتدخليها، فخليها مع ناس تعرفيهم. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت. حالتك (مذاكرة أو استراحة ووقت بدايتها) بتتحفظ على جهازك، فلو خرجتي من التطبيق ورجعتي الوقت بيكمل صح. لكن التحديث الحي لصاحبك محتاج التطبيق مفتوح ومتصل: لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٤) حد الـ٣ أعضاء بيتفرض من أجهزة الأعضاء نفسهم، مش حماية قوية. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
+      الغرفة بتتحفظ على سيرفر صغير بيخزن بس الاسم وحالتك (مذاكرة أو استراحة) ووقت بدايتها وآخر ظهور، وبتتمسح لوحدها بعد ٢٤ ساعة من غير نشاط. ده معناه: (١) لازم نت. حالتك ووقت بدايتها بيتحفظوا، فلو خرجتي من التطبيق أو عملتي ريفرش أو النت قطع شوية، الوقت بيكمل صح ومبيتصفرش. (٢) لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٣) حد الـ٣ أعضاء بيتفرض من السيرفر. (٤) اللي بيعرف الكود يقدر يدخل (لو الغرفة لسه فيها مكان)، فمتبعتيش الكود إلا لصاحبك.
     </div>
   </section>
 </div>
@@ -2501,7 +2501,7 @@ window.__t={find:find,chk:chk};
 var $r=function(i){return document.getElementById(i);};
 var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
 var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
-var APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
+var ROOMS_WS='wss://rafeeq-rooms.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
 if(!Array.isArray(rooms))rooms=[];
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=ALPHA[a[i]%ALPHA.length];return s;}
@@ -2565,28 +2565,45 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  if(!navigator.onLine){err('محتاجة نت عشان تدخلي غرفة.');return;}
  if(!live[code]&&!rooms.some(function(r){return r.c===code;})){if(rooms.length>=MAXR){err('أقصى عدد غرف '+AR(MAXR)+'. اخرجي من غرفة الأول.');return;}rooms.push({c:code,mine:!!mine});store('study-rooms.v1',rooms);}
  err('');live[code]={state:'connecting',members:{},st:null,room:null};draw();
- loadLib().then(function(L){
-  var room=L.joinRoom({appId:APP,password:code,maxUsers:3},code),o=live[code];if(!o)return room.leave();o.room=room;
-  var st=room.makeUserState('st',null);o.st=st;
-  var st2=room.makeUserState('days',null);o.st2=st2;
-  st2.onChange(function(v,ctx){if(!ctx||ctx.self)return;var uid=ctx.userId;
-   if(ctx.removed||!v||!v.days){forgetPeer(code,uid);}
-   else{var days=v.days,clean={};Object.keys(days).forEach(function(k){var e=days[k];if(e&&typeof e==='object')clean[k]={m:+e.m||0,br:+e.br||0,n:+e.n||0};});
-    if(!partnerDays[code])partnerDays[code]={};partnerDays[code][uid]={n:String(v.n||'صاحبك').slice(0,20),days:clean,at:Date.now()};store('partner-days.v1',partnerDays);}
-   var ov=$r('stOv');if(ov&&ov.style.display==='block')stRender();});
-  room.onError(function(e){if(e&&e.code==='room-full'){o.state='full';err('الغرفة دي فيها ٣ أشخاص بالفعل.');drop(code,true);}});
-  var upd=function(){var all=st.getAll();var m={};Object.keys(all).forEach(function(u){var v=all[u];if(v&&typeof v==='object'){m[u]={v:v,at:(o.members[u]&&o.members[u].v===v)?o.members[u].at:Date.now()};}});o.members=m;draw();};
-  st.onChange(function(v,ctx){var D=o.dbg=o.dbg||{c:0,r:0,j:0,l:0,self:0,t:0};if(ctx&&ctx.self)D.self++;else if(ctx&&ctx.removed)D.r++;else{D.c++;D.t=Date.now();}if(ctx&&ctx.removed){var rm=o.members[ctx.userId];if(rm){rm.off=true;rm.offAt=Date.now();}}else if(v&&typeof v==='object'){var p=o.members[ctx.userId];o.members[ctx.userId]={v:v,at:Date.now(),self:!!ctx.self};}draw();});
-  room.onUserJoin(function(){(o.dbg=o.dbg||{c:0,r:0,j:0,l:0,self:0,t:0}).j++;o.state='ok';draw();pushAll();});room.onUserLeave(function(c){(o.dbg=o.dbg||{c:0,r:0,j:0,l:0,self:0,t:0}).l++;var m=o.members[c.userId];if(m&&!m.self){m.off=true;m.offAt=Date.now();}draw();});
-  room.ready&&room.ready.then(function(){o.state='ok';draw();}).catch(function(){});
-  st.set(myStatus());draw();
- }).catch(function(){delete live[code];err('مقدرتش أحمّل جزء الغرف. اتأكدي من النت وجرّبي تاني.');draw();});}
-function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave();}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);if(roomShare[code]){delete roomShare[code];store('rooms-share.v1',roomShare);}if(partnerDays[code]){delete partnerDays[code];store('partner-days.v1',partnerDays);}}draw();}
+ var o=live[code],closed=false,tries=0,ws=null,off=0,hiAt=0,lastSent='',rt=null;
+ o.rx=Date.now();
+ function srvNow(){return Date.now()+off;}
+ function send(m){try{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true;}}catch(e){}return false;}
+ function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n;if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off}))lastSent=k;}
+ function sendDays(){send({t:'days',n:myName||'صاحبك',days:roomShare[code]?myDaysPayload().days:null});}
+ function applyM(m,now){if(!m||!m.d||m.d===DEV)return;var st=Math.min(m.st||now,now);
+  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
+ function applyDays(d,n,days){if(d===DEV)return;if(!days){forgetPeer(code,d);return;}var c={};Object.keys(days).forEach(function(k){var e=days[k];if(e&&typeof e==='object')c[k]={m:+e.m||0,br:+e.br||0,n:+e.n||0};});
+  if(!partnerDays[code])partnerDays[code]={};partnerDays[code][d]={n:String(n||'صاحبك').slice(0,20),days:c,at:Date.now()};store('partner-days.v1',partnerDays);var ov=$r('stOv');if(ov&&ov.style.display==='block')stRender();}
+ function setSrv(v){Object.keys(o.members).forEach(function(u){o.members[u].srv=v;});}
+ function open(){if(closed||live[code]!==o)return;if(!navigator.onLine){sched();return;}
+  try{ws=new WebSocket(ROOMS_WS+'/r/'+code);}catch(e){sched();return;}var mine=ws;o.ws=ws;
+  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك'}));};
+  mine.onmessage=function(e){if(mine!==ws)return;o.rx=Date.now();var m;try{m=JSON.parse(e.data);}catch(x){return;}
+   if(m.t==='hello'){var rtt=Date.now()-hiAt;off=m.now-(Date.now()-rtt/2);tries=0;o.state='ok';var prev=o.members;o.members={};
+    (m.members||[]).forEach(function(x){applyM(x,m.now);});
+    Object.keys(prev).forEach(function(u){if(!o.members[u]&&prev[u]&&!prev[u].self){/* member left while we were away */}});
+    Object.keys(m.days||{}).forEach(function(k){applyDays(k,m.days[k].n,m.days[k].days);});
+    sendSt(true);sendDays();draw();}
+   else if(m.t==='m'){applyM(m,m.now);draw();}
+   else if(m.t==='days'){applyDays(m.d,m.n,m.days);}
+   else if(m.t==='bye'){delete o.members[m.d];forgetPeer(code,m.d);draw();}
+   else if(m.t==='full'){closed=true;o.state='full';err('الغرفة دي فيها ٣ أشخاص بالفعل.');drop(code,true);}
+   else if(m.t==='pong'){off=m.now-Date.now();}};
+  mine.onclose=function(){if(mine!==ws||closed)return;o.state='retry';setSrv(false);draw();sched();};
+  mine.onerror=function(){};}
+ function sched(){if(closed||live[code]!==o)return;clearTimeout(rt);var w=[500,1500,3000,6000,10000][Math.min(tries,4)];tries++;rt=setTimeout(open,w);}
+ o.st={set:function(){sendSt(false);}};
+ o.st2={set:function(){sendDays();}};
+ o.ping=function(){send({t:'p'});};
+ o.room={leave:function(explicit){closed=true;clearTimeout(rt);try{if(explicit)send({t:'leave'});}catch(e){}var w=ws;ws=null;try{w&&w.close();}catch(e){}}};
+ open();draw();}
+function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave(!!forget);}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);if(roomShare[code]){delete roomShare[code];store('rooms-share.v1',roomShare);}if(partnerDays[code]){delete partnerDays[code];store('partner-days.v1',partnerDays);}}draw();}
 function link(c){return location.origin+location.pathname+'#room='+c;}
 function fmtS(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),x=s%60;return AR(m)+':'+AR(String(x).padStart(2,'0'));}
 function agoT(ms){var m=Math.floor(ms/60000);if(m<1)return 'أقل من دقيقة';if(m<60)return AR(m)+' دقيقة';var h=Math.floor(m/60);return AR(h)+' ساعة';}
 function memRow(name,v,at,me,stale){var s=v.s==='s';var age=(v.a||0)+(Date.now()-at)/1000;return '<div class="rmmem'+(stale?' stale':'')+'"><span>'+esc(name)+(me?' (إنتي)':'')+'</span><span class="rmst '+(s?'s':'b')+'">'+(s?'📖 بيذاكر':'☕ استراحة')+' <small>'+fmtS(age)+'</small></span>'+(stale?'<div class="rmwarn">آخر حالة معروفة. آخر تحديث من '+agoT(Date.now()-at)+'، الاتصال مش متحدث.</div>':'')+'</div>';}
-function peers(o){var arr=[],now=Date.now();Object.keys(o?o.members:{}).forEach(function(u){var m=o.members[u];if(m.self)return;arr.push({u:u,m:m,stale:!!m.off||now-m.at>STALE_MS});});
+function peers(o){var arr=[],now=Date.now();Object.keys(o?o.members:{}).forEach(function(u){var m=o.members[u];if(m.self)return;arr.push({u:u,m:m,stale:!!m.off||(!m.srv&&now-m.at>STALE_MS)});});
  var best={};arr.forEach(function(x){var d=x.m.v&&x.m.v.d;if(!d)return;var c=best[d];if(!c||(c.stale&&!x.stale)||(c.stale===x.stale&&x.m.at>c.m.at))best[d]=x;});
  return arr.filter(function(x){var d=x.m.v&&x.m.v.d;return !d||best[d]===x;});}
 function draw(){var h='';rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بيحاول يرجع...')));
@@ -2623,9 +2640,9 @@ var hiddenAt=0;
 function reconnect(c){var o=live[c];if(!o||!navigator.onLine)return;var prev={};Object.keys(o.members).forEach(function(u){var m=o.members[u];if(!m.self){m.off=true;m.offAt=m.offAt||Date.now();prev[u]=m;}});
  var mine=rooms.some(function(r){return r.c===c&&r.mine;});try{o.room&&o.room.leave();}catch(e){}delete live[c];join(c,mine);if(live[c]){live[c].members=prev;live[c].state='retry';draw();}}
 function onReturn(force){chk();pushAll();var ts=Date.now(),away=hiddenAt?ts-hiddenAt:0;hiddenAt=0;
- Object.keys(live).forEach(function(c){var o=live[c];if(!o)return;o.ret=ts;if(force){reconnect(c);return;}
+ Object.keys(live).forEach(function(c){var o=live[c];if(!o)return;o.ret=ts;if(force){reconnect(c);return;}try{o.ping&&o.ping();}catch(e){}
   if(away<20000)return;
-  setTimeout(function(){var o2=live[c];if(!o2||o2.ret!==ts)return;var heard=Object.keys(o2.members).some(function(u){var m=o2.members[u];return !m.self&&!m.off&&m.at>=ts;});if(!heard)reconnect(c);},8000);});
+  setTimeout(function(){var o2=live[c];if(!o2||o2.ret!==ts)return;if(!(o2.rx>=ts))reconnect(c);},8000);});
  draw();}
 document.addEventListener('visibilitychange',function(){if(document.hidden){hiddenAt=Date.now();chk();pushAll();}else onReturn(false);});
 window.addEventListener('pageshow',function(e){if(e.persisted)onReturn(true);});
