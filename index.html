@@ -1428,6 +1428,7 @@ function saveRun() {
 }
 $('startBtn').onclick = function() {
   if (running) { running = false; stopTick(); saveRun(); syncWakeLock(); render(); return; }
+  if (finished) { remaining = minutes * 60; } // restart after a finished session starts a full session, not a zero-length one
   if (tasks.length === 0 && remaining >= minutes * 60 && !finished) { $('startHint').style.display = 'block'; return; }
   endAt = Date.now() + remaining * 1000;
   running = true; finished = false;

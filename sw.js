@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission.
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v49';
+var CACHE_NAME = 'toka-timer-v50';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 var EXTRA = ['./bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg'];
 
