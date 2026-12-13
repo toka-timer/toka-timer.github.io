@@ -1,12 +1,7 @@
 <!DOCTYPE html>
 <!-- Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission. -->
 <html lang="ar" dir="rtl">
-<head><script>window.__dbg={raw:0,rawE:0,err:[],ch:[],open:0,sent:0};(function(){try{
-function hk(ch){var r={l:ch.label,s:ch.readyState,n:0};window.__dbg.ch.push(r);ch.addEventListener('message',function(){window.__dbg.raw++;r.n++;});ch.addEventListener('error',function(){window.__dbg.rawE++;});ch.addEventListener('open',function(){window.__dbg.open++;});ch.addEventListener('close',function(){r.closed=1;});r.ref=ch;}
-var PC=window.RTCPeerConnection;if(PC)window.RTCPeerConnection=new Proxy(PC,{construct:function(t,a){var pc=new t(...a);pc.addEventListener('datachannel',function(e){hk(e.channel);});var cd=pc.createDataChannel.bind(pc);pc.createDataChannel=function(){var c=cd.apply(null,arguments);hk(c);return c;};return pc;}});
-window.addEventListener('error',function(e){window.__dbg.err.push(String(e.message||'err').slice(0,70));});
-window.addEventListener('unhandledrejection',function(e){window.__dbg.err.push('rej:'+String(e.reason&&e.reason.message||e.reason).slice(0,70));});
-}catch(x){window.__dbg.err.push('hook:'+x.message);}})();</script>
+<head>
 
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d4f47">
@@ -175,8 +170,8 @@ window.addEventListener('unhandledrejection',function(e){window.__dbg.err.push('
   body.g-m main { background:#f6f8fc; }
   .clock.long { font-size:52px; } @media (min-width:768px) { .clock.long { font-size:72px; } }
   @media (min-width:768px) { .clock { font-size:96px; } .inner { min-height:440px; } main { padding:36px 32px 120px; } }
-  #tabTimer { min-height: calc(100dvh - 150px); }
-  #tabTimer .panel { min-height: calc(100dvh - 150px); margin-bottom:0; display:flex; }
+  #tabTimer { min-height: 0; }
+  #tabTimer .panel { min-height: var(--tfith, calc(100dvh - 210px)); margin-bottom:0; display:flex; }
   #tabTimer .inner { flex:1; width:100%; }
 
   #roadScene3 { width:100%; }
@@ -288,7 +283,7 @@ window.addEventListener('unhandledrejection',function(e){window.__dbg.err.push('
   #taskBar{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px}
   #taskBar b{display:block;font-size:16px} #taskBar small{color:var(--ink2)}
   #taskBar button{border:none;background:var(--ink);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px}
-  body.dark #taskBar{background:#2a2531}
+  body.dark #taskBar{background:#2a2531} body.dark #taskBar button{background:#d9d3e3;color:#1c1a22}
   .taskrow .tgo{font-size:13px;color:var(--teal);font-weight:700}
   .taskrow .tmin{font-size:12px;color:var(--ink2)}
   #tcel{position:fixed;inset:0;z-index:210;pointer-events:none;overflow:hidden}
@@ -343,6 +338,36 @@ body.dark .rmshare small{color:#b0a6bd}
   .stsw{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}
   .rmmem{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--hair);font-size:15px}
   .rmmem small{color:var(--ink2)}
+  .rmmem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+  .rmidentity{display:flex;align-items:center;gap:5px;min-width:0}
+  .rmname{overflow-wrap:anywhere}
+  .rmcup{flex:none;width:16px;height:16px;display:inline-flex}
+  .rmmem .rmst{white-space:nowrap;align-self:center}
+  .rmmem .rmwarn{grid-column:1/-1}
+  .rmhours{display:grid;gap:2px;border-inline-start:1px solid var(--hair);padding-inline-start:8px;min-width:130px;line-height:1.4;font-size:14px}
+  .rmhours span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
+  .rmhours b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+  @media(max-width:460px){
+    .rmmem{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px}
+    .rmmem .rmidentity{grid-column:1;grid-row:1}
+    .rmmem .rmst{grid-column:1;grid-row:2;font-size:13px}
+    .rmmem .rmhours{grid-column:2;grid-row:1/3}
+  }
+  .rmmem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+  .rmidentity{display:flex;align-items:center;gap:5px;min-width:0}
+  .rmname{overflow-wrap:anywhere}
+  .rmcup{flex:none;width:16px;height:16px;display:inline-flex}
+  .rmmem .rmst{white-space:nowrap;align-self:center}
+  .rmmem .rmwarn{grid-column:1/-1}
+  .rmhours{display:grid;gap:2px;border-inline-start:1px solid var(--hair);padding-inline-start:8px;min-width:130px;line-height:1.4;font-size:14px}
+  .rmhours span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
+  .rmhours b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+  @media(max-width:460px){
+    .rmmem{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px}
+    .rmmem .rmidentity{grid-column:1;grid-row:1}
+    .rmmem .rmst{grid-column:1;grid-row:2;font-size:13px}
+    .rmmem .rmhours{grid-column:2;grid-row:1/3}
+  }
   .rmmem.stale{opacity:.78}
   .rmwarn{flex-basis:100%;font-size:12px;color:var(--ink2)}
   .rmst{font-weight:700} .rmst.s{color:#2b6a5f} .rmst.b{color:#b0455a}
@@ -360,6 +385,88 @@ body.dark .rmshare small{color:#b0a6bd}
   body.dark.g-m main { background:rgba(26,18,16,.85); }
   body.g-f .tabbar, body.g-m .tabbar { background:rgba(255,255,255,.94); }
   body.dark.g-f .tabbar, body.dark.g-m .tabbar { background:rgba(26,20,30,.95); }
+
+/* ===== التايمر الجديد: شكل واحد بحالتين — عادي / Lofi ===== */
+#tabTimer .panel.ts{background-size:cover;background-position:center;background-repeat:no-repeat}
+#tabTimer .panel.ts-normal{background-color:#efece4;background-image:linear-gradient(168deg,#f8f6f0 0%,#eeebe2 48%,#e1ddd1 100%)}
+body.dark #tabTimer .panel.ts-normal{background-color:#1b1d22;background-image:linear-gradient(168deg,#262830 0%,#1c1e24 55%,#141619 100%)}
+#tabTimer .panel.ts-lofi{background-color:#0e1116}
+#tabTimer .inner.ts-inner{background:transparent;color:#2a2530;gap:11px;padding:15px 16px 17px}
+body.dark #tabTimer .inner.ts-inner{color:#eceae6}
+#tabTimer .panel.ts-lofi .inner.ts-inner{color:#fff;background:linear-gradient(180deg,rgba(8,10,15,.56) 0%,rgba(8,10,15,.20) 10%,rgba(8,10,15,0) 21%,rgba(8,10,15,0) 84%,rgba(8,10,15,.30) 94%,rgba(8,10,15,.52) 100%)}
+.tsTabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,18,28,.07);margin:0 auto;max-width:100%;overflow:auto;scrollbar-width:none}
+.tsTabs::-webkit-scrollbar{display:none}
+body.dark .tsTabs{background:rgba(255,255,255,.10)}
+.panel.ts-lofi .tsTabs{background:rgba(10,12,18,.30);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tsTabs button{border:none;background:transparent;color:inherit;font:inherit;font-size:12.5px;line-height:1.4;padding:8px 13px;border-radius:999px;white-space:nowrap;opacity:.72}
+.tsTabs button.on{background:#20232b;color:#fff;opacity:1;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.panel.ts-lofi .tsTabs button.on{background:rgba(255,255,255,.92);color:#1b1e24}
+.tsStatus{font-size:12.5px;letter-spacing:.01em;opacity:.72;text-align:center;margin-top:-3px}
+.panel.ts-lofi .tsStatus{opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
+.tsBoxes{display:flex;gap:10px;justify-content:center;direction:ltr;width:100%}
+.tsBox{flex:1 1 0;max-width:112px;background:#1e2129;color:#fff;border-radius:20px;padding:16px 4px 11px;text-align:center;box-shadow:0 12px 26px rgba(20,22,30,.22),inset 0 1px 0 rgba(255,255,255,.07)}
+.panel.ts-lofi .tsBox{background:#14171e;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 32px rgba(0,0,0,.5)}
+.tsBox b{display:block;font-size:clamp(34px,12.5vw,52px);font-weight:700;line-height:1.02;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tsBox i{display:block;font-style:normal;font-size:10.5px;margin-top:7px;opacity:.52;letter-spacing:.03em}
+.panel.ts-lofi .tsBox i{opacity:.64}
+@media (min-width:768px){.tsBox{max-width:140px;border-radius:24px;padding:22px 6px 14px}.tsBox b{font-size:64px}.tsBox i{font-size:12px}}
+.tsBar{height:5px;border-radius:999px;background:rgba(20,18,28,.14);width:min(88%,430px);margin:0 auto;overflow:hidden}
+body.dark .tsBar{background:rgba(255,255,255,.16)}
+.panel.ts-lofi .tsBar{background:rgba(255,255,255,.32)}
+.tsBar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7fb0a2,#3f6f66);transition:width .5s linear}
+.panel.ts-lofi .tsBar i{background:linear-gradient(90deg,#f4d9a6,#e2b877)}
+#tabTimer .panel.ts .hmdots{margin-top:1px}
+#tabTimer .panel.ts-normal .hmdot{border-color:rgba(20,18,28,.28)}
+#tabTimer .panel.ts-normal .hmdot.on{background:#3f6f66;border-color:#3f6f66;box-shadow:none}
+#tabTimer .panel.ts-normal .hmdotscap{color:#4c4553;text-shadow:none}
+#tabTimer .panel.ts-lofi .hmdot{border-color:rgba(255,255,255,.65)}
+#tabTimer .panel.ts-lofi .hmdotscap{color:rgba(255,255,255,.95)}
+#tabTimer .panel.ts-normal .quote{color:#37313c;text-shadow:none}
+#tabTimer .panel.ts-normal .streakpill{background:rgba(20,18,28,.06);border-color:rgba(20,18,28,.14)}
+#tabTimer .panel.ts-normal .streaknum{color:#2a2530;text-shadow:none}
+#tabTimer .panel.ts-normal .streakcap{color:#5b5464;text-shadow:none}
+#tabTimer .panel.ts-normal .expill{background:rgba(20,18,28,.06);border-color:rgba(20,18,28,.16);color:#37313c;text-shadow:none}
+#tabTimer .panel.ts-normal .hint{color:#8a5a2b;text-shadow:none}
+#tabTimer .panel.ts-normal .btn-secondary{background:rgba(20,18,28,.08);color:#2a2530}
+body.dark #tabTimer .panel.ts-normal .quote,body.dark #tabTimer .panel.ts-normal .streakcap{color:#d9d4dd}
+body.dark #tabTimer .panel.ts-normal .streaknum{color:#f0ecf2}
+body.dark #tabTimer .panel.ts-normal .streakpill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+body.dark #tabTimer .panel.ts-normal .btn-secondary{background:rgba(255,255,255,.12);color:#efeaf2}
+#tabTimer .panel.ts-lofi .quote{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.92),0 0 14px rgba(0,0,0,.7)}
+#tabTimer .panel.ts-lofi .streakcap{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#tabTimer .panel.ts-lofi .streakpill{background:rgba(10,12,18,.34);border-color:rgba(255,255,255,.5)}
+#tabTimer .panel.ts-lofi .hmdotscap{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#tabTimer .panel.ts-lofi .expill{background:rgba(10,12,18,.34);border-color:rgba(255,255,255,.42);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#tabTimer .panel.ts-lofi .hint{color:#ffe9b0}
+.tsScenes{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;width:100%}
+.tsScenes button{border:1px solid rgba(20,18,28,.16);background:rgba(255,255,255,.6);color:#2a2530;font:inherit;font-size:11.5px;padding:6px 11px;border-radius:999px;line-height:1.3}
+.panel.ts-lofi .tsScenes button{border-color:rgba(255,255,255,.42);background:rgba(12,14,20,.34);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tsScenes button.on{background:#20232b;color:#fff;border-color:#20232b}
+.panel.ts-lofi .tsScenes button.on{background:rgba(255,255,255,.92);color:#1b1e24;border-color:transparent}
+#tabTimer .panel.ts .clock{display:none!important}
+#tabTimer .panel.ts .deco{display:none!important}
+/* الوضع الليلي */
+body.dark #tabTimer .panel.ts-normal .expill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#e6e1ea}
+body.dark #tabTimer .panel.ts-normal .hint{color:#ffd79a}
+body.dark #tabTimer .panel.ts-normal .tsBox{background:#2b303b;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+body.dark #tabTimer .panel.ts .tsTabs{background:rgba(255,255,255,.08)}
+body.dark #tabTimer .panel.ts .tsTabs button.on{background:#eceae6;color:#1b1e24}
+body.dark #tabTimer .panel.ts-normal .tsScenes button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#e6e1ea}
+body.dark #tabTimer .panel.ts-normal .tsScenes button.on{background:#eceae6;color:#1b1e24;border-color:transparent}
+body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
+/* تابلت */
+@media (min-width:768px){
+#tabTimer .inner.ts-inner{gap:16px;padding:26px 24px 30px}
+.tsTabs button{font-size:14px;padding:10px 18px}
+.tsStatus{font-size:14.5px}
+.tsBox{max-width:200px;border-radius:26px;padding:28px 8px 18px}
+.tsBox b{font-size:88px}
+.tsBox i{font-size:12.5px;margin-top:10px}
+.tsBar{height:7px;width:min(72%,560px)}
+#tabTimer .panel.ts .hmdots .hmdot{width:12px;height:12px}
+#tabTimer .panel.ts .quote{font-size:21px}
+.tsScenes button{font-size:13px;padding:8px 16px}
+}
 </style>
 </head>
 <body>
@@ -486,15 +593,65 @@ body.dark .rmshare small{color:#b0a6bd}
 
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
-  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٨</p>
+  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٢٩</p>
   <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
+</div>
+
+<div id="tabExam" style="display:none">
+  <section>
+    <h2>عدّاد الامتحان ⏳</h2>
+    <p class="cap">اكتبي تاريخ الامتحان وعدد ساعات المحاضرات اللي لسه محتاجة تخلصيها، وأحسبلك كام ساعة في اليوم عشان تلحقي.</p>
+    <div class="taskadd">
+      <input type="date" class="field" id="exDate" style="max-width:170px">
+      <input type="number" class="field" id="exHours" inputmode="decimal" min="0" max="3000" step="0.5" placeholder="الساعات" style="max-width:110px">
+      <button id="exSave">احسب</button>
+    </div>
+    <div id="exOut"></div>
+    <p class="cap" id="exNote"></p>
+    <button class="outline" id="exClear" style="width:100%;margin-top:6px;display:none">امسح العدّاد</button>
+  </section>
+</div>
+
+<div id="tabPrayer" style="display:none">
+  <section>
+    <h2>مواقيت الصلاة 🕌</h2>
+    <p class="cap">بتتحسب على جهازك من إحداثيات المحافظة، من غير نت ولا باقة.</p>
+    <div class="ptopts">
+      <span class="lbl">المحافظة</span>
+      <select class="field" id="ptGov" aria-label="المحافظة"></select>
+      <span class="lbl">طريقة الحساب</span>
+      <select class="field" id="ptMethod" aria-label="طريقة الحساب"></select>
+    </div>
+    <div class="chips" id="ptAsr"><button class="chip" data-a="shafi">العصر: الجمهور</button><button class="chip" data-a="hanafi">العصر: الحنفي</button></div>
+    <div class="ptnow" id="ptNow"></div>
+    <div class="ptlist" id="ptList"></div>
+    <div class="adcard">
+      <div class="adrow">
+        <span class="adlab">الأذان عند دخول الوقت</span>
+        <label class="adsw"><input type="checkbox" id="adOn" aria-label="الأذان"><span class="tr"></span><span class="kn"></span></label>
+      </div>
+      <button class="adbtn" id="adPrev" type="button">اسمع الأذان</button>
+      <p class="adcap" id="adNote">بيشتغل والتطبيق مفتوح بس، والصوت بيتبع صوت الموبايل. المصدر: إذاعة القرآن الكريم.</p>
+    </div>
+    <p class="cap" id="ptNote">الشروق مش صلاة، بس نهاية وقت الفجر. المواقيت بتفرق دقيقة أو دقيقتين عن المسجد، وده طبيعي.</p>
+  </section>
 </div>
 
 <div id="tabTimer" style="display:none">
   <div class="panel" id="panel">
-    <div class="inner">
+    <div class="inner" id="tsInner">
+      <div class="tsTabs" id="tsTabs"><button type="button" data-tm="pomodoro" class="on">بومودورو</button><button type="button" data-tm="short">استراحة قصيرة</button><button type="button" data-tm="long">استراحة طويلة</button></div>
       <div class="deco" id="deco"></div>
       <div class="clock" id="clock">25:00</div>
+      <div class="tsStatus" id="tsStatus">وقت التركيز · ٢٥ دقيقة</div>
+      <div class="tsBoxes" id="tsBoxes">
+        <div class="tsBox"><b id="tsH">00</b><i>ساعة</i></div>
+        <div class="tsBox"><b id="tsM">25</b><i>دقيقة</i></div>
+        <div class="tsBox"><b id="tsS">00</b><i>ثانية</i></div>
+      </div>
+      <div class="tsBar"><i id="tsBarFill"></i></div>
+      <div id="hmDots" class="hmdots"></div>
+      <p id="hmDotsCap" class="hmdotscap"></p>
       <div id="roadScene3" style="display:none">
         <svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -647,6 +804,8 @@ body.dark .rmshare small{color:#b0a6bd}
         <span class="streakcap" id="streakCap"></span>
       </div>
       <p class="quote" id="quote"></p>
+      <button id="exPill" class="expill" style="display:none"></button>
+      <div class="tsScenes" id="tsScenes"></div>
       <div class="controls">
         <button class="btn btn-primary" id="startBtn">ابدأ</button>
         <button class="btn btn-secondary" id="earlyBtn" style="display:none">إنهاء بدري</button>
@@ -788,7 +947,7 @@ body.dark .rmshare small{color:#b0a6bd}
       <div class="rmbtns"><button id="stOpen">📅 الإحصائيات</button></div>
     </div>
     <div class="note" style="margin-top:10px"><b>اقري قبل ما تدخلي</b>
-      الغرفة بتتحفظ على سيرفر صغير بيخزن بس الاسم وحالتك (مذاكرة أو استراحة) ووقت بدايتها وآخر ظهور، وبتتمسح لوحدها بعد ٢٤ ساعة من غير نشاط. ده معناه: (١) لازم نت. حالتك ووقت بدايتها بيتحفظوا، فلو خرجتي من التطبيق أو عملتي ريفرش أو النت قطع شوية، الوقت بيكمل صح ومبيتصفرش. (٢) لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٣) حد الـ٣ أعضاء بيتفرض من السيرفر. (٤) اللي بيعرف الكود يقدر يدخل (لو الغرفة لسه فيها مكان)، فمتبعتيش الكود إلا لصاحبك.
+      الاتصال مباشر بين الأجهزة من غير سيرفر عندنا. ده معناه: (١) عنوان الإنترنت (IP) بتاع جهازك بيبان لأعضاء الغرفة اللي بتدخليها، فخليها مع ناس تعرفيهم. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت. حالتك (مذاكرة أو استراحة ووقتها) بتتحفظ على جهازك، فلو خرجتي من التطبيق ورجعتي المؤقت بيكمل من توقيته. لكن التحديث الحي لصاحبك محتاج التطبيق مفتوح ومتصل: لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٤) حد الـ٣ أعضاء بيتفرض من أجهزة الأعضاء نفسهم، مش حماية قوية. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
     </div>
   </section>
 </div>
@@ -1280,7 +1439,7 @@ function makeChips(id, items, cb) {
 makeChips('presets', PRESETS.map(function(m){ return { v:String(m), l:String(m) }; }), function(v){ minutes = +v; remaining = minutes*60; running = false; finished = false; stopTick(); store('timer-minutes.v1', minutes); render(); });
 makeChips('themes', THEMES, function(v){ theme = v; store('timer-theme.v1', theme); render(); });
 makeChips('fonts', FONTS, function(v){ font = v; store('timer-font.v1', font); render(); });
-makeChips('tstyles', [ {v:'classic', l:'عادي'}, {v:'photo', l:'خلفية صورة 🖼️'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
+makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; store('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
@@ -1402,6 +1561,28 @@ function renderStreak() {
   } catch(e) {}
 }
 
+function notifyUser(title, body) {
+  try {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    var opts = { body: body, icon: './icon-192.png', badge: './favicon-32.png', dir: 'rtl', lang: 'ar', tag: 'rafeeq-' + Date.now(), vibrate: [200,100,200] };
+    var plain = function() { try { new Notification(title, opts); } catch(e) {} };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(function(reg) {
+        try { reg.showNotification(title, opts); } catch(e) { plain(); }
+      }).catch(plain);
+    } else plain();
+  } catch(e) {}
+}
+function askNotifyOnce() {
+  try {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'default') return;
+    if (read('notif-ask.v1', false)) return;
+    Notification.requestPermission().then(function(p) {
+      if (p !== 'default') store('notif-ask.v1', true);
+      try { if (p === 'granted') $('notifMsg').textContent = 'الإشعارات شغّالة. هيوصلك تنبيه لما الوقت يخلص.'; } catch(e) {}
+    }).catch(function() {});
+  } catch(e) {}
+}
 function tick() {
   var left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
   remaining = left;
@@ -1412,9 +1593,7 @@ function tick() {
     bumpStreak();
     endMsg = 'خلصت! أحسنت، خد بريك صغير 🤍';
     try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch(e) {}
-    try {
-      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification('انتهى وقت المذاكرة', { body: 'أحسنت! خد بريك صغير.' });
-    } catch(e) {}
+    notifyUser('انتهى وقت المذاكرة', 'أحسنت! خد بريك صغير.');
   }
   render();
   updateMedia();
@@ -1432,6 +1611,7 @@ $('startBtn').onclick = function() {
   if (tasks.length === 0 && remaining >= minutes * 60 && !finished) { $('startHint').style.display = 'block'; return; }
   endAt = Date.now() + remaining * 1000;
   running = true; finished = false;
+  askNotifyOnce();
   timerId = setInterval(tick, 500);
   startAmbient();
   saveRun();
@@ -1462,6 +1642,10 @@ $('notifBtn').onclick = function() {
     }).catch(function() { $('notifMsg').textContent = 'الإشعارات مش متاحة من المتصفح ده.'; });
   } catch(e) { $('notifMsg').textContent = 'الإشعارات مش متاحة من المتصفح ده.'; }
 };
+
+setInterval(function() {
+  try { ambDuck('nativeq', !!(window.__qPlaying && window.__qPlaying())); } catch(e) {}
+}, 1500);
 
 var soundOn = read('sound-enabled.v1', true);
 function applySound() { $('sndBtn').textContent = soundOn ? 'صوت الاحتفال: شغال 🎈' : 'صوت الاحتفال: ميوت 🔕'; }
@@ -1604,7 +1788,17 @@ function ambDead() {
   if (ambCtx) return ambCtx.state !== 'running' || ambNodes.length === 0;
   return true;
 }
+var ambDuckSet = {}, ambDuckOn = false;
+function ambDuck(k, on) {
+  try {
+    if (on) ambDuckSet[k] = 1; else delete ambDuckSet[k];
+    var any = false; for (var x in ambDuckSet) { any = true; break; }
+    if (any && !ambDuckOn) { ambDuckOn = true; try { stopAmbient(); } catch(e) {} }
+    else if (!any && ambDuckOn) { ambDuckOn = false; if (running && ambient === 'rain') { try { startAmbient(); } catch(e) {} } }
+  } catch(e) {}
+}
 function ambRevive() {
+  if (ambDuckOn) return;
   if (running && ambient === 'rain' && ambDead()) { startAmbient(); lastMediaBucket = null; try { updateMedia(); } catch(e) {} }
 }
 document.addEventListener('visibilitychange', function() { if (!document.hidden) ambRevive(); });
@@ -1691,6 +1885,13 @@ function playYpt(which) {
     btn.disabled = false; btn.textContent = 'شغّل الفيديو ▶ (محتاج نت أول مرة)';
   });
 }
+[1, 2].forEach(function(i) {
+  var v = document.getElementById('yptv' + i);
+  if (!v) return;
+  v.addEventListener('play', function() { ambDuck('ypt' + i, true); });
+  v.addEventListener('pause', function() { ambDuck('ypt' + i, false); });
+  v.addEventListener('ended', function() { ambDuck('ypt' + i, false); });
+});
 $('yptb1').onclick = function() { playYpt(1); };
 $('yptb2').onclick = function() { playYpt(2); };
 
@@ -1804,8 +2005,8 @@ $('oNeut').onclick = function() { pickGender('n'); };
 $('oInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('oBtn').click(); });
 $('editWho').onclick = function() { openOnboarding(1); };
 
-var timerStyle = read('timer-style.v1', 'classic');
-if (timerStyle === 'road' || timerStyle === 'road3d') { timerStyle = 'photo'; store('timer-style.v1', timerStyle); }
+var timerStyle = read('timer-style.v1', 'normal');
+if (timerStyle !== 'normal' && timerStyle !== 'lofi') { timerStyle = 'normal'; store('timer-style.v1', timerStyle); }
 var darkMode = read('ui-dark.v1', false);
 function applyMode() {
   document.body.classList.toggle('dark', darkMode);
@@ -1866,10 +2067,10 @@ document.getElementById('hdNote').addEventListener('blur', hdSave);
 document.addEventListener('visibilitychange', function(){ if (document.hidden) hdSave(); else if (activeTab === 'hudoo') { var k = hdKey(new Date()); if (k !== hdCurKey) { hdSave(); renderHudoo(); } } });
 window.addEventListener('pagehide', hdSave);
 
-function deenClose() { clearTimeout(deenTimer); var bs = document.querySelectorAll('.dembed'); for (var i = 0; i < bs.length; i++) { bs[i].innerHTML = ''; } var pb = document.querySelectorAll('.dplay'); for (var j = 0; j < pb.length; j++) { pb[j].style.display = ''; } }
+function deenClose() { ambDuck('deen', false); clearTimeout(deenTimer); var bs = document.querySelectorAll('.dembed'); for (var i = 0; i < bs.length; i++) { bs[i].innerHTML = ''; } var pb = document.querySelectorAll('.dplay'); for (var j = 0; j < pb.length; j++) { pb[j].style.display = ''; } }
 var deenTimer = null, deenOk = false, deenBtn = null;
 function deenStart(btn, mode) {
-  deenBtn = btn; deenOk = false; clearTimeout(deenTimer);
+  deenBtn = btn; deenOk = false; clearTimeout(deenTimer); ambDuck('deen', true);
   var box = btn.parentNode.querySelector('.dembed');
   var src = btn.getAttribute('data-src');
   if (mode === 1) src = src.replace('www.youtube-nocookie.com', 'www.youtube.com');
@@ -1895,6 +2096,12 @@ function deenStart(btn, mode) {
 }
 window.addEventListener('message', function(ev) {
   try { if (String(ev.origin).indexOf('youtube') < 0) return; } catch (e) { return; }
+  try {
+    var d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;
+    var ps = d && d.info && typeof d.info.playerState === 'number' ? d.info.playerState : null;
+    if (ps === 1) ambDuck('deen', true);
+    else if (ps === 2 || ps === 0) ambDuck('deen', false);
+  } catch(e) {}
   deenOk = true; var l = document.querySelector('.dload'); if (l) l.style.display = 'none'; var m = document.querySelector('.dmsg'); if (m) m.style.display = 'none';
 });
 document.getElementById('tabDeen').addEventListener('click', function(e) {
@@ -2095,10 +2302,11 @@ function toggle(n) {
   if (cur === n && audio.src && !audio.paused) { audio.pause(); return; }
   play(n, false);
 }
-audio.addEventListener('play', function(){ setSession(); render(); });
-audio.addEventListener('pause', function(){ pausedAt = Date.now(); savePos(true); setSession(); render(); try { lastMediaBucket = null; updateMedia(); } catch(e) {} });
+audio.addEventListener('play', function(){ ambDuck('quran', true); setSession(); render(); });
+audio.addEventListener('pause', function(){ ambDuck('quran', false); pausedAt = Date.now(); savePos(true); setSession(); render(); try { lastMediaBucket = null; updateMedia(); } catch(e) {} });
 audio.addEventListener('timeupdate', function(){ savePos(false); });
 audio.addEventListener('ended', function(){
+  ambDuck('quran', false);
   pos[cur] = 0; store('quran-pos.v1', pos);
   if (cur < 114) play(cur + 1, true); else { render(); }
 });
@@ -2173,7 +2381,7 @@ $q('qVol').addEventListener('input', function(){ qvol = Math.max(0, Math.min(1, 
 window.renderQuran = function() { refreshHave().then(function(){ render(); var r = $q('qr' + cur); }); };
 var last = read('quran-last.v1', 0); if (last >= 1 && last <= 114) { cur = last; }
 window.__qa = audio;
-try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٢٨'; } catch(e) {}
+try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٢٩'; } catch(e) {}
 render(); refreshHave().then(render);
 })();
 </script>
@@ -2240,7 +2448,7 @@ render(); refreshHave().then(render);
         var w2 = reg.installing || reg.waiting;
         if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
-        say('إنتي على آخر نسخة ✓ (الإصدار ٢٨)');
+        say('إنتي على آخر نسخة ✓ (الإصدار ٢٩)');
       }, 1500);
     }).catch(function(){
       if (done) return;
@@ -2509,17 +2717,20 @@ function err(m){$r('rmErr').textContent=m||'';}
 function syncClock(){return new Promise(function(done){var fin=false;function ok(){if(!fin){fin=true;done();}}setTimeout(ok,4000);try{var t0=Date.now();fetch(location.pathname+'?clk='+t0,{method:'HEAD',cache:'no-store'}).then(function(r){var d=r.headers.get('date');var t1=Date.now();if(d){var sv=new Date(d).getTime();if(sv>0)window.__tyOff=Math.round((sv+500)-(t0+t1)/2);}ok();}).catch(ok);}catch(e){ok();}});}
 function loadLib(){if(lib)return Promise.resolve(lib);if(libP)return libP;libP=syncClock().then(function(){return new Promise(function(res,rej){var s=document.createElement('script');s.src='rooms/ty.js';s.onload=function(){lib=window.TY;lib&&lib.joinRoom?res(lib):rej(new Error('lib'));};s.onerror=function(){libP=null;rej(new Error('net'));};document.head.appendChild(s);});});return libP;}
 var DEV=read('rooms-dev.v1',null);if(!DEV||typeof DEV!=='string'){DEV=Math.random().toString(36).slice(2,10)+Date.now().toString(36);store('rooms-dev.v1',DEV);}
-var lastRun=!!window.running,lastChange=Date.now(),curE=0,STALE_MS=45000;
+var lastRun=!!window.running,lastChange=Date.now(),curE=0,lastBreakEnd=0,STALE_MS=45000;
 (function(){var ph=read('rooms-phase.v1',null),cur=window.running?'s':'b',now=Date.now();
  if(ph&&ph.s===cur&&ph.t>0&&ph.t<=now)lastChange=ph.t;
  else if(ph&&ph.s==='s'&&cur==='b'&&ph.e>0&&ph.e<=now&&ph.e>=ph.t)lastChange=ph.e;
  if(window.running)curE=window.endAt||0;})();
 function savePh(){store('rooms-phase.v1',{s:window.running?'s':'b',t:lastChange,e:window.running?(window.endAt||0):0});}
 savePh();
-function myStatus(){var s=window.running?'s':'b';return {n:myName||'صاحبك',s:s,a:Math.max(0,Math.round((Date.now()-lastChange)/1000)),t:lastChange,d:DEV};}
-function chk(){var r=!!window.running,now=Date.now();if(r)curE=window.endAt||curE;
- if(r!==lastRun){var wasS=lastRun;if(!wasS&&r)recBreak(lastChange,now);lastRun=r;lastChange=(wasS&&!r&&curE>0&&now>=curE-1500&&curE<=now)?curE:now;savePh();pushAll();}
- else if(r){savePh();}}
+function roomBreakEnd(now){var b=window.timerBreak&&window.timerBreak.get();return b&&Number.isFinite(b.endAt)&&b.endAt>now?b.endAt:0;}
+function myStatus(){var now=Date.now(),s=window.running?'s':'b',be=roomBreakEnd(now);return {n:myName||'صاحبك',s:s,a:s==='s'?Math.max(0,Math.round((now-lastChange)/1000)):0,t:lastChange,d:DEV,be:s==='b'&&be?Math.min(43200,Math.ceil((be-now)/1000)):0};}
+function chk(){var r=!!window.running,now=Date.now(),be=r?0:roomBreakEnd(now),changed=r!==lastRun;
+ if(r)curE=window.endAt||curE;
+ if(changed){var wasS=lastRun;lastRun=r;lastChange=(wasS&&!r&&curE>0&&now>=curE-1500&&curE<=now)?curE:now;savePh();}
+ else if(r){savePh();}
+ if(changed||lastBreakEnd!==be){lastBreakEnd=be;pushAll();}}
 setInterval(chk,1000);
 /* ===== stats: calendar + partner history (local, numbers only) ===== */
 var roomShare=read('rooms-share.v1',{});if(!roomShare||typeof roomShare!=='object')roomShare={};
@@ -2528,7 +2739,7 @@ function myDaysPayload(){var days={};var ks=Object.keys(studyDays).sort().slice(
 function pushDays(){Object.keys(live).forEach(function(c){var o=live[c];if(!o||!o.st2)return;try{o.st2.set(roomShare[c]?myDaysPayload():null);}catch(e){}});}
 function forgetPeer(code,uid){if(partnerDays[code]){delete partnerDays[code][uid];store('partner-days.v1',partnerDays);}}
 function dkey(ms){var n=new Date(ms);return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
-function recBreak(t0,t1){try{var g=t1-t0;if(!(g>=60000&&g<=3600000))return;var d=dkey(t1);if(typeof studyDays==='undefined')return;var e=studyDays[d]||(studyDays[d]={m:0,n:0,f:0});e.br=(e.br||0)+Math.round(g/60000);store('study-days.v1',studyDays);}catch(x){}}
+
 var ST={y:0,m:0,p:'',sel:''};
 var WD=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function fh(m){if(!(m>0))return '';var h=Math.round(m/6)/10;return AR(String(h).replace('.','٫'))+'س';}
@@ -2564,7 +2775,7 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  if(live[code]){err('إنتي في الغرفة دي بالفعل.');return;}
  if(!navigator.onLine){err('محتاجة نت عشان تدخلي غرفة.');return;}
  if(!live[code]&&!rooms.some(function(r){return r.c===code;})){if(rooms.length>=MAXR){err('أقصى عدد غرف '+AR(MAXR)+'. اخرجي من غرفة الأول.');return;}rooms.push({c:code,mine:!!mine});store('study-rooms.v1',rooms);}
- err('');live[code]={state:'connecting',members:{},st:null,room:null};draw();
+ err('');live[code]={state:'connecting',members:{},sharedDays:Object.create(null),st:null,room:null};draw();
  var o=live[code],closed=false,tries=0,ws=null,off=0,hiAt=0,lastSent='',rt=null;
  o.rx=Date.now();
  function srvNow(){return Date.now()+off;}
@@ -2573,8 +2784,11 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  function sendDays(){send({t:'days',n:myName||'صاحبك',days:roomShare[code]?myDaysPayload().days:null});}
  function applyM(m,now){if(!m||!m.d||m.d===DEV)return;var st=Math.min(m.st||now,now);
   o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
- function applyDays(d,n,days){if(d===DEV)return;if(!days){forgetPeer(code,d);return;}var c={};Object.keys(days).forEach(function(k){var e=days[k];if(e&&typeof e==='object')c[k]={m:+e.m||0,br:+e.br||0,n:+e.n||0};});
-  if(!partnerDays[code])partnerDays[code]={};partnerDays[code][d]={n:String(n||'صاحبك').slice(0,20),days:c,at:Date.now()};store('partner-days.v1',partnerDays);var ov=$r('stOv');if(ov&&ov.style.display==='block')stRender();}
+ function acceptRoomDays(o,code,member,n,days){if(member===DEV)return;
+  if(!days||typeof days!=='object'){delete o.sharedDays[member];forgetPeer(code,member);}
+  else{var clean={};Object.keys(days).forEach(function(k){var e=days[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&e&&typeof e==='object')clean[k]={m:+e.m||0,br:+e.br||0,n:+e.n||0};});
+   o.sharedDays[member]=clean;if(!partnerDays[code])partnerDays[code]={};partnerDays[code][member]={n:String(n||'صاحبك').slice(0,20),days:clean,at:Date.now()};store('partner-days.v1',partnerDays);}
+  var ov=$r('stOv');if(ov&&ov.style.display==='block')stRender();}
  function setSrv(v){Object.keys(o.members).forEach(function(u){o.members[u].srv=v;});}
  function open(){if(closed||live[code]!==o)return;if(!navigator.onLine){sched();return;}
   try{ws=new WebSocket(ROOMS_WS+'/r/'+code);}catch(e){sched();return;}var mine=ws;o.ws=ws;
@@ -2583,10 +2797,10 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
    if(m.t==='hello'){var rtt=Date.now()-hiAt;off=m.now-(Date.now()-rtt/2);tries=0;o.state='ok';var prev=o.members;o.members={};
     (m.members||[]).forEach(function(x){applyM(x,m.now);});
     Object.keys(prev).forEach(function(u){if(!o.members[u]&&prev[u]&&!prev[u].self){/* member left while we were away */}});
-    Object.keys(m.days||{}).forEach(function(k){applyDays(k,m.days[k].n,m.days[k].days);});
+    Object.keys(m.days||{}).forEach(function(k){acceptRoomDays(o,code,k,m.days[k].n,m.days[k].days);});
     sendSt(true);sendDays();draw();}
    else if(m.t==='m'){applyM(m,m.now);draw();}
-   else if(m.t==='days'){applyDays(m.d,m.n,m.days);}
+   else if(m.t==='days'){acceptRoomDays(o,code,m.d,m.n,m.days);}
    else if(m.t==='bye'){delete o.members[m.d];forgetPeer(code,m.d);draw();}
    else if(m.t==='full'){closed=true;o.state='full';err('الغرفة دي فيها ٣ أشخاص بالفعل.');drop(code,true);}
    else if(m.t==='pong'){off=m.now-Date.now();}};
@@ -2600,18 +2814,32 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  open();draw();}
 function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave(!!forget);}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);if(roomShare[code]){delete roomShare[code];store('rooms-share.v1',roomShare);}if(partnerDays[code]){delete partnerDays[code];store('partner-days.v1',partnerDays);}}draw();}
 function link(c){return location.origin+location.pathname+'#room='+c;}
-function fmtS(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),x=s%60;return AR(m)+':'+AR(String(x).padStart(2,'0'));}
+function fmtS(s){s=Math.max(0,Math.floor(s));if(s>=3600)return fdur(Math.floor(s/60));var m=Math.floor(s/60),x=s%60;return AR(m)+':'+AR(String(x).padStart(2,'0'));}
 function agoT(ms){var m=Math.floor(ms/60000);if(m<1)return 'أقل من دقيقة';if(m<60)return AR(m)+' دقيقة';var h=Math.floor(m/60);return AR(h)+' ساعة';}
-function memRow(name,v,at,me,stale){var s=v.s==='s';var age=(v.a||0)+(Date.now()-at)/1000;return '<div class="rmmem'+(stale?' stale':'')+'"><span>'+esc(name)+(me?' (إنتي)':'')+'</span><span class="rmst '+(s?'s':'b')+'">'+(s?'📖 بيذاكر':'☕ استراحة')+' <small>'+fmtS(age)+'</small></span>'+(stale?'<div class="rmwarn">آخر حالة معروفة. آخر تحديث من '+agoT(Date.now()-at)+'، الاتصال مش متحدث.</div>':'')+'</div>';}
+// Use the same local dates and Saturday-start week as the study calendar.
+function roomWeek(now){var day=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),keys=[],count=(day.getDay()+1)%7+1;
+ for(var i=0;i<count;i++){keys.push(dkey(day));day.setDate(day.getDate()-1);}return keys;}
+function roomTotals(days,keys){if(!days||typeof days!=='object')return null;
+ var week=0,today=0;keys.forEach(function(k,i){var n=days[k]&&days[k].m;if(typeof n!=='number'||!isFinite(n)||n<0||n>Number.MAX_SAFE_INTEGER/7)n=0;
+  week+=n;if(i===0)today=n;});return {week:week,today:today};}
+function roomWinner(totals){var best=-1, top=0, count=0;
+ totals.forEach(function(t,i){if(!t)return;count++;if(t.today>top){top=t.today;best=i;}else if(t.today===top){best=-1;}});
+ return count>=2?best:-1;}
+function memRow(name,v,at,me,stale,totals,cup){var s=v.s==='s',elapsed=Math.max(0,(Date.now()-at)/1000),remaining=Number.isFinite(v.be)?Math.ceil(v.be-elapsed):0;var label=s?'📖 بيذاكر':'☕ استراحة';var time=s?fmtS((v.a||0)+elapsed):(remaining>0?fmtS(remaining):'');
+ var summary=function(label,m){return '<span>'+label+'<b'+(totals?'':' aria-label="مش مشارك"')+'>'+(totals?fdur(m):'–')+'</b></span>';};
+ return '<div class="rmmem'+(stale?' stale':'')+'"><span class="rmidentity"><span class="rmname">'+esc(name)+(me?' (إنتي)':'')+'</span>'+(cup?'<span class="rmcup" role="img" aria-label="أكتر مذاكرة النهارده" title="أكتر مذاكرة النهارده"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="#966009" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6H3v2a4 4 0 0 0 4.5 4M17 6h4v2a4 4 0 0 1-4.5 4M12 15v4m-4 1h8"/><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffd57e"/></svg></span>':'')+'</span><span class="rmst '+(s?'s':'b')+'">'+label+(time?' <small>'+time+'</small>':'')+'</span><small class="rmhours">'+summary('الأسبوع',totals&&totals.week)+summary('النهارده',totals&&totals.today)+'</small>'+(stale?'<div class="rmwarn">آخر حالة معروفة. آخر تحديث من '+agoT(Date.now()-at)+'، الاتصال مش متحدث.</div>':'')+'</div>';}
 function peers(o){var arr=[],now=Date.now();Object.keys(o?o.members:{}).forEach(function(u){var m=o.members[u];if(m.self)return;arr.push({u:u,m:m,stale:!!m.off||(!m.srv&&now-m.at>STALE_MS)});});
  var best={};arr.forEach(function(x){var d=x.m.v&&x.m.v.d;if(!d)return;var c=best[d];if(!c||(c.stale&&!x.stale)||(c.stale===x.stale&&x.m.at>c.m.at))best[d]=x;});
  return arr.filter(function(x){var d=x.m.v&&x.m.v.d;return !d||best[d]===x;});}
-function draw(){var h='';rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بيحاول يرجع...')));
+function draw(){var h='',keys=roomWeek(new Date());rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بيحاول يرجع...')));
  var pl=peers(o);var cnt=1+pl.filter(function(x){return !x.stale;}).length;
- h+='<div class="rmcard"><div><b>غرفة'+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٣':'')+'</small></div><div class="rmcode">'+r.c+'</div>'+''+'<div class="rmbtns"><button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
+ h+='<div class="rmcard"><div><b>غرفة'+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٣':'')+'</small></div><div class="rmcode">'+r.c+'</div>' + '' + '<div class="rmbtns"><button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
  h+='<div class="rmshare"><label><input type="checkbox" data-shr="'+r.c+'"'+(roomShare[r.c]?' checked':'')+'> 📊 شاركي ساعات مذاكرتي مع الغرفة دي بس</label><small>'+(roomShare[r.c]?'شغالة — أعضاء الغرفة دي بس اللي شايفين ساعاتك (مذاكرة وراحة، أرقام بس). شيليها في أي وقت وهيتمسحت من عندهم أول ما يتصلوا.':'مقفولة — محدش في الغرفة شايف ساعاتك.')+'</small></div>';
- var me=myStatus();h+=memRow(myName||'أنا',me,Date.now(),true,false);
- pl.forEach(function(x){h+=memRow(x.m.v.n||'صاحبك',x.m.v,x.m.at,false,x.stale);});
+ var me=myStatus(),totals=[roomTotals(roomShare[r.c]?studyDays:null,keys)];
+ pl.forEach(function(x){totals.push(roomTotals(o&&o.sharedDays[x.u],keys));});
+ var winner=roomWinner(totals);
+ h+=memRow(myName||'أنا',me,Date.now(),true,false,totals[0],winner===0);
+ pl.forEach(function(x,i){h+=memRow(x.m.v.n||'صاحبك',x.m.v,x.m.at,false,x.stale,totals[i+1],winner===i+1);});
  h+='</div>';});
  $r('rmList').innerHTML=h||'<p class="cap">لسه مفيش غرف.</p>';}
 setInterval(function(){if($r('tabRooms').style.display==='block')draw();},1000);
@@ -2649,7 +2877,6 @@ window.addEventListener('pageshow',function(e){if(e.persisted)onReturn(true);});
 window.addEventListener('online',function(){onReturn(true);});
 window.addEventListener('offline',function(){draw();});
 window.addEventListener('pagehide',function(){chk();pushAll();});
-window.__rooms={live:live,chk:chk,reconnect:reconnect,onReturn:onReturn,status:myStatus,rooms:function(){return rooms;},join:join};
 })();
 </script>
 <script>
@@ -2733,7 +2960,8 @@ if(Date.now()<end&&!localStorage.getItem(k)){n.style.display='block';}
 document.getElementById('ownerNoteX').onclick=function(){n.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};}catch(e){}})();
 </script>
 <script>
-/* live build */</script>
+/* live build */
+</script>
 
 <script>
 /* ---- v58: hours view in review + break timer ---- */
@@ -2816,10 +3044,11 @@ function brkFor(mins){ return Math.max(1,Math.round(mins/12)); } /* 5 دقايق
 var _logS57=logSession;
 logSession=function(mins,partial){
   _logS57(mins,partial);
-  if(!partial&&mins>=5){ brkOffer={sess:Math.round(mins),brk:brkFor(mins),d:todayKey()}; store('break-offer.v1',brkOffer); try{renderBrk();}catch(x){} }
+  if(!partial&&mins>=5){ brkOffer={sess:Math.round(mins),brk:(window.hmBreakFor?window.hmBreakFor(mins):brkFor(mins)),d:todayKey()}; store('break-offer.v1',brkOffer); try{renderBrk();}catch(x){} }
 };
 var _saveRun57=saveRun;
 saveRun=function(){
+  if(running&&brkRun)finishBrk(false,false);
   if(running&&brkOffer){ brkOffer=null; store('break-offer.v1',null); }
   _saveRun57(); try{renderBrk();}catch(x){}
 };
@@ -2862,17 +3091,17 @@ function finishBrk(done,notify){
   renderBrk();
   if(done&&notify){
     try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(x){}
-    try{ if(typeof Notification!=='undefined'&&Notification.permission==='granted') new Notification('خلصت الاستراحة ☕',{body:'يلا نرجع للمذاكرة 💪'}); }catch(x){}
+    notifyUser('خلصت الاستراحة ☕','يلا نرجع للمذاكرة 💪');
   }
   try{ render(); }catch(x){}
 }
-$57('brkGo').onclick=function(){
-  if(!brkOffer) return;
-  brkRun={endAt:Date.now()+brkOffer.brk*60000,total:brkOffer.brk,d:brkOffer.d};
-  store('break-run.v1',brkRun);
-  brkOffer=null; store('break-offer.v1',null);
-  renderBrk();
-};
+function beginBreak(len){
+  if(brkRun||running||!Number.isFinite(len)||len<=0||len>720)return false;
+  brkRun={endAt:Date.now()+len*60000,total:len,d:todayKey()};
+  store('break-run.v1',brkRun);brkOffer=null;store('break-offer.v1',null);renderBrk();return true;
+}
+window.timerBreak={get:function(){return brkRun;},begin:beginBreak};
+$57('brkGo').onclick=function(){if(brkOffer)beginBreak(brkOffer.brk);};
 $57('brkSkip').onclick=function(){ brkOffer=null; store('break-offer.v1',null); renderBrk(); };
 $57('brkEnd').onclick=function(){ finishBrk(false,false); };
 if(brkRun){ if(brkRun.endAt>Date.now()){ renderBrk(); } else { finishBrk(true,false); } }
@@ -2880,7 +3109,7 @@ else if(brkOffer){ if(brkOffer.d!==todayKey()){ brkOffer=null; store('break-offe
 })();
 </script>
 <script>
-var HIMMA_SUBJECTS=[{"id":"ar","n":"عربي","ic":"✍️","teachers":[{"id":"ar_wal","n":"وليد محسن","note":"شرح المنهج كامل — مقسّم بالوحدات على قد فهرس الكتاب","chapters":[{"n":"الوحدة الأولى — النطق والإملاء","flag":"❓ درس (ألَّا وإلَّا) ملقتوش في نسخة الفيديو. التوقيتات متقدّرة من ترجمة يوتيوب التلقائية","vids":[["03hsHuIXLQE&t=0s","مقدمة الوحدة الأولى"],["03hsHuIXLQE&t=395s","ألف الوصل وهمزة القطع"],["03hsHuIXLQE&t=6409s","الهمزة المتوسطة والمتطرفة"],["03hsHuIXLQE&t=5897s","الفرق بين ثُمَّ وثَمَّة"],["03hsHuIXLQE&t=7977s","أنواع الواو (عمر وعمرو)"],["03hsHuIXLQE&t=9946s","❓ الهاء والتاء المربوطة"],["03hsHuIXLQE&t=11022s","❓ اللام القمرية والشمسية"]]},{"n":"الوحدة الثانية — الاسمية والمشتقات","flag":"❓ ترتيب الفيديو مش ترتيب الكتاب — دروس المصادر متفرقة جوه الشرح. آخر ساعة ونص من الفيديو مراجعة عامة + درس ضمائر زيادة","vids":[["03hsHuIXLQE&t=11227s","اسم الفاعل"],["03hsHuIXLQE&t=13232s","صيغة المبالغة"],["03hsHuIXLQE&t=15247s","اسم المفعول"],["03hsHuIXLQE&t=15567s","بناء الفعل للمجهول"],["03hsHuIXLQE&t=18505s","اسم التفضيل"],["03hsHuIXLQE&t=19776s","❓ المصدر الصريح — أول ذكر، جوه شرح اسم التفضيل"],["03hsHuIXLQE&t=23775s","اسما الزمان والمكان"],["03hsHuIXLQE&t=24777s","❓ المصدر الميمي — أول ذكر"],["03hsHuIXLQE&t=24925s","اسم الآلة"],["03hsHuIXLQE&t=25735s","❓ المصدر الصناعي — أول ذكر"],["03hsHuIXLQE&t=29489s","المصدر المؤول"],["03hsHuIXLQE&t=33645s","اسما المرة والهيئة"],["03hsHuIXLQE&t=36045s","المقصور والمنقوص والممدود (٣ في ١)"]]},{"n":"الوحدة الثالثة — النواسخ","flag":"❓ درسا (المحل الإعرابي للضمائر) و(المحل الإعرابي للجمل) مش واضحين في نسخة الفيديو","vids":[["gbst-g9OMdw&t=0s","المبتدأ والخبر"],["gbst-g9OMdw&t=8718s","كان وأخواتها"],["gbst-g9OMdw&t=9619s","❓ كاد وأخواتها"],["gbst-g9OMdw&t=12976s","❓ إن وأخواتها"],["gbst-g9OMdw&t=15063s","لا النافية للجنس (ختام الوحدة)"]]},{"n":"الوحدة الرابعة — إعراب الأسماء","flag":"❓ (المفعول معه) و(الأسماء الخمسة) مش متأكدة من توقيتهم جوه الفيديو","vids":[["gbst-g9OMdw&t=16890s","المفعول به"],["gbst-g9OMdw&t=20082s","❓ المفعول المطلق"],["gbst-g9OMdw&t=22971s","المفعول لأجله"],["gbst-g9OMdw&t=25189s","❓ ظرفا الزمان والمكان"],["gbst-g9OMdw&t=27039s","❓ الحال"],["gbst-g9OMdw&t=28671s","التمييز"],["gbst-g9OMdw&t=31648s","❓ كتابة العدد وكم"],["gbst-g9OMdw&t=34046s","❓ الاستثناء"],["gbst-g9OMdw&t=36853s","المنادى"]]},{"n":"الوحدة الخامسة — إعراب الفعل","vids":[["e6b5sf6E_Ss&t=0s","بناء الأفعال"],["e6b5sf6E_Ss&t=1194s","❓ توكيد الفعل بالنون — جوه درس بناء الأفعال"],["e6b5sf6E_Ss&t=2112s","رفع الفعل المضارع"],["e6b5sf6E_Ss&t=5558s","❓ نصب الفعل المضارع"],["e6b5sf6E_Ss&t=7025s","❓ جواب الطلب"],["e6b5sf6E_Ss&t=7450s","❓ جواب الشرط بالفاء"],["e6b5sf6E_Ss&t=9024s","تأنيث الفعل"],["e6b5sf6E_Ss&t=9817s","إسناد الفعل لضمائر الرفع"],["e6b5sf6E_Ss&t=10226s","❓ أنواع الفعل (الصحة والاعتلال)"]]},{"n":"الوحدة السادسة — الأدوات","flag":"❓ (الإضافة) مش متأكدة من توقيتها جوه الجزء ده","vids":[["e6b5sf6E_Ss&t=15318s","أنواع ما"],["e6b5sf6E_Ss&t=16491s","أنواع من"],["e6b5sf6E_Ss&t=17002s","❓ حروف الجر"],["e6b5sf6E_Ss&t=17740s","أنواع لا"]]},{"n":"الوحدة السابعة — الممنوع من الصرف","vids":[["e6b5sf6E_Ss&t=20613s","الممنوع من الصرف"]]},{"n":"الأدب والبلاغة والنصوص","vids":[["NkZJPPDq3Ik","المحاضرة الرابعة أدب المدارس الشعرية (الإحياء والبعث - الاتجاه الوجداني - الديوان)"],["miiwqq_hotI","المحاضرة الخامسة أدب (أبولو - المهاجر - الواقعية)"],["P7SVYAPcmKU","المحاضرة السادسة الأدب النثري (المقال - الرواية - القصة القصيرة - المسرحية)"],["3u9ouCX9cBQ","المحاضرة السابعة (نواتج تعلم النصوص الشعرية والنثرية) النصوص كلها"],["r4M3eJOX07E","شرح البلاغة كاملة في فيديو واحد"]]}]},{"id":"ar_has","n":"حسن الشيخ","note":"منهج ٢٠٢٦","chapters":[{"n":"محاضرات السنة بالترتيب","vids":[["NXPLq08mI0E","أساسيات البلاغة في ساعتين | الكورس التأسيسي"],["GuMpDLoacNU","المحاضرة الأولى | أدب تلاميذ البارودي"],["doGi4Z6BLCM","المحاضرة الأولى | متفرقات نحوية | نحو الوحدة الأولى"],["trblQhok8QA","المحاضرة الأولى | همزة القطع والوصل | نحو الوحدة الأولى"],["0aZjdlGay8k","المحاضرة الثانية | تابع نحو الوحدة الأولى"],["h4zIPD2yKt4","المحاضرة الثانية | الهمزات نحو الوحدة الأولى"],["ui6GG18Cey8","المحاضرة الثالثة | بلاغة التجربة الشعرية"],["om3ILKEOJtg","المحاضرة الثالثة | صيغ المبالغة واسم المفعول"],["fInOOrLPA7w","المحاضرة الثالثة | اسم الفاعل"],["8QKHNHYmU5c","المحاضرة الرابعة | المشتقات غير العاملة"],["JhaZZRLqabc","المحاضرة الرابعة | اسم التفضيل"],["fyDEVbhdAvw","المحاضرة الخامسة | تابع التجربة الشعرية"],["QZSTwkUtcRQ","المحاضرة الخامسة | تكملة المصادر"],["zZlskFh167s","المحاضرة الخامسة | المصدر الميمي والصريح"],["wq8jz5ZMrwE","المحاضرة 6 | الاسم المنقوص والاسم الممدود"],["lNEAI-qNXfA","المحاضرة السادسة | الاسم المقصور"],["AV-A5FfxQ3g","المحاضرة السادسة | الأدب الوجداني"],["r8DjDUir25w","الحصة السابعة | أحكام المبتدأ والخبر"],["JuFXURYR9zs","المحاضرة 7 | الجملة الاسمية"],["ricRQ8F2JvI","المحاضرة الثامنة | أدب المقال + نصوص نثرية"],["aK7tlzR4L-Q","المحاضرة الثامنة | الأفعال الناسخة كاملة"],["2C2J1tSa-W8","المحاضرة التاسعة | لا النافية للجنس"],["Jl5LeAUVhiY","المحاضرة التاسعة | إن وأخواتها"],["WKqH2NavkNQ","المحاضرة التاسعة | الضمائر"],["R1en4iZtLy8","المحاضرة 10 | جماعة الديوان"],["T9JFEDMSr2w","المحاضرة العاشرة | إعراب الجمل"],["d3VVnUwUn8U","المحاضرة الحادية عشر | المفعول به"],["T9P8v8HaYKA","المحاضرة الحادية عشر | المفاعيل كاملة"],["jj475hXc3mY","المحاضرة 12 | تكملة المفاعيل"],["zECLwyIvSjA","المحاضرة 13 | فن القصة القصيرة"],["mrVaAfBve5s","المحاضرة الثالثة عشر | الظروف والتوكيد"],["UUdEwGAdEdE","المحاضرة 14 | الاستثناء"],["zeKZDEht_fY","المحاضرة 15 | فن الرواية"],["6n30ZHOAZjY","المحاضرة 15 | التمييز"],["T3ir6rC1Mrk","المحاضرة السادسة عشر | نصب المضارع"],["KBFxQ4nohnI","المحاضرة 16 | إعراب الأفعال"],["AlVrzVz4Qr8","المحاضرة السادسة عشر | جماعة أبولو"],["yidPyyqb17o","المحاضرة العشرون | استعمالات من ولا + الكشف في المعجم | الوحدة السادسة"],["cNRDH9VrZkw","المحاضرة العشرون | استعمالات ما واللام | الوحدة السادسة"],["ojrfRnfGcMI","المحاضرة 21 | فن المسرحية"],["_1_gFPAdPIY","المحاضرة 21 | أسلوب العطف"],["6kLGZHT9aNE","المحاضرة الواحدة والعشرين | المنادى | الوحدة السادسة"],["0U0WUWsRssI","المحاضرة الثانية والعشرون | الأسماء المبنية | الوحدة السابعة كاملة"],["bDygwTRqKeA","المحاضرة الثالثة والعشرين | النعت كاملا"],["pOakWzMu5lA","المحاضرة 23 | البدل وأنواعه"],["Lu6ktU4_EZ0","المحاضرة الرابعة والعشرين | أدب الواقعية"],["WHYurKT4EBk","المحاضرة الرابعة والعشرين | أسلوب الاختصاص | منصة 2025"],["fGIU6FGcBRg","المحاضرة الرابعة والعشرين | أسلوب التعجب"],["SeSxiCTk95A","المحاضرة الخامسة والعشرين | أسلوبا المدح والذم"],["icM52kw4fuY","المحاضرة السادسة والعشرين | الملحقات وأسماء الأفعال"],["6QaI-R4F3qo","المحاضرة الأخيرة | تصريف الأفعال مع الضمائر"],["FB5JV0iT2g8","قصة الأيام | الفصول 7-11 (الجزء الأول) + أسئلة"],["-qAECEo0U2g","كيفية التعامل مع سؤال التعبير المقالي"],["b5T726A3mxg","مراجعة الأيام | الفصول الستة الأولى | حل أسئلة"]]}],"flag":"✅ اترتّبوا على حسب أرقام المحاضرات (كانت معكوسة الأحدث أولًا) — ❓ اللي من غير رقم محاضرة سايباه في الآخر"},{"id":"ar_she","n":"عبدالله الشهاوي","note":"مراجعة النحو وحدة وحدة — متقسمة بالدروس زي كتاب المدرسة","chapters":[{"n":"الوحدة الأولى — النطق والإملاء","flag":"❓ درس (لَمْ ولَمَّا) مش موجود في فهرس الفيديو","vids":[["1WTZFYjDZ8o&t=10s","ألف الوصل وهمزة القطع"],["1WTZFYjDZ8o&t=1129s","حذف ألف ابن"],["1WTZFYjDZ8o&t=1770s","كلمة امرؤ"],["1WTZFYjDZ8o&t=2144s","ثبوت ألف ابن"],["1WTZFYjDZ8o&t=2505s","اللام القمرية واللام الشمسية"],["1WTZFYjDZ8o&t=2665s","الفرق بين (ألا - إلا)"],["1WTZFYjDZ8o&t=3368s","تطبيق ١"],["1WTZFYjDZ8o&t=4255s","الهمزة المتوسطة"],["1WTZFYjDZ8o&t=5740s","الهمزة المتطرفة"],["1WTZFYjDZ8o&t=6068s","تطبيق ٢"],["1WTZFYjDZ8o&t=7991s","الفرق بين التاء والهاء"],["1WTZFYjDZ8o&t=8500s","الفرق بين (ثُمَّ - ثَمَّة)"],["1WTZFYjDZ8o&t=8860s","أنواع الواو في الكلمة (عُمر وعَمرو)"],["1WTZFYjDZ8o&t=10585s","تطبيق ٣ — تدريبات شاملة"]]},{"n":"الوحدة الثانية — الاسمية والمشتقات","vids":[["mqoT8Rt35Vg&t=87s","اسم الفاعل"],["mqoT8Rt35Vg&t=1224s","صيغة المبالغة"],["mqoT8Rt35Vg&t=1987s","إعمال اسم الفاعل وصيغة المبالغة"],["mqoT8Rt35Vg&t=3615s","بناء الفعل للمجهول ونائب الفاعل"],["mqoT8Rt35Vg&t=5776s","تطبيق على البناء للمجهول"],["mqoT8Rt35Vg&t=6380s","اسم المفعول وإعماله"],["mqoT8Rt35Vg&t=7473s","اسم التفضيل"],["mqoT8Rt35Vg&t=9777s","اسم الآلة"],["mqoT8Rt35Vg&t=9916s","اسما الزمان والمكان"],["mqoT8Rt35Vg&t=10864s","المصادر (الصريح - الميمي - المؤول - المرة - الهيئة)"],["mqoT8Rt35Vg&t=14336s","الاسم المقصور"],["mqoT8Rt35Vg&t=15367s","الاسم المنقوص"],["mqoT8Rt35Vg&t=15923s","الاسم الممدود"]]},{"n":"الوحدة الثالثة — النواسخ","vids":[["xS52UFViSOw&t=47s","المبتدأ وأنواع الخبر"],["xS52UFViSOw&t=2403s","أحكام المبتدأ والخبر"],["xS52UFViSOw&t=4245s","الأفعال الناسخة (كان وأخواتها - كاد وأخواتها)"],["xS52UFViSOw&t=6932s","الحروف الناسخة (إنَّ وأخواتها)"],["xS52UFViSOw&t=8743s","لا النافية للجنس"],["xS52UFViSOw&t=11272s","الجمل التي لها محل من الإعراب"],["xS52UFViSOw&t=12453s","الجمل التي ليس لها محل من الإعراب"],["xS52UFViSOw&t=13135s","المحل الإعرابي للضمائر"]]},{"n":"الوحدة الرابعة — إعراب الأسماء","flag":"❓ المنادى والأسماء الخمسة مش موجودين في الفيديو ده","vids":[["8x9WBlrQee4&t=146s","المفعول به"],["8x9WBlrQee4&t=2467s","المفعول لأجله"],["8x9WBlrQee4&t=2827s","المفعول معه"],["8x9WBlrQee4&t=3354s","تطبيقات ١"],["8x9WBlrQee4&t=4755s","ظرفا الزمان والمكان (المفعول فيه)"],["8x9WBlrQee4&t=5965s","المفعول المطلق ونائبه"],["8x9WBlrQee4&t=7132s","تطبيقات ٢"],["8x9WBlrQee4&t=7860s","التمييز"],["8x9WBlrQee4&t=9660s","تمييز العدد (كتابة العدد - كم الاستفهامية والخبرية)"],["8x9WBlrQee4&t=12364s","تطبيقات ٣"],["8x9WBlrQee4&t=13149s","الحال"],["8x9WBlrQee4&t=13960s","تطبيقات ٤"],["8x9WBlrQee4&t=14677s","أسلوب الاستثناء"]]},{"n":"الوحدة الخامسة — إعراب الفعل","flag":"❓ الفيديو ده مفيهوش فهرس دروس ولا نسخة نصية — مش قادر أقسّمه توقيتات. لو عندك توقيتاته ابعتهالي أضيفها","vids":[["rHId7IaLtpM","ليلة الامتحان — الوحدة الخامسة كاملة (ملخص + تركات)"]]},{"n":"الوحدتان السادسة والسابعة — الأدوات والممنوع من الصرف","flag":"❓ الفيديو ده مفيهوش فهرس دروس ولا نسخة نصية — مش قادر أقسّمه توقيتات. لو عندك توقيتاته ابعتهالي أضيفها","vids":[["kiaPVZ_0oaI","ليلة الامتحان — الوحدتين ٦ و٧ كاملتين (ملخص + تركات)"]]}]}]},{"id":"ch","n":"كيمياء","ic":"🧪","teachers":[{"id":"ch_hab","n":"عبدالله الحبشي","note":"شرح ٢٠٢٦ — مترتب على تسلسل الكتاب","chapters":[{"n":"الباب الأول","vids":[["azojKDgdn2Y","أفضل شرح كيمياء الباب الأول ثانوي عام 2026 | الجدول الدوري الحديث والعناصر الانتقالية د/…"],["oNyLDdg74VU","أعداد التأكسد وخصائص العناصر الانتقالية د/عبد الله حبشي"],["JzFyxR2FLcU","السبائك واستخلاص الحديد د/عبد الله حبشي"],["zooUOh8WVeY","معادلات الحديد وأسهل طريقة لفهمها كيمياء الثانوية العامة 2026 مع د/ عبدالله حبشي"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الثاني","vids":[["9l3MaeipyKQ","التحليل الكيميائي مع د/ عبد الله حبشي"],["mHPzpzlli1E","الحساب الكيميائي كاملًا مع د/ عبدالله حبشي"],["90GSWcGsWHQ","شرح نظري الباب الثاني بالكامل في محاضرة واحدة"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الثالث — الاتزان","vids":[["gDnb3_-MgGo","الدرس الأول من الاتزان الكيميائي"],["JHC6yQClWnk","أقوى شرح للاتزان الكيميائي الدرس الثاني قاعدة لوشاتليه"],["4kX8BcNjuxk","أقوى شرح في الاتزان الأيوني بالكامل"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الرابع — الكهربية","vids":[["ZL4RgsTCoTQ","مقدمة الكيمياء الكهربية وخلية دانيال"],["8dV_O9VPF2I","قطب الهيدروجين ومتسلسلة الجهود"],["V33shEVVFjI","أقوى شرح في الخلايا الأولية والثانوية وتآكل المعادن"],["jN9Xd4_zQHw","أقوى شرح في الخلايا التحليلية وقانون فاراداي"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الخامس — العضوية","vids":[["za84RO8j1-A","كتالوج العضوية"],["rTgMhQgrweg","الألكانات والميثان"],["VhrTzcl_gsY","شرح الألكينات كاملة"],["wle9t-K5ZJ8","شرح درس الألكاينات كامل"],["mg8hZ0swT4s","تسمية الأيوباك | الكيمياء العضوية للثانوية العامة 2026 مع د/ عبدالله حبشي"],["PR3saRYLGrM","الهيدروكربونات الحلقية والبنزين — التسمية | كيمياء عضوية"],["GxvAxSGFJNI","البنزين الأروماتي | شرح الكيمياء العضوية للثانوية العامة 2026"],["G1c9-jUh5UM","مشتقات الهيدروكربونات"],["kFf0xqurLMs","أقوى شرح في الكحولات | شرح الكيمياء العضوية كاملة"],["Ax1sLVi0vUI","شرح الفينولات كامل | كيمياء عضوية للثانوية العامة 2026"],["D2Gg98wY1U4","شرح الأحماض الكربوكسيلية | كيمياء عضوية للثانوية العامة"],["DiMitSdBwsA","شرح الإسترات كامل | كيمياء عضوية للثانوية العامة"]],"flag":"✅ الترتيب اتعدّل على تسلسل الكتاب (ألكانات ← ألكينات ← ألكاينات ← أروماتية ← كحولات/فينولات ← أحماض ← إسترات) — كان معكوس"}]},{"id":"ch_shen","n":"عمر الشناوي","note":"شرح — فيديو لكل باب","chapters":[{"n":"الباب الأول — العناصر الانتقالية","vids":[["XPi47C-WVWo","شرح الباب الأول — العناصر الانتقالية"]]},{"n":"الباب الثاني — التحليل الكيميائي","vids":[["FrELnx0OUvs","شرح الباب الثاني كاملًا — التحليل الكيميائي"]]},{"n":"الباب الثالث — الاتزان الكيميائي","vids":[["QeRcyK4D4Gk","شرح الباب الثالث كاملًا — الاتزان الكيميائي"]]},{"n":"الباب الرابع — الكيمياء الكهربية","vids":[["74vqatu2SLo","شرح الباب الرابع كاملًا — الكيمياء الكهربية"]]},{"n":"الباب الخامس — العضوية","vids":[["TyxVqxyMebE","ملخص العضوية — حتى ما قبل البنزين"],["TllpFFyn40Y","مشتقات الهيدروكربونات كاملًا"]]}]},{"id":"ch_gawad","n":"عبدالجواد","note":"شرح بالنظام الحديث","chapters":[{"n":"الباب الأول — العناصر الانتقالية","vids":[["MS4UYrP_KO4","شرح الباب الأول كاملًا بالنظام الحديث"]]},{"n":"الباب الثاني — التحليل الكيميائي","vids":[["VcC2MrVu4tc","شرح الباب الثاني كاملًا بالنظام الحديث"]]},{"n":"الباب الثالث — الاتزان الكيميائي","vids":[["9IPMyJCzq9I","شرح الباب الثالث كاملًا بالنظام الحديث"]]},{"n":"الباب الرابع — الكيمياء الكهربية","flag":"اللينك ده مرشح مش مأكد — جربيه وقوليلي","vids":[["rAYL1e3asJI","شرح الباب الرابع كامل في حصة واحدة"]]},{"n":"الباب الخامس — العضوية","flag":"الجزء الأول بس (حتى الهيدروكربونات الحلقية)","vids":[["0KTo-rHvMgc","العضوية كاملة — الجزء الأول"]]}]},{"id":"ch_seifi","n":"عمرو الصيفي","note":"مراجعات نهائية لكل باب (مش شرح)","chapters":[{"n":"مراجعة الباب الأول","vids":[["1yhzsPa5oCI","مراجعة الباب الأول — العناصر الانتقالية ٢٠٢٦"]]},{"n":"مراجعة الباب الثاني","vids":[["qOhozGSHEAA","مراجعة الباب الثاني — التحليل ٢٠٢٥"]]},{"n":"مراجعة الباب الثالث","vids":[["VSgUKxvz7S0","مراجعة الباب الثالث — الاتزان ٢٠٢٥"]]},{"n":"مراجعة الباب الرابع","vids":[["ICrqMjKLe8Y","مراجعة الباب الرابع — الكهربية ٢٠٢٥"]]},{"n":"مراجعة الباب الخامس","vids":[["AR15Oi2mzc0","مراجعة الباب الخامس — العضوية ٢٠٢٤"]]}]}]},{"id":"ph","n":"فيزياء","ic":"⚛️","teachers":[{"id":"ph_far","n":"فارس عامر","note":"منهج ٢٠٢٦","chapters":[{"n":"الفصل الأول","vids":[["8-2UjKYoK-M","الفصل الأول | المحاضرة (1) | شدة التيار الكهربي"],["S4cu1JSZ5n8","الفصل الأول | المحاضرة (2) | فرق الجهد وقانون أوم"],["PR2NclyL6wA","الفصل الأول | المحاضرة (3) | حساب المقاومة الكهربية"],["y-AVfqB045s","الفصل الأول | المحاضرة (4) | توصيل المقاومات (1)"],["VkyoamfuaiY","الفصل الأول | المحاضرة (5) | توصيل المقاومات (2)"],["O_oC-rYHkHY","الفصل الأول | المحاضرة (6) | قانون أوم للدوائر المغلقة"],["nkiedyuj6K0","الفصل الأول | المحاضرة (7) | قراءة الأميتر والفولتميتر"],["mlFwlLGnac4","الفصل الأول | مراجعة الفصل الأول - ما قبل كيرشوف"],["YopCtfMJlBQ","الفصل الأول | المحاضرة (8) | قانونا كيرشوف"],["WdacYVE37vo","الفصل الأول | مراجعة الفصل الأول"]]},{"n":"الفصل الثاني","vids":[["WiZEZWKRzJE","الفصل الثاني | المحاضرة (9) | مقدمة عن المغناطيسية"],["rG-Bspvybxo","الفصل الثاني | المحاضرة (10) | السلك المستقيم"],["Sjra2RakTyg","الفصل الثاني | المحاضرة (11) | الملف الدائري"],["3zsA4Qwrtao","الفصل الثاني | المحاضرة (12) | الملف اللولبي"],["_AZIWc-i7PM","الفصل الثاني | المحاضرة (13) | القوة المغناطيسية"],["aVUljttie1I","الفصل الثاني | المحاضرة (14) | عزم الإزدواج المغناطيسي"],["SKGCVgxy9os","الفصل الثاني | المحاضرة (15) | الجلفانومتر"],["mCyJ9kFL8TU","الفصل الثاني | المحاضرة (16) | أميتر التيار المستمر"],["bCdmIE8jaUs","الفصل الثاني | المحاضرة (17) | فولتميتر التيار المستمر"],["aQKQzjczrh0","الفصل الثاني | المحاضرة (18) | الأوميتر"]]},{"n":"الفصل الثالث","vids":[["JWbfMs48klM","الفصل الثالث | المحاضرة (19) | قانون فاراداي وقاعدة لنز"],["4Tnh8wmSTz4","الفصل الثالث | المحاضرة (20) | الحث المتبادل و الذاتي"],["h-bsEJ06e2k","الفصل الثالث | المحاضرة (21) | ق.د.ك في سلك مستقيم"],["kFpDxjrYrwA","الفصل الثالث | المحاضرة (22) | الدينامو"],["DAhkZIC3yak","الفصل الثالث | المحاضرة (23) | الموتور والمحول الكهربي"]]},{"n":"الفصل الرابع","vids":[["zku3IIyAVio","الفصل الرابع | المحاضرة (24) | دائرة (R) - دائرة (L)"],["AT9r-C4P_gA","الفصل الرابع | المحاضرة (25) | المكثف الكهربي"],["YciXg_15xfw","الفصل الرابع | المحاضرة (26) | دوائر التيار المتردد"]]},{"n":"الفيزياء الحديثة","vids":[["cVcWy446wSw","الفصل الخامس | المحاضرة (27) | إشعاع الجسم الأسود"],["NNv50nc-XqA","الفصل الخامس | المحاضرة (28) | التأثير الكهروضوئي"],["uKNbvn68AKA","الفصل الخامس | المحاضرة (29) | تأثير كومتون"],["eUxm6rbKQZU","الفصل السادس | المحاضرة (30) | الأطياف الذرية"],["CRbHG40ayAA","الفصل السابع | المحاضرة (31) | الليزر"],["FiAkaOupuqU","الفصل الثامن | المحاضرة (32) | الإلكترونيات الحديثة"]]}],"flag":"❓ قناة فارس عامر قافلة التشغيل المضمّن — فيديوهاته مش هتشتغل جوه التطبيق، هيظهرلك بدلها زرار يفتح يوتيوب"},{"id":"ph_ali","n":"علي مصطفى","note":"شرح","chapters":[{"n":"الفصل الأول","vids":[["XyYqOBFjiVQ","التيار الكهربي وقانون اوم"],["Jl0vNoKkiMw","توصيل المقاومات والتعامل مع الأسلاك"],["jTN6YYAOSjM","قراءة الأميتر وقراءة الفولتيميتر وإضاءة المصابيح"],["aMtEwVhEn_c","قانون اوم للدائرة المغلقة"],["uUDI7aSe84A","قانونا كيرشوف"],["F0slsqKvO20","حل معادلات كيرشوف باستخدام الالة الحاسبة .. مع م/علي مصطفي"]]},{"n":"الفصل الثاني","vids":[["-2G4EMMCsdk","فيزياء الصف الثالث الثانوي التاثير المغناطيسي للتيار الكهربي _"],["xGhOiDDHa1k","فيزياء 3ث: الملف الدائري | م/ علي مصطفى"],["zIqaiAwy3ms","فيزياء 3ث: الملف اللولبي | م/ علي مصطفى"],["Chmu1FnECZU","القوة المغناطيسية وعزم الإزدواج"],["HmqcFbC1IVg","فيزياء الصف الثالث الثانوي _ أجهزة القياس  الكهربي"]]},{"n":"الفصل الثالث","vids":[["MBOFTHzFzQo","الحث الكهرومغناطيسي ، قاعدة لنز ، قانون فارادى ، السلك"],["uBmfnK_ywUs","فيزياء 3ث | الحث المتبادل والحث الذاتي | م/ علي مصطفى"],["yBIzceUQy9Q","الدينامو _"],["MAF554EsOtk","فيزياء 3ث | المحول الكهربي والموتور | م/ علي مصطفى"]]},{"n":"الفصل الرابع","vids":[["yjPt5pQxoyY","الدائرة المهتزة ودائرة الرنين"],["Fv6Ld-3o4eg","تابع دوائر التيار المتردد RLو RCو RLC"],["csqUOm-ItSk","الاميتر الحراري و دوائر التيار المتررد_"]]},{"n":"الفيزياء الحديثة","vids":[["P3KCXl2yfnE","اشعاع الجسم الاسود و الانبعاث الكهروحراري والكهروضوئي | فيزياء تالتة ثانوي"],["ZlUBuxXUOAQ","تأثير كومبتون والطبيعة الموجية للجسيم | فيزياء 3ث"],["nLr-ydIxAF8","الفصل السادس كاملا- الاطياف الذرية - فيزياء تالتة ثانوي | م. علي مصطفى"],["kip8iNniats","الفصل السابع كامل — الليزر | فيزياء 3ث | م/ علي مصطفى"],["1eHnBykL3yI","أشباه الموصلات و الوصلة الثنائية (الدايود) - فيزياء تالتة ثانوي | م. علي مصطفى"],["mo107uLOYFo","الترانزستور و البوابات المنطقية - فيزياء تالتة ثانوي | م. علي مصطفى"]]}]},{"id":"ph_mab","n":"محمد عبد المعبود","note":"شرح","chapters":[{"n":"الفصل الأول — التيار وقانون أوم وكيرشوف","vids":[["Zv4ixwSauE0","فرق الجهد الكهربي وقانون أوم"],["v2-ttZcXXo0","الفصل الأول الجزء الثاني(المقاومة الكهربية والنوعية والتوصيلية)فيزياء محمد عبد المعبود"],["EbXopGUOUtU","مشكلة التوالي والتوازي | مادة الفيزياء | 11-10-2017"],["Tb9vkEwnAmQ","مشكلة قراءة القولتيميتر ودائرة الشحن | حلقة رقم 2 | 18-10-2017"],["jUiU_NordcY","ازاي تقارن بين إضاءة المصابيح"],["xijbXinR73M","البرامج العليمية | مادة الفيزياء أ/محمد عبد المعبود | 25-10-2017"]]},{"n":"الفصل الثاني — التأثير المغناطيسي","vids":[["ejv-a5-qlyo","عزم الازدواج - الأستاذ محمد عبد المعبود"],["6vWrX9-qfiw","عزم ثنائي القطب - الأستاذ محمد عبد المعبود"],["yujwkoaRlgE","الجلفانومتر والأميتر - الأستاذ محمد عبد المعبود"],["TEYKbVfONy8","الأوميتر | الأستاذ محمد عبد المعبود"]]},{"n":"الفصل الثالث — الحث الكهرومغناطيسي","vids":[["2MHeg2nRJWc","مقدمة عن ظاهرة الحث الكهرومغناطيسي"],["uyeGY1hl1h4","الدينامو | الفيزياء | أ./ محمد عبد المعبود | 27-12-2017"],["uLrO1qjC5cg","تكملة الدينامو والدخول على الماتور | البرامج التعليمية مادة الفيزياء | أ./ محمد عبد المع…"]]},{"n":"الفصل الرابع — دوائر التيار المتردد","vids":[["YJfVYcM1yd0","الدائرة المهتزة | الأستاذ محمد عبد المعبود"],["uvAb17UoluI","دائرة الرنين | الأستاذ محمد عبد المعبود"]]},{"n":"الفصل الخامس — ازدواجية الموجة والجسيم","flag":"جزئي — حتى بداية الطبيعة الموجية للجسيم","vids":[["wcXg5JhD_pc","أنبوبة أشعة الكاثود"]]}],"flag":"❓ 32 لينك من المحاضرات المرقّمة القديمة اتشالت من يوتيوب — شيلناهم. اللي فضل شغال، وبعضه معاد رفعه على قنوات تانية — واترتّب الباقي على تسلسل الكتاب ❓ راجعيه"},{"id":"ph_mag","n":"محمود مجدي","flag":"المحتوى ده منهج ٢٠٢٢ — لو عايزة أحدث قوليلي","note":"٨ فصول (Physics Society)","chapters":[{"n":"الفصل الأول — الكهربية","vids":[["lmpW-QHVSws","محاضرة ١ - مقدمة التيار الكهربي"],["diGCqj8ftEI","محاضرة ٢ - المقارنة بين مقاومتين والمقاومة النوعية"],["hjke0spoLpA","محاضرة ٣ - شرح التوالي والتوازي"],["IbEVS-7eBvg","محاضرة ٤ - التوالي و التوازي الجزء الثاني مستويات عليا"],["jn33MhaN9z8","الفصل 1 — محاضرة 5 — تقسيم التيار | فيزياء 3ث | محمود مجدي"],["DOw3Up1NGcs","محاضرة ٦ - الدرس الثالث قانون أوم للدائرة المغلقة"],["4MZMUWW3WLk","محاضرة ٧ - اسئلة الافكار العليا على قانون أوم"],["M9BCi6qCuIs","محاضرة ٨ -قوانين كيرشوف الجزء الأول"],["1XSiE5nz8Jw","محاضرة ٩ - كيرشوف الجزء الثاني مستويات عليا"],["zS8t-gO2TuI","محاضرة 10 ❓ (يوتيوب قافل تضمينها — هتفتح كلينك)"],["uY8SfZtLY88","اختبر نفسك - امتحان الفصل الأول"]]},{"n":"الفصل الثاني","vids":[["Oj5Kh6HdwU8","محاضرة ١ -الفيض المغناطيسي والسلك المستقيم الجزء الاول"],["2517j8vXF5w","محاضرة ٢ -السلك المستقيم الجزء الثاني مستويات عليا"],["qLBrJ5-4Afc","محاضرة ٣  - الملف الدائري و اللولبي"],["yJs0g6examU","الفصل 2 — محاضرة 4 — القوة المغناطيسية على سلك | فيزياء 3ث"],["D8CjQrv6zkk","محاضرة ٥ -عزم الازدواج و الجلفانومتر الحساس"],["0U58-bYWwDk","محاضرة ٦  - الاميتر و الفولتميتر"],["yTPSs3uB18c","محاضرة ٧  - جهاز الاوميتر"]]},{"n":"الفصل الثالث","vids":[["B73JoA2A3BA","الفصل 3 — محاضرة 1 — قانون فاراداي وقانون لنز | فيزياء 3ث"],["et0R5ZBYN4Q","الفصل 3 — محاضرة 2 — رسم القوة الدافعة المستحثة والتيار | فيزياء 3ث"],["_bADuUrLzaU","محاضرة ٣ - الحث المتبادل والحث الذاتي"],["Tp0Lh4Xhy0o","محاضرة ٤- دينامو التيار المتردد"],["1cqhF6_Rmy8","محاضرة ٥-  دينامو التيار المستمر والمحرك الكهربي"],["Fmc3Gf4diWM","الفصل 3 — محاضرة 6 — المحول الكهربي | فيزياء 3ث"]]},{"n":"الفصل الرابع","vids":[["1F4dQ-anwL4","الفصل 4 — محاضرة 1 | فيزياء 3ث | محمود مجدي 2022"],["U2ij7hozpE4","محاضره ٢ | محمود مجدي٢٠٢٢"],["_Xcp4nBlHsQ","محاضره ٣ | محمود مجدي٢٠٢٢"]]},{"n":"الفصل الخامس — الحديثة","vids":[["75al7nNii6M","المحاضره ١- ظاهره اشعاع الجسم الاسود - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["VJpe_J0_ZK0","المحاضره ٢- الظاهره الكهروضوئية - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["-jm3x7hN_oY","المحاضره ٣- ظاهره كومتون - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل السادس — الحديثة","vids":[["9bAlB7M4JwY","المحاضره ١- اطياف الهيدروجين - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["zlVp29KrbA4","المحاضره ٢- الاشعه السينية - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل السابع — الحديثة","vids":[["Zdu4ixBfeUQ","المحاضره ١- الليزر- الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل الثامن — الحديثة","vids":[["MztJcQIbqik","المحاضره ١-  التطعيم و الوصله الثنائيه - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["gXLZV-8IMXw","المحاضره ٢-  الترانزيستور  - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["xcChBNvd8Dw","الفصل 8 — محاضرة 3 (الأخيرة) — البوابات الرقمية | فيزياء حديثة 3ث"]]}]}]},{"id":"bio","n":"أحياء","ic":"🌱","teachers":[{"id":"bio_goh","n":"د. أحمد الجوهري","flag":"✅ اترتّبوا على حسب ترقيم المحاضرات بتاعته — ❓ فيديوهات من غير ترقيم حطيتها جنب موضوعها، راجعي مكانها","chapters":[{"n":"شرح الأحياء كامل","vids":[["KaphclKpf54","تفاصيل بداية الأحياء وعلوم الأرض للثانوية العامة والأزهرية ٢٠٢٧ | د.أحمد الجوهري 📍"],["YWYd55yT3gQ","منصة الجوهري — دخول الكورسات والدعم الفني"],["t_exQS4Fjno","02- أول محاضرة سنتر — الدعامة في النبات | أحياء 3ث"],["9aUBJVOOg60","03- الدعامة في الإنسان"],["wQggCx7S3wM","4- الدعامة في الإنسان"],["jnZe3Z-8ezA","5- ختام الدعامة في الإنسان | غضاريف - مفاصل - أربطة - أوتار"],["H-Rlk7KuNXE","6-  الحركة فى النبات🪴"],["5yoo1bV9T9c","7- شرح الحركة في الإنسان — الجزء الأول | أحياء 3ث"],["ZULPFSmX76g","8- الحركة في الإنسان ٢ - الوحدة الحركية -الشد العضلي والإجهاد ✅⚠️ ختام الدعامة والحركة ♥️"],["FS9sGPzHozw","9- الأوكسينات ومقدمة الهرمونات 🌷💉"],["iCVNaVrbiXU","10- الغدة النخامية كاملةً | المحاضرة الثانية هرمونات ✅"],["TYXJJp5q5gY","11- الغدة الدرقية والجارات الدرقية والكظرية | المحاضرة الثالثة هرمونات ✅"],["SiO6Y1ruero","12- ختام التنسيق الهرموني | البنكرياس - القناة الهضمية - المناسل ✨✅"],["fXLPY0LLQuU","13- أول محاضرة تكاثر (1) (مقدمة عامة ومهمة)"],["1r05BxgxCgI","14- التكاثر ٢ | الإقتران - الأمشاج-  وتعاقب الاجيال  ✅"],["1pgrLfQFdA4","15- التكاثر ٣ | حكاية التكاثر في النباتات الزهرية 🌷💯"],["VZ1ZHWpLN78","16- الجهاز التناسلي الذكري | بداية التكاثر في الإنسان"],["vT4MU0FEu6Y","17- شرح الجهاز التناسلى الانثوى  ودورة الطمث - الإخصاب والحمل ✅"],["ylgeZ9t-kgY","18- ختام التكاثر | الإخصاب والحمل ، التوائم ، منع الحمل ، زراعة الأنوية وبنوك الامشاج ✨✅"],["-Inr6l2pOWo","إزاي تستفيد من معسكر مراجعة تلتين المنهج 🤔✅ لا تبدأ المعسكر قبل سماع هذا الفيديو 👌♥️"],["yyRea6pMX2s","19- المناعة في النبات كاملًا - من السنتر ✅"],["axALwCc-BBo","21- مسرحية المناعة في الإنسان 😁 (حتى الأجسام المضادة) ✅🔥 أحياء تالتة ثانوي"],["YpoPDq4_sPY","الجهاز المناعي في الإنسان | الأجسام المضادة | #ثانوية_عامة #احياء #المناعة"],["kheSykhdrSo","22- المناعة الدرس الثالث (آلية عمل الجهاز المناعي) ✅ بكل بساطة ♥️"],["1sZVL32aAZU","البيولوجيا الجزيئية كلها في ساعة إلا ربع 😳 | اسكيمة البيولوجيا الجزيئية كاملةً ✅"],["-Y01fWZQy44","23- الدرس الأول DNA | بداية جوهرية للبيولوجيا الجزيئية | اكتشاف المادة الوراثية 🧬"],["HtwGnLZLj3U","24- الدرس الثاني - تركيب DNA - أحياء #ثانوية_عامة"],["S1ArlzDmrNM","25- الدرس الثالث DNA كاملًا من  السنتر🧬♥️"],["8egweW4zQLw","26- الدرس الرابع | RNA وتخليق البروتين 🧬 متعة التعلُّم ✨♥️"],["bMfpnavQtOU","شرح عملية تخليق البروتين على مجسم ثلاثي الأبعاد 🤯"],["FxDaVyWCy28","خلاصة مسائل RNA 💯🔥"],["-elZDYWNcq0","27- الدرس الخامس | الهندسة الوراثية  - المحاضرة الأخيرة ♥️"],["2_shSnYAJig","13’- المحاضرة الأولى في التكاثر (٢)  (صور التكاثر اللاجنسي)  ✅"],["6qGbbWDfyak","24’- الدرس الثاني #DNA - أبسط شرح لتضاعف وإصلاح عيوب DNA"],["iALbSKcExUE","بودكاست مع أوائل الثانوية العامة والأزهرية 2026🎙️"]]}],"note":"٣٥ فيديو"}]},{"id":"en","n":"انجليزي","ic":"🔤","teachers":[{"id":"en_sakh","n":"عمر السخاوي","flag":"المحاضرة الكاملة (٧ ساعات و٥٥ دقيقة) متقسمة لـ ١٢ يونت بروابط بتبدأ من الدقيقة الصح — ٩ توقيتات ✅ متأكدين منها بجملة صريحة من المدرس في نسخة الفيديو، و٣ ❓ متعلّمين (يونت ٢ و٧ و٩)","note":"٢٠٢٦","chapters":[{"n":"يونت 1 — المضارع والأزمنة","vids":[["_y2A36A41Y4&t=0s","يونت 1 — المضارع والأزمنة"]]},{"n":"يونت 2","flag":"❓ التوقيت ده بعد جملة ختام الوحدة الأولى مباشرة (\"يلا بينا نبدأ\") — مش بإعلان باسم اليونت","vids":[["_y2A36A41Y4&t=3014s","يونت 2"]]},{"n":"يونت 3 — الاستنتاج — Modal verbs","vids":[["_y2A36A41Y4&t=7833s","يونت 3 — الاستنتاج — Modal verbs"]]},{"n":"يونت 4 — الصفة المركبة","vids":[["_y2A36A41Y4&t=10178s","يونت 4 — الصفة المركبة"]]},{"n":"يونت 5 — السببيه — Causative","vids":[["_y2A36A41Y4&t=11778s","يونت 5 — السببيه — Causative"]]},{"n":"يونت 6 — الكلام غير المباشر — Reported speech","vids":[["_y2A36A41Y4&t=14512s","يونت 6 — الكلام غير المباشر — Reported speech"]]},{"n":"يونت 7","flag":"❓ التوقيت ده بداية جزء مراجعة الأزمنة وتدريبات المبني للمجهول قبل يونت ٨ — مش متأكدين إنه بداية يونت ٧ رسميًا","vids":[["_y2A36A41Y4&t=16668s","يونت 7"]]},{"n":"يونت 8 — المبني للمجهول — Passive","vids":[["_y2A36A41Y4&t=18243s","يونت 8 — المبني للمجهول — Passive"]]},{"n":"يونت 9 — كلمات المستقبل","flag":"❓ التوقيت ده بعد جملة \"خلصنا اليونت\" مباشرة — مش بإعلان باسم اليونت","vids":[["_y2A36A41Y4&t=20902s","يونت 9 — كلمات المستقبل"]]},{"n":"يونت 10 — ضماير الوصل","vids":[["_y2A36A41Y4&t=21710s","يونت 10 — ضماير الوصل"]]},{"n":"يونت 11","flag":"❓ توقيت بداية اليونت ده تقدير من النسخة النصية للفيديو — لو لقيتيه مش مظبوط قوليلي","vids":[["_y2A36A41Y4&t=23414s","يونت 11"]]},{"n":"يونت 12 — السؤال المزين — Question tag","vids":[["_y2A36A41Y4&t=25967s","يونت 12 — السؤال المزين — Question tag"]]}]},{"id":"en_prof","n":"بروف انجلش — مستر سيد مصطفى","note":"منهج ٢٠٢٦ الجديد — مترتب يونت ١ لـ ١٢ + مراجعات","chapters":[{"n":"يونت 1","vids":[["7GPogUwhJ0g","شرح وحل يونت 1"],["7ClCmDVkDLs","كلمات يونت 1 كاملة"]]},{"n":"يونت 2","vids":[["FAgItF4h-5c","شرح يونت 2 كاملة"]]},{"n":"يونت 3","vids":[["7CB60RtH3gY","شرح وحل يونت 3 بالكامل"]]},{"n":"يونت 4","vids":[["4ySaLV_-Ysg","شرح وحل يونت 4 — الصفة المركبة"]]},{"n":"يونت 5","vids":[["yo7J8q6ubTc","شرح يونت 5 — الصيغة السببية"],["sjCr_M-6Mx0","يونت 5 — شرح السببية (Causative)"]]},{"n":"يونت 6","vids":[["JewWCTTGwM4","جرامر يونت 6 — الكلام المباشر وغير المباشر"]]},{"n":"يونت 7","vids":[["KCLxyAQIyPg","شرح يونت 7 بالكامل — زمن الماضي التام"]]},{"n":"يونت 8","vids":[["7YlLmlU2EeE","شرح يونت 8 كاملة — المبني للمجهول (Passive)"]]},{"n":"يونت 9","vids":[["GyWwpTCN2JM","شرح وحل يونت 9 كاملة"]]},{"n":"يونت 10","vids":[["f0CdQZ6DcIw","شرح يونت 10 كاملة"]]},{"n":"يونت 11","vids":[["TDvt9W7e8Pk","شرح جرامر يونت 11"]]},{"n":"يونت 12","vids":[["JNPVo89NUvA","جرامر يونت 12 — السؤال المزين (Question tag)"]]},{"n":"مراجعات وإضافات","vids":[["Le-RbB2cLNg","جرامر الترم الأول كامل — شرح وحل من الصفر"],["y3r77qns_TA","ورشة حل جرامر الترم الأول — 250 جملة امتحانات"],["Nv3gh9v5axo","ورشة مراجعة ربع المنهج — يونت 1 و2 و3"],["BG8objKtJO0","مراجعة رمضانية — يونت 1 و2 و5 و6 و7"],["3vEaA6E9Iw8","مراجعة يونت 1 — شرح وحل"],["N3woT5ms0AM","جرامر تالتة ثانوي كله في قصة — 30 دقيقة"],["CkQPZmuQXFg","مراجعة كلمات المنهج كامل"],["QMyFTMB5Xmc","مراجعة الرواية كاملة — الكونت دي مونت كريستو"],["ZBsCdm01lnQ","القصة كاملة — الكونت دي مونت كريستو"],["MBWGwNbuOPw","إزاي تحل القطعة والبرجراف بطريقة البروف"],["7KVNSTXQq24","إزاي تحل سؤال إعادة الصياغة (Rewrite)"],["9yeyC6t_kPw","شرح وحل النموذج الاسترشادي الأول 2026"],["RVKPCGb4EJw","مواصفات امتحان الانجليزي 2026"],["O7SnG-sRpP8","مراجعة المنهج كامل — جرامر وكلمات وسكيلز"],["zOU4K8OQlRY","مراجعة ليلة امتحان الانجليزي"],["inv7Iasxa2U","لو خايف قبل الامتحان اسمع ده"]]}]}]}];
+var HIMMA_SUBJECTS=[{"id":"ar","n":"عربي","ic":"✍️","teachers":[{"id":"ar_wal","n":"وليد محسن","note":"شرح المنهج كامل — مقسّم بالوحدات على قد فهرس الكتاب","chapters":[{"n":"الوحدة الأولى — النطق والإملاء","flag":"❓ درس (ألَّا وإلَّا) ملقتوش في نسخة الفيديو. التوقيتات متقدّرة من ترجمة يوتيوب التلقائية","vids":[["03hsHuIXLQE&t=0s","مقدمة الوحدة الأولى"],["03hsHuIXLQE&t=395s","ألف الوصل وهمزة القطع"],["03hsHuIXLQE&t=6409s","الهمزة المتوسطة والمتطرفة"],["03hsHuIXLQE&t=5897s","الفرق بين ثُمَّ وثَمَّة"],["03hsHuIXLQE&t=7977s","أنواع الواو (عمر وعمرو)"],["03hsHuIXLQE&t=9946s","❓ الهاء والتاء المربوطة"],["03hsHuIXLQE&t=11022s","❓ اللام القمرية والشمسية"]]},{"n":"الوحدة الثانية — الاسمية والمشتقات","flag":"❓ ترتيب الفيديو مش ترتيب الكتاب — دروس المصادر متفرقة جوه الشرح. آخر ساعة ونص من الفيديو مراجعة عامة + درس ضمائر زيادة","vids":[["03hsHuIXLQE&t=11227s","اسم الفاعل"],["03hsHuIXLQE&t=13232s","صيغة المبالغة"],["03hsHuIXLQE&t=15247s","اسم المفعول"],["03hsHuIXLQE&t=15567s","بناء الفعل للمجهول"],["03hsHuIXLQE&t=18505s","اسم التفضيل"],["03hsHuIXLQE&t=19776s","❓ المصدر الصريح — أول ذكر، جوه شرح اسم التفضيل"],["03hsHuIXLQE&t=23775s","اسما الزمان والمكان"],["03hsHuIXLQE&t=24777s","❓ المصدر الميمي — أول ذكر"],["03hsHuIXLQE&t=24925s","اسم الآلة"],["03hsHuIXLQE&t=25735s","❓ المصدر الصناعي — أول ذكر"],["03hsHuIXLQE&t=29489s","المصدر المؤول"],["03hsHuIXLQE&t=33645s","اسما المرة والهيئة"],["03hsHuIXLQE&t=36045s","المقصور والمنقوص والممدود (٣ في ١)"]]},{"n":"الوحدة الثالثة — النواسخ","flag":"❓ درسا (المحل الإعرابي للضمائر) و(المحل الإعرابي للجمل) مش واضحين في نسخة الفيديو","vids":[["gbst-g9OMdw&t=0s","المبتدأ والخبر"],["gbst-g9OMdw&t=8718s","كان وأخواتها"],["gbst-g9OMdw&t=9619s","❓ كاد وأخواتها"],["gbst-g9OMdw&t=12976s","❓ إن وأخواتها"],["gbst-g9OMdw&t=15063s","لا النافية للجنس (ختام الوحدة)"]]},{"n":"الوحدة الرابعة — إعراب الأسماء","flag":"❓ (المفعول معه) و(الأسماء الخمسة) مش متأكدة من توقيتهم جوه الفيديو","vids":[["gbst-g9OMdw&t=16890s","المفعول به"],["gbst-g9OMdw&t=20082s","❓ المفعول المطلق"],["gbst-g9OMdw&t=22971s","المفعول لأجله"],["gbst-g9OMdw&t=25189s","❓ ظرفا الزمان والمكان"],["gbst-g9OMdw&t=27039s","❓ الحال"],["gbst-g9OMdw&t=28671s","التمييز"],["gbst-g9OMdw&t=31648s","❓ كتابة العدد وكم"],["gbst-g9OMdw&t=34046s","❓ الاستثناء"],["gbst-g9OMdw&t=36853s","المنادى"]]},{"n":"الوحدة الخامسة — إعراب الفعل","vids":[["e6b5sf6E_Ss&t=0s","بناء الأفعال"],["e6b5sf6E_Ss&t=1194s","❓ توكيد الفعل بالنون — جوه درس بناء الأفعال"],["e6b5sf6E_Ss&t=2112s","رفع الفعل المضارع"],["e6b5sf6E_Ss&t=5558s","❓ نصب الفعل المضارع"],["e6b5sf6E_Ss&t=7025s","❓ جواب الطلب"],["e6b5sf6E_Ss&t=7450s","❓ جواب الشرط بالفاء"],["e6b5sf6E_Ss&t=9024s","تأنيث الفعل"],["e6b5sf6E_Ss&t=9817s","إسناد الفعل لضمائر الرفع"],["e6b5sf6E_Ss&t=10226s","❓ أنواع الفعل (الصحة والاعتلال)"]]},{"n":"الوحدة السادسة — الأدوات","flag":"❓ (الإضافة) مش متأكدة من توقيتها جوه الجزء ده","vids":[["e6b5sf6E_Ss&t=15318s","أنواع ما"],["e6b5sf6E_Ss&t=16491s","أنواع من"],["e6b5sf6E_Ss&t=17002s","❓ حروف الجر"],["e6b5sf6E_Ss&t=17740s","أنواع لا"]]},{"n":"الوحدة السابعة — الممنوع من الصرف","vids":[["e6b5sf6E_Ss&t=20613s","الممنوع من الصرف"]]},{"n":"الأدب والبلاغة والنصوص","vids":[["NkZJPPDq3Ik","المحاضرة الرابعة أدب المدارس الشعرية (الإحياء والبعث - الاتجاه الوجداني - الديوان)"],["miiwqq_hotI","المحاضرة الخامسة أدب (أبولو - المهاجر - الواقعية)"],["P7SVYAPcmKU","المحاضرة السادسة الأدب النثري (المقال - الرواية - القصة القصيرة - المسرحية)"],["3u9ouCX9cBQ","المحاضرة السابعة (نواتج تعلم النصوص الشعرية والنثرية) النصوص كلها"],["r4M3eJOX07E","شرح البلاغة كاملة في فيديو واحد"]]}]},{"id":"ar_has","n":"حسن الشيخ","note":"منهج ٢٠٢٦","chapters":[{"n":"محاضرات السنة بالترتيب","vids":[["NXPLq08mI0E","أساسيات البلاغة في ساعتين | الكورس التأسيسي"],["GuMpDLoacNU","المحاضرة الأولى | أدب تلاميذ البارودي"],["doGi4Z6BLCM","المحاضرة الأولى | متفرقات نحوية | نحو الوحدة الأولى"],["trblQhok8QA","المحاضرة الأولى | همزة القطع والوصل | نحو الوحدة الأولى"],["0aZjdlGay8k","المحاضرة الثانية | تابع نحو الوحدة الأولى"],["h4zIPD2yKt4","المحاضرة الثانية | الهمزات نحو الوحدة الأولى"],["ui6GG18Cey8","المحاضرة الثالثة | بلاغة التجربة الشعرية"],["om3ILKEOJtg","المحاضرة الثالثة | صيغ المبالغة واسم المفعول"],["fInOOrLPA7w","المحاضرة الثالثة | اسم الفاعل"],["8QKHNHYmU5c","المحاضرة الرابعة | المشتقات غير العاملة"],["JhaZZRLqabc","المحاضرة الرابعة | اسم التفضيل"],["fyDEVbhdAvw","المحاضرة الخامسة | تابع التجربة الشعرية"],["QZSTwkUtcRQ","المحاضرة الخامسة | تكملة المصادر"],["zZlskFh167s","المحاضرة الخامسة | المصدر الميمي والصريح"],["wq8jz5ZMrwE","المحاضرة 6 | الاسم المنقوص والاسم الممدود"],["lNEAI-qNXfA","المحاضرة السادسة | الاسم المقصور"],["AV-A5FfxQ3g","المحاضرة السادسة | الأدب الوجداني"],["r8DjDUir25w","الحصة السابعة | أحكام المبتدأ والخبر"],["JuFXURYR9zs","المحاضرة 7 | الجملة الاسمية"],["ricRQ8F2JvI","المحاضرة الثامنة | أدب المقال + نصوص نثرية"],["aK7tlzR4L-Q","المحاضرة الثامنة | الأفعال الناسخة كاملة"],["2C2J1tSa-W8","المحاضرة التاسعة | لا النافية للجنس"],["Jl5LeAUVhiY","المحاضرة التاسعة | إن وأخواتها"],["WKqH2NavkNQ","المحاضرة التاسعة | الضمائر"],["R1en4iZtLy8","المحاضرة 10 | جماعة الديوان"],["T9JFEDMSr2w","المحاضرة العاشرة | إعراب الجمل"],["d3VVnUwUn8U","المحاضرة الحادية عشر | المفعول به"],["T9P8v8HaYKA","المحاضرة الحادية عشر | المفاعيل كاملة"],["jj475hXc3mY","المحاضرة 12 | تكملة المفاعيل"],["zECLwyIvSjA","المحاضرة 13 | فن القصة القصيرة"],["mrVaAfBve5s","المحاضرة الثالثة عشر | الظروف والتوكيد"],["UUdEwGAdEdE","المحاضرة 14 | الاستثناء"],["zeKZDEht_fY","المحاضرة 15 | فن الرواية"],["6n30ZHOAZjY","المحاضرة 15 | التمييز"],["T3ir6rC1Mrk","المحاضرة السادسة عشر | نصب المضارع"],["KBFxQ4nohnI","المحاضرة 16 | إعراب الأفعال"],["AlVrzVz4Qr8","المحاضرة السادسة عشر | جماعة أبولو"],["yidPyyqb17o","المحاضرة العشرون | استعمالات من ولا + الكشف في المعجم | الوحدة السادسة"],["cNRDH9VrZkw","المحاضرة العشرون | استعمالات ما واللام | الوحدة السادسة"],["ojrfRnfGcMI","المحاضرة 21 | فن المسرحية"],["_1_gFPAdPIY","المحاضرة 21 | أسلوب العطف"],["6kLGZHT9aNE","المحاضرة الواحدة والعشرين | المنادى | الوحدة السادسة"],["0U0WUWsRssI","المحاضرة الثانية والعشرون | الأسماء المبنية | الوحدة السابعة كاملة"],["bDygwTRqKeA","المحاضرة الثالثة والعشرين | النعت كاملا"],["pOakWzMu5lA","المحاضرة 23 | البدل وأنواعه"],["Lu6ktU4_EZ0","المحاضرة الرابعة والعشرين | أدب الواقعية"],["WHYurKT4EBk","المحاضرة الرابعة والعشرين | أسلوب الاختصاص | منصة 2025"],["fGIU6FGcBRg","المحاضرة الرابعة والعشرين | أسلوب التعجب"],["SeSxiCTk95A","المحاضرة الخامسة والعشرين | أسلوبا المدح والذم"],["icM52kw4fuY","المحاضرة السادسة والعشرين | الملحقات وأسماء الأفعال"],["6QaI-R4F3qo","المحاضرة الأخيرة | تصريف الأفعال مع الضمائر"],["FB5JV0iT2g8","قصة الأيام | الفصول 7-11 (الجزء الأول) + أسئلة"],["-qAECEo0U2g","كيفية التعامل مع سؤال التعبير المقالي"],["b5T726A3mxg","مراجعة الأيام | الفصول الستة الأولى | حل أسئلة"]]}],"flag":"✅ اترتّبوا على حسب أرقام المحاضرات (كانت معكوسة الأحدث أولًا) — ❓ اللي من غير رقم محاضرة سايباه في الآخر"},{"id":"ar_she","n":"عبدالله الشهاوي","note":"مراجعة النحو وحدة وحدة — متقسمة بالدروس زي كتاب المدرسة","chapters":[{"n":"الوحدة الأولى — النطق والإملاء","flag":"❓ درس (لَمْ ولَمَّا) مش موجود في فهرس الفيديو","vids":[["1WTZFYjDZ8o&t=10s","ألف الوصل وهمزة القطع"],["1WTZFYjDZ8o&t=1129s","حذف ألف ابن"],["1WTZFYjDZ8o&t=1770s","كلمة امرؤ"],["1WTZFYjDZ8o&t=2144s","ثبوت ألف ابن"],["1WTZFYjDZ8o&t=2505s","اللام القمرية واللام الشمسية"],["1WTZFYjDZ8o&t=2665s","الفرق بين (ألا - إلا)"],["1WTZFYjDZ8o&t=3368s","تطبيق ١"],["1WTZFYjDZ8o&t=4255s","الهمزة المتوسطة"],["1WTZFYjDZ8o&t=5740s","الهمزة المتطرفة"],["1WTZFYjDZ8o&t=6068s","تطبيق ٢"],["1WTZFYjDZ8o&t=7991s","الفرق بين التاء والهاء"],["1WTZFYjDZ8o&t=8500s","الفرق بين (ثُمَّ - ثَمَّة)"],["1WTZFYjDZ8o&t=8860s","أنواع الواو في الكلمة (عُمر وعَمرو)"],["1WTZFYjDZ8o&t=10585s","تطبيق ٣ — تدريبات شاملة"]]},{"n":"الوحدة الثانية — الاسمية والمشتقات","vids":[["mqoT8Rt35Vg&t=87s","اسم الفاعل"],["mqoT8Rt35Vg&t=1224s","صيغة المبالغة"],["mqoT8Rt35Vg&t=1987s","إعمال اسم الفاعل وصيغة المبالغة"],["mqoT8Rt35Vg&t=3615s","بناء الفعل للمجهول ونائب الفاعل"],["mqoT8Rt35Vg&t=5776s","تطبيق على البناء للمجهول"],["mqoT8Rt35Vg&t=6380s","اسم المفعول وإعماله"],["mqoT8Rt35Vg&t=7473s","اسم التفضيل"],["mqoT8Rt35Vg&t=9777s","اسم الآلة"],["mqoT8Rt35Vg&t=9916s","اسما الزمان والمكان"],["mqoT8Rt35Vg&t=10864s","المصادر (الصريح - الميمي - المؤول - المرة - الهيئة)"],["mqoT8Rt35Vg&t=14336s","الاسم المقصور"],["mqoT8Rt35Vg&t=15367s","الاسم المنقوص"],["mqoT8Rt35Vg&t=15923s","الاسم الممدود"]]},{"n":"الوحدة الثالثة — النواسخ","vids":[["xS52UFViSOw&t=47s","المبتدأ وأنواع الخبر"],["xS52UFViSOw&t=2403s","أحكام المبتدأ والخبر"],["xS52UFViSOw&t=4245s","الأفعال الناسخة (كان وأخواتها - كاد وأخواتها)"],["xS52UFViSOw&t=6932s","الحروف الناسخة (إنَّ وأخواتها)"],["xS52UFViSOw&t=8743s","لا النافية للجنس"],["xS52UFViSOw&t=11272s","الجمل التي لها محل من الإعراب"],["xS52UFViSOw&t=12453s","الجمل التي ليس لها محل من الإعراب"],["xS52UFViSOw&t=13135s","المحل الإعرابي للضمائر"]]},{"n":"الوحدة الرابعة — إعراب الأسماء","flag":"❓ المنادى والأسماء الخمسة مش موجودين في الفيديو ده","vids":[["8x9WBlrQee4&t=146s","المفعول به"],["8x9WBlrQee4&t=2467s","المفعول لأجله"],["8x9WBlrQee4&t=2827s","المفعول معه"],["8x9WBlrQee4&t=3354s","تطبيقات ١"],["8x9WBlrQee4&t=4755s","ظرفا الزمان والمكان (المفعول فيه)"],["8x9WBlrQee4&t=5965s","المفعول المطلق ونائبه"],["8x9WBlrQee4&t=7132s","تطبيقات ٢"],["8x9WBlrQee4&t=7860s","التمييز"],["8x9WBlrQee4&t=9660s","تمييز العدد (كتابة العدد - كم الاستفهامية والخبرية)"],["8x9WBlrQee4&t=12364s","تطبيقات ٣"],["8x9WBlrQee4&t=13149s","الحال"],["8x9WBlrQee4&t=13960s","تطبيقات ٤"],["8x9WBlrQee4&t=14677s","أسلوب الاستثناء"]]},{"n":"الوحدة الخامسة — إعراب الفعل","flag":"❓ الفيديو ده مفيهوش فهرس دروس ولا نسخة نصية — مش قادر أقسّمه توقيتات. لو عندك توقيتاته ابعتهالي أضيفها","vids":[["rHId7IaLtpM","ليلة الامتحان — الوحدة الخامسة كاملة (ملخص + تركات)"]]},{"n":"الوحدتان السادسة والسابعة — الأدوات والممنوع من الصرف","flag":"❓ الفيديو ده مفيهوش فهرس دروس ولا نسخة نصية — مش قادر أقسّمه توقيتات. لو عندك توقيتاته ابعتهالي أضيفها","vids":[["kiaPVZ_0oaI","ليلة الامتحان — الوحدتين ٦ و٧ كاملتين (ملخص + تركات)"]]}]}]},{"id":"ch","n":"كيمياء","ic":"🧪","teachers":[{"id":"ch_hab","n":"عبدالله الحبشي","note":"شرح ٢٠٢٦ — مترتب على تسلسل الكتاب","chapters":[{"n":"الباب الأول","vids":[["azojKDgdn2Y","أفضل شرح كيمياء الباب الأول ثانوي عام 2026 | الجدول الدوري الحديث والعناصر الانتقالية د/…"],["oNyLDdg74VU","أعداد التأكسد وخصائص العناصر الانتقالية د/عبد الله حبشي"],["JzFyxR2FLcU","السبائك واستخلاص الحديد د/عبد الله حبشي"],["zooUOh8WVeY","معادلات الحديد وأسهل طريقة لفهمها كيمياء الثانوية العامة 2026 مع د/ عبدالله حبشي"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الثاني","vids":[["9l3MaeipyKQ","التحليل الكيميائي مع د/ عبد الله حبشي"],["mHPzpzlli1E","الحساب الكيميائي كاملًا مع د/ عبدالله حبشي"],["90GSWcGsWHQ","شرح نظري الباب الثاني بالكامل في محاضرة واحدة"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الثالث — الاتزان","vids":[["gDnb3_-MgGo","الدرس الأول من الاتزان الكيميائي"],["JHC6yQClWnk","أقوى شرح للاتزان الكيميائي الدرس الثاني قاعدة لوشاتليه"],["4kX8BcNjuxk","أقوى شرح في الاتزان الأيوني بالكامل"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الرابع — الكهربية","vids":[["ZL4RgsTCoTQ","مقدمة الكيمياء الكهربية وخلية دانيال"],["8dV_O9VPF2I","قطب الهيدروجين ومتسلسلة الجهود"],["V33shEVVFjI","أقوى شرح في الخلايا الأولية والثانوية وتآكل المعادن"],["jN9Xd4_zQHw","أقوى شرح في الخلايا التحليلية وقانون فاراداي"]],"flag":"✅ الترتيب اتقلب ليتبع الكتاب (كان الأحدث أولًا) — ❓ راجعيه"},{"n":"الباب الخامس — العضوية","vids":[["za84RO8j1-A","كتالوج العضوية"],["rTgMhQgrweg","الألكانات والميثان"],["VhrTzcl_gsY","شرح الألكينات كاملة"],["wle9t-K5ZJ8","شرح درس الألكاينات كامل"],["mg8hZ0swT4s","تسمية الأيوباك | الكيمياء العضوية للثانوية العامة 2026 مع د/ عبدالله حبشي"],["PR3saRYLGrM","الهيدروكربونات الحلقية والبنزين — التسمية | كيمياء عضوية"],["GxvAxSGFJNI","البنزين الأروماتي | شرح الكيمياء العضوية للثانوية العامة 2026"],["G1c9-jUh5UM","مشتقات الهيدروكربونات"],["kFf0xqurLMs","أقوى شرح في الكحولات | شرح الكيمياء العضوية كاملة"],["Ax1sLVi0vUI","شرح الفينولات كامل | كيمياء عضوية للثانوية العامة 2026"],["D2Gg98wY1U4","شرح الأحماض الكربوكسيلية | كيمياء عضوية للثانوية العامة"],["DiMitSdBwsA","شرح الإسترات كامل | كيمياء عضوية للثانوية العامة"]],"flag":"✅ الترتيب اتعدّل على تسلسل الكتاب (ألكانات ← ألكينات ← ألكاينات ← أروماتية ← كحولات/فينولات ← أحماض ← إسترات) — كان معكوس"}]},{"id":"ch_shen","n":"عمر الشناوي","note":"شرح — فيديو لكل باب","chapters":[{"n":"الباب الأول — العناصر الانتقالية","vids":[["XPi47C-WVWo","شرح الباب الأول — العناصر الانتقالية"]]},{"n":"الباب الثاني — التحليل الكيميائي","vids":[["FrELnx0OUvs","شرح الباب الثاني كاملًا — التحليل الكيميائي"]]},{"n":"الباب الثالث — الاتزان الكيميائي","vids":[["QeRcyK4D4Gk","شرح الباب الثالث كاملًا — الاتزان الكيميائي"]]},{"n":"الباب الرابع — الكيمياء الكهربية","vids":[["74vqatu2SLo","شرح الباب الرابع كاملًا — الكيمياء الكهربية"]]},{"n":"الباب الخامس — العضوية","vids":[["TyxVqxyMebE","ملخص العضوية — حتى ما قبل البنزين"],["TllpFFyn40Y","مشتقات الهيدروكربونات كاملًا"]]}]},{"id":"ch_gawad","n":"عبدالجواد","note":"شرح بالنظام الحديث","chapters":[{"n":"الباب الأول — العناصر الانتقالية","vids":[["MS4UYrP_KO4","شرح الباب الأول كاملًا بالنظام الحديث"]]},{"n":"الباب الثاني — التحليل الكيميائي","vids":[["VcC2MrVu4tc","شرح الباب الثاني كاملًا بالنظام الحديث"]]},{"n":"الباب الثالث — الاتزان الكيميائي","vids":[["9IPMyJCzq9I","شرح الباب الثالث كاملًا بالنظام الحديث"]]},{"n":"الباب الرابع — الكيمياء الكهربية","flag":"اللينك ده مرشح مش مأكد — جربيه وقوليلي","vids":[["rAYL1e3asJI","شرح الباب الرابع كامل في حصة واحدة"]]},{"n":"الباب الخامس — العضوية","flag":"الجزء الأول بس (حتى الهيدروكربونات الحلقية)","vids":[["0KTo-rHvMgc","العضوية كاملة — الجزء الأول"]]}]},{"id":"ch_seifi","n":"عمرو الصيفي","note":"مراجعات نهائية لكل باب (مش شرح)","chapters":[{"n":"مراجعة الباب الأول","vids":[["1yhzsPa5oCI","مراجعة الباب الأول — العناصر الانتقالية ٢٠٢٦"]]},{"n":"مراجعة الباب الثاني","vids":[["qOhozGSHEAA","مراجعة الباب الثاني — التحليل ٢٠٢٥"]]},{"n":"مراجعة الباب الثالث","vids":[["VSgUKxvz7S0","مراجعة الباب الثالث — الاتزان ٢٠٢٥"]]},{"n":"مراجعة الباب الرابع","vids":[["ICrqMjKLe8Y","مراجعة الباب الرابع — الكهربية ٢٠٢٥"]]},{"n":"مراجعة الباب الخامس","vids":[["AR15Oi2mzc0","مراجعة الباب الخامس — العضوية ٢٠٢٤"]]}]}]},{"id":"ph","n":"فيزياء","ic":"⚛️","teachers":[{"id":"ph_far","n":"فارس عامر","note":"منهج ٢٠٢٦","chapters":[{"n":"الفصل الأول","vids":[["8-2UjKYoK-M","الفصل الأول | المحاضرة (1) | شدة التيار الكهربي"],["S4cu1JSZ5n8","الفصل الأول | المحاضرة (2) | فرق الجهد وقانون أوم"],["PR2NclyL6wA","الفصل الأول | المحاضرة (3) | حساب المقاومة الكهربية"],["y-AVfqB045s","الفصل الأول | المحاضرة (4) | توصيل المقاومات (1)"],["VkyoamfuaiY","الفصل الأول | المحاضرة (5) | توصيل المقاومات (2)"],["O_oC-rYHkHY","الفصل الأول | المحاضرة (6) | قانون أوم للدوائر المغلقة"],["nkiedyuj6K0","الفصل الأول | المحاضرة (7) | قراءة الأميتر والفولتميتر"],["mlFwlLGnac4","الفصل الأول | مراجعة الفصل الأول - ما قبل كيرشوف"],["YopCtfMJlBQ","الفصل الأول | المحاضرة (8) | قانونا كيرشوف"],["WdacYVE37vo","الفصل الأول | مراجعة الفصل الأول"]]},{"n":"الفصل الثاني","vids":[["WiZEZWKRzJE","الفصل الثاني | المحاضرة (9) | مقدمة عن المغناطيسية"],["rG-Bspvybxo","الفصل الثاني | المحاضرة (10) | السلك المستقيم"],["Sjra2RakTyg","الفصل الثاني | المحاضرة (11) | الملف الدائري"],["3zsA4Qwrtao","الفصل الثاني | المحاضرة (12) | الملف اللولبي"],["_AZIWc-i7PM","الفصل الثاني | المحاضرة (13) | القوة المغناطيسية"],["aVUljttie1I","الفصل الثاني | المحاضرة (14) | عزم الإزدواج المغناطيسي"],["SKGCVgxy9os","الفصل الثاني | المحاضرة (15) | الجلفانومتر"],["mCyJ9kFL8TU","الفصل الثاني | المحاضرة (16) | أميتر التيار المستمر"],["bCdmIE8jaUs","الفصل الثاني | المحاضرة (17) | فولتميتر التيار المستمر"],["aQKQzjczrh0","الفصل الثاني | المحاضرة (18) | الأوميتر"]]},{"n":"الفصل الثالث","vids":[["JWbfMs48klM","الفصل الثالث | المحاضرة (19) | قانون فاراداي وقاعدة لنز"],["4Tnh8wmSTz4","الفصل الثالث | المحاضرة (20) | الحث المتبادل و الذاتي"],["h-bsEJ06e2k","الفصل الثالث | المحاضرة (21) | ق.د.ك في سلك مستقيم"],["kFpDxjrYrwA","الفصل الثالث | المحاضرة (22) | الدينامو"],["DAhkZIC3yak","الفصل الثالث | المحاضرة (23) | الموتور والمحول الكهربي"]]},{"n":"الفصل الرابع","vids":[["zku3IIyAVio","الفصل الرابع | المحاضرة (24) | دائرة (R) - دائرة (L)"],["AT9r-C4P_gA","الفصل الرابع | المحاضرة (25) | المكثف الكهربي"],["YciXg_15xfw","الفصل الرابع | المحاضرة (26) | دوائر التيار المتردد"]]},{"n":"الفيزياء الحديثة","vids":[["cVcWy446wSw","الفصل الخامس | المحاضرة (27) | إشعاع الجسم الأسود"],["NNv50nc-XqA","الفصل الخامس | المحاضرة (28) | التأثير الكهروضوئي"],["uKNbvn68AKA","الفصل الخامس | المحاضرة (29) | تأثير كومتون"],["eUxm6rbKQZU","الفصل السادس | المحاضرة (30) | الأطياف الذرية"],["CRbHG40ayAA","الفصل السابع | المحاضرة (31) | الليزر"],["FiAkaOupuqU","الفصل الثامن | المحاضرة (32) | الإلكترونيات الحديثة"]]}],"flag":"❓ قناة فارس عامر قافلة التشغيل المضمّن — فيديوهاته مش هتشتغل جوه التطبيق، هيظهرلك بدلها زرار يفتح يوتيوب"},{"id":"ph_ali","n":"علي مصطفى","note":"شرح","chapters":[{"n":"الفصل الأول","vids":[["XyYqOBFjiVQ","التيار الكهربي وقانون اوم"],["Jl0vNoKkiMw","توصيل المقاومات والتعامل مع الأسلاك"],["jTN6YYAOSjM","قراءة الأميتر وقراءة الفولتيميتر وإضاءة المصابيح"],["aMtEwVhEn_c","قانون اوم للدائرة المغلقة"],["uUDI7aSe84A","قانونا كيرشوف"],["F0slsqKvO20","حل معادلات كيرشوف باستخدام الالة الحاسبة .. مع م/علي مصطفي"]]},{"n":"الفصل الثاني","vids":[["-2G4EMMCsdk","فيزياء الصف الثالث الثانوي التاثير المغناطيسي للتيار الكهربي _"],["xGhOiDDHa1k","فيزياء 3ث: الملف الدائري | م/ علي مصطفى"],["zIqaiAwy3ms","فيزياء 3ث: الملف اللولبي | م/ علي مصطفى"],["Chmu1FnECZU","القوة المغناطيسية وعزم الإزدواج"],["HmqcFbC1IVg","فيزياء الصف الثالث الثانوي _ أجهزة القياس  الكهربي"]]},{"n":"الفصل الثالث","vids":[["MBOFTHzFzQo","الحث الكهرومغناطيسي ، قاعدة لنز ، قانون فارادى ، السلك"],["uBmfnK_ywUs","فيزياء 3ث | الحث المتبادل والحث الذاتي | م/ علي مصطفى"],["yBIzceUQy9Q","الدينامو _"],["MAF554EsOtk","فيزياء 3ث | المحول الكهربي والموتور | م/ علي مصطفى"]]},{"n":"الفصل الرابع","vids":[["yjPt5pQxoyY","الدائرة المهتزة ودائرة الرنين"],["Fv6Ld-3o4eg","تابع دوائر التيار المتردد RLو RCو RLC"],["csqUOm-ItSk","الاميتر الحراري و دوائر التيار المتررد_"]]},{"n":"الفيزياء الحديثة","vids":[["P3KCXl2yfnE","اشعاع الجسم الاسود و الانبعاث الكهروحراري والكهروضوئي | فيزياء تالتة ثانوي"],["ZlUBuxXUOAQ","تأثير كومبتون والطبيعة الموجية للجسيم | فيزياء 3ث"],["nLr-ydIxAF8","الفصل السادس كاملا- الاطياف الذرية - فيزياء تالتة ثانوي | م. علي مصطفى"],["kip8iNniats","الفصل السابع كامل — الليزر | فيزياء 3ث | م/ علي مصطفى"],["1eHnBykL3yI","أشباه الموصلات و الوصلة الثنائية (الدايود) - فيزياء تالتة ثانوي | م. علي مصطفى"],["mo107uLOYFo","الترانزستور و البوابات المنطقية - فيزياء تالتة ثانوي | م. علي مصطفى"]]}]},{"id":"ph_mab","n":"محمد عبد المعبود","note":"شرح","chapters":[{"n":"الفصل الأول — التيار وقانون أوم وكيرشوف","vids":[["Zv4ixwSauE0","فرق الجهد الكهربي وقانون أوم"],["v2-ttZcXXo0","الفصل الأول الجزء الثاني(المقاومة الكهربية والنوعية والتوصيلية)فيزياء محمد عبد المعبود"],["EbXopGUOUtU","مشكلة التوالي والتوازي | مادة الفيزياء | 11-10-2017"],["Tb9vkEwnAmQ","مشكلة قراءة القولتيميتر ودائرة الشحن | حلقة رقم 2 | 18-10-2017"],["jUiU_NordcY","ازاي تقارن بين إضاءة المصابيح"],["xijbXinR73M","البرامج العليمية | مادة الفيزياء أ/محمد عبد المعبود | 25-10-2017"]]},{"n":"الفصل الثاني — التأثير المغناطيسي","vids":[["ejv-a5-qlyo","عزم الازدواج - الأستاذ محمد عبد المعبود"],["6vWrX9-qfiw","عزم ثنائي القطب - الأستاذ محمد عبد المعبود"],["yujwkoaRlgE","الجلفانومتر والأميتر - الأستاذ محمد عبد المعبود"],["TEYKbVfONy8","الأوميتر | الأستاذ محمد عبد المعبود"]]},{"n":"الفصل الثالث — الحث الكهرومغناطيسي","vids":[["2MHeg2nRJWc","مقدمة عن ظاهرة الحث الكهرومغناطيسي"],["uyeGY1hl1h4","الدينامو | الفيزياء | أ./ محمد عبد المعبود | 27-12-2017"],["uLrO1qjC5cg","تكملة الدينامو والدخول على الماتور | البرامج التعليمية مادة الفيزياء | أ./ محمد عبد المع…"]]},{"n":"الفصل الرابع — دوائر التيار المتردد","vids":[["YJfVYcM1yd0","الدائرة المهتزة | الأستاذ محمد عبد المعبود"],["uvAb17UoluI","دائرة الرنين | الأستاذ محمد عبد المعبود"]]},{"n":"الفصل الخامس — ازدواجية الموجة والجسيم","flag":"جزئي — حتى بداية الطبيعة الموجية للجسيم","vids":[["wcXg5JhD_pc","أنبوبة أشعة الكاثود"]]}],"flag":"❓ 32 لينك من المحاضرات المرقّمة القديمة اتشالت من يوتيوب — شيلناهم. اللي فضل شغال، وبعضه معاد رفعه على قنوات تانية — واترتّب الباقي على تسلسل الكتاب ❓ راجعيه"},{"id":"ph_mag","n":"محمود مجدي","flag":"المحتوى ده منهج ٢٠٢٢ — لو عايزة أحدث قوليلي","note":"٨ فصول (Physics Society)","chapters":[{"n":"الفصل الأول — الكهربية","vids":[["lmpW-QHVSws","محاضرة ١ - مقدمة التيار الكهربي"],["diGCqj8ftEI","محاضرة ٢ - المقارنة بين مقاومتين والمقاومة النوعية"],["hjke0spoLpA","محاضرة ٣ - شرح التوالي والتوازي"],["IbEVS-7eBvg","محاضرة ٤ - التوالي و التوازي الجزء الثاني مستويات عليا"],["jn33MhaN9z8","الفصل 1 — محاضرة 5 — تقسيم التيار | فيزياء 3ث | محمود مجدي"],["DOw3Up1NGcs","محاضرة ٦ - الدرس الثالث قانون أوم للدائرة المغلقة"],["4MZMUWW3WLk","محاضرة ٧ - اسئلة الافكار العليا على قانون أوم"],["M9BCi6qCuIs","محاضرة ٨ -قوانين كيرشوف الجزء الأول"],["1XSiE5nz8Jw","محاضرة ٩ - كيرشوف الجزء الثاني مستويات عليا"],["zS8t-gO2TuI","محاضرة 10 ❓ (يوتيوب قافل تضمينها — هتفتح كلينك)"],["uY8SfZtLY88","اختبر نفسك - امتحان الفصل الأول"]]},{"n":"الفصل الثاني","vids":[["Oj5Kh6HdwU8","محاضرة ١ -الفيض المغناطيسي والسلك المستقيم الجزء الاول"],["2517j8vXF5w","محاضرة ٢ -السلك المستقيم الجزء الثاني مستويات عليا"],["qLBrJ5-4Afc","محاضرة ٣  - الملف الدائري و اللولبي"],["yJs0g6examU","الفصل 2 — محاضرة 4 — القوة المغناطيسية على سلك | فيزياء 3ث"],["D8CjQrv6zkk","محاضرة ٥ -عزم الازدواج و الجلفانومتر الحساس"],["0U58-bYWwDk","محاضرة ٦  - الاميتر و الفولتميتر"],["yTPSs3uB18c","محاضرة ٧  - جهاز الاوميتر"]]},{"n":"الفصل الثالث","vids":[["B73JoA2A3BA","الفصل 3 — محاضرة 1 — قانون فاراداي وقانون لنز | فيزياء 3ث"],["et0R5ZBYN4Q","الفصل 3 — محاضرة 2 — رسم القوة الدافعة المستحثة والتيار | فيزياء 3ث"],["_bADuUrLzaU","محاضرة ٣ - الحث المتبادل والحث الذاتي"],["Tp0Lh4Xhy0o","محاضرة ٤- دينامو التيار المتردد"],["1cqhF6_Rmy8","محاضرة ٥-  دينامو التيار المستمر والمحرك الكهربي"],["Fmc3Gf4diWM","الفصل 3 — محاضرة 6 — المحول الكهربي | فيزياء 3ث"]]},{"n":"الفصل الرابع","vids":[["1F4dQ-anwL4","الفصل 4 — محاضرة 1 | فيزياء 3ث | محمود مجدي 2022"],["U2ij7hozpE4","محاضره ٢ | محمود مجدي٢٠٢٢"],["_Xcp4nBlHsQ","محاضره ٣ | محمود مجدي٢٠٢٢"]]},{"n":"الفصل الخامس — الحديثة","vids":[["75al7nNii6M","المحاضره ١- ظاهره اشعاع الجسم الاسود - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["VJpe_J0_ZK0","المحاضره ٢- الظاهره الكهروضوئية - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["-jm3x7hN_oY","المحاضره ٣- ظاهره كومتون - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل السادس — الحديثة","vids":[["9bAlB7M4JwY","المحاضره ١- اطياف الهيدروجين - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["zlVp29KrbA4","المحاضره ٢- الاشعه السينية - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل السابع — الحديثة","vids":[["Zdu4ixBfeUQ","المحاضره ١- الليزر- الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"]]},{"n":"الفصل الثامن — الحديثة","vids":[["MztJcQIbqik","المحاضره ١-  التطعيم و الوصله الثنائيه - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["gXLZV-8IMXw","المحاضره ٢-  الترانزيستور  - الفيزياء الحديثه | ٣ ثانوي | محمود مجدي٢٠٢٢"],["xcChBNvd8Dw","الفصل 8 — محاضرة 3 (الأخيرة) — البوابات الرقمية | فيزياء حديثة 3ث"]]}]}]},{"id":"bio","n":"أحياء","ic":"🌱","teachers":[{"id":"bio_goh","n":"د. أحمد الجوهري","flag":"✅ اترتّبوا على حسب ترقيم المحاضرات بتاعته — ❓ فيديوهات من غير ترقيم حطيتها جنب موضوعها، راجعي مكانها","chapters":[{"n":"شرح الأحياء كامل","vids":[["KaphclKpf54","تفاصيل بداية الأحياء وعلوم الأرض للثانوية العامة والأزهرية ٢٠٢٧ | د.أحمد الجوهري 📍"],["YWYd55yT3gQ","منصة الجوهري — دخول الكورسات والدعم الفني"],["t_exQS4Fjno","02- أول محاضرة سنتر — الدعامة في النبات | أحياء 3ث"],["9aUBJVOOg60","03- الدعامة في الإنسان"],["wQggCx7S3wM","4- الدعامة في الإنسان"],["jnZe3Z-8ezA","5- ختام الدعامة في الإنسان | غضاريف - مفاصل - أربطة - أوتار"],["H-Rlk7KuNXE","6-  الحركة فى النبات🪴"],["5yoo1bV9T9c","7- شرح الحركة في الإنسان — الجزء الأول | أحياء 3ث"],["ZULPFSmX76g","8- الحركة في الإنسان ٢ - الوحدة الحركية -الشد العضلي والإجهاد ✅⚠️ ختام الدعامة والحركة ♥️"],["FS9sGPzHozw","9- الأوكسينات ومقدمة الهرمونات 🌷💉"],["iCVNaVrbiXU","10- الغدة النخامية كاملةً | المحاضرة الثانية هرمونات ✅"],["TYXJJp5q5gY","11- الغدة الدرقية والجارات الدرقية والكظرية | المحاضرة الثالثة هرمونات ✅"],["SiO6Y1ruero","12- ختام التنسيق الهرموني | البنكرياس - القناة الهضمية - المناسل ✨✅"],["fXLPY0LLQuU","13- أول محاضرة تكاثر (1) (مقدمة عامة ومهمة)"],["1r05BxgxCgI","14- التكاثر ٢ | الإقتران - الأمشاج-  وتعاقب الاجيال  ✅"],["1pgrLfQFdA4","15- التكاثر ٣ | حكاية التكاثر في النباتات الزهرية 🌷💯"],["VZ1ZHWpLN78","16- الجهاز التناسلي الذكري | بداية التكاثر في الإنسان"],["vT4MU0FEu6Y","17- شرح الجهاز التناسلى الانثوى  ودورة الطمث - الإخصاب والحمل ✅"],["ylgeZ9t-kgY","18- ختام التكاثر | الإخصاب والحمل ، التوائم ، منع الحمل ، زراعة الأنوية وبنوك الامشاج ✨✅"],["-Inr6l2pOWo","إزاي تستفيد من معسكر مراجعة تلتين المنهج 🤔✅ لا تبدأ المعسكر قبل سماع هذا الفيديو 👌♥️"],["yyRea6pMX2s","19- المناعة في النبات كاملًا - من السنتر ✅"],["axALwCc-BBo","21- مسرحية المناعة في الإنسان 😁 (حتى الأجسام المضادة) ✅🔥 أحياء تالتة ثانوي"],["YpoPDq4_sPY","الجهاز المناعي في الإنسان | الأجسام المضادة | #ثانوية_عامة #احياء #المناعة"],["kheSykhdrSo","22- المناعة الدرس الثالث (آلية عمل الجهاز المناعي) ✅ بكل بساطة ♥️"],["1sZVL32aAZU","البيولوجيا الجزيئية كلها في ساعة إلا ربع 😳 | اسكيمة البيولوجيا الجزيئية كاملةً ✅"],["-Y01fWZQy44","23- الدرس الأول DNA | بداية جوهرية للبيولوجيا الجزيئية | اكتشاف المادة الوراثية 🧬"],["HtwGnLZLj3U","24- الدرس الثاني - تركيب DNA - أحياء #ثانوية_عامة"],["S1ArlzDmrNM","25- الدرس الثالث DNA كاملًا من  السنتر🧬♥️"],["8egweW4zQLw","26- الدرس الرابع | RNA وتخليق البروتين 🧬 متعة التعلُّم ✨♥️"],["bMfpnavQtOU","شرح عملية تخليق البروتين على مجسم ثلاثي الأبعاد 🤯"],["FxDaVyWCy28","خلاصة مسائل RNA 💯🔥"],["-elZDYWNcq0","27- الدرس الخامس | الهندسة الوراثية  - المحاضرة الأخيرة ♥️"],["2_shSnYAJig","13’- المحاضرة الأولى في التكاثر (٢)  (صور التكاثر اللاجنسي)  ✅"],["6qGbbWDfyak","24’- الدرس الثاني #DNA - أبسط شرح لتضاعف وإصلاح عيوب DNA"],["iALbSKcExUE","بودكاست مع أوائل الثانوية العامة والأزهرية 2026🎙️"]]}],"note":"٣٥ فيديو"}]},{"id":"en","n":"انجليزي","ic":"🔤","teachers":[{"id":"en_sakh","n":"عمر السخاوي","flag":"المحاضرة الكاملة (٧ ساعات و٥٥ دقيقة) متقسمة لـ ١٢ يونت بروابط بتبدأ من الدقيقة الصح — ٩ توقيتات ✅ متأكدين منها بجملة صريحة من المدرس في نسخة الفيديو، و٣ ❓ متعلّمين (يونت ٢ و٧ و٩)","note":"٢٠٢٦","chapters":[{"n":"يونت 1 — المضارع والأزمنة","vids":[["_y2A36A41Y4&t=0s","يونت 1 — المضارع والأزمنة"]]},{"n":"يونت 2","flag":"❓ التوقيت ده بعد جملة ختام الوحدة الأولى مباشرة (\"يلا بينا نبدأ\") — مش بإعلان باسم اليونت","vids":[["_y2A36A41Y4&t=3014s","يونت 2"]]},{"n":"يونت 3 — الاستنتاج — Modal verbs","vids":[["_y2A36A41Y4&t=7833s","يونت 3 — الاستنتاج — Modal verbs"]]},{"n":"يونت 4 — الصفة المركبة","vids":[["_y2A36A41Y4&t=10178s","يونت 4 — الصفة المركبة"]]},{"n":"يونت 5 — السببيه — Causative","vids":[["_y2A36A41Y4&t=11778s","يونت 5 — السببيه — Causative"]]},{"n":"يونت 6 — الكلام غير المباشر — Reported speech","vids":[["_y2A36A41Y4&t=14512s","يونت 6 — الكلام غير المباشر — Reported speech"]]},{"n":"يونت 7","flag":"❓ التوقيت ده بداية جزء مراجعة الأزمنة وتدريبات المبني للمجهول قبل يونت ٨ — مش متأكدين إنه بداية يونت ٧ رسميًا","vids":[["_y2A36A41Y4&t=16668s","يونت 7"]]},{"n":"يونت 8 — المبني للمجهول — Passive","vids":[["_y2A36A41Y4&t=18243s","يونت 8 — المبني للمجهول — Passive"]]},{"n":"يونت 9 — كلمات المستقبل","flag":"❓ التوقيت ده بعد جملة \"خلصنا اليونت\" مباشرة — مش بإعلان باسم اليونت","vids":[["_y2A36A41Y4&t=20902s","يونت 9 — كلمات المستقبل"]]},{"n":"يونت 10 — ضماير الوصل","vids":[["_y2A36A41Y4&t=21710s","يونت 10 — ضماير الوصل"]]},{"n":"يونت 11","flag":"❓ توقيت بداية اليونت ده تقدير من النسخة النصية للفيديو — لو لقيتيه مش مظبوط قوليلي","vids":[["_y2A36A41Y4&t=23414s","يونت 11"]]},{"n":"يونت 12 — السؤال المزين — Question tag","vids":[["_y2A36A41Y4&t=25967s","يونت 12 — السؤال المزين — Question tag"]]}]},{"id":"en_prof","n":"بروف انجلش — مستر سيد مصطفى","note":"منهج ٢٠٢٦ الجديد — مترتب يونت ١ لـ ١٢ + مراجعات","chapters":[{"n":"يونت 1","vids":[["7GPogUwhJ0g","شرح وحل يونت 1"],["7ClCmDVkDLs","كلمات يونت 1 كاملة"]]},{"n":"يونت 2","vids":[["FAgItF4h-5c","شرح يونت 2 كاملة"]]},{"n":"يونت 3","vids":[["7CB60RtH3gY","شرح وحل يونت 3 بالكامل"]]},{"n":"يونت 4","vids":[["4ySaLV_-Ysg","شرح وحل يونت 4 — الصفة المركبة"]]},{"n":"يونت 5","vids":[["yo7J8q6ubTc","شرح يونت 5 — الصيغة السببية"],["sjCr_M-6Mx0","يونت 5 — شرح السببية (Causative)"]]},{"n":"يونت 6","vids":[["JewWCTTGwM4","جرامر يونت 6 — الكلام المباشر وغير المباشر"]]},{"n":"يونت 7","vids":[["KCLxyAQIyPg","شرح يونت 7 بالكامل — زمن الماضي التام"]]},{"n":"يونت 8","vids":[["7YlLmlU2EeE","شرح يونت 8 كاملة — المبني للمجهول (Passive)"]]},{"n":"يونت 9","vids":[["GyWwpTCN2JM","شرح وحل يونت 9 كاملة"]]},{"n":"يونت 10","vids":[["f0CdQZ6DcIw","شرح يونت 10 كاملة"]]},{"n":"يونت 11","vids":[["TDvt9W7e8Pk","شرح جرامر يونت 11"]]},{"n":"يونت 12","vids":[["JNPVo89NUvA","جرامر يونت 12 — السؤال المزين (Question tag)"]]},{"n":"مراجعات وإضافات","vids":[["Le-RbB2cLNg","جرامر الترم الأول كامل — شرح وحل من الصفر"],["y3r77qns_TA","ورشة حل جرامر الترم الأول — 250 جملة امتحانات"],["Nv3gh9v5axo","ورشة مراجعة ربع المنهج — يونت 1 و2 و3"],["BG8objKtJO0","مراجعة رمضانية — يونت 1 و2 و5 و6 و7"],["3vEaA6E9Iw8","مراجعة يونت 1 — شرح وحل"],["N3woT5ms0AM","جرامر تالتة ثانوي كله في قصة — 30 دقيقة"],["CkQPZmuQXFg","مراجعة كلمات المنهج كامل"],["QMyFTMB5Xmc","مراجعة الرواية كاملة — The Count of Monte Cristo"],["ZBsCdm01lnQ","القصة كاملة — The Count of Monte Cristo"],["MBWGwNbuOPw","إزاي تحل القطعة والبرجراف بطريقة البروف"],["7KVNSTXQq24","إزاي تحل سؤال إعادة الصياغة (Rewrite)"],["9yeyC6t_kPw","شرح وحل النموذج الاسترشادي الأول 2026"],["RVKPCGb4EJw","مواصفات امتحان الانجليزي 2026"],["O7SnG-sRpP8","مراجعة المنهج كامل — جرامر وكلمات وسكيلز"],["zOU4K8OQlRY","مراجعة ليلة امتحان الانجليزي"],["inv7Iasxa2U","لو خايف قبل الامتحان اسمع ده"]]}]}]}];
 var HIMMA_DUR={"-2G4EMMCsdk":8340,"-Inr6l2pOWo":329,"-Y01fWZQy44":6270,"-elZDYWNcq0":7667,"-jm3x7hN_oY":5741,"-qAECEo0U2g":2365,"03hsHuIXLQE":47011,"0KTo-rHvMgc":37179,"0U0WUWsRssI":4420,"0U58-bYWwDk":6367,"0aZjdlGay8k":2620,"1F4dQ-anwL4":5983,"1WTZFYjDZ8o":11191,"1XSiE5nz8Jw":5147,"1cqhF6_Rmy8":5264,"1eHnBykL3yI":8561,"1pgrLfQFdA4":7957,"1r05BxgxCgI":10368,"1sZVL32aAZU":2675,"1yhzsPa5oCI":10439,"2517j8vXF5w":6469,"2C2J1tSa-W8":2587,"2MHeg2nRJWc":2454,"2_shSnYAJig":2690,"3u9ouCX9cBQ":19093,"3vEaA6E9Iw8":4644,"3zsA4Qwrtao":12150,"4MZMUWW3WLk":6421,"4Tnh8wmSTz4":14286,"4kX8BcNjuxk":8161,"4ySaLV_-Ysg":3539,"5yoo1bV9T9c":6697,"6QaI-R4F3qo":3515,"6kLGZHT9aNE":3238,"6n30ZHOAZjY":4574,"6qGbbWDfyak":1591,"6vWrX9-qfiw":1803,"74vqatu2SLo":12204,"75al7nNii6M":6863,"7CB60RtH3gY":2667,"7ClCmDVkDLs":4137,"7GPogUwhJ0g":3042,"7KVNSTXQq24":1985,"7YlLmlU2EeE":2189,"8-2UjKYoK-M":10220,"8QKHNHYmU5c":1846,"8dV_O9VPF2I":8747,"8egweW4zQLw":7429,"8x9WBlrQee4":17329,"90GSWcGsWHQ":19453,"9IPMyJCzq9I":30821,"9aUBJVOOg60":7902,"9bAlB7M4JwY":5718,"9l3MaeipyKQ":6201,"9yeyC6t_kPw":3698,"AR15Oi2mzc0":19136,"AT9r-C4P_gA":10892,"AV-A5FfxQ3g":2074,"AlVrzVz4Qr8":2064,"Ax1sLVi0vUI":2786,"B73JoA2A3BA":6036,"BG8objKtJO0":7747,"CRbHG40ayAA":9617,"Chmu1FnECZU":9176,"CkQPZmuQXFg":5297,"D2Gg98wY1U4":5706,"D8CjQrv6zkk":9319,"DAhkZIC3yak":24938,"DOw3Up1NGcs":4212,"DiMitSdBwsA":5012,"EbXopGUOUtU":3343,"F0slsqKvO20":361,"FAgItF4h-5c":1913,"FB5JV0iT2g8":5111,"FS9sGPzHozw":6557,"FiAkaOupuqU":17227,"Fmc3Gf4diWM":6027,"FrELnx0OUvs":9128,"Fv6Ld-3o4eg":6493,"FxDaVyWCy28":682,"G1c9-jUh5UM":5646,"GuMpDLoacNU":2868,"GxvAxSGFJNI":6659,"GyWwpTCN2JM":2722,"H-Rlk7KuNXE":5950,"HmqcFbC1IVg":14512,"HtwGnLZLj3U":2171,"ICrqMjKLe8Y":12842,"IbEVS-7eBvg":6900,"JHC6yQClWnk":7518,"JNPVo89NUvA":2358,"JWbfMs48klM":14373,"JewWCTTGwM4":3415,"JhaZZRLqabc":3263,"Jl0vNoKkiMw":8455,"Jl5LeAUVhiY":2880,"JuFXURYR9zs":2472,"JzFyxR2FLcU":7941,"KBFxQ4nohnI":3353,"KCLxyAQIyPg":3349,"KaphclKpf54":2940,"Le-RbB2cLNg":36828,"Lu6ktU4_EZ0":1361,"M9BCi6qCuIs":6693,"MAF554EsOtk":6337,"MBOFTHzFzQo":13291,"MBWGwNbuOPw":4600,"MS4UYrP_KO4":35199,"MztJcQIbqik":5080,"N3woT5ms0AM":1759,"NNv50nc-XqA":11526,"NXPLq08mI0E":7679,"NkZJPPDq3Ik":15339,"Nv3gh9v5axo":22451,"O7SnG-sRpP8":55586,"O_oC-rYHkHY":21449,"Oj5Kh6HdwU8":7450,"P3KCXl2yfnE":12582,"P7SVYAPcmKU":10776,"PR2NclyL6wA":14491,"PR3saRYLGrM":4590,"QMyFTMB5Xmc":1848,"QZSTwkUtcRQ":1530,"QeRcyK4D4Gk":10218,"R1en4iZtLy8":2072,"RVKPCGb4EJw":624,"S1ArlzDmrNM":9740,"S4cu1JSZ5n8":12439,"SKGCVgxy9os":10293,"SeSxiCTk95A":2519,"SiO6Y1ruero":6225,"Sjra2RakTyg":13427,"T3ir6rC1Mrk":2673,"T9JFEDMSr2w":3240,"T9P8v8HaYKA":2700,"TDvt9W7e8Pk":1857,"TEYKbVfONy8":3469,"TYXJJp5q5gY":7144,"Tb9vkEwnAmQ":2618,"TllpFFyn40Y":16154,"Tp0Lh4Xhy0o":7450,"TyxVqxyMebE":7756,"U2ij7hozpE4":6501,"UUdEwGAdEdE":4335,"V33shEVVFjI":11113,"VJpe_J0_ZK0":6255,"VSgUKxvz7S0":11203,"VZ1ZHWpLN78":6114,"VcC2MrVu4tc":25861,"VhrTzcl_gsY":8387,"VkyoamfuaiY":12995,"WHYurKT4EBk":1256,"WKqH2NavkNQ":1819,"WdacYVE37vo":29525,"WiZEZWKRzJE":10753,"XPi47C-WVWo":12020,"XyYqOBFjiVQ":11104,"YJfVYcM1yd0":2820,"YWYd55yT3gQ":356,"YciXg_15xfw":20320,"YopCtfMJlBQ":13401,"YpoPDq4_sPY":1252,"ZBsCdm01lnQ":345,"ZL4RgsTCoTQ":8006,"ZULPFSmX76g":6295,"Zdu4ixBfeUQ":5845,"ZlUBuxXUOAQ":6328,"Zv4ixwSauE0":7192,"_1_gFPAdPIY":1739,"_AZIWc-i7PM":12105,"_Xcp4nBlHsQ":5390,"_bADuUrLzaU":6399,"_y2A36A41Y4":28512,"aK7tlzR4L-Q":4615,"aMtEwVhEn_c":6467,"aQKQzjczrh0":10384,"aVUljttie1I":12517,"axALwCc-BBo":8356,"azojKDgdn2Y":11684,"b5T726A3mxg":5925,"bCdmIE8jaUs":7867,"bDygwTRqKeA":2763,"bMfpnavQtOU":993,"cNRDH9VrZkw":2843,"cVcWy446wSw":10271,"csqUOm-ItSk":12818,"d3VVnUwUn8U":2338,"diGCqj8ftEI":6777,"doGi4Z6BLCM":4285,"e6b5sf6E_Ss":24763,"eUxm6rbKQZU":15912,"ejv-a5-qlyo":2441,"et0R5ZBYN4Q":4707,"f0CdQZ6DcIw":2124,"fGIU6FGcBRg":3539,"fInOOrLPA7w":3361,"fXLPY0LLQuU":3982,"fyDEVbhdAvw":3638,"gDnb3_-MgGo":11374,"gXLZV-8IMXw":4851,"gbst-g9OMdw":41450,"h-bsEJ06e2k":7597,"h4zIPD2yKt4":2867,"hjke0spoLpA":7518,"iALbSKcExUE":5885,"iCVNaVrbiXU":7669,"icM52kw4fuY":3998,"inv7Iasxa2U":182,"jN9Xd4_zQHw":9336,"jTN6YYAOSjM":5529,"jUiU_NordcY":467,"jj475hXc3mY":4114};
 </script>
 <style>
@@ -3171,7 +3400,7 @@ function hmMsg(t){var m=document.getElementById('hmMsg');if(m)m.textContent=t;}
 function hmToday(){try{return todayKey();}catch(e){return hISO(new Date());}}
 function hFbCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(e){}}
 var hmPTimer=null,hmPOk=false,hmPlayer=null,hmYTQ=null;
-function hmPClose(){clearTimeout(hmPTimer);try{if(hmPlayer&&hmPlayer.destroy)hmPlayer.destroy();}catch(e){}hmPlayer=null;var o=document.getElementById('hmOvl');if(o)o.remove();}
+function hmPClose(){ambDuck('hm',false);clearTimeout(hmPTimer);try{if(hmPlayer&&hmPlayer.destroy)hmPlayer.destroy();}catch(e){}hmPlayer=null;var o=document.getElementById('hmOvl');if(o)o.remove();}
 function hmParseVid(v){var m=/^([\w-]{11})(?:&t=(\d+)s?)?$/.exec(String(v||''));if(!m)return null;return{id:m[1],t:m[2]?+m[2]:0};}
 function hmYTLoad(cb){
  if(window.YT&&window.YT.Player)return cb();
@@ -3217,6 +3446,8 @@ function hmPlay(id,title,mode){
      onReady:function(){hmPOk=true;clearTimeout(hmPTimer);if(load)load.style.display='none';},
      onError:function(){hmPOk=false;fail();},
      onStateChange:function(ev){
+      if(ev.data===1){ambDuck('hm',true);}
+      else if(ev.data===2||ev.data===0){ambDuck('hm',false);}
       if(ev.data===0){
        try{hmPlayer.destroy();}catch(e){}hmPlayer=null;
        wrap.innerHTML='<div class="hmpend"><b>✅ الفيديو خلص</b><span>مفيش اقتراحات هنا — كمّلي على اللي بعده 👇</span><div><button class="hmpbtn" data-ha="preplay" data-v="'+hesc(id)+'" data-t="'+hesc(title)+'">🔁 إعادة الفيديو</button> <button class="hmpbtn" data-ha="pclose">✕ إغلاق</button></div></div>';
@@ -3314,7 +3545,520 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
+
+
+<style>
+/* ---- عدّاد الجولات (نقطة لكل جولة) ---- */
+.hmdots{display:flex;gap:9px;justify-content:center;align-items:center;margin-top:-4px;min-height:10px}
+.hmdots .hmdot{width:9px;height:9px;border-radius:50%;border:1.6px solid rgba(255,255,255,.55);background:transparent;transition:background .25s ease,transform .25s ease,border-color .25s ease}
+.hmdots .hmdot.on{background:#f2d08a;border-color:#f7e3b4;box-shadow:0 0 7px rgba(242,208,138,.7);transform:scale(1.06)}
+.hmdotscap{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.94);text-align:center;margin-top:-8px;text-shadow:0 1px 6px rgba(0,0,0,.45);min-height:0}
+.hmdotscap:empty{display:none}
+.panel.ph-f .hmdots .hmdot{border-color:rgba(58,31,44,.4)}
+.panel.ph-f .hmdots .hmdot.on{background:#c2708e;border-color:#c2708e;box-shadow:none}
+.panel.ph-f .hmdotscap{color:#3a1f2c;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+/* ---- شريط العدّاد الصغير في التايمر ---- */
+.expill{margin-top:-8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;line-height:1.5;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.panel.ph-f .expill{background:rgba(255,255,255,.62);border-color:rgba(58,31,44,.22);color:#3a1f2c;text-shadow:none}
+/* ---- تبويب عدّاد الامتحان ---- */
+.excard{margin-top:14px;background:#f4efec;border-radius:16px;padding:14px 12px;text-align:center}
+body.dark .excard{background:#2a2531}
+.exgrid{display:flex;gap:10px;justify-content:center}
+.exgrid>div{flex:1;background:#fff;border:1px solid var(--hair,#e5e0ea);border-radius:14px;padding:12px 6px}
+body.dark .exgrid>div{background:#241f2b;border-color:#3a3540}
+.exbig{font-size:32px;font-weight:800;line-height:1.15;color:var(--ink,#2b2434)}
+.exlbl{font-size:12px;color:var(--ink2,#8a8496);margin-top:3px}
+.exsub{font-size:13px;line-height:1.9;color:var(--ink,#2b2434);margin-top:12px}
+.exwarn{font-size:12.5px;line-height:1.8;color:#8a6d1a;background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:8px 10px;margin-top:10px;text-align:right}
+body.dark .exwarn{background:#3a3320;border-color:#5c4f2a;color:#e8d9a8}
+#exPillTop{font-size:12px;color:var(--teal,#1f7a6d);font-weight:700;margin-bottom:6px}
+</style>
+
 <script>
+(function(){
+  var $i=function(id){return document.getElementById(id);};
+
+  /* ================= عدّاد الجولات ================= */
+  var RK='rounds.v1', CYCLE=4;
+  var rs=read(RK,null);
+  if(!rs||typeof rs!=='object'||typeof rs.n!=='number') rs={n:0};
+  rs.n=Math.max(0,Math.min(CYCLE,Math.round(rs.n)));
+  function rsSave(){ store(RK,{n:rs.n}); }
+  window.__hmLong=false;
+
+  /* طول الاستراحة: نفس المعادلة القديمة (٥ دقايق لكل ساعة)،
+     وفي الجولة الرابعة بتبقى استراحة طويلة = ٣ أضعاف، بحد أقصى ٣٠ دقيقة. */
+  window.hmBreakFor=function(mins){
+    var base=Math.max(1,Math.round(mins/12));
+    if(window.__hmLong) return Math.min(30,base*3);
+    return base;
+  };
+
+  function dots(){
+    var d=$i('hmDots'); if(!d) return;
+    var h='',i;
+    for(i=0;i<CYCLE;i++) h+='<span class="hmdot'+(i<rs.n?' on':'')+'"></span>';
+    if(d.innerHTML!==h) d.innerHTML=h;
+    var c=$i('hmDotsCap');
+    if(c){
+      var t='';
+      if(rs.n>=CYCLE) t=hqGender('خلصت{|ي} ٤ جولات — خد{|ي} استراحة طويلة 🌙');
+      if(c.textContent!==t) c.textContent=t;
+    }
+  }
+
+  var _ls=logSession;
+  logSession=function(mins,partial){
+    var counts=(!partial&&mins>=5);
+    if(counts){
+      rs.n=Math.min(CYCLE,rs.n+1);
+      window.__hmLong=(rs.n>=CYCLE);
+      rsSave();
+    }
+    _ls(mins,partial);
+    window.__hmLong=false;
+    try{ dots(); }catch(e){}
+  };
+
+  var _rnd=render;
+  render=function(){
+    _rnd();
+    try{
+      if(window.running&&rs.n>=CYCLE){ rs.n=0; rsSave(); }
+      dots();
+    }catch(e){}
+  };
+
+  /* ================= عدّاد الامتحان ================= */
+  var EK='exam-countdown.v1';
+  function exGet(){ var e=read(EK,null); return (e&&e.d)?e:null; }
+  function exDays(ex){
+    var d=new Date(ex.d+'T00:00:00');
+    if(isNaN(d.getTime())) return null;
+    var t=new Date(); t.setHours(0,0,0,0);
+    return Math.round((d.getTime()-t.getTime())/86400000);
+  }
+  function exH(x){
+    var r=Math.round(x*10)/10;
+    var s=(Math.abs(r-Math.round(r))<0.05)?String(Math.round(r)):r.toFixed(1);
+    return arNum(s);
+  }
+  function exCard(big,lbl){
+    return '<div><div class="exbig">'+big+'</div><div class="exlbl">'+lbl+'</div></div>';
+  }
+  function exRender(){
+    var out=$i('exOut'),note=$i('exNote'),pill=$i('exPill'),clr=$i('exClear');
+    var inpD=$i('exDate'),inpH=$i('exHours');
+    var ex=exGet();
+    if(inpD&&document.activeElement!==inpD) inpD.value=ex?ex.d:'';
+    if(inpH&&document.activeElement!==inpH) inpH.value=ex?String(ex.h):'';
+    if(!ex){
+      if(out) out.innerHTML='';
+      if(note) note.textContent='';
+      if(pill) pill.style.display='none';
+      if(clr) clr.style.display='none';
+      return;
+    }
+    var days=exDays(ex), hrs=Number(ex.h)||0, html='', noteTxt='', pillTxt='';
+    if(days===null){
+      if(note) note.textContent='التاريخ مش مقروء. جربي تختاري التاريخ تاني.';
+      return;
+    }
+    if(clr) clr.style.display='inline-block';
+    if(days<0){
+      html='<div class="exgrid">'+exCard(arNum(Math.abs(days)),'يوم فاتوا')+'</div>'+
+           '<div class="exsub">الامتحان ده عدّى. اكتبي تاريخ الامتحان الجاي.</div>';
+      pillTxt='';
+    } else {
+      var daily=days>0?hrs/days:hrs;
+      var dl=days===0?'النهاردة':(days===1?'باقي يوم':'باقي '+arNum(days)+' يوم');
+      html='<div class="exgrid">'+exCard(days===0?'٠':arNum(days),'يوم باقي')+exCard(exH(daily),'ساعة كل يوم')+'</div>'+
+           '<div class="exsub">'+dl+(hrs>0?(' · فاضل '+exH(hrs)+' ساعة محاضرات'):'')+'</div>'+
+           (hrs>0&&daily>8?'<div class="exwarn">الرقم ده كبير شوية. لو تقدري تبدأي بدري أو تقللي الساعات، هيبقى أهون.</div>':'')+
+           (hrs<=0?'<div class="exwarn">اكتبي عدد ساعات المحاضرات اللي فاضلة عشان أحسبلك الساعات اليومية.</div>':'');
+      pillTxt='⏳ '+(days===0?'الامتحان النهاردة':('باقي '+arNum(days)+' يوم'))+(hrs>0?(' · '+exH(daily)+' ساعة كل يوم'):'');
+    }
+    if(out) out.innerHTML='<div class="excard">'+html+'</div>';
+    if(note) note.textContent='';
+    if(pill){ if(pillTxt){ pill.style.display='inline-block'; pill.textContent=pillTxt; } else { pill.style.display='none'; } }
+  }
+  window.__exRender=exRender;
+
+  var sv=$i('exSave');
+  if(sv) sv.onclick=function(){
+    var d=$i('exDate')?$i('exDate').value:'';
+    var h=$i('exHours')?parseFloat($i('exHours').value):0;
+    var note=$i('exNote');
+    if(!d){ if(note) note.textContent='اختاري تاريخ الامتحان الأول.'; return; }
+    if(isNaN(h)||h<0) h=0;
+    store(EK,{d:d,h:h});
+    exRender();
+  };
+  var cl=$i('exClear');
+  if(cl) cl.onclick=function(){ store(EK,null); exRender(); };
+
+  /* تبويب جديد في القايمة الجانبية */
+  var dr=document.getElementById('drawer');
+  var anchor=dr?dr.querySelector('[data-go=himma]'):null;
+  if(dr&&anchor&&!dr.querySelector('[data-go=exam]')){
+    var b=document.createElement('button');
+    b.className='dritem'; b.setAttribute('data-go','exam');
+    b.innerHTML='<span class="dri">⏳</span>عدّاد الامتحان';
+    anchor.parentNode.insertBefore(b,anchor.nextSibling);
+  }
+  var _st=showTab;
+  showTab=function(t){
+    _st(t);
+    var el=$i('tabExam'); if(el) el.style.display=(t==='exam')?'block':'none';
+    if(t==='exam'){ try{ exRender(); }catch(e){} window.scrollTo(0,0); }
+    try{ var di=document.querySelectorAll('.dritem'); for(var k=0;k<di.length;k++) di[k].classList.toggle('sel',di[k].getAttribute('data-go')===t); }catch(e){}
+  };
+  var pill=$i('exPill');
+  if(pill) pill.onclick=function(){ showTab('exam'); };
+
+  /* أول تشغيل */
+  try{ exRender(); }catch(e){}
+  try{ dots(); }catch(e){}
+})();
+</script>
+
+<style>
+/* ---- الأذان ---- */
+.adcard{border:1px solid var(--hair);border-radius:14px;background:var(--page);padding:14px;margin:16px 0}
+.adrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adlab{font-size:15px;font-weight:600;color:var(--ink)}
+.adsw{position:relative;display:inline-block;width:52px;height:30px;flex:0 0 auto}
+.adsw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.adsw .tr{position:absolute;inset:0;background:#cfc8c2;border-radius:999px;transition:background .18s}
+.adsw .kn{position:absolute;top:3px;right:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:right .18s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.adsw input:checked ~ .tr{background:var(--teal)}
+.adsw input:checked ~ .kn{right:25px}
+.adbtn{width:100%;margin-top:12px;border:1px solid var(--hair);background:#fff;border-radius:8px;padding:11px 16px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
+body.dark .adbtn{background:#2a2531}
+.adcap{margin:10px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+
+/* ---- مواقيت الصلاة ---- */
+.ptopts{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.ptopts .field{margin-bottom:0}
+.ptopts .lbl{margin-bottom:-2px}
+#ptAsr{margin:-4px 0 14px}
+.ptnow{background:#f4efec;border-radius:16px;padding:16px 14px;text-align:center;margin-bottom:16px}
+body.dark .ptnow{background:#2a2531}
+.ptnlab{font-size:12px;color:var(--ink2)}
+.ptnname{font-size:26px;font-weight:800;line-height:1.35;color:var(--ink)}
+.ptntime{font-size:19px;font-weight:600;color:var(--ink2);margin-top:2px}
+.ptnrem{font-size:13.5px;font-weight:700;color:var(--teal);margin-top:8px}
+.ptlist{border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--page)}
+.ptrow{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--hair);font-size:15px;color:var(--ink)}
+.ptrow:last-child{border-bottom:none}
+.ptrow.now{background:#eef6f3;font-weight:700}
+body.dark .ptrow.now{background:#24342f}
+.ptrow.ptSun{color:var(--ink2)}
+.ptrow .ptt{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:17px;font-weight:600}
+.ptntime bdi,.ptrow .ptt bdi{unicode-bidi:isolate}
+.ptrow.now .ptt{color:var(--teal);font-weight:700}
+
+</style>
+<script>
+/* ================= مواقيت الصلاة (حساب على الجهاز) ================= */
+(function(){
+  var $i=function(id){return document.getElementById(id);};
+  var KEY='prayer-times.v1';
+
+  /* المحافظات: إحداثيات عاصمة/أكبر مدينة في كل محافظة */
+  var GOVS=[
+    ['assiut','أسيوط',27.1809,31.1837],
+    ['cairo','القاهرة',30.0444,31.2357],
+    ['giza','الجيزة',30.0131,31.2089],
+    ['alex','الإسكندرية',31.2001,29.9187],
+    ['qalyubia','القليوبية',30.4667,31.1833],
+    ['sharqia','الشرقية',30.5877,31.5020],
+    ['dakahlia','الدقهلية',31.0409,31.3785],
+    ['beheira','البحيرة',31.0341,30.4682],
+    ['monufia','المنوفية',30.5556,31.0090],
+    ['gharbia','الغربية',30.7865,31.0004],
+    ['kafrelsheikh','كفر الشيخ',31.1107,30.9388],
+    ['damietta','دمياط',31.4165,31.8133],
+    ['portsaid','بورسعيد',31.2653,32.3019],
+    ['ismailia','الإسماعيلية',30.5965,32.2715],
+    ['suez','السويس',29.9668,32.5498],
+    ['northsinai','شمال سيناء',31.1316,33.7984],
+    ['southsinai','جنوب سيناء',28.2414,33.6222],
+    ['benisuef','بني سويف',29.0661,31.0994],
+    ['fayoum','الفيوم',29.3084,30.8428],
+    ['minya','المنيا',28.0871,30.7618],
+    ['sohag','سوهاج',26.5591,31.6957],
+    ['qena','قنا',26.1551,32.7160],
+    ['luxor','الأقصر',25.6872,32.6396],
+    ['aswan','أسوان',24.0889,32.8998],
+    ['redsea','البحر الأحمر',27.2579,33.8116],
+    ['newvalley','الوادي الجديد',25.4390,30.5586],
+    ['matrouh','مطروح',31.3543,27.2373]
+  ];
+  /* طرق الحساب: الاسم، زاوية الفجر، زاوية العشاء (أو دقايق بعد المغرب) */
+  var METHODS=[
+    ['eg','الهيئة المصرية للمساحة',19.5,17.5,0],
+    ['mwl','رابطة العالم الإسلامي',18,17,0],
+    ['umm','أم القرى (مكة)',18.5,0,90],
+    ['karachi','جامعة كراتشي',18,18,0],
+    ['isna','أمريكا الشمالية (ISNA)',15,15,0]
+  ];
+
+  /* ---------- الحساب ---------- */
+  function dsin(d){ return Math.sin(d*Math.PI/180); }
+  function dcos(d){ return Math.cos(d*Math.PI/180); }
+  function dtan(d){ return Math.tan(d*Math.PI/180); }
+  function darcsin(x){ return Math.asin(x)*180/Math.PI; }
+  function darccos(x){ return Math.acos(x)*180/Math.PI; }
+  function darctan2(y,x){ return Math.atan2(y,x)*180/Math.PI; }
+  function darccot(x){ return Math.atan(1/x)*180/Math.PI; }
+  function fixA(a){ a=a-360*Math.floor(a/360); return a<0?a+360:a; }
+  function fixH(h){ h=h-24*Math.floor(h/24); return h<0?h+24:h; }
+  function julian(y,m,d){
+    if(m<=2){ y-=1; m+=12; }
+    var A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+    return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
+  }
+  function sunPos(jd){
+    var D=jd-2451545.0;
+    var g=fixA(357.529+0.98560028*D);
+    var q=fixA(280.459+0.98564736*D);
+    var L=fixA(q+1.915*dsin(g)+0.020*dsin(2*g));
+    var e=23.439-0.00000036*D;
+    var RA=darctan2(dcos(e)*dsin(L),dcos(L))/15;
+    return { decl: darcsin(dsin(e)*dsin(L)), eqt: q/15-fixH(RA) };
+  }
+  function midDay(jd,t){ t=t||0.5; return fixH(12-sunPos(jd+t).eqt); }
+  function angleTime(jd,lat,angle,dir,t){
+    t=t||0.5;
+    var decl=sunPos(jd+t).decl;
+    var noon=midDay(jd+t);
+    var v=(-dsin(angle)-dsin(decl)*dsin(lat))/(dcos(decl)*dcos(lat));
+    if(v>1) v=1; if(v<-1) v=-1;
+    var h=darccos(v)/15;
+    return noon+(dir==='ccw'?-h:h);
+  }
+  function asrTime(jd,lat,factor){
+    var decl=sunPos(jd+0.5).decl;
+    var angle=-darccot(factor+dtan(Math.abs(lat-decl)));
+    return angleTime(jd,lat,angle,'cw',0.5);
+  }
+  function calc(g,opt,y,mo,d){
+    var lat=g[2], lng=g[3];
+    var jd=julian(y,mo,d)-lng/(15*24);
+    var raw={};
+    raw.fajr=angleTime(jd,lat,opt.fajr,'ccw');
+    raw.sunrise=angleTime(jd,lat,0.833,'ccw');
+    raw.dhuhr=midDay(jd);
+    raw.asr=asrTime(jd,lat,opt.asr);
+    raw.maghrib=angleTime(jd,lat,0.833,'cw');
+    raw.isha=opt.ishaMin?raw.maghrib+opt.ishaMin/60:angleTime(jd,lat,opt.isha,'cw');
+    var base=Date.UTC(y,mo-1,d), out={};
+    for(var k in raw){ out[k]=new Date(base+Math.round((raw[k]-lng/15)*60)*60000); }
+    return out;
+  }
+
+  /* ---------- العرض ---------- */
+  function state(){
+    var s=read(KEY,null);
+    if(!s||typeof s!=='object') s={};
+    return { g:s.g||'assiut', m:s.m||'eg', a:(s.a==='hanafi'?'hanafi':'shafi'), ad:(s.ad?1:0) };
+  }
+  function findRow(list,id){
+    for(var i=0;i<list.length;i++){ if(list[i][0]===id) return list[i]; }
+    return list[0];
+  }
+  function fmtT(dt){
+    var h=dt.getHours(), mi=dt.getMinutes();
+    var ap=h<12?'ص':'م';
+    var h12=h%12; if(h12===0) h12=12;
+    return '<bdi>'+(h12+':'+(mi<10?'0'+mi:''+mi))+'</bdi> '+ap;
+  }
+  function words(n,one,two,many,single){
+    if(n===1) return one;
+    if(n===2) return two;
+    if(n>=3&&n<=10) return arNum(n)+' '+many;
+    return arNum(n)+' '+single;
+  }
+  function remTxt(ms){
+    var mins=Math.round(ms/60000);
+    if(mins<=0) return 'الوقت دخل';
+    var h=Math.floor(mins/60), m=mins%60;
+    if(h===0) return 'باقي '+words(m,'دقيقة','دقيقتين','دقايق','دقيقة');
+    if(m===0) return 'باقي '+words(h,'ساعة','ساعتين','ساعات','ساعة');
+    return 'باقي '+words(h,'ساعة','ساعتين','ساعات','ساعة')+' و'+words(m,'دقيقة','دقيقتين','دقايق','دقيقة');
+  }
+  function render(){
+    var st=state();
+    var gov=findRow(GOVS,st.g), meth=findRow(METHODS,st.m);
+    var opt={ fajr:meth[2], isha:meth[3], ishaMin:meth[4], asr:(st.a==='hanafi'?2:1) };
+    var now=new Date();
+    var t=calc(gov,opt,now.getFullYear(),now.getMonth()+1,now.getDate());
+    var nd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    var t2=calc(gov,opt,nd.getFullYear(),nd.getMonth()+1,nd.getDate());
+
+    var rows=[
+      ['fajr','الفجر',t.fajr,1],
+      ['sunrise','الشروق',t.sunrise,0],
+      ['dhuhr','الظهر',t.dhuhr,1],
+      ['asr','العصر',t.asr,1],
+      ['maghrib','المغرب',t.maghrib,1],
+      ['isha','العشاء',t.isha,1]
+    ];
+    var next=null, k;
+    for(k=0;k<rows.length;k++){
+      if(rows[k][3] && rows[k][2].getTime()>now.getTime()){ next={key:rows[k][0],name:rows[k][1],ts:rows[k][2].getTime(),tm:false}; break; }
+    }
+    if(!next) next={key:'fajr',name:'الفجر',ts:t2.fajr.getTime(),tm:true};
+
+    var html='';
+    for(k=0;k<rows.length;k++){
+      var r=rows[k];
+      var cls='ptrow'+(r[3]?'':' ptSun')+((!next.tm&&r[0]===next.key)?' now':'');
+      html+='<div class="'+cls+'"><span class="ptn">'+r[1]+'</span><span class="ptt">'+fmtT(r[2])+'</span></div>';
+    }
+    var listEl=$i('ptList'); if(listEl) listEl.innerHTML=html;
+
+    var nowEl=$i('ptNow');
+    if(nowEl){
+      nowEl.innerHTML='<div class="ptnlab">الصلاة الجاية</div>'+
+        '<div class="ptnname">'+(next.tm?'بكرة · ':'')+next.name+'</div>'+
+        '<div class="ptntime">'+fmtT(new Date(next.ts))+'</div>'+
+        '<div class="ptnrem">'+remTxt(next.ts-now.getTime())+'</div>';
+    }
+    var sg=$i('ptGov'), sm=$i('ptMethod');
+    if(sg&&sg.value!==gov[0]) sg.value=gov[0];
+    if(sm&&sm.value!==meth[0]) sm.value=meth[0];
+    var chips=document.querySelectorAll('#ptAsr .chip');
+    for(k=0;k<chips.length;k++) chips[k].classList.toggle('sel',chips[k].getAttribute('data-a')===st.a);
+  }
+
+  function fill(sel,list,cur){
+    if(!sel) return;
+    var h='';
+    for(var i=0;i<list.length;i++) h+='<option value="'+list[i][0]+'">'+list[i][1]+'</option>';
+    sel.innerHTML=h; sel.value=cur;
+  }
+
+  /* ---------- الأذان ---------- */
+  var AD_SRC='adhan.m4a', AD_CACHE='adhan-audio-v1';
+  var adEl=null, adUrl=null, adBusy=false, adLast=Date.now();
+
+  function adOn(){ return !!state().ad; }
+
+  function adLoad(){
+    if(adUrl) return Promise.resolve(adUrl);
+    if(adBusy) return Promise.resolve(null);
+    adBusy=true;
+    var p;
+    if(typeof caches!=='undefined' && caches.open){
+      p=caches.open(AD_CACHE).then(function(c){
+        return c.match(AD_SRC).then(function(r){
+          if(r) return r;
+          return fetch(AD_SRC,{cache:'reload'}).then(function(res){
+            if(!res || !res.ok) throw new Error('adhan fetch');
+            try{ c.put(AD_SRC,res.clone()); }catch(e){}
+            return res;
+          });
+        });
+      }).then(function(r){ return r.blob(); });
+    } else {
+      p=fetch(AD_SRC).then(function(r){ return r.blob(); });
+    }
+    return p.then(function(b){ adUrl=URL.createObjectURL(b); adBusy=false; return adUrl; })
+            .catch(function(){ adBusy=false; return null; });
+  }
+
+  function adStop(){
+    if(adEl){ try{ adEl.pause(); adEl.currentTime=0; }catch(e){} }
+    try{ ambDuck('adhan', false); }catch(e){}
+    var b=$i('adPrev'); if(b) b.textContent='اسمع الأذان';
+  }
+
+  function adPlay(btn){
+    adLoad().then(function(u){
+      if(!u){ if(btn) btn.textContent='مش قادر أنزّل الصوت'; return; }
+      if(!adEl){
+        adEl=new Audio();
+        adEl.preload='auto';
+        adEl.addEventListener('ended', adStop);
+      }
+      adEl.src=u;
+      try{ ambDuck('adhan', true); }catch(e){}
+      var r=adEl.play();
+      if(r && r.catch) r.catch(function(){ try{ ambDuck('adhan', false); }catch(e){} if(btn) btn.textContent='دوس تاني للسماع'; });
+      if(btn) btn.textContent='وقف الأذان';
+    });
+  }
+
+  /* بيقيس كل 20 ثانية: لو وقت صلاة دخل والتطبيق مفتوح، يشغّل الأذان */
+  function adTick(){
+    var now=Date.now(), prev=adLast; adLast=now;
+    if(!adOn()) return;
+    if(now-prev > 10*60000) return;
+    var st=state(), gov=findRow(GOVS,st.g), meth=findRow(METHODS,st.m);
+    var opt={ fajr:meth[2], isha:meth[3], ishaMin:meth[4], asr:(st.a==='hanafi'?2:1) };
+    var d=new Date();
+    var t=calc(gov,opt,d.getFullYear(),d.getMonth()+1,d.getDate());
+    var ks=['fajr','dhuhr','asr','maghrib','isha'];
+    for(var i=0;i<ks.length;i++){
+      var ts=t[ks[i]].getTime();
+      if(ts>prev && ts<=now){ adPlay(null); return; }
+    }
+  }
+  setInterval(adTick, 20000);
+
+  /* ---------- التركيب ---------- */
+  var st0=state();
+  fill($i('ptGov'),GOVS,st0.g);
+  fill($i('ptMethod'),METHODS,st0.m);
+  var sg=$i('ptGov'), sm=$i('ptMethod');
+  if(sg) sg.onchange=function(){ var s=state(); s.g=sg.value; store(KEY,s); render(); };
+  if(sm) sm.onchange=function(){ var s=state(); s.m=sm.value; store(KEY,s); render(); };
+  var chips=document.querySelectorAll('#ptAsr .chip');
+  for(var c=0;c<chips.length;c++){
+    chips[c].onclick=function(){ var s=state(); s.a=this.getAttribute('data-a'); store(KEY,s); render(); };
+  }
+
+  var adOnEl=$i('adOn'), adPrevEl=$i('adPrev');
+  if(adOnEl){
+    adOnEl.checked=!!st0.ad;
+    adOnEl.onchange=function(){
+      var s=state(); s.ad=adOnEl.checked?1:0; store(KEY,s); adLast=Date.now();
+      if(s.ad){ adLoad(); } else { adStop(); }
+    };
+  }
+  if(adPrevEl){
+    adPrevEl.onclick=function(){
+      if(adEl && !adEl.paused){ adStop(); return; }
+      adPlay(this);
+    };
+  }
+
+  var dr=document.getElementById('drawer');
+  var anchor=dr?dr.querySelector('[data-go=mushaf]'):null;
+  if(dr&&anchor&&!dr.querySelector('[data-go=prayer]')){
+    var b=document.createElement('button');
+    b.className='dritem'; b.setAttribute('data-go','prayer');
+    b.innerHTML='<span class="dri">🕌</span>مواقيت الصلاة';
+    anchor.parentNode.insertBefore(b,anchor.nextSibling);
+  }
+
+  var _st=showTab;
+  showTab=function(t){
+    _st(t);
+    var el=$i('tabPrayer'); if(el) el.style.display=(t==='prayer')?'block':'none';
+    if(t==='prayer'){ try{ render(); }catch(e){} window.scrollTo(0,0); }
+    try{ var di=document.querySelectorAll('.dritem'); for(var k=0;k<di.length;k++) di[k].classList.toggle('sel',di[k].getAttribute('data-go')===t); }catch(e){}
+  };
+
+  setInterval(function(){
+    try{ if(typeof activeTab!=='undefined' && activeTab==='prayer') render(); }catch(e){}
+  },30000);
+
+  try{ render(); }catch(e){}
+  window.__ptRender=render;
+})();
 // reinstall notice (v28): existing users only, dismissible, hides forever once closed
 (function(){try{var n=document.getElementById('iconNote');if(!n)return;
 if(!localStorage.getItem('user-name.v1'))return;
@@ -3324,6 +4068,89 @@ n.style.display='block';
 document.getElementById('iconNoteX').onclick=function(){n.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};}catch(e){}})();
 </script>
 
+<script>
+/* ===== التايمر الجديد: الأرقام في تلات بلوكات + شريط + تابّات + مشاهد Lofi ===== */
+(function(){
+  var SCENES=[{v:'bookshop',l:'متجر كتب'},{v:'cafe',l:'مقهى'},{v:'cabin',l:'كوخ في الغابة'},{v:'snowcity',l:'مدينة ثلجية'}];
+  var IMG={bookshop:'lofi-bookshop.jpg',cafe:'lofi-cafe.jpg',cabin:'lofi-cabin.jpg',snowcity:'lofi-snowcity.jpg'};
+  var AD='٠١٢٣٤٥٦٧٨٩';
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return AD[+c];});}
+  function pad(n){n=Math.max(0,Math.floor(n));return (n<10?'0':'')+n;}
+  function scene(){var v=read('lofi-scene.v1','bookshop');return IMG[v]?v:'bookshop';}
+  function view(){var v=read('timer-view.v1','pomodoro');return (v==='short'||v==='long')?v:'pomodoro';}
+  function brk(){return window.timerBreak?window.timerBreak.get():null;}
+  function shortLen(){return Math.max(1,Math.round(minutes/12));}
+  function longLen(){return Math.min(30,Math.max(1,Math.round(minutes/12))*3);}
 
+  function paint(){
+    var p=document.getElementById('panel'), inner=document.getElementById('tsInner');
+    if(!p||!inner) return;
+    var st=(typeof timerStyle!=='undefined'&&timerStyle==='lofi')?'lofi':'normal';
+    p.classList.add('ts'); p.classList.add('ts-'+st);
+    inner.classList.add('ts-inner');
+    if(st==='lofi'){ p.style.backgroundImage='url('+IMG[scene()]+')'; } else { p.style.backgroundImage=''; }
+
+    var b=brk(), v=view(), secs, total, label, pct;
+    if(v!=='pomodoro'){
+      var len=(v==='short')?shortLen():longLen();
+      total=len*60;
+      if(b&&b.total){ total=b.total*60; secs=Math.max(0,Math.round((b.endAt-Date.now())/1000)); }
+      else { secs=total; }
+      label=(v==='short'?'استراحة قصيرة':'استراحة طويلة')+' · '+ar(len)+' دقيقة';
+      pct=total?(1-secs/total):0;
+    } else {
+      total=Math.max(1,minutes)*60;
+      secs=Math.max(0,typeof remaining==='number'?remaining:0);
+      label=(finished?'خلصت الجلسة ✓':(running?'وقت التركيز':'جاهز للتركيز'))+' · '+ar(minutes)+' دقيقة';
+      pct=1-secs/total;
+    }
+    pct=Math.min(1,Math.max(0,pct));
+    document.getElementById('tsH').textContent=pad(secs/3600);
+    document.getElementById('tsM').textContent=pad((secs%3600)/60);
+    document.getElementById('tsS').textContent=pad(secs%60);
+    document.getElementById('tsStatus').textContent=label;
+    document.getElementById('tsBarFill').style.width=(pct*100).toFixed(1)+'%';
+
+    var tb=document.querySelectorAll('#tsTabs button');
+    for(var i=0;i<tb.length;i++) tb[i].classList.toggle('on', tb[i].getAttribute('data-tm')===v);
+    var sb=document.querySelectorAll('#tsScenes button');
+    for(var j=0;j<sb.length;j++) sb[j].classList.toggle('on', sb[j].getAttribute('data-sc')===scene());
+    var sc=document.getElementById('tsScenes');
+    if(sc) sc.style.display=(st==='lofi')?'flex':'none';
+  }
+
+  function buildScenes(){
+    var box=document.getElementById('tsScenes'); if(!box) return;
+    var h='';
+    for(var i=0;i<SCENES.length;i++) h+='<button type="button" data-sc="'+SCENES[i].v+'">'+SCENES[i].l+'</button>';
+    box.innerHTML=h;
+  }
+
+  var tabs=document.getElementById('tsTabs');
+  if(tabs) tabs.addEventListener('click',function(e){
+    var btn=e.target&&e.target.closest?e.target.closest('button'):null; if(!btn) return;
+    var v=btn.getAttribute('data-tm');
+    if(v==='pomodoro'){ store('timer-view.v1','pomodoro'); paint(); return; }
+    var len=(v==='short')?shortLen():longLen();
+    if(!brk()&&(!window.timerBreak||!window.timerBreak.begin(len)))return;
+    store('timer-view.v1',v); paint();
+  });
+
+  var scBox=document.getElementById('tsScenes');
+  if(scBox) scBox.addEventListener('click',function(e){
+    var btn=e.target&&e.target.closest?e.target.closest('button'):null; if(!btn) return;
+    store('lofi-scene.v1',btn.getAttribute('data-sc'));
+    paint();
+  });
+
+  var _r=render;
+  render=function(){ _r(); try{ paint(); }catch(e){} };
+
+  buildScenes(); paint();
+  setInterval(function(){ try{ paint(); }catch(e){} },400);
+})();
+</script>
+
+<script>(function(){function fit(){var t=document.getElementById("tabTimer"),p=document.getElementById("panel"),tb=document.querySelector(".tabbar");if(!t||!p||!tb)return;var vis=t.offsetParent!==null,m=document.querySelector("main");if(m){if(vis&&!document.body.classList.contains("hasmini")){m.style.paddingBottom="0px";}else{m.style.paddingBottom="";}}if(!vis)return;var a=tb.getBoundingClientRect().top-p.getBoundingClientRect().top-8;if(a>240)t.style.setProperty("--tfith",Math.round(a)+"px");}window.addEventListener("resize",fit);window.addEventListener("orientationchange",fit);document.addEventListener("click",function(){setTimeout(fit,40);},true);setTimeout(fit,50);setTimeout(fit,350);setTimeout(fit,1200);fit();})();</script>
 </body>
 </html>
