@@ -1,9 +1,11 @@
 // Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission.
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v52';
+var CACHE_NAME = 'toka-timer-v53';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
-var EXTRA = ['./bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg', './lofi-bookshop.jpg', './lofi-cafe.jpg', './lofi-cabin.jpg', './lofi-snowcity.jpg'];
+var EXTRA = ['./bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg', './lofi-bookshop.jpg', './lofi-cafe.jpg', './lofi-cabin.jpg', './lofi-snowcity.jpg',
+  // rain loop: the page streams these at play time, so they must be in the cache or the sound dies offline
+  './rain.p0', './rain.p1', './rain.p2', './rainm.p0', './rainm.p1', './rainm.p2'];
 
 // fetch with a hard ceiling so a hung request can never stall the install
 function timeoutFetch(u, ms){
