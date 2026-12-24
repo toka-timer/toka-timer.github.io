@@ -2277,11 +2277,23 @@ function achStats() {
   } catch(x) {}
   return { mins: mins, tasks: doneTasks, day: k };
 }
+function achUnit(n, one, two, few, many) {
+  var n100 = n % 100;
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n100 >= 3 && n100 <= 10) return few;
+  return many;
+}
+function achNum(n, one, two, few, many) {
+  var w = achUnit(n, one, two, few, many);
+  return (n === 1 || n === 2) ? w : achAr(n) + ' ' + w;
+}
 function achFmtDur(m) {
   var h = Math.floor(m / 60), mm = m % 60;
-  if (h && mm) return achAr(h) + ' ساعات و' + achAr(mm) + ' دقايق';
-  if (h) return achAr(h) + ' ساعة';
-  return achAr(mm) + ' دقيقة';
+  var hs = h ? achNum(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : '';
+  var ms = mm ? achNum(mm, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : '';
+  if (hs && ms) return hs + ' و' + ms;
+  return hs || ms || achNum(0, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة');
 }
 function achDraw() {
   var cv = document.getElementById('achCv'); if (!cv) return;
