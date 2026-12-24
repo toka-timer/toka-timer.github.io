@@ -1,11 +1,9 @@
 // Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission.
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v53';
-var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
-var EXTRA = ['./bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg', './lofi-bookshop.jpg', './lofi-cafe.jpg', './lofi-cabin.jpg', './lofi-snowcity.jpg',
-  // rain loop: the page streams these at play time, so they must be in the cache or the sound dies offline
-  './rain.p0', './rain.p1', './rain.p2', './rainm.p0', './rainm.p1', './rainm.p2'];
+var CACHE_NAME = 'toka-timer-v30';
+var CORE = ['./', './index.html', './wb.js', './ask.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './dua.m4a'];
+var EXTRA = ['./sfx/zikr-salawat.m4a', './sfx/zikr-tasbih.m4a', './pdfjs/pdf.min.mjs', './pdfjs/pdf.worker.min.mjs', './bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg'];
 
 // fetch with a hard ceiling so a hung request can never stall the install
 function timeoutFetch(u, ms){
@@ -42,7 +40,7 @@ self.addEventListener('install', function(e){
 self.addEventListener('activate', function(e){
   e.waitUntil(
     caches.keys().then(function(keys){
-      return Promise.all(keys.filter(function(k){ return k !== CACHE_NAME && k !== 'quran-audio-v1' && k !== 'adhan-audio-v1'; }).map(function(k){ return caches.delete(k); }));
+      return Promise.all(keys.filter(function(k){ return k !== CACHE_NAME && k !== 'quran-audio-v1' && k !== 'adhan-audio-v1' && k !== 'focus-sfx-v1'; }).map(function(k){ return caches.delete(k); }));
     }).then(function(){ return self.clients.claim(); })
   );
 });
@@ -61,9 +59,15 @@ self.addEventListener('fetch', function(e){
   // guide videos: never cached, straight from the network when tapped
   if (/\.mp4$/.test(new URL(e.request.url).pathname)) return;
   e.respondWith(
-    caches.match(e.request).then(function(r){
-      return r || fetch(e.request);
-    }).catch(function(){
+    (e.request.mode === 'navigate'
+      ? fetch(e.request).then(function(r){
+          try{ caches.open(CACHE_NAME).then(function(c){ c.put('./index.html', r.clone()); }); }catch(x){}
+          return r;
+        }).catch(function(){
+          return caches.match(e.request).then(function(r){ return r || caches.match('./index.html'); });
+        })
+      : caches.match(e.request).then(function(r){ return r || fetch(e.request); })
+    ).catch(function(){
       if (e.request.mode === 'navigate') return caches.match('./index.html');
       return Response.error();
     })
