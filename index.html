@@ -937,7 +937,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 </div>
 <div id="tabHimma" style="display:none">
   <h1>خلّص بدري 🏁</h1>
-  <p class="cap">متأخرة في محاضرات يوتيوب؟ علّمي على اللي خلصتيه، ووزّعي الباقي على أيامك. الفيديوهات بتشتغل جوه التطبيق — والتشغيل محتاج نت. (معاينة تجريبية)</p>
+  <p class="cap">متأخرة في محاضرات يوتيوب؟ علّمي على اللي خلصتيه، ووزّعي الباقي على أيامك. الفيديوهات بتشتغل جوه التطبيق — والتشغيل محتاج نت.</p>
   <div id="hmRoot"></div>
 </div>
 <div id="tabMushaf" style="display:none">
@@ -3949,7 +3949,7 @@ function items(){var out=[];var r=read('reminders.v1',[]);if(Array.isArray(r))r.
 function tz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){return 'Africa/Cairo';}}
 function stat(m){$p('pStat').textContent=m;}
 function ui(){var ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;var on=read('push-on.v1',false);
- if(!PUSH_URL){stat('الخدمة لسه مش متوصّلة بالتطبيق (نسخة تجريبية).');$p('pOn').disabled=true;$p('pOff').style.display='none';return;}
+ if(!PUSH_URL){stat('التذكيرات بتحتاج خدمة إشعارات عن بعد، وهي مش متاحة في التطبيق دلوقتي. اللي شغال جواه من غير نت: تنبيه نهاية التايمر، وأذان الصلاة.');$p('pOn').disabled=true;$p('pOff').style.display='none';return;}
  if(!ok){stat('المتصفح ده مش بيدعم إشعارات الويب. جرّبي كروم على أندرويد.');$p('pOn').disabled=true;$p('pOff').style.display='none';return;}
  $p('pOn').disabled=false;$p('pOn').style.display=on?'none':'';$p('pOff').style.display=on?'':'none';
  stat(on?'الإشعارات شغّالة على الجهاز ده ✓ ('+(window.__pushN||items().length)+' ميعاد).':(Notification.permission==='denied'?'الإشعارات مقفولة من إعدادات الموبايل للتطبيق. شغّليها من هناك الأول.':'الإشعارات مش شغّالة.'));}
