@@ -656,11 +656,10 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
     <video class="ytpv" id="yptv2" controls playsinline preload="none" style="display:none"></video>
   </section>
 
-  <div class="note"><b>خصوصيتك</b>كل حاجة بتتسجّل على جهازك بس: الاسم، الحلم، الوقت، الشكل، المهام، السجل وتقييم اليوم. مفيش حساب، ولو مسحت بيانات المتصفح بتتمسح.<br><b>عدّاد الاستخدام 📊</b> بنعدّ كل جهاز مرة واحدة بس (كام جهاز فتح التطبيق)، من غير أي اسم ولا بيانات ولا كوكيز، ومش بنعرف مين فتح. <span id="visCnt" class="cap" style="display:none"></span> شغّال بس لما يكون فيه نت.</div>
+  <div class="note"><b>خصوصيتك</b>كل حاجة بتتسجّل على جهازك بس: الاسم، الحلم، الوقت، الشكل، المهام، السجل وتقييم اليوم. مفيش حساب، ولو مسحت بيانات المتصفح بتتمسح.<br><b>عدّاد الاستخدام 📊</b> بنعدّ كل جهاز مرة واحدة بس (كام جهاز فتح التطبيق)، من غير أي اسم ولا بيانات ولا كوكيز، ومش بنعرف مين فتح. شغّال بس لما يكون فيه نت.</div>
 
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
-  <p class="cap" id="usersCnt" style="text-align:center;display:none"></p>
   <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٣١</p>
   <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
 </div>
@@ -6922,14 +6921,14 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     try{var b=new Uint8Array(12);(window.crypto||window.msCrypto).getRandomValues(b);for(var i=0;i<b.length;i++)s+=abc[b[i]%abc.length];}catch(e){s=Math.random().toString(36).slice(2,12);}
     s=s.replace(/[^a-z0-9]/g,'').slice(0,16);lsSet('fb-dev.v1',s);return s;
   }
+  // الرقم مش بيظهر في الواجهة خالص — بيتحفظ على الجهاز بس عشان يتبعت لصاحبة التطبيق لو سألت
   function paint(n){
-    var el=document.getElementById('usersCnt');
-    if(!el||!n||n<1)return;
-    el.textContent='التطبيق مستخدم على '+AR(n)+' جهاز لحد دلوقتي';
-    el.style.display='';
+    if(n>0)lsSet('users-n.v1',n);
   }
   function boot(){
     paint(lsGet('users-n.v1',0));
+    // العد على النسخة المنشورة بس: المعاينة واللوكال وأي تجربة ما بيعدّوش
+    if(location.hostname!=='toka-timer.github.io')return;
     if(Date.now()-(lsGet('users-at.v1',0)||0) < 600000)return;
     if(navigator.onLine===false)return;
     fetch(API+'?dev='+encodeURIComponent(dev()),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
