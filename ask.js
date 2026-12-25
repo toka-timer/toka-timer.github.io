@@ -406,7 +406,7 @@
       return openaiChat('https://openrouter.ai/api/v1/chat/completions', {
         Authorization: 'Bearer ' + key,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://himma-preview.toka14361.workers.dev',
+        'HTTP-Referer': 'https://toka-timer.github.io',
         'X-Title': 'Rafeeq El-Darb'
       }, model, msgs, onDelta, signal);
     }

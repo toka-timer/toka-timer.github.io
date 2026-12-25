@@ -5,7 +5,8 @@
   window.__wb = W;
 
   var $ = function (id) { return document.getElementById(id); };
-  var toastFn = function (m) { try { if (typeof window.toast === 'function') return window.toast(m); } catch (e) {} try { alert(m); } catch (e2) {} };
+  // مفيش alert خالص: بنستخدم توست التطبيق لو موجود، وإلا بنسكت
+  var toastFn = function (m) { try { if (typeof window.toast === 'function') return window.toast(m); } catch (e) {} };
   function AR(n) {
     try { if (typeof window.AR === 'function') { var v = window.AR(n); if (v !== undefined && v !== null && v !== '') return v; } } catch (e) {}
     return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
@@ -137,6 +138,7 @@
       + '  <button class="wbTool" data-tool="brush" aria-label="فرشاة"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 13.2C7 12.8 9 8.6 24 3.4C21 9.4 13 14.4 2 13.2Z" fill="currentColor"/></svg></span><span class="wbTbLbl">فرشاة</span></button>'
       + '  <button class="wbTool" data-tool="marker" aria-label="ماركر"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 9h22" stroke="currentColor" stroke-width="7" stroke-linecap="square" opacity=".45"/></svg></span><span class="wbTbLbl">ماركر</span></button>'
       + '  <button class="wbTool" data-tool="eraser" aria-label="أستيكة"><span class="wbIc">🧽</span><span class="wbTbLbl">أستيكة</span></button>'
+      + '  <button class="wbTool" data-tool="select" aria-label="تحديد"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><rect x="2.2" y="2.2" width="21.6" height="11.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3.6 2.6"/></svg></span><span class="wbTbLbl">تحديد</span></button>'
       + '  <button class="wbTool" data-tool="note" aria-label="ملاحظة"><span class="wbIc">🗒️</span><span class="wbTbLbl">ملاحظة</span></button>'
       + '  <button class="wbTool" data-tool="text" aria-label="نص"><span class="wbIc">🅣</span><span class="wbTbLbl">نص</span></button>'
       + '  <button class="wbTool" data-insert="img" aria-label="صورة"><span class="wbIc">🖼️</span><span class="wbTbLbl">صورة</span></button>'
@@ -170,6 +172,7 @@
       + '  <button id="wbUndo" class="wbBarBtn" aria-label="تراجع">↶</button>'
       + '  <button id="wbMore" class="wbBarBtn" aria-label="المزيد">⋯</button>'
       + '  <button id="wbEraserBtn" class="wbBarBtn" aria-label="أستيكة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h12"/><path d="M4.5 15.5l7-7 5 5-4.5 4.5H6z"/></svg></button>'
+      + '  <button id="wbSelBtn" class="wbBarBtn" aria-label="تحديد"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.2" stroke-dasharray="4 3.2"/><path d="M9.4 12.2l2 2 3.4-3.6" stroke-dasharray="0"/></svg></button>'
       + '  <button id="wbPenBtn" class="wbBarBtn on" aria-label="القلم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4 9.5-9.5 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>'
       + '  <button id="wbHide" class="wbBarBtn" aria-label="إخفاء الأدوات">⌄</button>'
       + '</div>'
@@ -353,6 +356,11 @@
     $('wbPenBtn').onclick = function () { toggleTools(); };
     $('wbHide').onclick = function () { setChrome(false); };
     $('wbEye').onclick = function () { setChrome(true); };
+    $('wbSelBtn').onclick = function () {
+      var b = document.querySelector('#wbTools [data-tool="select"]');
+      if (b) b.click();
+      hideTools();
+    };
     $('wbEraserBtn').onclick = function () {
       var b = document.querySelector('#wbTools [data-tool="eraser"]');
       if (b) b.click();
@@ -385,6 +393,7 @@
         S.tool = t.getAttribute('data-tool');
         var q = tb.querySelectorAll('[data-tool]');
         for (var i = 0; i < q.length; i++) q[i].classList.toggle('on', q[i] === t);
+        if (S.tool !== 'select' && (selSet.length || marq)) { selSet = []; selBox = null; marq = null; redraw(); }
         return;
       }
       var th = e.target.closest('[data-th]');
@@ -584,10 +593,11 @@
     t.style.display = (t.style.display === 'flex') ? 'none' : 'flex';
   }
   function syncBar() {
-    var pen = $('wbPenBtn'), er = $('wbEraserBtn');
-    var isEr = S.tool === 'eraser';
-    if (pen) pen.classList.toggle('on', !isEr);
+    var pen = $('wbPenBtn'), er = $('wbEraserBtn'), selb = $('wbSelBtn');
+    var isEr = S.tool === 'eraser', isSel = S.tool === 'select';
+    if (pen) pen.classList.toggle('on', !isEr && !isSel);
     if (er) er.classList.toggle('on', isEr);
+    if (selb) selb.classList.toggle('on', isSel);
     var u = $('wbUndo'), r = $('wbRedo');
     if (u) u.style.opacity = hist.length ? '1' : '.4';
     if (r) r.style.opacity = rhist.length ? '1' : '.4';
@@ -1124,6 +1134,117 @@
     syncBar(); redraw(); scheduleSave();
     toastFn('اتمسح التسجيل — تقدري ترجعيه بسهم التراجع ↶.');
   }
+  /* ---------------- تحديد مجموعة من رسمات القلم (صندوق تحديد) ---------------- */
+  // الصندوق بيمسك رسمات القلم اللي جواه بالكامل، وبيتعامل معاهم كمجموعة واحدة:
+  // إطار منقّط + سحب + حذف + نسخ، وكله داخل الـundo
+  var selSet = [], selBox = null, marq = null;
+  function translateStroke(s, dx, dy) {
+    var p = s.pts;
+    for (var i = 0; i < p.length; i += 2) { p[i] += dx; p[i + 1] += dy; }
+    s.bb = null;
+  }
+  function selAlive() {
+    if (!selSet.length) { selBox = null; return false; }
+    selSet = selSet.filter(function (x) { return S.strokes.indexOf(x) >= 0; });
+    if (!selSet.length) { selBox = null; return false; }
+    return true;
+  }
+  function selUnion() {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    selSet.forEach(function (x) {
+      var b = x.bb || bboxOf(x);
+      if (b[0] < x0) x0 = b[0]; if (b[1] < y0) y0 = b[1];
+      if (b[2] > x1) x1 = b[2]; if (b[3] > y1) y1 = b[3];
+    });
+    selBox = { x0: x0, y0: y0, x1: x1, y1: y1 };
+    return selBox;
+  }
+  // الزرارين فوق الإطار: نسخ وحذف (زي زراير تسجيل الصوت بالظبط)
+  function selBadges(v) {
+    var k = v.s, b = selBox || selUnion();
+    var x = (b.x0 - v.x) * k, y = (b.y0 - v.y) * k, w = (b.x1 - b.x0) * k;
+    var bs = 34, by = y - bs - 10;
+    if (by < 4) by = (b.y1 - v.y) * k + 10;
+    var vw = viewW() || 320;
+    var xd = Math.max(4, Math.min(x + w - bs, vw - bs - 4));
+    var xc = Math.max(4, Math.min(x + w - bs * 2 - 8, vw - bs * 2 - 12));
+    return { del: { x: xd, y: by, w: bs, h: bs }, copy: { x: xc, y: by, w: bs, h: bs } };
+  }
+  function drawSelGroup(g, v) {
+    var k = v.s;
+    g.save();
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    if (marq) {
+      var mx0 = Math.min(marq.x0, marq.x1), mx1 = Math.max(marq.x0, marq.x1);
+      var my0 = Math.min(marq.y0, marq.y1), my1 = Math.max(marq.y0, marq.y1);
+      var rx = (mx0 - v.x) * k, ry = (my0 - v.y) * k, rw = (mx1 - mx0) * k, rh = (my1 - my0) * k;
+      g.fillStyle = 'rgba(31,122,77,.08)'; g.fillRect(rx, ry, rw, rh);
+      g.strokeStyle = 'rgba(31,122,77,.85)'; g.lineWidth = 1.5; g.setLineDash([6, 4]);
+      g.strokeRect(rx, ry, rw, rh); g.setLineDash([]);
+    }
+    if (!selAlive()) { g.restore(); return; }
+    var b = selUnion();
+    var bx = (b.x0 - v.x) * k - 6, by2 = (b.y0 - v.y) * k - 6;
+    var bw = (b.x1 - b.x0) * k + 12, bh = (b.y1 - b.y0) * k + 12;
+    g.fillStyle = 'rgba(31,122,77,.06)'; g.fillRect(bx, by2, bw, bh);
+    g.strokeStyle = 'rgba(31,122,77,.9)'; g.lineWidth = 1.8; g.setLineDash([7, 5]);
+    g.strokeRect(bx, by2, bw, bh); g.setLineDash([]);
+    var B = selBadges(v);
+    // نسخ
+    var cb = B.copy, ccx = cb.x + cb.w / 2, ccy = cb.y + cb.h / 2, cr = cb.w / 2;
+    g.beginPath(); g.arc(ccx, ccy, cr, 0, Math.PI * 2);
+    g.fillStyle = '#1f7a4d'; g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, cr * 0.12); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.4, cr * 0.13); g.lineCap = 'round';
+    var cs = cr * 0.46;
+    g.strokeRect(ccx - cs * 0.75, ccy - cs * 0.75, cs * 1.5, cs * 1.5);
+    g.beginPath(); g.moveTo(ccx - cs * 0.35, ccy - cs * 0.35); g.lineTo(ccx - cs * 0.35, ccy - cs * 1.05);
+    g.lineTo(ccx + cs * 1.05, ccy - cs * 1.05); g.lineTo(ccx + cs * 1.05, ccy - cs * 0.35); g.stroke();
+    // حذف
+    var db = B.del, dcx = db.x + db.w / 2, dcy = db.y + db.h / 2, dr = db.w / 2;
+    g.beginPath(); g.arc(dcx, dcy, dr, 0, Math.PI * 2);
+    g.fillStyle = '#c0392b'; g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, dr * 0.12); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.4, dr * 0.15); g.lineCap = 'round';
+    var lw = dr * 0.5;
+    g.beginPath(); g.moveTo(dcx - lw, dcy - lw * 0.42); g.lineTo(dcx + lw, dcy - lw * 0.42); g.stroke();
+    g.beginPath();
+    g.moveTo(dcx - lw * 0.72, dcy - lw * 0.42); g.lineTo(dcx - lw * 0.56, dcy + lw * 0.78);
+    g.lineTo(dcx + lw * 0.56, dcy + lw * 0.78); g.lineTo(dcx + lw * 0.72, dcy - lw * 0.42);
+    g.stroke();
+    g.beginPath(); g.moveTo(dcx - lw * 0.22, dcy - lw * 0.42); g.lineTo(dcx - lw * 0.22, dcy - lw * 0.88);
+    g.lineTo(dcx + lw * 0.22, dcy - lw * 0.88); g.lineTo(dcx + lw * 0.22, dcy - lw * 0.42);
+    g.stroke();
+    g.restore();
+  }
+  function deleteSel() {
+    if (!selSet.length) return;
+    var items = [];
+    selSet.forEach(function (x) { var i = S.strokes.indexOf(x); if (i >= 0) items.push({ s: x, i: i }); });
+    items.slice().sort(function (a, b) { return b.i - a.i; }).forEach(function (it) { S.strokes.splice(it.i, 1); });
+    items.sort(function (a, b) { return a.i - b.i; });
+    pushAct({ type: 'erase', items: items });
+    selSet = []; selBox = null;
+    syncBar(); redraw(); scheduleSave();
+    toastFn('اتمسح — سهم التراجع ↶ بيرجّعه.');
+  }
+  function copySel() {
+    if (!selSet.length) return;
+    var off = 40;
+    var copies = selSet.map(function (x) {
+      var c = { t: x.t, c: x.c, th: x.th, pts: x.pts.slice(), z: zNext() };
+      if (x.sp) c.sp = x.sp.slice();
+      for (var qi = 0; qi < c.pts.length; qi += 2) { c.pts[qi] += off; c.pts[qi + 1] += off; }
+      bboxOf(c);
+      return c;
+    });
+    copies.forEach(function (c) { S.strokes.push(c); });
+    pushAct({ type: 'addmany', items: copies });
+    selSet = copies; selUnion();
+    syncBar(); redraw(); scheduleSave();
+    toastFn('اتنسخ — اسحبي النسخة من مكانها.');
+  }
+
   // the PDF font can only encode Latin digits, so the export prints 0:05
   function fmtDurLatin(sec) {
     sec = Math.max(0, Math.round(sec || 0));
@@ -1743,6 +1864,7 @@
     // for a note she picked from outside its writing
     if (sq && sq.o !== editingNote) drawNoteHandles(ctxI, sq.o, v);
     if (selectedAudio && S.audios.indexOf(selectedAudio) >= 0) drawAudioSel(ctxI, selectedAudio, v);
+    if (selSet.length || marq) drawSelGroup(ctxI, v);
     if (ctxL) { ctxL.setTransform(d, 0, 0, d, 0, 0); ctxL.clearRect(0, 0, viewW(), viewH()); }
   }
 
@@ -1794,6 +1916,11 @@
       a.n.x = a.x0; a.n.y = a.y0;
     } else if (a.type === 'audiosize') {
       a.n.r = a.r0;
+    } else if (a.type === 'strokesmove') {
+      a.items.forEach(function (it) { translateStroke(it.s, -it.dx, -it.dy); });
+      selAlive(); if (selSet.length) selUnion();
+    } else if (a.type === 'addmany') {
+      a.items.forEach(function (x) { var i5 = S.strokes.indexOf(x); if (i5 >= 0) S.strokes.splice(i5, 1); });
     }
     if (PLAY_ID && !S.audios.some(function (x) { return x.id === PLAY_ID; })) stopPlay();
     rhist.push(a); syncBar(); redraw(); scheduleSave();
@@ -1842,6 +1969,11 @@
       a.n.x = a.x1; a.n.y = a.y1;
     } else if (a.type === 'audiosize') {
       a.n.r = a.r1;
+    } else if (a.type === 'strokesmove') {
+      a.items.forEach(function (it) { translateStroke(it.s, it.dx, it.dy); });
+      selAlive(); if (selSet.length) selUnion();
+    } else if (a.type === 'addmany') {
+      a.items.forEach(function (x) { if (S.strokes.indexOf(x) < 0) S.strokes.push(x); });
     }
     hist.push(a); syncBar(); redraw(); scheduleSave();
   }
@@ -1926,6 +2058,27 @@
       }
 
       var pA = toRefPt(e);
+      if (S.tool === 'select') {
+        var rrSel = rect(), sxSel = e.clientX - rrSel.left, sySel = e.clientY - rrSel.top;
+        if (selAlive()) {
+          var BBs = selBadges(S.rview);
+          if (inBox(sxSel, sySel, BBs.del)) { deleteSel(); dropRect(); return; }
+          if (inBox(sxSel, sySel, BBs.copy)) { copySel(); dropRect(); return; }
+          var bsx = selBox, spad = 10 / S.rview.s;
+          if (pA[0] >= bsx.x0 - spad && pA[0] <= bsx.x1 + spad && pA[1] >= bsx.y0 - spad && pA[1] <= bsx.y1 + spad) {
+            drawing = { mode: 'selmove', ax: pA[0], ay: pA[1], moved: false,
+                        snap: selSet.map(function (x) { return { s: x, pts: x.pts.slice() }; }) };
+            S.drawing = true;
+            return;
+          }
+        }
+        if (selSet.length) { selSet = []; selBox = null; }
+        marq = { x0: pA[0], y0: pA[1], x1: pA[0], y1: pA[1] };
+        drawing = { mode: 'marquee' };
+        S.drawing = true;
+        redraw();
+        return;
+      }
       if (selectedAudio && S.audios.indexOf(selectedAudio) >= 0) {
         var rrB = rect(), sbx = e.clientX - rrB.left, sby = e.clientY - rrB.top;
         var BB = audioBadges(selectedAudio, S.rview);
@@ -2043,6 +2196,25 @@
       if (!drawing) return;
       if (e.pointerType === 'pen') penSeen = Date.now();
       if (drawing.mode === 'erase') { eraseAt(e, false); return; }
+      if (drawing.mode === 'marquee') {
+        var pmq = toRefPt(e);
+        marq.x1 = pmq[0]; marq.y1 = pmq[1];
+        redraw();
+        return;
+      }
+      if (drawing.mode === 'selmove') {
+        var psm = toRefPt(e);
+        var dxm = psm[0] - drawing.ax, dym = psm[1] - drawing.ay;
+        if (Math.abs(dxm) > 1 || Math.abs(dym) > 1) drawing.moved = true;
+        drawing.snap.forEach(function (it) {
+          var p0 = it.pts, pn = it.s.pts;
+          for (var qi = 0; qi < p0.length; qi += 2) { pn[qi] = p0[qi] + dxm; pn[qi + 1] = p0[qi + 1] + dym; }
+          it.s.bb = null;
+        });
+        selUnion();
+        redraw();
+        return;
+      }
       if (drawing.mode === 'notetap') {
         var rrT = rect(), kkT = S.rview.s;
         var wxT = S.rview.x + (e.clientX - rrT.left) / kkT;
@@ -2161,6 +2333,32 @@
           pushAct({ type: 'noteadd', n: nn0 });
           syncBar(); redraw(); scheduleSave();
           openNoteEditor(nn0, true);
+        }
+        return;
+      }
+      if (drawing.mode === 'marquee') {
+        var mq = marq; marq = null; drawing = null; dropRect();
+        if (mq) {
+          var mx0 = Math.min(mq.x0, mq.x1), mx1 = Math.max(mq.x0, mq.x1);
+          var my0 = Math.min(mq.y0, mq.y1), my1 = Math.max(mq.y0, mq.y1);
+          if ((mx1 - mx0) * S.rview.s > 8 && (my1 - my0) * S.rview.s > 8) {
+            selSet = S.strokes.filter(function (x) {
+              var b = x.bb || bboxOf(x);
+              return b[0] >= mx0 && b[1] >= my0 && b[2] <= mx1 && b[3] <= my1;
+            });
+            if (selSet.length) selUnion(); else selBox = null;
+          }
+          redraw();
+        }
+        return;
+      }
+      if (drawing.mode === 'selmove') {
+        var smv = drawing; drawing = null; dropRect();
+        if (smv.moved && smv.snap.length) {
+          var f0 = smv.snap[0];
+          var ddx = f0.s.pts[0] - f0.pts[0], ddy = f0.s.pts[1] - f0.pts[1];
+          pushAct({ type: 'strokesmove', items: smv.snap.map(function (it) { return { s: it.s, dx: ddx, dy: ddy }; }) });
+          scheduleSave();
         }
         return;
       }

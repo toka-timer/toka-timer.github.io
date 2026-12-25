@@ -324,7 +324,33 @@
   .remrow span{flex:1} .remrow button{background:none;border:none;font-size:18px;color:var(--ink2)}
   .rmcard{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px;margin:10px 0}
   body.dark .rmcard{background:#2a2531}
-  .rmcode{font-family:ui-monospace,monospace;letter-spacing:4px;font-size:20px;direction:ltr;text-align:center;background:#f4efec;border-radius:10px;padding:8px;margin:6px 0}
+  .rmnmov{position:fixed;inset:0;z-index:9900;display:flex;align-items:center;justify-content:center;padding:18px 14px;background:rgba(37,31,33,.45);direction:rtl}
+.rmnmcard{background:#fff;border-radius:20px;padding:20px 18px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.22)}
+.rmnmcard h3{font-size:18px;margin-bottom:6px}
+#rmnmIn{width:100%;margin-top:10px;border:1px solid var(--hair);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;direction:rtl;box-sizing:border-box}
+.rmnmbtns{display:flex;gap:9px;margin-top:14px}
+.rmnmbtns button{flex:1;font-family:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:12px;border:none}
+#rmnmSave{background:var(--teal);color:#fff}
+#rmnmCancel{background:#fff;color:var(--ink2);border:1.5px solid var(--hair)}
+body.dark .rmnmcard{background:#201c26;color:#e9e4ee}
+body.dark #rmnmIn{background:#2a2430;color:#e9e4ee;border-color:#3a3340}
+body.dark #rmnmCancel{background:#2a2430;color:#d9d3e3;border-color:#3a3340}
+.rmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0 2px}
+.rmm{position:relative;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:11px 6px 8px;text-align:center}
+body.dark .rmm{background:#221d29;border-color:#3a3340}
+.rmm.stale{opacity:.55}
+.rmavw{position:relative;width:52px;height:52px;margin:0 auto 5px}
+.rmavw .rbav{width:52px;height:52px;display:block;border-radius:15px}
+.rmavw .rbbadge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2}
+.rmavw .rbcap{position:absolute;top:-11px;right:-10px;z-index:3}
+.rmdot{position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;border:2px solid #fff;box-sizing:content-box;z-index:4}
+body.dark .rmdot{border-color:#221d29}
+.rmnm{font-size:12px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmlb{font-size:10.5px;color:#8a7a70;margin-top:1px}
+body.dark .rmlb{color:#b0a6bd}
+.rmmn{font-size:12px;font-weight:600;color:var(--ink);margin-top:2px;white-space:nowrap}
+.rmwk{font-size:9.5px;color:#a0948b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmcode{font-family:ui-monospace,monospace;letter-spacing:4px;font-size:20px;direction:ltr;text-align:center;background:#f4efec;border-radius:10px;padding:8px;margin:6px 0}
 .rmshare{margin-top:8px;border-top:1px dashed #d9c4ba;padding-top:8px}
 .rmshare label{display:flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer}
 .rmshare small{display:block;font-size:11px;color:#8a7a70;margin-top:2px}
@@ -630,11 +656,12 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
     <video class="ytpv" id="yptv2" controls playsinline preload="none" style="display:none"></video>
   </section>
 
-  <div class="note"><b>خصوصيتك</b>كل حاجة بتتسجّل على جهازك بس: الاسم، الحلم، الوقت، الشكل، المهام، السجل وتقييم اليوم. مفيش حساب، ولو مسحت بيانات المتصفح بتتمسح.<br><b>عدّاد الزيارات 📊</b> بنعدّ عدد مرات فتح التطبيق بس، من غير أي اسم ولا بيانات ولا كوكيز، ومش بنعرف مين فتح. <span id="visCnt" class="cap" style="display:none"></span> شغّال بس لما يكون فيه نت.</div>
+  <div class="note"><b>خصوصيتك</b>كل حاجة بتتسجّل على جهازك بس: الاسم، الحلم، الوقت، الشكل، المهام، السجل وتقييم اليوم. مفيش حساب، ولو مسحت بيانات المتصفح بتتمسح.<br><b>عدّاد الاستخدام 📊</b> بنعدّ كل جهاز مرة واحدة بس (كام جهاز فتح التطبيق)، من غير أي اسم ولا بيانات ولا كوكيز، ومش بنعرف مين فتح. <span id="visCnt" class="cap" style="display:none"></span> شغّال بس لما يكون فيه نت.</div>
 
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
-  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٣٠</p>
+  <p class="cap" id="usersCnt" style="text-align:center;display:none"></p>
+  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٣١</p>
   <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
 </div>
 
@@ -1014,7 +1041,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 <div id="tabRooms" style="display:none">
   <section>
     <h2>ذاكر مع صاحبك 🤝</h2>
-    <p class="cap">غرفة مقفولة لحد ٨ أشخاص. كل واحد بيظهر بحالته بس: بيذاكر أو في استراحة (والاستراحة بتعد). مفيش دردشة ولا صور ولا أسماء مهام.</p>
+    <p class="cap">غرفة مقفولة لحد ٨ أشخاص. كل واحد بيظهر بحالته بس: بيذاكر أو في استراحة (والاستراحة بتعد). فيه شات نصي بسيط جوه الغرفة، من غير صور ولا أسماء مهام.</p>
     <span class="lbl">الاسم اللي هيظهر لأصحابك</span>
     <input class="field" id="rmName" type="text" maxlength="20" placeholder="اسم أو لقب">
     <div class="rmbtns"><button id="rmCreate" style="background:var(--ink);color:#fff;border:none">➕ اعملي غرفة</button></div>
@@ -1022,12 +1049,13 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
     <div class="taskadd"><input class="field" id="rmCode" type="text" maxlength="8" placeholder="الكود" style="direction:ltr;text-transform:uppercase"><button id="rmJoin">ادخلي</button></div>
     <p id="rmErr"></p>
     <div id="rmList"></div>
+    <div id="rmChats"></div>
     <div class="rmcard" id="stBox"><b>📊 إحصائيات المذاكرة</b>
       <p class="cap">تقويم بساعات مذاكرتك. ساعات أي حد في غرفتك بتظهر لو هو شغّل المشاركة من الغرفة دي — وإنتي كمان بتختاري لكل غرفة لوحدها.</p>
       <div class="rmbtns"><button id="stOpen">📅 الإحصائيات</button></div>
     </div>
     <div class="note" style="margin-top:10px"><b>اقري قبل ما تدخلي</b>
-      الاتصال مباشر بين الأجهزة من غير سيرفر عندنا. ده معناه: (١) عنوان الإنترنت (IP) بتاع جهازك بيبان لأعضاء الغرفة اللي بتدخليها، فخليها مع ناس تعرفيهم. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت. حالتك (مذاكرة أو استراحة ووقتها) بتتحفظ على جهازك، فلو خرجتي من التطبيق ورجعتي المؤقت بيكمل من توقيته. لكن التحديث الحي لصاحبك محتاج التطبيق مفتوح ومتصل: لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٤) حد الـ٣ أعضاء بيتفرض من أجهزة الأعضاء نفسهم، مش حماية قوية. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
+      الغرفة بتشتغل على سيرفر كلاود فلير بتاعنا (Durable Object)، مش اتصال مباشر بين الأجهزة. ده معناه: (١) الغرفة بتشتغل على سيرفر كلاود فلير (مش اتصال مباشر بين الأجهزة)، فالـIP بتاع جهازك مش بيبان لحد. بس حالتك ورسايلك بتعدّي على السيرفر وبتتخزن هناك لحد ما الغرفة تتمسح. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت. حالتك (مذاكرة أو استراحة ووقتها) بتتحفظ على جهازك، فلو خرجتي من التطبيق ورجعتي المؤقت بيكمل من توقيته. لكن التحديث الحي لصاحبك محتاج التطبيق مفتوح ومتصل: لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٤) حد الـ٨ أعضاء بيتفرض من السيرفر، بس اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لناس تعرفيهم. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
     </div>
   </section>
 </div>
@@ -1239,6 +1267,67 @@ var RATINGS = [ {v:'1',l:'😞'}, {v:'2',l:'😐'}, {v:'3',l:'🙂'}, {v:'4',l:'
 
 function store(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); return true; } catch(e) { return false; } }
 function read(k, dflt) { try { var v = localStorage.getItem(k); return v === null ? dflt : JSON.parse(v); } catch(e) { return dflt; } }
+/* save-critical: if storage refuses (quota or private mode) tell the user instead of failing silently */
+var saveWarned = false;
+function saveWarn(){
+  if (saveWarned) return; saveWarned = true;
+  storageBanner('full');
+  setTimeout(function(){ saveWarned = false; }, 12000);
+}
+function storeSave(k, v) { var ok = store(k, v); if (!ok) saveWarn(); return ok; }
+/* storage canary: one write test at startup, plus a heads-up at 80% of the origin quota */
+function storageCanary(){
+  var broke = false;
+  try {
+    localStorage.setItem('__canary__.v1', '1');
+    localStorage.removeItem('__canary__.v1');
+  } catch(e) { broke = true; }
+  if (broke) { storageBanner('full'); return; }
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      navigator.storage.estimate().then(function(est){
+        if (!est || !est.quota) return;
+        var pct = est.usage / est.quota;
+        if (pct >= 0.8) storageBanner('near', Math.round(pct * 100));
+      }).catch(function(){});
+    }
+  } catch(e) {}
+}
+function storageBanner(kind, pct){
+  try {
+    if (document.getElementById('storBanner')) return;
+    var full = kind === 'full';
+    var d = document.createElement('div');
+    d.id = 'storBanner';
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:78px;z-index:99998;background:' + (full ? '#b0455a' : '#8a6d3b') + ';color:#fff;font-size:13px;line-height:1.6;padding:12px 14px;border-radius:14px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18)';
+    d.innerHTML = '<div style="margin-bottom:8px">' + (full
+      ? 'التخزين ممتلئ — الجلسات الجديدة مش هتتسجل. صدّري نسخة من بياناتك دلوقتي.'
+      : 'المساحة على الجهاز قربت تخلص (' + (pct || 80) + '٪). يفضل تصدّري نسخة من بياناتك.') + '</div>';
+    var b = document.createElement('button');
+    b.textContent = 'صدّري نسخة';
+    b.style.cssText = 'background:#fff;color:#251f21;border:0;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;margin:0 4px';
+    b.onclick = function(){
+      try {
+        var go = document.querySelector('[data-go="xfer"]');
+        if (go) go.click();
+        setTimeout(function(){ var x = document.getElementById('xfSendBtn'); if (x) x.click(); }, 400);
+      } catch(e) {}
+    };
+    var c = document.createElement('button');
+    c.textContent = 'تمام';
+    c.style.cssText = 'background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:8px 16px;font-size:13px;margin:0 4px';
+    c.onclick = function(){ try { d.remove(); } catch(e) {} };
+    var row = document.createElement('div');
+    row.appendChild(b); row.appendChild(c);
+    d.appendChild(row);
+    document.body.appendChild(d);
+  } catch(e) {}
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(storageCanary, 1200); });
+} else {
+  setTimeout(storageCanary, 1200);
+}
 function todayKey() { var n = new Date(); return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
 function formatDay(key) { var p = key.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('ar-EG', { weekday:'long', day:'numeric', month:'long' }); }
 function fmt(t) { if (t >= 3600) { return String(Math.floor(t/3600)) + ':' + String(Math.floor(t%3600/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); } return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); }
@@ -1273,7 +1362,7 @@ if (!read('study-days-mig.v1', false)) {
     var rt0 = read('day-rating.v1', null);
     if (rt0 && rt0.d && rt0.v) { (studyDays[rt0.d] || (studyDays[rt0.d] = { m: 0, n: 0, f: 0 })).r = rt0.v; }
     pruneDays();
-    if (store('study-days.v1', studyDays)) store('study-days-mig.v1', true);
+    if (storeSave('study-days.v1', studyDays)) store('study-days-mig.v1', true);
   } catch (me) {}
 }
 var lastDay = read('last-active-day.v1', '');
@@ -1283,10 +1372,10 @@ if (lastDay && lastDay !== todayInit) {
   if (!already && tasks.length) {
     dayHist.push({ d: lastDay, tasks: tasks.map(function(t){ return { t: t.t, done: !!t.done }; }) });
     dayHist = dayHist.slice(-400);
-    store('day-history.v1', dayHist);
+    storeSave('day-history.v1', dayHist);
   }
   var kept = tasks.filter(function(t){ return !t.done; });
-  if (kept.length !== tasks.length) { tasks = kept; store('session-tasks.v1', tasks); }
+  if (kept.length !== tasks.length) { tasks = kept; storeSave('session-tasks.v1', tasks); }
 }
 store('last-active-day.v1', todayInit);
 
@@ -1328,12 +1417,12 @@ function renderTasks() {
     return '<div class="taskrow' + (t.done ? ' done' : '') + '"><button class="tcheck" data-c="' + i + '" aria-label="علّمها خلصت">' + (t.done ? '✓' : '○') + '</button><span class="ttext">' + String(t.t).replace(/</g,'&lt;') + '</span><button data-i="' + i + '" aria-label="امسح المهمة">✕</button></div>';
   }).join('');
   var dels = list.querySelectorAll('button[data-i]');
-  for (var i = 0; i < dels.length; i++) dels[i].onclick = function() { tasks.splice(+this.dataset.i, 1); store('session-tasks.v1', tasks); render(); };
+  for (var i = 0; i < dels.length; i++) dels[i].onclick = function() { tasks.splice(+this.dataset.i, 1); storeSave('session-tasks.v1', tasks); render(); };
   var togs = list.querySelectorAll('button[data-c]');
   for (var j = 0; j < togs.length; j++) togs[j].onclick = function() {
     var k = +this.dataset.c;
     tasks[k].done = !tasks[k].done;
-    store('session-tasks.v1', tasks);
+    storeSave('session-tasks.v1', tasks);
     if (tasks[k].done && tasks.length > 0 && tasks.every(function(t){ return t.done; })) celebrate();
     render();
   };
@@ -1538,7 +1627,7 @@ makeChips('presets', PRESETS.map(function(m){ return { v:String(m), l:String(m) 
 makeChips('themes', THEMES, function(v){ theme = v; store('timer-theme.v1', theme); render(); });
 makeChips('fonts', FONTS, function(v){ font = v; store('timer-font.v1', font); render(); });
 makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
-makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; store('study-days.v1', studyDays); render(); });
+makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; storeSave('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
 
@@ -1558,7 +1647,7 @@ function addTask() {
   var v = $('taskInput').value.trim();
   if (!v) return;
   tasks.push({ t: v, done: false });
-  store('session-tasks.v1', tasks);
+  storeSave('session-tasks.v1', tasks);
   $('taskInput').value = '';
   render();
 }
@@ -1569,8 +1658,8 @@ function logSession(mins, partial) {
   if (mins <= 0) return;
   sessions.push({ d: todayKey(), mins: mins, partial: !!partial });
   sessions = sessions.slice(-50);
-  store('study-log.v1', sessions);
-  addDay(todayKey(), mins, partial); pruneDays(); store('study-days.v1', studyDays);
+  storeSave('study-log.v1', sessions);
+  addDay(todayKey(), mins, partial); pruneDays(); storeSave('study-days.v1', studyDays);
 }
 
 
@@ -2897,7 +2986,7 @@ $q('qVol').addEventListener('input', function(){ qvol = Math.max(0, Math.min(1, 
 window.renderQuran = function() { refreshHave().then(function(){ renderPicker(); render(); }); };
 var last = read('quran-last.v1', 0); if (last >= 1 && last <= 114) { cur = last; }
 window.__qa = audio;
-try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٣٠'; } catch(e) {}
+try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٣١'; } catch(e) {}
 renderPicker(); render(); refreshHave().then(render);
 
 })();
@@ -2965,7 +3054,7 @@ renderPicker(); render(); refreshHave().then(render);
         var w2 = reg.installing || reg.waiting;
         if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
-        say('إنتي على آخر نسخة ✓ (الإصدار ٣٠)');
+        say('إنتي على آخر نسخة ✓ (الإصدار ٣١)');
       }, 1500);
     }).catch(function(){
       if (done) return;
@@ -3006,7 +3095,7 @@ renderPicker(); render(); refreshHave().then(render);
 <script>
 /* offline-ready indicator: true only if the service worker controls the page and every core + media file is in the app cache */
 (function(){
-  var FILES = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5','./ypt2.p0','./ypt2.p1','./rain.p0','./rain.p1','./rain.p2'];
+  var FILES = ['./','./index.html','./rb.js','./manifest.webmanifest','./icon-192.png','./ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5','./ypt2.p0','./ypt2.p1','./rain.p0','./rain.p1','./rain.p2'];
   var el = document.getElementById('offState');
   function say(t, ok){ if (!el) return; el.textContent = t; el.style.color = ok ? '#1d5a4e' : '#8f2d42'; el.style.background = ok ? '#e0f2ec' : '#fbe4e8'; el.style.borderColor = ok ? '#8fc9b9' : '#e3a4b2'; }
   function check(){
@@ -3512,12 +3601,14 @@ setTimeout(chk,1200);
 window.__t={find:find,chk:chk};
 })();
 </script>
+<script src="rb.js"></script>
 <script>
 (function(){
 var $r=function(i){return document.getElementById(i);};
 var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
 var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
-var ROOMS_WS='wss://rafeeq-rooms-t8.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
+var roomNames=read('rooms-names.v1',{});if(!roomNames||typeof roomNames!=='object')roomNames={};
+var ROOMS_WS='wss://rafeeq-rooms-chat.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
 if(!Array.isArray(rooms))rooms=[];
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=ALPHA[a[i]%ALPHA.length];return s;}
@@ -3596,10 +3687,10 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  o.rx=Date.now();
  function srvNow(){return Date.now()+off;}
  function send(m){try{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true;}}catch(e){}return false;}
- function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n;if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off}))lastSent=k;}
+ function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n;if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off,g:userGender||''}))lastSent=k;}
  function sendDays(){send({t:'days',n:myName||'صاحبك',days:roomShare[code]?myDaysPayload().days:null});}
  function applyM(m,now){if(!m||!m.d||m.d===DEV)return;var st=Math.min(m.st||now,now);
-  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
+  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d,g:(m.g==='f'||m.g==='m'||m.g==='n')?m.g:''},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
  function acceptRoomDays(o,code,member,n,days){if(member===DEV)return;
   if(!days||typeof days!=='object'){delete o.sharedDays[member];forgetPeer(code,member);}
   else{var clean={};Object.keys(days).forEach(function(k){var e=days[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&e&&typeof e==='object')clean[k]={m:+e.m||0,br:+e.br||0,n:+e.n||0};});
@@ -3608,17 +3699,23 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  function setSrv(v){Object.keys(o.members).forEach(function(u){o.members[u].srv=v;});}
  function open(){if(closed||live[code]!==o)return;if(!navigator.onLine){sched();return;}
   try{ws=new WebSocket(ROOMS_WS+'/r/'+code);}catch(e){sched();return;}var mine=ws;o.ws=ws;
-  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك'}));};
+  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك',g:userGender||''}));};
   mine.onmessage=function(e){if(mine!==ws)return;o.rx=Date.now();var m;try{m=JSON.parse(e.data);}catch(x){return;}
    if(m.t==='hello'){var rtt=Date.now()-hiAt;off=m.now-(Date.now()-rtt/2);tries=0;o.state='ok';var prev=o.members;o.members={};
     (m.members||[]).forEach(function(x){applyM(x,m.now);});
     Object.keys(prev).forEach(function(u){if(!o.members[u]&&prev[u]&&!prev[u].self){/* member left while we were away */}});
     Object.keys(m.days||{}).forEach(function(k){acceptRoomDays(o,code,k,m.days[k].n,m.days[k].days);});
-    sendSt(true);sendDays();draw();}
+    roomNames[code]=m.nm||'';store('rooms-names.v1',roomNames);o.isOwn=!!m.own;chat.onHello(code,m);sendSt(true);sendDays();draw();}
    else if(m.t==='m'){applyM(m,m.now);draw();}
    else if(m.t==='days'){acceptRoomDays(o,code,m.d,m.n,m.days);}
    else if(m.t==='bye'){delete o.members[m.d];forgetPeer(code,m.d);draw();}
    else if(m.t==='full'){closed=true;o.state='full';err('الغرفة دي فيها ٨ أشخاص بالفعل.');drop(code,true);}
+   else if(m.t==='msg'){chat.onMsg(code,m);}
+   else if(m.t==='del'){chat.onDel(code,m.i);}
+   else if(m.t==='lock'){chat.onLock(code,m.on);}
+   else if(m.t==='own'){o.isOwn=(m.owner===DEV);chat.onOwn(code,m.owner);draw();}
+   else if(m.t==='nm'){roomNames[code]=m.nm||'';store('rooms-names.v1',roomNames);draw();}
+   else if(m.t==='err'){if(m.e==='locked')err('الشات مقفول دلوقتي — صاحب الغرفة قافله.');}
    else if(m.t==='pong'){off=m.now-Date.now();}};
   mine.onclose=function(){if(mine!==ws||closed)return;o.state='retry';setSrv(false);draw();sched();};
   mine.onerror=function(){};}
@@ -3627,9 +3724,28 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  o.st2={set:function(){sendDays();}};
  o.ping=function(){send({t:'p'});};
  o.room={leave:function(explicit){closed=true;clearTimeout(rt);try{if(explicit)send({t:'leave'});}catch(e){}var w=ws;ws=null;try{w&&w.close();}catch(e){}}};
+ o.raw={send:function(m){return send(m);}};
  open();draw();}
 function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave(!!forget);}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);if(roomShare[code]){delete roomShare[code];store('rooms-share.v1',roomShare);}if(partnerDays[code]){delete partnerDays[code];store('partner-days.v1',partnerDays);}}draw();}
 function link(c){return location.origin+location.pathname+'#room='+c;}
+function nameModal(code){
+ var cur=roomNames[code]||'';
+ if($r('rmnmOv')){try{$r('rmnmOv').remove();}catch(e){}}
+ var ov=document.createElement('div'); ov.id='rmnmOv'; ov.className='rmnmov';
+ ov.innerHTML='<div class="rmnmcard"><h3>اسم الغرفة</h3><p class="cap">هيظهر لكل الأعضاء بدل كلمة «غرفة». الكود بيفضل زي ما هو للدخول.</p><input id="rmnmIn" maxlength="30" placeholder="مثال: روم الفيزياء" autocomplete="off"><div class="rmnmbtns"><button type="button" id="rmnmSave">حفظ</button><button type="button" id="rmnmCancel">إلغاء</button></div></div>';
+ document.body.appendChild(ov);
+ var inp=$r('rmnmIn'); inp.value=cur;
+ setTimeout(function(){try{inp.focus();}catch(e){}},60);
+ inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$r('rmnmSave').click();}};
+ $r('rmnmCancel').onclick=function(){ov.remove();};
+ ov.onclick=function(e){if(e.target===ov)ov.remove();};
+ $r('rmnmSave').onclick=function(){
+  var v=String(inp.value||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,30);
+  var on=live[code];
+  if(on&&on.raw)on.raw.send({t:'nm',v:v}); else err('الغرفة مش متصلة.');
+  roomNames[code]=v; store('rooms-names.v1',roomNames); ov.remove(); draw();
+ };
+}
 function fmtS(s){s=Math.max(0,Math.floor(s));if(s>=3600)return fdur(Math.floor(s/60));var m=Math.floor(s/60),x=s%60;return AR(m)+':'+AR(String(x).padStart(2,'0'));}
 function agoT(ms){var m=Math.floor(ms/60000);if(m<1)return 'أقل من دقيقة';if(m<60)return AR(m)+' دقيقة';var h=Math.floor(m/60);return AR(h)+' ساعة';}
 // Use the same local dates and Saturday-start week as the study calendar.
@@ -3647,17 +3763,143 @@ function memRow(name,v,at,me,stale,totals,cup){var s=v.s==='s',elapsed=Math.max(
 function peers(o){var arr=[],now=Date.now();Object.keys(o?o.members:{}).forEach(function(u){var m=o.members[u];if(m.self)return;arr.push({u:u,m:m,stale:!!m.off||(!m.srv&&now-m.at>STALE_MS)});});
  var best={};arr.forEach(function(x){var d=x.m.v&&x.m.v.d;if(!d)return;var c=best[d];if(!c||(c.stale&&!x.stale)||(c.stale===x.stale&&x.m.at>c.m.at))best[d]=x;});
  return arr.filter(function(x){var d=x.m.v&&x.m.v.d;return !d||best[d]===x;});}
+
+/* ===== شات الغرفة ===== */
+var chat={st:{}};
+(function(){
+  var css='.rmc .rmcmsgs{max-height:240px;overflow-y:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px}'
+   +'.rmc .rmcm{background:#fff;border:1px solid #e8ded7;border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.55;position:relative;word-break:break-word}'
+   +'.rmc .rmcm.mine{background:#eef5f2;border-color:#cfe2da}'
+   +'.rmc .rmcm b{color:#1d4f47;font-size:12px;display:block;margin-bottom:2px}'
+   +'.rmc .rmcm small{color:#8a7f79;font-size:11px;margin-inline-start:6px}'
+   +'.rmc .rmcdel{position:absolute;inset-inline-start:6px;top:5px;border:0;background:transparent;color:#b0455a;font-size:14px;cursor:pointer;line-height:1}'
+   +'.rmc .rmcrow{display:flex;gap:6px;align-items:center}'
+   +'.rmc .rmcrow input{flex:1;margin:0}'
+   +'.rmc .rmcown{display:flex;gap:6px;margin-top:8px;align-items:center;font-size:12px;flex-wrap:wrap}'
+   +'.rmc .rmclock{background:#f3e2c8;color:#7a5a1e;border-radius:8px;padding:2px 8px;font-size:12px}'
+   +'.rmc .rmcopen{background:#e3efe9;color:#1d4f47;border-radius:8px;padding:2px 8px;font-size:12px}'
+   +'.rmc .rmcempty{color:#8a7f79;font-size:12px;text-align:center;padding:8px 0}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+})();
+function chatState(c){if(!chat.st[c])chat.st[c]={msgs:[],own:false,owner:'',lock:false,sig:''};return chat.st[c];}
+chat.onHello=function(c,m){var s=chatState(c);s.msgs=(m.chat||[]).slice();s.own=!!m.own;s.owner=m.owner||'';s.lock=!!m.lock;chat.render();};
+chat.onMsg=function(c,m){var s=chatState(c);if(!m||!m.i)return;if(s.msgs.some(function(x){return x.i===m.i;}))return;
+ s.msgs.push({i:m.i,d:m.d,n:m.n,x:m.x,ts:m.ts});if(s.msgs.length>200)s.msgs=s.msgs.slice(-200);chat.render();};
+chat.onDel=function(c,i){var s=chatState(c);s.msgs=s.msgs.filter(function(x){return x.i!==i;});chat.render();};
+chat.onLock=function(c,on){chatState(c).lock=!!on;chat.render();};
+chat.onOwn=function(c,owner){var s=chatState(c);s.owner=owner;s.own=(owner===DEV);chat.render();};
+chat.send=function(c){
+ var s=chatState(c),box=$r('rmc-'+c);if(!box)return;
+ var t=String(box.value||'').trim();if(!t)return;if(t.length>500)t=t.slice(0,500);
+ var o=live[c];if(!o||!o.raw){err('الشات مش متصل.');return;}
+ var id='c'+DEV.replace(/[^a-z0-9]/gi,'').slice(0,6)+Date.now().toString(36);
+ if(!o.raw.send({t:'msg',i:id,x:t})){err('الشات مش متصل.');return;}
+ s.msgs.push({i:id,d:DEV,n:myName||'صاحبك',x:t,ts:Date.now()});
+ if(s.msgs.length>200)s.msgs=s.msgs.slice(-200);
+ box.value='';chat.render();
+};
+chat.card=function(c){
+ var el=document.createElement('div');el.className='rmcard rmc';el.setAttribute('data-chat',c);
+ el.innerHTML='<div class="rmchd"><b>💬 الشات</b> <small style="color:#8a7f79;font-size:12px;direction:ltr">'+esc(c)+'</small> <span class="rmcst"></span></div><div class="rmcmsgs"></div>'
+  +'<div class="rmcrow"><input class="field" id="rmc-'+c+'" type="text" maxlength="500" placeholder="اكتبي رسالة…" autocomplete="off"><button type="button" data-send>إرسال</button></div>'
+  +'<div class="rmcown"></div>';
+ var box=el.querySelector('input'),btn=el.querySelector('[data-send]');
+ function go(){chat.send(c);}
+ btn.onclick=go;
+ box.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go();}};
+ el.onclick=function(e){
+  var d=e.target.closest?e.target.closest('[data-del]'):null;
+  if(d){var o=live[c];if(o&&o.raw)o.raw.send({t:'del',i:d.getAttribute('data-del')});return;}
+ };
+ el.onchange=function(e){
+  var sel=e.target.closest?e.target.closest('[data-own]'):null;
+  if(sel&&sel.value){var o=live[c];if(o&&o.raw){o.raw.send({t:'own',d:sel.value});sel.value='';}}
+ };
+ return el;
+};
+function chatTime(ts){try{var d=new Date(ts||Date.now());return AR(d.getHours())+':'+AR(String(d.getMinutes()).padStart(2,'0'));}catch(e){return '';}}
+chat.paint=function(c,el){
+ var s=chatState(c),o=live[c];
+ var sig=[s.msgs.length,s.msgs.length?s.msgs[s.msgs.length-1].i:'',s.lock,s.own,s.owner].join('|');
+ var stEl=el.querySelector('.rmcst');
+ stEl.innerHTML=s.lock?'<span class="rmclock">مقفول</span>':'<span class="rmcopen">مفتوح</span>';
+ var list=el.querySelector('.rmcmsgs');
+ if(sig!==s.sig){
+  s.sig=sig;
+  var h='';
+  if(!s.msgs.length)h='<div class="rmcempty">لسه مفيش رسايل. ابدأي الكلام 🙂</div>';
+  s.msgs.forEach(function(m){
+   var mine=m.d===DEV;
+   h+='<div class="rmcm'+(mine?' mine':'')+'" data-m="'+esc(m.i)+'">'
+     +(s.own&&!mine?'<button type="button" class="rmcdel" data-del="'+esc(m.i)+'" aria-label="امسحي الرسالة">✕</button>':'')
+     +'<b>'+esc(mine?'إنتي':(m.n||'صاحبك'))+'</b>'+esc(m.x)+'<small>'+chatTime(m.ts)+'</small></div>';
+  });
+  list.innerHTML=h;
+  list.scrollTop=list.scrollHeight;
+ }
+ var own=el.querySelector('.rmcown');
+ if(s.own){
+  var lockLbl=s.lock?'🔓 افتحي الشات':'🔒 اقفلي الشات';
+  var others=[];try{others=peers(o).filter(function(x){return x.m&&x.m.v&&x.m.v.d;}).map(function(x){return {d:x.m.v.d,n:x.m.v.n||'صاحبك'};});}catch(e){}
+  var opts='<option value="">تسليم الملكية…</option>';
+  others.forEach(function(x){opts+='<option value="'+esc(x.d)+'">'+esc(x.n)+'</option>';});
+  var want=[lockLbl,opts].join('|');
+  if(own.getAttribute('data-sig')!==want){
+   own.setAttribute('data-sig',want);
+   own.innerHTML='<button type="button" data-lock>'+lockLbl+'</button><select data-own style="font-size:12px">'+opts+'</select>';
+   own.querySelector('[data-lock]').onclick=function(){var o2=live[c];if(o2&&o2.raw)o2.raw.send({t:'lock',on:!chatState(c).lock});};
+  }
+ } else if(own.getAttribute('data-sig')!=='none'){
+  own.setAttribute('data-sig','none');own.innerHTML='';
+ }
+ var box=el.querySelector('input');
+ if(box)box.disabled=!!(s.lock&&!s.own);
+ var sb=el.querySelector('[data-send]');
+ if(sb)sb.disabled=!!(s.lock&&!s.own);
+};
+chat.render=function(){
+ var host=$r('rmChats');if(!host)return;
+ var want=rooms.filter(function(r){return !!live[r.c];});
+ [].forEach.call(host.querySelectorAll('[data-chat]'),function(el){var c=el.getAttribute('data-chat');
+  if(!want.some(function(r){return r.c===c;})){el.remove();try{delete chat.st[c];}catch(e){}}});
+ want.forEach(function(r){
+  var el=host.querySelector('[data-chat="'+r.c+'"]');
+  if(!el){el=chat.card(r.c);host.appendChild(el);}
+  chat.paint(r.c,el);
+ });
+};
+function rmCard(o){var g=(o.g==='f'||o.g==='m')?o.g:'n',mins=null,b=null,wk=null;
+ if(o.me){var e=(typeof studyDays!=='undefined'&&studyDays[dkey(Date.now())])||null;mins=e?Math.max(0,Math.round(e.m||0)):0;}
+ else if(window.RB){mins=RB.minutesToday(o.shared);}
+ if(o.totals)wk=o.totals.week||0;
+ if(window.RB&&mins!==null)b=RB.badgeOf(mins);
+ var live=!o.stale&&o.v&&o.v.s==='s';
+ var dotc=o.stale?'#c9c3bd':(live?'#2b6a5f':'#c9a227');
+ var tip=o.stale?'مش متصل':(live?'بيذاكر دلوقتي':'استراحة');
+ var h='<div class="rmm'+(o.stale?' stale':'')+'" title="'+tip+'">';
+ h+='<div class="rmavw">';
+ if(b)h+=RB.badge(b.key);
+ if(b&&b.cap)h+=RB.cap();
+ h+=window.RB?RB.avatar(g):'';
+ h+='<span class="rmdot" style="background:'+dotc+'"></span></div>';
+ h+='<div class="rmnm">'+esc(o.name)+(o.me?' (إنتي)':'')+(o.top?' 🏆':'')+'</div>';
+ h+='<div class="rmlb">'+(b?b.label:'–')+'</div>';
+ h+='<div class="rmmn">'+(mins===null?'–':fdur(mins))+'</div>';
+ if(wk)h+='<div class="rmwk">أسبوع '+fdur(wk)+'</div>';
+ h+='</div>';return h;}
 function draw(){var h='',keys=roomWeek(new Date());rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بيحاول يرجع...')));
  var pl=peers(o);var cnt=1+pl.filter(function(x){return !x.stale;}).length;
- h+='<div class="rmcard"><div><b>غرفة'+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٨':'')+'</small></div><div class="rmcode">'+r.c+'</div>' + '' + '<div class="rmbtns"><button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
+ var rnm=roomNames[r.c]||'';h+='<div class="rmcard"><div><b>'+(rnm?esc(rnm):'غرفة')+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٨':'')+'</small></div><div class="rmcode">'+r.c+'</div>' + '' + '<div class="rmbtns">'+(o&&o.isOwn?'<button data-a="nm" data-c="'+r.c+'">✏️ اسم الغرفة</button>':'')+'<button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
  h+='<div class="rmshare"><label><input type="checkbox" data-shr="'+r.c+'"'+(roomShare[r.c]?' checked':'')+'> 📊 شاركي ساعات مذاكرتي مع الغرفة دي بس</label><small>'+(roomShare[r.c]?'شغالة — أعضاء الغرفة دي بس اللي شايفين ساعاتك (مذاكرة وراحة، أرقام بس). شيليها في أي وقت وهيتمسحت من عندهم أول ما يتصلوا.':'مقفولة — محدش في الغرفة شايف ساعاتك.')+'</small></div>';
  var me=myStatus(),totals=[roomTotals(roomShare[r.c]?studyDays:null,keys)];
  pl.forEach(function(x){totals.push(roomTotals(o&&o.sharedDays[x.u],keys));});
  var winner=roomWinner(totals);
- h+=memRow(myName||'أنا',me,Date.now(),true,false,totals[0],winner===0);
- pl.forEach(function(x,i){h+=memRow(x.m.v.n||'صاحبك',x.m.v,x.m.at,false,x.stale,totals[i+1],winner===i+1);});
+ h+='<div class="rmgrid">';
+ h+=rmCard({name:myName||'أنا',me:true,g:userGender,v:me,stale:false,shared:null,totals:totals[0],top:winner===0});
+ pl.forEach(function(x,i){h+=rmCard({name:x.m.v.n||'صاحبك',g:x.m.v.g,v:x.m.v,stale:x.stale,shared:o&&o.sharedDays[x.u],totals:totals[i+1],top:winner===i+1});});
+ h+='</div>';
  h+='</div>';});
- $r('rmList').innerHTML=h||'<p class="cap">لسه مفيش غرف.</p>';}
+ $r('rmList').innerHTML=h||'<p class="cap">لسه مفيش غرف.</p>';chat.render();}
 setInterval(function(){if($r('tabRooms').style.display==='block')draw();},1000);
 $r('rmName').value=myName;
 $r('rmName').onchange=function(){myName=this.value.trim().slice(0,20);store('rooms-name.v1',myName);pushAll();draw();};
@@ -3667,7 +3909,8 @@ $r('rmList').onchange=function(e){var b=e.target.closest('input[data-shr]');if(!
  if(b.checked){roomShare[c]=true;}else{delete roomShare[c];}
  store('rooms-share.v1',roomShare);pushDays();draw();};
 $r('rmList').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=b.getAttribute('data-c'),a=b.getAttribute('data-a');
- if(a==='copy'){try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}
+ if(a==='nm'){nameModal(c);}
+ else if(a==='copy'){try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}
  else if(a==='share'){if(navigator.share)navigator.share({title:'ذاكر معايا',text:'ادخلي غرفة المذاكرة في رفيق الدرب',url:link(c)}).catch(function(){});else{try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}}
  else if(a==='leave'){if(confirm('تخرجي من الغرفة دي؟'))drop(c,true);}
  else if(a==='conn'){join(c,false);}};
@@ -3898,7 +4141,7 @@ function finishBrk(done,notify){
   var elapsedMin=Math.round((brkRun.total*60-leftS)/60);
   if(elapsedMin>=1){
     var k=todayKey(), e=studyDays[k]||(studyDays[k]={m:0,n:0,f:0});
-    e.br=(e.br||0)+elapsedMin; store('study-days.v1',studyDays);
+    e.br=(e.br||0)+elapsedMin; storeSave('study-days.v1',studyDays);
   }
   brkRun=null; store('break-run.v1',null);
   if(brkIv){ clearInterval(brkIv); brkIv=null; }
@@ -6319,7 +6562,245 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
   })();
 })();
 </script>
-<script src="ask.js?v=30"></script>
-<script src="wb.js?v=212"></script>
+<script src="ask.js"></script>
+<script src="wb.js"></script>
+<script>
+/* ===== بوكس الشكاوى والاقتراحات ===== */
+(function(){
+  var TAB = 'feedback';
+  var MAX = 1000;
+  var LIMIT = 5;
+  var VER = '31';
+  var API = 'https://rafeeq-feedback.toka14361.workers.dev/api/feedback';
+
+  function g(id){ return document.getElementById(id); }
+  function lsGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function ar(n){ return String(n).replace(/[0-9]/g, function(c){ return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+
+  function deviceId(){
+    var id = lsGet('fb-dev.v1', '');
+    if (id && /^[a-z0-9]{8,24}$/.test(id)) return id;
+    var abc = 'abcdefghijklmnopqrstuvwxyz0123456789', s = '';
+    try {
+      var b = new Uint8Array(12);
+      (window.crypto || window.msCrypto).getRandomValues(b);
+      for (var i = 0; i < b.length; i++) s += abc[b[i] % abc.length];
+    } catch(e) { s = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 6); }
+    s = s.replace(/[^a-z0-9]/g, '').slice(0, 16);
+    lsSet('fb-dev.v1', s);
+    return s;
+  }
+
+  function dayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function usedToday(){ var o = lsGet('fb-sent.v1', null); if (!o || o.d !== dayKey()) return 0; return o.n | 0; }
+  function bumpUsed(){ lsSet('fb-sent.v1', { d: dayKey(), n: usedToday() + 1 }); }
+
+  var kind = 'شكوى';
+
+  function style(){
+    if (g('fbStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'fbStyle';
+    st.textContent = ''
+      + '#tabFeedback{max-width:560px;margin:0 auto}'
+      + '#tabFeedback h1{font-size:22px;margin-bottom:6px}'
+      + '#tabFeedback .fbintro{color:var(--ink2);font-size:13px;line-height:1.9;margin-bottom:16px}'
+      + '.fbseg{display:flex;gap:8px;margin-bottom:14px}'
+      + '.fbseg button{flex:1;font-family:inherit;font-size:15px;font-weight:700;padding:12px 8px;border-radius:13px;border:1.5px solid var(--hair);background:#fff;color:var(--ink2)}'
+      + '.fbseg button.on{background:var(--teal);border-color:var(--teal);color:#fff}'
+      + 'body.dark .fbseg button{background:#201c26;border-color:#3a3340;color:#d9d3e3}'
+      + 'body.dark .fbseg button.on{background:var(--teal);border-color:var(--teal);color:#fff}'
+      + '#fbText{width:100%;min-height:150px;border:1px solid var(--hair);border-radius:14px;padding:13px 15px;font-size:16px;font-family:inherit;line-height:1.9;resize:vertical;box-sizing:border-box;direction:rtl;background:#fff;color:var(--ink)}'
+      + 'body.dark #fbText{background:#201c26;color:#e9e4ee;border-color:#3a3340}'
+      + '.fbbar{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px;font-size:12px;color:var(--ink2)}'
+      + '#fbSend{width:100%;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;font-family:inherit}'
+      + '#fbSend:disabled{opacity:.5}'
+      + '#fbMsg{font-size:13px;line-height:1.9;margin-top:12px;min-height:22px;text-align:center}'
+      + '#fbMsg.ok{color:#1e7a5f;font-weight:700}'
+      + '#fbMsg.err{color:#b3453c;font-weight:700}'
+      + '.fbfoot{font-size:11px;color:var(--ink2);line-height:1.9;margin-top:18px;text-align:center;opacity:.85}';
+    document.head.appendChild(st);
+  }
+
+  function section(){
+    if (g('tabFeedback')) return;
+    var s = document.createElement('div');
+    s.id = 'tabFeedback';
+    s.style.display = 'none';
+    s.innerHTML = ''
+      + '<h1>📮 الشكاوى والاقتراحات</h1>'
+      + '<p class="fbintro">قولي إيه اللي مش عاجبك أو إيه اللي نفسك يتضاف. الرسالة بتوصل لصاحبة التطبيق على تليجرام — من غير اسمك ولا إيميلك ولا رقمك.</p>'
+      + '<div class="fbseg"><button type="button" data-t="شكوى" class="on">شكوى</button><button type="button" data-t="اقتراح">اقتراح</button></div>'
+      + '<textarea id="fbText" maxlength="' + MAX + '" placeholder="اكتبي هنا… (١٠٠٠ حرف بالكتير)"></textarea>'
+      + '<div class="fbbar"><span id="fbCount">٠ / ١٠٠٠</span><span id="fbLeft"></span></div>'
+      + '<button type="button" id="fbSend">ابعت</button>'
+      + '<p id="fbMsg" class="cap"></p>'
+      + '<p class="fbfoot">٥ رسايل في اليوم لكل جهاز. مفيش بيانات شخصية بتتبعت.</p>';
+    (document.querySelector('main') || document.body).appendChild(s);
+
+    var seg = s.querySelector('.fbseg');
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-t]') : null;
+      if (!b) return;
+      kind = b.getAttribute('data-t');
+      [].forEach.call(seg.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); });
+    });
+
+    var ta = s.querySelector('#fbText');
+    var cnt = s.querySelector('#fbCount');
+    function draw(){
+      var n = ta.value.length;
+      cnt.textContent = 'فاضل ' + ar(Math.max(0, MAX - n)) + ' حرف';
+      refresh();
+    }
+    ta.addEventListener('input', draw);
+    s.querySelector('#fbSend').addEventListener('click', send);
+    draw();
+  }
+
+  function say(t, cls){
+    var m = g('fbMsg');
+    if (!m) return;
+    m.textContent = t || '';
+    m.className = 'cap' + (cls ? ' ' + cls : '');
+  }
+
+  function refresh(){
+    var left = g('fbLeft'), btn = g('fbSend');
+    if (!left || !btn) return;
+    var used = usedToday();
+    left.textContent = used >= LIMIT ? 'وصلتي الحدّ النهارده' : ('فاضل ' + ar(LIMIT - used) + ' رسايل النهارده');
+    btn.disabled = used >= LIMIT;
+  }
+
+  function send(){
+    var ta = g('fbText'), btn = g('fbSend');
+    if (!ta || !btn || btn.disabled) return;
+    var text = (ta.value || '').trim();
+    if (!text) { say('اكتبي حاجة الأول 🙂', 'err'); ta.focus(); return; }
+    if (text.length > MAX) { say('الكلام أطول من ١٠٠٠ حرف.', 'err'); return; }
+    if (usedToday() >= LIMIT) { say('وصلتي الحدّ النهارده (٥ رسايل). جرّبي تاني بكرة.', 'err'); refresh(); return; }
+    if (navigator.onLine === false) { say('محتاجة نت عشان الرسالة تتبعت.', 'err'); return; }
+
+    btn.disabled = true;
+    say('بيتبعت…');
+    fetch(API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ type: kind, text: text, ver: VER, dev: deviceId() })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, status: r.status, j: j }; });
+    }).then(function(res){
+      if (res.j && res.j.ok) {
+        bumpUsed();
+        ta.value = '';
+        var c = g('fbCount'); if (c) c.textContent = 'فاضل ١٠٠٠ حرف';
+        say('وصلت ✓ شكرًا ليكي، هتتقرأ.', 'ok');
+        refresh();
+      } else if (res.j && res.j.error === 'limit') {
+        say('وصلتي الحدّ النهارده (٥ رسايل). جرّبي تاني بكرة.', 'err');
+        refresh();
+      } else if (res.j && res.j.error === 'too_long') {
+        say('الكلام أطول من ١٠٠٠ حرف.', 'err');
+        btn.disabled = false;
+      } else {
+        say('الرسالة ما وصلتش. جرّبي تاني بعد شوية.', 'err');
+        btn.disabled = false;
+      }
+    }).catch(function(){
+      say('الرسالة ما وصلتش — يمكن النت قطع. جرّبي تاني.', 'err');
+      btn.disabled = false;
+    });
+  }
+
+  function drawer(){
+    var dr = g('drawer');
+    if (!dr) return false;
+    var b = dr.querySelector('[data-go=' + TAB + ']');
+    if (!b) {
+      b = document.createElement('button');
+      b.className = 'dritem';
+      b.setAttribute('data-go', TAB);
+      b.innerHTML = '<span class="dri">📮</span>الشكاوى والاقتراحات';
+      dr.appendChild(b);
+    }
+    /* يفضل دايمًا تحت «الإعدادات» مباشرة، حتى لو القايمة اترتبت بعدينا */
+    var setup = dr.querySelector('[data-go=setup]');
+    if (setup && setup.parentNode && b.previousElementSibling !== setup) {
+      setup.parentNode.insertBefore(b, setup.nextSibling);
+    }
+    return true;
+  }
+
+  function hook(){
+    if (typeof showTab !== 'function' || window.__fbHooked) return !!window.__fbHooked;
+    var prev = showTab;
+    showTab = function(t){
+      prev.apply(this, arguments);
+      var el = g('tabFeedback');
+      if (el) el.style.display = (t === TAB) ? 'block' : 'none';
+      if (t === TAB) { try { window.scrollTo(0, 0); } catch(e) {} try { refresh(); } catch(e) {} }
+      try {
+        var di = document.querySelectorAll('.dritem');
+        for (var k = 0; k < di.length; k++) di[k].classList.toggle('sel', di[k].getAttribute('data-go') === t);
+      } catch(e) {}
+    };
+    window.__fbHooked = 1;
+    return true;
+  }
+
+  function boot(){
+    style();
+    section();
+    var tries = 0;
+    (function again(){
+      drawer();
+      var ok = hook();
+      if (!ok && tries++ < 25) setTimeout(again, 200);
+    })();
+    refresh();
+    setTimeout(function(){ try { drawer(); } catch(e) {} }, 1500);
+    setTimeout(function(){ try { drawer(); } catch(e) {} }, 4000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+<script>
+/* عدّاد الأجهزة: كل جهاز بيتحسب مرة واحدة، من غير أي بيانات شخصية */
+(function(){
+  var API='https://rafeeq-feedback.toka14361.workers.dev/api/seen';
+  var AR=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function dev(){
+    var id=lsGet('fb-dev.v1','');
+    if(id&&/^[a-z0-9]{8,24}$/.test(id))return id;
+    var abc='abcdefghijklmnopqrstuvwxyz0123456789',s='';
+    try{var b=new Uint8Array(12);(window.crypto||window.msCrypto).getRandomValues(b);for(var i=0;i<b.length;i++)s+=abc[b[i]%abc.length];}catch(e){s=Math.random().toString(36).slice(2,12);}
+    s=s.replace(/[^a-z0-9]/g,'').slice(0,16);lsSet('fb-dev.v1',s);return s;
+  }
+  function paint(n){
+    var el=document.getElementById('usersCnt');
+    if(!el||!n||n<1)return;
+    el.textContent='التطبيق مستخدم على '+AR(n)+' جهاز لحد دلوقتي';
+    el.style.display='';
+  }
+  function boot(){
+    paint(lsGet('users-n.v1',0));
+    if(Date.now()-(lsGet('users-at.v1',0)||0) < 600000)return;
+    if(navigator.onLine===false)return;
+    fetch(API+'?dev='+encodeURIComponent(dev()),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      var n=Math.max(0,Math.floor(Number(j&&j.n)||0));
+      if(n>0){lsSet('users-n.v1',n);lsSet('users-at.v1',Date.now());paint(n);}
+    }).catch(function(){});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+
 </body>
 </html>
