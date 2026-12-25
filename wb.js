@@ -5,8 +5,21 @@
   window.__wb = W;
 
   var $ = function (id) { return document.getElementById(id); };
-  // مفيش alert خالص: بنستخدم توست التطبيق لو موجود، وإلا بنسكت
-  var toastFn = function (m) { try { if (typeof window.toast === 'function') return window.toast(m); } catch (e) {} };
+  // مفيش alert خالص: توست خاص بالسبورة، عشان رسايلها تبان فوق السبورة مهما كان
+  var wbToastEl = null, wbToastT = null;
+  var toastFn = function (m) {
+    try {
+      if (!wbToastEl) {
+        wbToastEl = document.createElement('div');
+        wbToastEl.className = 'wbToast';
+        document.body.appendChild(wbToastEl);
+      }
+      wbToastEl.textContent = m;
+      wbToastEl.style.display = 'block';
+      clearTimeout(wbToastT);
+      wbToastT = setTimeout(function () { wbToastEl.style.display = 'none'; }, 4500);
+    } catch (e) {}
+  };
   function AR(n) {
     try { if (typeof window.AR === 'function') { var v = window.AR(n); if (v !== undefined && v !== null && v !== '') return v; } } catch (e) {}
     return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
@@ -3203,7 +3216,12 @@
   var APP_URL = 'https://rafeeq-el-darb.pages.dev';
   var pdfLibP = null;
   function loadPdfLib() {
-    if (!pdfLibP) pdfLibP = import('./vendor/pdf-lib.esm.min.js');
+    if (!pdfLibP) {
+      pdfLibP = import('./vendor/pdf-lib.esm.min.js').catch(function (e) {
+        pdfLibP = null; // النت قطع وسط التحميل؟ نحاول تاني في المرة الجاية
+        throw e;
+      });
+    }
     return pdfLibP;
   }
   function renderNotePng(n) {
@@ -3506,9 +3524,15 @@
     });
   }
 
+  function safeName(n) {
+    return String(n == null ? '' : n).replace(/\.pdf$/i, '')
+      .replace(/[\\/:*?"<>|]/g, '-')   // أندرويد مش بيقبل / أو : في اسم الملف
+      .replace(/\s+/g, ' ').trim().slice(0, 60) || 'سبورة';
+  }
+
   function shareBoard() {
     if (!S.docId) { toastFn('افتحي سبورة أو ملف الأول.'); return; }
-    var nm = (S.docName || 'سبورة').replace(/\.pdf$/i, '');
+    var nm = safeName(S.docName);
     toastFn('بجهّز الملف…');
     // save anything still pending so the export includes the newest strokes
     Promise.resolve(flush()).catch(function () {}).then(function () {
@@ -3519,32 +3543,79 @@
       var fname = nm + '.pdf';
       var file = null;
       try { file = new File([blob], fname, { type: 'application/pdf' }); } catch (e) {}
-      var msg = 'السبورة دي من تطبيق رفيق الدرب: ' + APP_URL;
-      var files = file ? [file].concat(audios) : [];
-      if (file && files.length && navigator.canShare && navigator.canShare({ files: files }) && navigator.share) {
-        return navigator.share({ files: files, title: nm, text: msg }).catch(function (e) {
-          if (e && e.name === 'AbortError') return;
-          return downloadBlob(blob, fname);
-        });
-      }
-      return Promise.resolve(downloadBlob(blob, fname)).then(function () {
-        // the share sheet did not take the audio files: hand them over one by one
-        return audios.reduce(function (p, f) { return p.then(function () { return downloadBlob(f, f.name); }); }, Promise.resolve());
-      });
-    }).then(function () {
-      toastFn('الملف جاهز.');
+      var canPdf = false, canAll = false;
+      try { canPdf = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+      try { canAll = !!(audios.length && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file].concat(audios) })); } catch (e) {}
+      openShareSheet({ blob: blob, fname: fname, nm: nm, file: file, audios: audios, canPdf: canPdf, canAll: canAll });
     }).catch(function (e) {
-      toastFn('مش عارفة أجهز الملف: ' + (e && e.message ? e.message : ''));
+      toastFn('مش عارفة أجهز الملف: ' + (e && e.message ? e.message : 'حاولي تاني'));
     });
   }
 
+  // الملف بيتجهز الأول، وبعدها بنعرض شيت فيه زرار مشاركة: المشاركة لازم تتنادى
+  // بدوسة جديدة، لأن أندرويد بيرفض navigator.share لو اتأخر بعد الدوسة الأصلية
+  function openShareSheet(o) {
+    var old = $('wbShareSheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var sheet = document.createElement('div');
+    sheet.id = 'wbShareSheet';
+    sheet.className = 'wbSheet';
+    var inner = document.createElement('div');
+    inner.className = 'wbSheetIn';
+    var head = document.createElement('b');
+    head.textContent = 'الملف جاهز';
+    var cap = document.createElement('p');
+    cap.className = 'wbMuted';
+    cap.style.margin = '6px 0 12px';
+    cap.textContent = o.fname;
+    inner.appendChild(head); inner.appendChild(cap);
+    function close() { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }
+    function mk(label, ghost, fn) {
+      var b = document.createElement('button');
+      b.className = 'wbBtn' + (ghost ? ' ghost' : '');
+      b.style.cssText = 'display:block;width:100%;margin-top:8px';
+      b.textContent = label;
+      b.onclick = fn;
+      inner.appendChild(b);
+    }
+    if (o.canPdf || o.canAll) {
+      mk('📤 مشاركة', false, function () {
+        var files = o.canAll ? [o.file].concat(o.audios) : [o.file];
+        var msg = 'السبورة دي من تطبيق رفيق الدرب: ' + APP_URL;
+        var p = null;
+        try { p = navigator.share({ files: files, title: o.nm, text: msg }); } catch (e) { p = null; }
+        if (!p || !p.then) { close(); downloadBlob(o.blob, o.fname); return; }
+        p.then(function () { close(); }).catch(function (e) {
+          close();
+          if (e && e.name === 'AbortError') return;   // قفلت الشيت بنفسها
+          toastFn('قائمة المشاركة مش راضية تفتح — نزّلنا الملف.');
+          downloadBlob(o.blob, o.fname);
+        });
+      });
+    }
+    mk('💾 تنزيل الملف', true, function () {
+      close();
+      downloadBlob(o.blob, o.fname);
+      o.audios.forEach(function (f) { downloadBlob(f, f.name); });
+    });
+    mk('✕ إغلاق', true, close);
+    sheet.appendChild(inner);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) close(); });
+    (document.querySelector('main') || document.body).appendChild(sheet);
+    if (!o.canPdf && !o.canAll) toastFn('المشاركة مش متاحة هنا — نزّلي الملف.');
+  }
+
   function downloadBlob(blob, fname) {
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = fname;
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
-    toastFn('الملف اتنزّل على جهازك، ابعته من الملفات.');
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 6000);
+      toastFn('الملف اتنزّل — هتلاقيه في التنزيلات (Downloads).');
+    } catch (e) {
+      toastFn('مقدرتش أنزّل الملف على المتصفح ده.');
+    }
   }
 
   /* ---------------- files pane ---------------- */
@@ -3859,6 +3930,7 @@
       + '.wbActIn{display:flex;flex-direction:column;gap:8px}'
       + '.wbActIn b{margin-bottom:4px}'
       + '.wbSheet{position:fixed;inset:0;background:rgba(20,16,28,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px}'
+      + '.wbToast{position:fixed;left:50%;bottom:calc(170px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88vw;background:rgba(23,22,26,.96);color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:100000;display:none;text-align:center;line-height:1.5}'
       + '.wbSheetIn{background:#fff;border-radius:18px;padding:16px 16px 14px;width:100%;max-width:360px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}'
       + 'body.dark .wbSheetIn{background:#221d29;color:#f2eef8}'
       + '.wbPaperRow{display:flex;gap:8px;margin-top:10px}'
