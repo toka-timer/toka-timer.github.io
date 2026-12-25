@@ -788,7 +788,7 @@
       return;
     }
     var h = '<div class="akwrap">';
-    h += '<div class="aklog" id="akLog"></div>';
+    h += '<div class="aklog" id="akLog" data-gk></div>';
     h += '<div id="akState"></div>';
     if (!S.conv.length) {
       h += '<div style="text-align:center;color:var(--ink2);font-size:13.5px;line-height:1.9;margin:6px 0 2px">اسأل في أي حاجة مش فهمها.<br>اكتب سؤالك، أو صوّر الصفحة من الكتاب، أو سجّل صوتك.</div>';

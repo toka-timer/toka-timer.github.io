@@ -116,6 +116,7 @@
       + '      <button id="wbPrev" class="wbPgBtn" aria-label="الصفحة السابقة">‹</button>'
       + '    </span>'
       + '  </div>'
+      + '  <button id="wbZoomLbl" class="wbZoomPill" aria-label="التكبير">100%</button>'
       + '</div>'
       + '<div class="wbZoomPop" id="wbZoomPop" style="display:none">'
       + '  <button id="wbZoomIn" class="wbPopBtn" aria-label="تكبير">＋</button>'
@@ -131,50 +132,58 @@
       + '  </div>'
       + '</div>'
       + '<div class="wbTools" id="wbTools" style="display:none">'
-      + '<div class="wbRow"><button class="wbWide" data-act="boards">📚 سبوراتي</button><button class="wbWide" data-act="newboard">＋ سبورة جديدة</button></div>'
+      + '<div class="wbRow wbP1">'
+      + '<button class="wbTool on" data-tool="pen" aria-label="قلم عادي"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 12.5C7 12 12 6 24 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="wbTbLbl">عادي</span></button>'
+      + '<button class="wbTool" data-tool="ink" aria-label="قلم جاف"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 12.5C7 12 12 6 24 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="wbTbLbl">جاف</span></button>'
+      + '<button class="wbTool" data-tool="brush" aria-label="فرشاة"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 13.2C7 12.8 9 8.6 24 3.4C21 9.4 13 14.4 2 13.2Z" fill="currentColor"/></svg></span><span class="wbTbLbl">فرشاة</span></button>'
+      + '<button class="wbTool" data-tool="marker" aria-label="ماركر"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 9h22" stroke="currentColor" stroke-width="7" stroke-linecap="square" opacity=".45"/></svg></span><span class="wbTbLbl">ماركر</span></button>'
+      + '<button class="wbTool" data-tool="note" aria-label="ملاحظة"><span class="wbIc">🗒️</span><span class="wbTbLbl">ملاحظة</span></button>'
+      + '<button class="wbTool" data-tool="text" aria-label="نص"><span class="wbIc">🅣</span><span class="wbTbLbl">نص</span></button>'
+      + '</div>'
+      + '<div class="wbExtra" id="wbExtra">'
       + '<div class="wbRow">'
-      + '  <button class="wbTool on" data-tool="pen" aria-label="قلم عادي"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 12.5C7 12 12 6 24 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="wbTbLbl">عادي</span></button>'
-      + '  <button class="wbTool" data-tool="ink" aria-label="قلم جاف"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 12.5C7 12 12 6 24 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="wbTbLbl">جاف</span></button>'
-      + '  <button class="wbTool" data-tool="brush" aria-label="فرشاة"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 13.2C7 12.8 9 8.6 24 3.4C21 9.4 13 14.4 2 13.2Z" fill="currentColor"/></svg></span><span class="wbTbLbl">فرشاة</span></button>'
-      + '  <button class="wbTool" data-tool="marker" aria-label="ماركر"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M2 9h22" stroke="currentColor" stroke-width="7" stroke-linecap="square" opacity=".45"/></svg></span><span class="wbTbLbl">ماركر</span></button>'
-      + '  <button class="wbTool" data-tool="eraser" aria-label="أستيكة"><span class="wbIc">🧽</span><span class="wbTbLbl">أستيكة</span></button>'
-      + '  <button class="wbTool" data-tool="select" aria-label="تحديد"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><rect x="2.2" y="2.2" width="21.6" height="11.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3.6 2.6"/></svg></span><span class="wbTbLbl">تحديد</span></button>'
-      + '  <button class="wbTool" data-tool="note" aria-label="ملاحظة"><span class="wbIc">🗒️</span><span class="wbTbLbl">ملاحظة</span></button>'
-      + '  <button class="wbTool" data-tool="text" aria-label="نص"><span class="wbIc">🅣</span><span class="wbTbLbl">نص</span></button>'
-      + '  <button class="wbTool" data-insert="img" aria-label="صورة"><span class="wbIc">🖼️</span><span class="wbTbLbl">صورة</span></button>'
-      + '  <button class="wbTool" data-insert="voice" aria-label="تسجيل صوتي"><span class="wbIc">🎙️</span><span class="wbTbLbl">صوت</span></button>'
-      + '  <button class="wbTool" data-insert="audiofile" aria-label="ملف صوتي"><span class="wbIc">🎵</span><span class="wbTbLbl">ملف صوت</span></button>'
-      + '</div><div class="wbRow wbRowShapes">'
-      + '  <button class="wbTool" data-tool="rect" aria-label="مستطيل"><span class="wbIc">▭</span><span class="wbTbLbl">مستطيل</span></button>'
-      + '  <button class="wbTool" data-tool="ellipse" aria-label="دايرة"><span class="wbIc">◯</span><span class="wbTbLbl">دايرة</span></button>'
-      + '  <button class="wbTool" data-tool="line" aria-label="سطر"><span class="wbIc">╱</span><span class="wbTbLbl">سطر</span></button>'
-      + '  <button class="wbTool" data-tool="arrow" aria-label="سهم"><span class="wbIc">↗</span><span class="wbTbLbl">سهم</span></button>'
-      + '</div><div class="wbRow">'
-      + '  <button class="wbThick" data-th="0.7" aria-label="رقيق"><i style="width:3px;height:3px"></i></button>'
-      + '  <button class="wbThick on" data-th="1" aria-label="متوسط"><i style="width:6px;height:6px"></i></button>'
-      + '  <button class="wbThick" data-th="1.7" aria-label="عريض"><i style="width:9px;height:9px"></i></button>'
-      + '  <button class="wbThick" data-th="2.6" aria-label="عريض جدًا"><i style="width:13px;height:13px"></i></button>'
-      + '</div><div class="wbRow">'
-      + '  <button class="wbColor on" data-c="#1d1d1f" style="--c:#1d1d1f" aria-label="أسود"></button>'
-      + '  <button class="wbColor" data-c="#c0392b" style="--c:#c0392b" aria-label="أحمر"></button>'
-      + '  <button class="wbColor" data-c="#e8552d" style="--c:#e8552d" aria-label="برتقالي"></button>'
-      + '  <button class="wbColor" data-c="#f5b301" style="--c:#f5b301" aria-label="أصفر"></button>'
-      + '  <button class="wbColor" data-c="#1f7a4d" style="--c:#1f7a4d" aria-label="أخضر"></button>'
-      + '  <button class="wbColor" data-c="#1f6feb" style="--c:#1f6feb" aria-label="أزرق"></button>'
-      + '  <button class="wbColor" data-c="#6c3fbf" style="--c:#6c3fbf" aria-label="بنفسجي"></button>'
-      + '  <button class="wbColor" data-c="#c2185b" style="--c:#c2185b" aria-label="وردي"></button>'
-      + '  <button class="wbColor" data-c="#8d5524" style="--c:#8d5524" aria-label="بني"></button>'
-      + '</div></div>'
+      + '<button class="wbTool" data-tool="eraser" aria-label="أستيكة"><span class="wbIc">🧽</span><span class="wbTbLbl">أستيكة</span></button>'
+      + '<button class="wbTool" data-tool="select" aria-label="تحديد بصندوق"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><rect x="2.2" y="2.2" width="21.6" height="11.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3.6 2.6"/></svg></span><span class="wbTbLbl">صندوق</span></button>'
+      + '<button class="wbTool" data-tool="lasso" aria-label="تحديد حر"><span class="wbIc"><svg viewBox="0 0 26 16" width="26" height="16"><path d="M6 13c-2.6-1-4-3-3.4-5.6C3.4 3.6 8.6 2 13 2s9 1.6 9.6 5.4c.5 3-2 5.2-5.4 5.8-2 .4-3.6.2-4.6.6-.8.3-1 1.4-.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3.4 2.4"/></svg></span><span class="wbTbLbl">لاسو</span></button>'
+      + '<button class="wbTool" data-tool="rect" aria-label="مستطيل"><span class="wbIc">▭</span><span class="wbTbLbl">مستطيل</span></button>'
+      + '<button class="wbTool" data-tool="ellipse" aria-label="دايرة"><span class="wbIc">◯</span><span class="wbTbLbl">دايرة</span></button>'
+      + '<button class="wbTool" data-tool="line" aria-label="سطر"><span class="wbIc">╱</span><span class="wbTbLbl">سطر</span></button>'
+      + '<button class="wbTool" data-tool="arrow" aria-label="سهم"><span class="wbIc">↗</span><span class="wbTbLbl">سهم</span></button>'
+      + '<button class="wbTool" data-insert="img" aria-label="صورة"><span class="wbIc">🖼️</span><span class="wbTbLbl">صورة</span></button>'
+      + '<button class="wbTool" data-insert="voice" aria-label="تسجيل صوتي"><span class="wbIc">🎙️</span><span class="wbTbLbl">صوت</span></button>'
+      + '<button class="wbTool" data-insert="audiofile" aria-label="ملف صوتي"><span class="wbIc">🎵</span><span class="wbTbLbl">ملف صوت</span></button>'
+      + '</div>'
+      + '<div class="wbRow wbThickRow">'
+      + '<button class="wbThick" data-th="0.7" aria-label="رقيق"><i style="width:3px;height:3px"></i></button>'
+      + '<button class="wbThick on" data-th="1" aria-label="متوسط"><i style="width:6px;height:6px"></i></button>'
+      + '<button class="wbThick" data-th="1.7" aria-label="عريض"><i style="width:9px;height:9px"></i></button>'
+      + '<button class="wbThick" data-th="2.6" aria-label="عريض جدًا"><i style="width:13px;height:13px"></i></button>'
+      + '</div>'
+      + '<div class="wbRow wbColorRow">'
+      + '<button class="wbColor on" data-c="#1d1d1f" style="--c:#1d1d1f" aria-label="أسود"></button>'
+      + '<button class="wbColor" data-c="#c0392b" style="--c:#c0392b" aria-label="أحمر"></button>'
+      + '<button class="wbColor" data-c="#e8552d" style="--c:#e8552d" aria-label="برتقالي"></button>'
+      + '<button class="wbColor" data-c="#f5b301" style="--c:#f5b301" aria-label="أصفر"></button>'
+      + '<button class="wbColor" data-c="#1f7a4d" style="--c:#1f7a4d" aria-label="أخضر"></button>'
+      + '<button class="wbColor" data-c="#1f6feb" style="--c:#1f6feb" aria-label="أزرق"></button>'
+      + '<button class="wbColor" data-c="#6c3fbf" style="--c:#6c3fbf" aria-label="بنفسجي"></button>'
+      + '<button class="wbColor" data-c="#c2185b" style="--c:#c2185b" aria-label="وردي"></button>'
+      + '<button class="wbColor" data-c="#8d5524" style="--c:#8d5524" aria-label="بني"></button>'
+      + '</div>'
+      + '<div class="wbRow"><button class="wbWide" data-act="boards">📚 سبوراتي</button><button class="wbWide" data-act="newboard">＋ سبورة جديدة</button><button class="wbWide" data-act="hide">👁 إخفاء</button></div>'
+      + '<div class="wbRow wbZoomRow"><button class="wbZoomBtn" data-zoom="out" aria-label="تصغير">－</button><button class="wbZoomBtn wbZoom100" data-zoom="100">١٠٠٪</button><button class="wbZoomBtn" data-zoom="in" aria-label="تكبير">＋</button></div>'
+      + '</div>'
+      + '<button class="wbMoreToggle" id="wbMoreToggle" aria-label="أدوات أكتر">المزيد ⌄</button>'
+      + '</div>'
       + '<div class="wbBar" id="wbZoomBox">'
-      + '  <button id="wbBackApp" class="wbBarBtn" aria-label="رجوع للتطبيق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/><path d="M9 12h9"/></svg></button>'
-      + '  <button id="wbZoomLbl" class="wbBarBtn wbBarNum" aria-label="التكبير">100%</button>'
-      + '  <button id="wbRedo" class="wbBarBtn" aria-label="إعادة">↷</button>'
-      + '  <button id="wbUndo" class="wbBarBtn" aria-label="تراجع">↶</button>'
-      + '  <button id="wbMore" class="wbBarBtn" aria-label="المزيد">⋯</button>'
-      + '  <button id="wbEraserBtn" class="wbBarBtn" aria-label="أستيكة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h12"/><path d="M4.5 15.5l7-7 5 5-4.5 4.5H6z"/></svg></button>'
-      + '  <button id="wbSelBtn" class="wbBarBtn" aria-label="تحديد"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.2" stroke-dasharray="4 3.2"/><path d="M9.4 12.2l2 2 3.4-3.6" stroke-dasharray="0"/></svg></button>'
-      + '  <button id="wbPenBtn" class="wbBarBtn on" aria-label="القلم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4 9.5-9.5 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>'
-      + '  <button id="wbHide" class="wbBarBtn" aria-label="إخفاء الأدوات">⌄</button>'
+      + '<button id="wbBackApp" class="wbBarBtn" aria-label="رجوع للتطبيق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/><path d="M9 12h9"/></svg></button>'
+      + '<button id="wbUndo" class="wbBarBtn" aria-label="تراجع">↶</button>'
+      + '<button id="wbRedo" class="wbBarBtn" aria-label="إعادة">↷</button>'
+      + '<button id="wbEraserBtn" class="wbBarBtn" aria-label="أستيكة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h12"/><path d="M4.5 15.5l7-7 5 5-4.5 4.5H6z"/></svg></button>'
+      + '<button id="wbSelBtn" class="wbBarBtn" aria-label="تحديد بصندوق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.2" stroke-dasharray="4 3.2"/></svg></button>'
+      + '<button id="wbLassoBtn" class="wbBarBtn" aria-label="تحديد حر"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19c-2.6-1-4-3-3.4-5.6C3.4 9.6 8.6 8 13 8s9 1.6 9.6 5.4c.5 3-2 5.2-5.4 5.8-2 .4-3.6.2-4.6.6-.8.3-1 1.4-.4 2" stroke-dasharray="3.4 2.4"/></svg></button>'
+      + '<button id="wbPenBtn" class="wbBarBtn on" aria-label="الأدوات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4 9.5-9.5 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>'
+      + '<button id="wbMore" class="wbBarBtn" aria-label="المزيد">⋯</button>'
       + '</div>'
       + '<button id="wbEye" class="wbEye" aria-label="إظهار الأدوات" style="display:none">👁</button>'
       + '<div style="display:none">'
@@ -242,11 +251,11 @@
       hideTools();
       toastFn('رجعت لأول السبورة.');
     };
+    // زر صغير فوق شمال السبورة: بيقولك نسبة التكبير، ودوس عليه ترجع ١٠٠٪
     $('wbZoomLbl').onclick = function () {
-      var pop = $('wbZoomPop');
-      var open = pop.style.display !== 'flex';
       hideTools();
-      pop.style.display = open ? 'flex' : 'none';
+      setView(homeView());
+      toastFn('رجعت لـ١٠٠٪.');
     };
     $('wbMore').onclick = function () {
       hideTools();
@@ -354,12 +363,23 @@
       toastFn('الصقي من لوحة المفاتيح: اضغطي مطوّلًا في المربع واختاري «لصق».');
     };
     $('wbPenBtn').onclick = function () { toggleTools(); };
-    $('wbHide').onclick = function () { setChrome(false); };
+    if ($('wbHide')) $('wbHide').onclick = function () { setChrome(false); };
     $('wbEye').onclick = function () { setChrome(true); };
     $('wbSelBtn').onclick = function () {
       var b = document.querySelector('#wbTools [data-tool="select"]');
       if (b) b.click();
       hideTools();
+    };
+    $('wbLassoBtn').onclick = function () {
+      var b = document.querySelector('#wbTools [data-tool="lasso"]');
+      if (b) b.click();
+      hideTools();
+    };
+    // «المزيد» في لوحة الأدوات: بيفتح الصفوف الأقل استخدامًا
+    $('wbMoreToggle').onclick = function () {
+      var t = $('wbTools');
+      var on = t.classList.toggle('open');
+      this.textContent = on ? 'أقل ⌃' : 'المزيد ⌄';
     };
     $('wbEraserBtn').onclick = function () {
       var b = document.querySelector('#wbTools [data-tool="eraser"]');
@@ -379,6 +399,15 @@
         hideTools();
         if (av === 'boards') openFiles();
         else if (av === 'newboard') askPaper();
+        else if (av === 'hide') setChrome(false);
+        return;
+      }
+      var zb = e.target.closest('[data-zoom]');
+      if (zb) {
+        var zv = zb.getAttribute('data-zoom');
+        if (zv === 'in') setZoom(zoomPct() * 1.4);
+        else if (zv === 'out') setZoom(zoomPct() / 1.4);
+        else { setView(homeView()); toastFn('رجعت لـ١٠٠٪.'); }
         return;
       }
       var ins = e.target.closest('[data-insert]');
@@ -393,7 +422,7 @@
         S.tool = t.getAttribute('data-tool');
         var q = tb.querySelectorAll('[data-tool]');
         for (var i = 0; i < q.length; i++) q[i].classList.toggle('on', q[i] === t);
-        if (S.tool !== 'select' && (selSet.length || marq)) { selSet = []; selBox = null; marq = null; redraw(); }
+        if (S.tool !== 'select' && S.tool !== 'lasso' && (SEL.length || marq || lasso)) { selClear(); marq = null; lasso = null; redraw(); }
         return;
       }
       var th = e.target.closest('[data-th]');
@@ -479,7 +508,18 @@
     st.style.height = h + 'px';
     if (window.__wbDropRect) window.__wbDropRect();
   }
-  var DPR = function () { return Math.min(window.devicePixelRatio || 1, 2); };
+  // حجم كانفس الرسم: مش أكبر من اللي الشاشة محتاجاه. فون بـ3x بيطلع كانفس
+  // ٣.٥ مليون بكسل وكل فريم بيدفع التمن، فبنحط سقف وننزل لـ1.5x على الشاشات الكبيرة
+  var dprCache = { w: 0, h: 0, v: 1 };
+  function DPR() {
+    var w = viewW(), h = viewH();
+    if (dprCache.w === w && dprCache.h === h) return dprCache.v;
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    while (d > 1 && w * h * d * d > 2600000) d = Math.round((d - 0.25) * 100) / 100;
+    if (d < 1) d = 1;
+    dprCache = { w: w, h: h, v: d };
+    return d;
+  }
   function viewW() { return Math.max(120, stage.clientWidth); }
   function viewH() { return Math.max(120, stage.clientHeight); }
 
@@ -585,6 +625,7 @@
   }
   function hideTools() {
     var t = $('wbTools'); if (t) t.style.display = 'none';
+    var mt = $('wbMoreToggle'); if (mt && t && t.classList.contains('open')) { t.classList.remove('open'); mt.textContent = 'المزيد ⌄'; }
     var p = $('wbZoomPop'); if (p) p.style.display = 'none';
   }
   function toggleTools() {
@@ -1134,41 +1175,155 @@
     syncBar(); redraw(); scheduleSave();
     toastFn('اتمسح التسجيل — تقدري ترجعيه بسهم التراجع ↶.');
   }
-  /* ---------------- تحديد مجموعة من رسمات القلم (صندوق تحديد) ---------------- */
-  // الصندوق بيمسك رسمات القلم اللي جواه بالكامل، وبيتعامل معاهم كمجموعة واحدة:
-  // إطار منقّط + سحب + حذف + نسخ، وكله داخل الـundo
-  var selSet = [], selBox = null, marq = null;
+  /* ---------------- التحديد: صندوق + لاسو حر — بيشتغل على أي عنصر ---------------- */
+  // الصندوق القديم زي ما هو (بيمسك اللي جواه بالكامل)، واللاسو الجديد بيمسك
+  // كل اللي جوه الخط الحر: رسمة قلم، منحنى، نص، صورة، ملاحظة، تسجيل صوتي.
+  // بعد التحديد: سحب للتحريك، مقبضين للتكبير، وزراير نسخ/مسح/إلغاء.
+  var selSet = [], selBox = null, marq = null, lasso = null, SEL = [];
+  var lastPT = 'mouse';   // آخر نوع إصبع لمس السبورة: قلم / صباع / ماوس
+
   function translateStroke(s, dx, dy) {
     var p = s.pts;
     for (var i = 0; i < p.length; i += 2) { p[i] += dx; p[i + 1] += dy; }
     s.bb = null;
   }
-  function selAlive() {
-    if (!selSet.length) { selBox = null; return false; }
-    selSet = selSet.filter(function (x) { return S.strokes.indexOf(x) >= 0; });
-    if (!selSet.length) { selBox = null; return false; }
+  function arrOf(k) {
+    return k === 's' ? S.strokes : k === 'n' ? S.notes : k === 't' ? S.texts : k === 'i' ? S.imgs : S.audios;
+  }
+  function kindOf(o) {
+    if (S.strokes.indexOf(o) >= 0) return 's';
+    if (S.notes.indexOf(o) >= 0) return 'n';
+    if (S.texts.indexOf(o) >= 0) return 't';
+    if (S.imgs.indexOf(o) >= 0) return 'i';
+    if (S.audios.indexOf(o) >= 0) return 'a';
+    return null;
+  }
+  function itemBB(k, o) {
+    if (k === 's') return o.bb || bboxOf(o);
+    if (k === 'a') { var r = (o.r || audioR()) * 1.12; return [o.x - r, o.y - r, o.x + r, o.y + r]; }
+    if (k === 't') return [o.x, o.y, o.x + o.w, o.y + (o.h || 400)];
+    return [o.x, o.y, o.x + o.w, o.y + o.h];
+  }
+  function selAdd(k, o) {
+    if (!k) return;
+    for (var i = 0; i < SEL.length; i++) if (SEL[i].o === o) return;
+    SEL.push({ k: k, o: o });
+  }
+  function selClear() { SEL = []; selSet = []; selBox = null; }
+  function selSync() {
+    SEL = SEL.filter(function (it) { return arrOf(it.k).indexOf(it.o) >= 0; });
+    selSet = SEL.filter(function (it) { return it.k === 's'; }).map(function (it) { return it.o; });
+    if (!SEL.length) { selBox = null; selSet = []; return false; }
     return true;
   }
+  function selAlive() { return selSync(); }
   function selUnion() {
+    if (!selSync()) { selBox = null; return null; }
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    selSet.forEach(function (x) {
-      var b = x.bb || bboxOf(x);
+    SEL.forEach(function (it) {
+      var b = itemBB(it.k, it.o);
       if (b[0] < x0) x0 = b[0]; if (b[1] < y0) y0 = b[1];
       if (b[2] > x1) x1 = b[2]; if (b[3] > y1) y1 = b[3];
     });
     selBox = { x0: x0, y0: y0, x1: x1, y1: y1 };
     return selBox;
   }
-  // الزرارين فوق الإطار: نسخ وحذف (زي زراير تسجيل الصوت بالظبط)
+  // نقطة جوه خط حر؟ (شعاع لجوه)
+  function ptInPoly(x, y, poly) {
+    var inside = false, n = poly.length;
+    for (var i = 0, j = n - 2; i < n; j = i, i += 2) {
+      var xi = poly[i], yi = poly[i + 1], xj = poly[j], yj = poly[j + 1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  // اللاسو: الرسمة بتتحدد لو نص نقطها أو أكتر جوه الخط، والباقي بمركزه
+  function lassoPick(poly) {
+    var out = [];
+    S.strokes.forEach(function (s) {
+      var p = s.pts, n = p.length / 2, ins = 0;
+      if (!n) return;
+      for (var i = 0; i < p.length; i += 2) if (ptInPoly(p[i], p[i + 1], poly)) ins++;
+      if (ins && ins / n >= 0.5) out.push({ k: 's', o: s });
+    });
+    function mid(k, o) { var b = itemBB(k, o); return ptInPoly((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, poly); }
+    S.notes.forEach(function (n) { if (mid('n', n)) out.push({ k: 'n', o: n }); });
+    S.texts.forEach(function (n) { if (mid('t', n)) out.push({ k: 't', o: n }); });
+    S.imgs.forEach(function (n) { if (mid('i', n)) out.push({ k: 'i', o: n }); });
+    S.audios.forEach(function (n) { if (mid('a', n)) out.push({ k: 'a', o: n }); });
+    return out;
+  }
+  function boxPick(bx0, by0, bx1, by1) {
+    var out = [];
+    function inside(b) { return b[0] >= bx0 && b[1] >= by0 && b[2] <= bx1 && b[3] <= by1; }
+    function midIn(b) { var mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2; return mx >= bx0 && mx <= bx1 && my >= by0 && my <= by1; }
+    S.strokes.forEach(function (s) { if (inside(itemBB('s', s))) out.push({ k: 's', o: s }); });
+    S.notes.forEach(function (n) { if (midIn(itemBB('n', n))) out.push({ k: 'n', o: n }); });
+    S.texts.forEach(function (n) { if (midIn(itemBB('t', n))) out.push({ k: 't', o: n }); });
+    S.imgs.forEach(function (n) { if (midIn(itemBB('i', n))) out.push({ k: 'i', o: n }); });
+    S.audios.forEach(function (n) { if (midIn(itemBB('a', n))) out.push({ k: 'a', o: n }); });
+    return out;
+  }
+  function geoOf(k, o) {
+    if (k === 's') return { pts: o.pts.slice(), bb: o.bb ? o.bb.slice() : null };
+    if (k === 'a') return { x: o.x, y: o.y, r: o.r || audioR() };
+    return { x: o.x, y: o.y, w: o.w, h: o.h || 400 };
+  }
+  function setGeo(k, o, g) {
+    if (k === 's') { o.pts = g.pts.slice(); o.bb = g.bb ? g.bb.slice() : null; }
+    else if (k === 'a') { o.x = g.x; o.y = g.y; o.r = g.r; }
+    else { o.x = g.x; o.y = g.y; o.w = g.w; o.h = g.h; }
+  }
+  function selSnap() {
+    selSync();
+    return SEL.map(function (it) { return { k: it.k, o: it.o, g: geoOf(it.k, it.o) }; });
+  }
+  function selMoveFrom(snap, dx, dy) {
+    snap.forEach(function (it) {
+      var g = it.g, o = it.o;
+      if (it.k === 's') {
+        var p = g.pts.slice();
+        for (var i = 0; i < p.length; i += 2) { p[i] += dx; p[i + 1] += dy; }
+        o.pts = p; o.bb = null;
+      } else { o.x = g.x + dx; o.y = g.y + dy; }
+    });
+    selUnion();
+  }
+  function selScaleFrom(snap, k, ax, ay) {
+    snap.forEach(function (it) {
+      var g = it.g, o = it.o;
+      if (it.k === 's') {
+        var p = g.pts.slice();
+        for (var i = 0; i < p.length; i += 2) { p[i] = ax + (p[i] - ax) * k; p[i + 1] = ay + (p[i + 1] - ay) * k; }
+        o.pts = p; o.bb = null;
+      } else if (it.k === 'a') {
+        o.x = ax + (g.x - ax) * k; o.y = ay + (g.y - ay) * k; o.r = Math.max(20, g.r * k);
+      } else {
+        o.x = ax + (g.x - ax) * k; o.y = ay + (g.y - ay) * k;
+        o.w = Math.max(28, g.w * k); o.h = Math.max(20, g.h * k);
+      }
+    });
+    selUnion();
+  }
+  // زراير صغيرة فوق الإطار: نسخ / مسح / إلغاء
   function selBadges(v) {
-    var k = v.s, b = selBox || selUnion();
+    var k = v.s, b = selBox || selUnion() || { x0: 0, y0: 0, x1: 0, y1: 0 };
     var x = (b.x0 - v.x) * k, y = (b.y0 - v.y) * k, w = (b.x1 - b.x0) * k;
-    var bs = 34, by = y - bs - 10;
+    var bs = 36, gap = 8, by = y - bs - 10;
     if (by < 4) by = (b.y1 - v.y) * k + 10;
     var vw = viewW() || 320;
     var xd = Math.max(4, Math.min(x + w - bs, vw - bs - 4));
-    var xc = Math.max(4, Math.min(x + w - bs * 2 - 8, vw - bs * 2 - 12));
-    return { del: { x: xd, y: by, w: bs, h: bs }, copy: { x: xc, y: by, w: bs, h: bs } };
+    var xc = Math.max(4, Math.min(xd - bs - gap, vw - bs * 2 - gap - 4));
+    var xx = Math.max(4, Math.min(xc - bs - gap, vw - bs * 3 - gap * 2 - 4));
+    return { del: { x: xd, y: by, w: bs, h: bs }, copy: { x: xc, y: by, w: bs, h: bs }, x: { x: xx, y: by, w: bs, h: bs } };
+  }
+  // مقبضين للتكبير على ركنين (فوق شمال وتحت يمين)
+  function selHandles(v) {
+    var k = v.s, b = selBox || selUnion() || { x0: 0, y0: 0, x1: 0, y1: 0 };
+    var hs = 24, h = hs / 2;
+    var x0 = (b.x0 - v.x) * k - 6, y0 = (b.y0 - v.y) * k - 6;
+    var x1 = (b.x1 - v.x) * k + 6, y1 = (b.y1 - v.y) * k + 6;
+    return { tl: { x: x0 - h, y: y0 - h, w: hs, h: hs }, br: { x: x1 - h, y: y1 - h, w: hs, h: hs } };
   }
   function drawSelGroup(g, v) {
     var k = v.s;
@@ -1182,6 +1337,13 @@
       g.strokeStyle = 'rgba(31,122,77,.85)'; g.lineWidth = 1.5; g.setLineDash([6, 4]);
       g.strokeRect(rx, ry, rw, rh); g.setLineDash([]);
     }
+    if (lasso && lasso.pts && lasso.pts.length >= 4) {
+      g.strokeStyle = 'rgba(31,122,77,.95)'; g.lineWidth = 2; g.lineJoin = 'round'; g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo((lasso.pts[0] - v.x) * k, (lasso.pts[1] - v.y) * k);
+      for (var li = 2; li < lasso.pts.length; li += 2) g.lineTo((lasso.pts[li] - v.x) * k, (lasso.pts[li + 1] - v.y) * k);
+      g.stroke();
+    }
     if (!selAlive()) { g.restore(); return; }
     var b = selUnion();
     var bx = (b.x0 - v.x) * k - 6, by2 = (b.y0 - v.y) * k - 6;
@@ -1189,6 +1351,14 @@
     g.fillStyle = 'rgba(31,122,77,.06)'; g.fillRect(bx, by2, bw, bh);
     g.strokeStyle = 'rgba(31,122,77,.9)'; g.lineWidth = 1.8; g.setLineDash([7, 5]);
     g.strokeRect(bx, by2, bw, bh); g.setLineDash([]);
+    // مقبضا التكبير
+    var H = selHandles(v);
+    [H.tl, H.br].forEach(function (hb) {
+      g.beginPath();
+      g.arc(hb.x + hb.w / 2, hb.y + hb.h / 2, hb.w / 2 - 2, 0, Math.PI * 2);
+      g.fillStyle = '#fff'; g.fill();
+      g.strokeStyle = '#1f7a4d'; g.lineWidth = 2.2; g.stroke();
+    });
     var B = selBadges(v);
     // نسخ
     var cb = B.copy, ccx = cb.x + cb.w / 2, ccy = cb.y + cb.h / 2, cr = cb.w / 2;
@@ -1200,7 +1370,7 @@
     g.strokeRect(ccx - cs * 0.75, ccy - cs * 0.75, cs * 1.5, cs * 1.5);
     g.beginPath(); g.moveTo(ccx - cs * 0.35, ccy - cs * 0.35); g.lineTo(ccx - cs * 0.35, ccy - cs * 1.05);
     g.lineTo(ccx + cs * 1.05, ccy - cs * 1.05); g.lineTo(ccx + cs * 1.05, ccy - cs * 0.35); g.stroke();
-    // حذف
+    // مسح
     var db = B.del, dcx = db.x + db.w / 2, dcy = db.y + db.h / 2, dr = db.w / 2;
     g.beginPath(); g.arc(dcx, dcy, dr, 0, Math.PI * 2);
     g.fillStyle = '#c0392b'; g.fill();
@@ -1215,32 +1385,52 @@
     g.beginPath(); g.moveTo(dcx - lw * 0.22, dcy - lw * 0.42); g.lineTo(dcx - lw * 0.22, dcy - lw * 0.88);
     g.lineTo(dcx + lw * 0.22, dcy - lw * 0.88); g.lineTo(dcx + lw * 0.22, dcy - lw * 0.42);
     g.stroke();
+    // إلغاء
+    var xb = B.x, xcx = xb.x + xb.w / 2, xcy = xb.y + xb.h / 2, xr = xb.w / 2;
+    g.beginPath(); g.arc(xcx, xcy, xr, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(23,22,26,.88)'; g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, xr * 0.12); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.6, xr * 0.15); g.lineCap = 'round';
+    var xl = xr * 0.42;
+    g.beginPath(); g.moveTo(xcx - xl, xcy - xl); g.lineTo(xcx + xl, xcy + xl);
+    g.moveTo(xcx + xl, xcy - xl); g.lineTo(xcx - xl, xcy + xl); g.stroke();
     g.restore();
   }
   function deleteSel() {
-    if (!selSet.length) return;
-    var items = [];
-    selSet.forEach(function (x) { var i = S.strokes.indexOf(x); if (i >= 0) items.push({ s: x, i: i }); });
-    items.slice().sort(function (a, b) { return b.i - a.i; }).forEach(function (it) { S.strokes.splice(it.i, 1); });
+    selSync();
+    if (!SEL.length) return;
+    var items = SEL.map(function (it) { return { k: it.k, o: it.o, i: arrOf(it.k).indexOf(it.o) }; })
+      .filter(function (it) { return it.i >= 0; });
+    items.slice().sort(function (a, b) { return b.i - a.i; }).forEach(function (it) { arrOf(it.k).splice(it.i, 1); });
     items.sort(function (a, b) { return a.i - b.i; });
-    pushAct({ type: 'erase', items: items });
-    selSet = []; selBox = null;
+    if (PLAY_ID) { var still = S.audios.some(function (x) { return x.id === PLAY_ID; }); if (!still) stopPlay(); }
+    pushAct({ type: 'groupdel', items: items });
+    selClear();
     syncBar(); redraw(); scheduleSave();
     toastFn('اتمسح — سهم التراجع ↶ بيرجّعه.');
   }
-  function copySel() {
-    if (!selSet.length) return;
-    var off = 40;
-    var copies = selSet.map(function (x) {
-      var c = { t: x.t, c: x.c, th: x.th, pts: x.pts.slice(), z: zNext() };
-      if (x.sp) c.sp = x.sp.slice();
-      for (var qi = 0; qi < c.pts.length; qi += 2) { c.pts[qi] += off; c.pts[qi + 1] += off; }
+  function cloneItem(k, o, dx, dy) {
+    var rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    if (k === 's') {
+      var c = { t: o.t, c: o.c, th: o.th, pts: o.pts.slice(), z: zNext() };
+      if (o.sp) c.sp = o.sp.slice();
+      for (var i = 0; i < c.pts.length; i += 2) { c.pts[i] += dx; c.pts[i + 1] += dy; }
       bboxOf(c);
       return c;
-    });
-    copies.forEach(function (c) { S.strokes.push(c); });
-    pushAct({ type: 'addmany', items: copies });
-    selSet = copies; selUnion();
+    }
+    if (k === 'n') return { id: 'n' + rid, x: o.x + dx, y: o.y + dy, w: o.w, h: o.h, text: o.text, c: o.c, z: zNext() };
+    if (k === 't') return { id: 't' + rid, x: o.x + dx, y: o.y + dy, w: o.w, text: o.text, size: o.size, c: o.c, z: zNext() };
+    if (k === 'i') return { id: o.id, x: o.x + dx, y: o.y + dy, w: o.w, h: o.h, ratio: o.ratio, z: zNext() };
+    return { id: o.id, x: o.x + dx, y: o.y + dy, r: o.r, dur: o.dur, z: zNext() };
+  }
+  function copySel() {
+    selSync();
+    if (!SEL.length) return;
+    var off = 40;
+    var copies = SEL.map(function (it) { return { k: it.k, o: cloneItem(it.k, it.o, off, off) }; });
+    copies.forEach(function (it) { arrOf(it.k).push(it.o); });
+    pushAct({ type: 'groupadd', items: copies });
+    SEL = copies; selUnion();
     syncBar(); redraw(); scheduleSave();
     toastFn('اتنسخ — اسحبي النسخة من مكانها.');
   }
@@ -1629,6 +1819,16 @@
     // typing clears the picked frame, so nothing sits around the note while she writes
     selectedNote = null; selectedImg = null;
     noteTxReady = Date.now() + 500;   // a tap that opens the editor must not also press its buttons
+    // على الفون، بعد ما الإصبع يشيل، المتصفح بيبعت كليك تاني على نفس النقطة. المحرّر
+    // بيفتح في اللحظة دي، فالكليك كان بيقع على زرار جوه المحرّر (مرة وقع على «حذف»
+    // فمسح الملاحظة اللي لسه بتتولد). هنا بنسكت أي كليك لأول نص ثانية.
+    var _ed0 = $('wbNoteEd');
+    if (_ed0 && !_ed0.__wbGuard) {
+      _ed0.__wbGuard = 1;
+      _ed0.addEventListener('click', function (ev) {
+        if (Date.now() < (window.__wbNoteGuardUntil || 0)) { ev.stopPropagation(); ev.preventDefault(); }
+      }, true);
+    }
     redraw();                        // drop the frame that was drawn when the note was picked
     var ed = $('wbNoteEd'); if (!ed) return;
     var hd = ed.querySelector('.wbNoteHd'); if (hd) hd.textContent = editingKind === 'text' ? 'النص' : 'الملاحظة';
@@ -1637,8 +1837,24 @@
     paintNoteColours();
     $('wbNoteTxt').value = n.text || '';
     ed.style.display = 'flex';
+    // نفس الحكاية: زراير المحرّر تفضل مقفولة نص ثانية، عشان الكليك اللي بييجي
+    // بعد رفع الإصبع ما يقعش على «حذف» أو «حفظ» قبل ما تقرا حاجة
+    window.__wbNoteGuardUntil = Date.now() + 1200;
+    // على اللمس، المتصفح بيبعت كليك زيادة بعد ما الإصبع يشيل. بنبلع الكليك ده مرة
+    // واحدة بدل ما نستنى، عشان ما يوقعش على زرار جوه المحرّر
+    if (lastPT === 'touch' || lastPT === 'pen') {
+      var _once = function (ev) { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', _once, true); };
+      document.addEventListener('click', _once, true);
+      setTimeout(function () { document.removeEventListener('click', _once, true); }, 1500);
+    }
+    var _gb = ['wbNoteOk', 'wbNoteDel', 'wbNoteX'];
+    _gb.forEach(function (id) { var b = $(id); if (b) b.disabled = true; });
+    setTimeout(function () {
+      _gb.forEach(function (id) { var b = $(id); if (b) b.disabled = false; });
+    }, 1200);
     setTimeout(function () { try { $('wbNoteTxt').focus(); } catch (e) {} }, 60);
   }
+  
   function closeNoteEditor() { var ed = $('wbNoteEd'); if (ed) ed.style.display = 'none'; editingNote = null; }
   function noteSave() {
     var n = editingNote; if (!n) return closeNoteEditor();
@@ -1673,6 +1889,7 @@
     return editingKind === 'text' ? textDelete(editingNote) : noteDelete(editingNote);
   }
 
+  
   function noteDelete(n) {
     var i = S.notes.indexOf(n);
     if (i < 0) return;
@@ -1815,6 +2032,44 @@
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
 
+  // بترسم بس الديل الجديد من الرسمة (من غير ما تعيد رسم اللي ات رسم)
+  // ده اللي خلّى القلم يبقى سلس: كل فريم بيرسم ٢-٣ نقاط جديدة بس
+  function drawTail(g, s, from, v, opaque) {
+    var p = s.pts, n = p.length / 2, k = v.s, ox = v.x, oy = v.y;
+    var X = function (i) { return (p[i * 2] - ox) * k; }, Y = function (i) { return (p[i * 2 + 1] - oy) * k; };
+    var st = Math.max(1, from);
+    if (n <= st) return;
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = s.c; g.fillStyle = s.c;
+    g.globalAlpha = opaque ? 1 : (s.t === 'marker' ? 0.33 : (s.t === 'ink' ? 0.95 : 1));
+    g.globalCompositeOperation = (s.t === 'marker' && !opaque) ? 'multiply' : 'source-over';
+    var w = Math.max(0.6, strokeW(s) * k);
+    if (s.t === 'brush') {
+      for (var i = st; i < n; i++) {
+        var fa = Math.max(0.3, ((s.sp && s.sp[i - 1]) || 1) * taperF(s, i - 1, n));
+        var fb = Math.max(0.3, ((s.sp && s.sp[i]) || 1) * taperF(s, i, n));
+        var x0 = X(i - 1), y0 = Y(i - 1), x1 = X(i), y1 = Y(i);
+        var dx = x1 - x0, dy = y1 - y0, L = Math.sqrt(dx * dx + dy * dy) || 1;
+        var nx = -dy / L, ny = dx / L;
+        var ha = Math.max(0.35, w * fa / 2), hb = Math.max(0.35, w * fb / 2);
+        g.beginPath();
+        g.moveTo(x0 + nx * ha, y0 + ny * ha);
+        g.lineTo(x1 + nx * hb, y1 + ny * hb);
+        g.lineTo(x1 - nx * hb, y1 - ny * hb);
+        g.lineTo(x0 - nx * ha, y0 - ny * ha);
+        g.closePath(); g.fill();
+        g.beginPath(); g.arc(x1, y1, hb, 0, 6.2832); g.fill();
+      }
+    } else {
+      g.lineWidth = w;
+      g.beginPath();
+      g.moveTo(X(st - 1), Y(st - 1));
+      for (var j = st; j < n; j++) g.lineTo(X(j), Y(j));
+      g.stroke();
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  }
+
   function redraw() {
     if (!ctxI) return;
     var d = DPR(), v = S.rview;
@@ -1864,7 +2119,7 @@
     // for a note she picked from outside its writing
     if (sq && sq.o !== editingNote) drawNoteHandles(ctxI, sq.o, v);
     if (selectedAudio && S.audios.indexOf(selectedAudio) >= 0) drawAudioSel(ctxI, selectedAudio, v);
-    if (selSet.length || marq) drawSelGroup(ctxI, v);
+    if (SEL.length || marq || lasso) drawSelGroup(ctxI, v);
     if (ctxL) { ctxL.setTransform(d, 0, 0, d, 0, 0); ctxL.clearRect(0, 0, viewW(), viewH()); }
   }
 
@@ -1921,6 +2176,14 @@
       selAlive(); if (selSet.length) selUnion();
     } else if (a.type === 'addmany') {
       a.items.forEach(function (x) { var i5 = S.strokes.indexOf(x); if (i5 >= 0) S.strokes.splice(i5, 1); });
+    } else if (a.type === 'groupdel') {
+      a.items.slice().sort(function (x, y) { return x.i - y.i; }).forEach(function (it) {
+        var arr = arrOf(it.k); arr.splice(Math.min(it.i, arr.length), 0, it.o);
+      });
+    } else if (a.type === 'groupadd') {
+      a.items.forEach(function (it) { var arr = arrOf(it.k), ix = arr.indexOf(it.o); if (ix >= 0) arr.splice(ix, 1); });
+    } else if (a.type === 'groupgeo') {
+      a.items.forEach(function (it) { setGeo(it.k, it.o, it.before); });
     }
     if (PLAY_ID && !S.audios.some(function (x) { return x.id === PLAY_ID; })) stopPlay();
     rhist.push(a); syncBar(); redraw(); scheduleSave();
@@ -1974,6 +2237,12 @@
       selAlive(); if (selSet.length) selUnion();
     } else if (a.type === 'addmany') {
       a.items.forEach(function (x) { if (S.strokes.indexOf(x) < 0) S.strokes.push(x); });
+    } else if (a.type === 'groupdel') {
+      a.items.forEach(function (it) { var arr = arrOf(it.k), ix = arr.indexOf(it.o); if (ix >= 0) arr.splice(ix, 1); });
+    } else if (a.type === 'groupadd') {
+      a.items.forEach(function (it) { var arr = arrOf(it.k); if (arr.indexOf(it.o) < 0) arr.push(it.o); });
+    } else if (a.type === 'groupgeo') {
+      a.items.forEach(function (it) { setGeo(it.k, it.o, it.after); });
     }
     hist.push(a); syncBar(); redraw(); scheduleSave();
   }
@@ -1989,6 +2258,56 @@
   function bindDraw() {
     var drawing = null, penSeen = 0, ptrs = {}, pinch = null, rc = null;
     var holdT = null, holdPt = null;
+    // كل حاجة بترسم في فريم واحد: الحركة بتجمع النقط، والـrAF هو اللي بيرسم
+    var redrawRaf = 0, inkRaf = 0;
+    function queueRedraw() {
+      if (redrawRaf) return;
+      redrawRaf = requestAnimationFrame(function () { redrawRaf = 0; redraw(); });
+    }
+    function cancelRaf() {
+      if (redrawRaf) { cancelAnimationFrame(redrawRaf); redrawRaf = 0; }
+      if (inkRaf) { cancelAnimationFrame(inkRaf); inkRaf = 0; }
+    }
+    var mkCv = null, mkCtx = null;
+    function mkInit() {
+      if (!mkCv) { mkCv = document.createElement('canvas'); mkCtx = mkCv.getContext('2d'); }
+      var d = DPR(), w = Math.round(viewW() * d), h = Math.round(viewH() * d);
+      if (mkCv.width !== w || mkCv.height !== h) { mkCv.width = w; mkCv.height = h; }
+      mkCtx.setTransform(1, 0, 0, 1, 0, 0);
+      mkCtx.clearRect(0, 0, w, h);
+    }
+    // الماركر بيتجمع فوق كانفس لوحده وبعدين يتلزق مرة واحدة بشفافية،
+    // عشان مايبقاش في نقط غامقة عند كل وصلة
+    function mkBlit() {
+      ctxL.setTransform(1, 0, 0, 1, 0, 0);
+      ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
+      ctxL.globalAlpha = 0.33;
+      ctxL.globalCompositeOperation = 'multiply';
+      ctxL.drawImage(mkCv, 0, 0);
+      ctxL.globalAlpha = 1;
+      ctxL.globalCompositeOperation = 'source-over';
+    }
+    function flushInk() {
+      var d = drawing;
+      if (!d || d.mode !== 'draw' || !ctxL) return;
+      var st = d.s, v = S.rview, dn = d.drawn || 0, n = st.pts.length / 2;
+      if (n <= dn) return;
+      var dd = DPR();
+      if (st.t === 'marker') {
+        if (!d.mk) { d.mk = 1; mkInit(); }
+        mkCtx.setTransform(dd, 0, 0, dd, 0, 0);
+        drawTail(mkCtx, st, Math.max(0, dn - 1), v, true);
+        mkBlit();
+      } else {
+        ctxL.setTransform(dd, 0, 0, dd, 0, 0);
+        drawTail(ctxL, st, Math.max(0, dn - 1), v, false);
+      }
+      d.drawn = n;
+    }
+    function queueInk() {
+      if (inkRaf) return;
+      inkRaf = requestAnimationFrame(function () { inkRaf = 0; flushInk(); });
+    }
     // while a finger is on the board the page behind it must never scroll
     var pageY0 = 0, scrollLocked = false;
     function stopTouchMove(ev) { if (ev.cancelable) ev.preventDefault(); }
@@ -2036,11 +2355,18 @@
       dropRect();
       lockPage();
       if (e.pointerType === 'pen') penSeen = Date.now();
+      lastPT = e.pointerType || 'mouse';
       hideTools();
       ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
 
       if (Object.keys(ptrs).length === 2) {
-        if (drawing) { drawing = null; S.drawing = false; if (ctxL) ctxL.clearRect(0, 0, liveCv.width, liveCv.height); liveCv.style.opacity = '1'; }
+        if (drawing) {
+          drawing = null; S.drawing = false;
+          if (lasso) { lasso = null; }
+          if (marq) { marq = null; }
+          if (ctxL) { ctxL.setTransform(1, 0, 0, 1, 0, 0); ctxL.clearRect(0, 0, liveCv.width, liveCv.height); }
+          liveCv.style.opacity = '1';
+        }
         pinchStart(e);
         return;
       }
@@ -2058,21 +2384,37 @@
       }
 
       var pA = toRefPt(e);
-      if (S.tool === 'select') {
+      if (S.tool === 'select' || S.tool === 'lasso') {
         var rrSel = rect(), sxSel = e.clientX - rrSel.left, sySel = e.clientY - rrSel.top;
         if (selAlive()) {
           var BBs = selBadges(S.rview);
           if (inBox(sxSel, sySel, BBs.del)) { deleteSel(); dropRect(); return; }
           if (inBox(sxSel, sySel, BBs.copy)) { copySel(); dropRect(); return; }
-          var bsx = selBox, spad = 10 / S.rview.s;
-          if (pA[0] >= bsx.x0 - spad && pA[0] <= bsx.x1 + spad && pA[1] >= bsx.y0 - spad && pA[1] <= bsx.y1 + spad) {
-            drawing = { mode: 'selmove', ax: pA[0], ay: pA[1], moved: false,
-                        snap: selSet.map(function (x) { return { s: x, pts: x.pts.slice() }; }) };
+          if (inBox(sxSel, sySel, BBs.x)) { selClear(); redraw(); dropRect(); return; }
+          var bs0 = selBox || selUnion(), spad = 12 / S.rview.s;
+          var HS = selHandles(S.rview);
+          if (inBox(sxSel, sySel, HS.br) || inBox(sxSel, sySel, HS.tl)) {
+            var atTL = inBox(sxSel, sySel, HS.tl);
+            var ax0 = atTL ? bs0.x1 : bs0.x0, ay0 = atTL ? bs0.y1 : bs0.y0;
+            drawing = { mode: 'selscale', snap: selSnap(), moved: false, ax: ax0, ay: ay0,
+                        d0: Math.max(14, Math.hypot(pA[0] - ax0, pA[1] - ay0)), k: 1 };
+            S.drawing = true;
+            return;
+          }
+          if (pA[0] >= bs0.x0 - spad && pA[0] <= bs0.x1 + spad && pA[1] >= bs0.y0 - spad && pA[1] <= bs0.y1 + spad) {
+            drawing = { mode: 'selmove', ax: pA[0], ay: pA[1], moved: false, snap: selSnap() };
             S.drawing = true;
             return;
           }
         }
-        if (selSet.length) { selSet = []; selBox = null; }
+        if (SEL.length) selClear();
+        if (S.tool === 'lasso') {
+          lasso = { pts: [pA[0], pA[1]] };
+          drawing = { mode: 'lasso' };
+          S.drawing = true;
+          redraw();
+          return;
+        }
         marq = { x0: pA[0], y0: pA[1], x1: pA[0], y1: pA[1] };
         drawing = { mode: 'marquee' };
         S.drawing = true;
@@ -2184,11 +2526,25 @@
         return;
       }
       var s = { t: S.tool, c: S.color, th: S.thick, pts: [p[0], p[1]], sp: [1], z: zNext() };
-      drawing = { mode: 'draw', s: s, n: 1 };
+      drawing = { mode: 'draw', s: s, n: 1, drawn: 1 };
       S.drawing = true;
-      liveCv.style.opacity = S.tool === 'marker' ? '0.33' : '1';
+      liveCv.style.opacity = '1';
+      ctxL.setTransform(1, 0, 0, 1, 0, 0);
       ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
-      drawStroke(ctxL, s, S.rview);   // a single tap leaves a dot right away
+      if (s.t === 'marker') {
+        // الماركر: نقطة واحدة على كانفس الماركر ثم لزقة بشفافية
+        drawing.mk = 1; mkInit();
+        var dd0 = DPR();
+        mkCtx.setTransform(dd0, 0, 0, dd0, 0, 0);
+        mkCtx.fillStyle = s.c;
+        mkCtx.beginPath();
+        mkCtx.arc((s.pts[0] - S.rview.x) * S.rview.s, (s.pts[1] - S.rview.y) * S.rview.s, Math.max(1, strokeW(s) * S.rview.s / 2), 0, 6.2832);
+        mkCtx.fill();
+        mkBlit();
+      } else {
+        ctxL.setTransform(DPR(), 0, 0, DPR(), 0, 0);
+        drawStroke(ctxL, s, S.rview);   // a single tap leaves a dot right away
+      }
     });
 
     drawCv.addEventListener('pointermove', function (e) {
@@ -2199,20 +2555,33 @@
       if (drawing.mode === 'marquee') {
         var pmq = toRefPt(e);
         marq.x1 = pmq[0]; marq.y1 = pmq[1];
-        redraw();
+        queueRedraw();
+        return;
+      }
+      if (drawing.mode === 'lasso') {
+        var pls = toRefPt(e), lp = lasso.pts, ln = lp.length;
+        if (Math.hypot(pls[0] - lp[ln - 2], pls[1] - lp[ln - 1]) * S.rview.s > 2.5) {
+          lp.push(pls[0], pls[1]);
+          queueRedraw();
+        }
         return;
       }
       if (drawing.mode === 'selmove') {
         var psm = toRefPt(e);
         var dxm = psm[0] - drawing.ax, dym = psm[1] - drawing.ay;
-        if (Math.abs(dxm) > 1 || Math.abs(dym) > 1) drawing.moved = true;
-        drawing.snap.forEach(function (it) {
-          var p0 = it.pts, pn = it.s.pts;
-          for (var qi = 0; qi < p0.length; qi += 2) { pn[qi] = p0[qi] + dxm; pn[qi + 1] = p0[qi + 1] + dym; }
-          it.s.bb = null;
-        });
-        selUnion();
-        redraw();
+        if (Math.abs(dxm) * S.rview.s > 2 || Math.abs(dym) * S.rview.s > 2) drawing.moved = true;
+        selMoveFrom(drawing.snap, dxm, dym);
+        queueRedraw();
+        return;
+      }
+      if (drawing.mode === 'selscale') {
+        var psc = toRefPt(e);
+        var kk2 = Math.hypot(psc[0] - drawing.ax, psc[1] - drawing.ay) / drawing.d0;
+        kk2 = Math.max(0.15, Math.min(8, kk2));
+        if (Math.abs(kk2 - 1) > 0.02) drawing.moved = true;
+        drawing.k = kk2;
+        selScaleFrom(drawing.snap, kk2, drawing.ax, drawing.ay);
+        queueRedraw();
         return;
       }
       if (drawing.mode === 'notetap') {
@@ -2304,19 +2673,14 @@
         s.sp.push(f);
         s.pts.push(x, y);
       }
-      var w = Math.max(0.8, strokeW(s) * k);
-      ctxL.lineCap = 'round'; ctxL.lineJoin = 'round'; ctxL.strokeStyle = s.c;
-      ctxL.globalAlpha = s.t === 'marker' ? 0.33 : (s.t === 'ink' ? 0.95 : 1);
-      ctxL.globalCompositeOperation = s.t === 'marker' ? 'multiply' : 'source-over';
-      var total = s.pts.length / 2;
-      ctxL.clearRect(0, 0, viewW(), viewH());
-      drawStroke(ctxL, s, S.rview);
-      ctxL.globalAlpha = 1; ctxL.globalCompositeOperation = 'source-over';
-      drawing.n = total;
+      drawing.n = s.pts.length / 2;
+      queueInk();   // الفريم بيرسم الديل الجديد بس
     });
 
     function endPointer(e) {
       if (holdT) { clearTimeout(holdT); holdT = null; }
+      if (inkRaf) { cancelAnimationFrame(inkRaf); inkRaf = 0; }
+      if (redrawRaf) { cancelAnimationFrame(redrawRaf); redrawRaf = 0; }
       unlockPage();
       delete ptrs[e.pointerId];
       if (pinch && Object.keys(ptrs).length < 2) { commitPinch(); pinch = null; }
@@ -2342,24 +2706,34 @@
           var mx0 = Math.min(mq.x0, mq.x1), mx1 = Math.max(mq.x0, mq.x1);
           var my0 = Math.min(mq.y0, mq.y1), my1 = Math.max(mq.y0, mq.y1);
           if ((mx1 - mx0) * S.rview.s > 8 && (my1 - my0) * S.rview.s > 8) {
-            selSet = S.strokes.filter(function (x) {
-              var b = x.bb || bboxOf(x);
-              return b[0] >= mx0 && b[1] >= my0 && b[2] <= mx1 && b[3] <= my1;
-            });
-            if (selSet.length) selUnion(); else selBox = null;
+            SEL = boxPick(mx0, my0, mx1, my1);
+            if (SEL.length) selUnion(); else { SEL = []; selSet = []; selBox = null; }
           }
           redraw();
         }
         return;
       }
-      if (drawing.mode === 'selmove') {
+      if (drawing.mode === 'selmove' || drawing.mode === 'selscale') {
         var smv = drawing; drawing = null; dropRect();
         if (smv.moved && smv.snap.length) {
-          var f0 = smv.snap[0];
-          var ddx = f0.s.pts[0] - f0.pts[0], ddy = f0.s.pts[1] - f0.pts[1];
-          pushAct({ type: 'strokesmove', items: smv.snap.map(function (it) { return { s: it.s, dx: ddx, dy: ddy }; }) });
+          pushAct({ type: 'groupgeo', items: smv.snap.map(function (it) { return { k: it.k, o: it.o, before: it.g, after: geoOf(it.k, it.o) }; }) });
           scheduleSave();
         }
+        redraw();
+        return;
+      }
+      if (drawing.mode === 'lasso') {
+        var lz = lasso; lasso = null; drawing = null; dropRect();
+        if (lz && lz.pts.length >= 6) {
+          var picked = lassoPick(lz.pts);
+          SEL = [];
+          picked.forEach(function (it) { selAdd(it.k, it.o); });
+          if (SEL.length) {
+            selUnion();
+            toastFn('اتحدد ' + AR(SEL.length) + ' عنصر — اسحبي تنقلّيهم، والمقبضين بيكبّروا.');
+          } else toastFn('مفيش حاجة جوه الخط. جرّبي تحوطيها تاني.');
+        }
+        syncBar(); redraw();
         return;
       }
       if (drawing.mode === 'audiosize') {
@@ -2438,40 +2812,47 @@
     function pinchStart(e) {
       if (holdT) { clearTimeout(holdT); holdT = null; }
       var sr = stage.getBoundingClientRect();
-      pinch = { d: null, mx: 0, my: 0, left: sr.left, top: sr.top, fs: fitScale() };
-      // both fingers inside the same sticky note: resize the note, do not zoom
+      var v0 = { x: S.view.x, y: S.view.y, s: S.view.s };
+      pinch = { left: sr.left, top: sr.top, fs: fitScale(), v0: v0, d0: 0, w0: null };
       var pids = Object.keys(ptrs);
-      if (pids.length === 2 && (S.notes.length || S.imgs.length)) {
-        var pa = ptrs[pids[0]], pb = ptrs[pids[1]];
-        if (!pa || !pb || typeof pa.x !== 'number' || typeof pb.x !== 'number') return;
-        var wax = S.view.x + (pa.x - sr.left) / S.view.s, way = S.view.y + (pa.y - sr.top) / S.view.s;
-        var wbx = S.view.x + (pb.x - sr.left) / S.view.s, wby = S.view.y + (pb.y - sr.top) / S.view.s;
-        var ia = imgAt(wax, way), ib = imgAt(wbx, wby);
-        if (ia && ia === ib) {
-          var cxw2 = (wax + wbx) / 2, cyw2 = (way + wby) / 2;
-          pinch.img = ia;
-          pinch.n0 = { w: ia.w, h: ia.h, x: ia.x, y: ia.y };
-          pinch.d0 = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-          pinch.ax = cxw2; pinch.ay = cyw2;
-          pinch.rx = (cxw2 - ia.x) / ia.w; pinch.ry = (cyw2 - ia.y) / ia.h;
-          selectedImg = ia; selectedNote = null;
-          return;
-        }
-        var na = noteAt(wax, way), nb = noteAt(wbx, wby);
-        if (na && na === nb) {
-          var cxw = (wax + wbx) / 2, cyw = (way + wby) / 2;
-          pinch.note = na;
-          pinch.n0 = { w: na.w, h: na.h, x: na.x, y: na.y };
-          pinch.d0 = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-          pinch.ax = cxw; pinch.ay = cyw;
-          pinch.rx = (cxw - na.x) / na.w; pinch.ry = (cyw - na.y) / na.h;
-          selectedNote = na;
-        }
+      if (pids.length !== 2) return;
+      var pa = ptrs[pids[0]], pb = ptrs[pids[1]];
+      if (!pa || !pb || typeof pa.x !== 'number' || typeof pb.x !== 'number') return;
+      pinch.d0 = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+      var mid0x = (pa.x + pb.x) / 2, mid0y = (pa.y + pb.y) / 2;
+      // النقطة اللي تحت صوابعها دلوقتي هي اللي تفضل تحتهم بعد الزووم
+      pinch.w0 = { x: v0.x + (mid0x - sr.left) / v0.s, y: v0.y + (mid0y - sr.top) / v0.s };
+      // إصبعين جوه نفس الملاحظة/الصورة = تكبيرها، بس لما أداة الملاحظة أو التحديد شغالة.
+      // مع القلم إصبعين معناهم زووم السبورة، مش تكبير ملاحظة تحت الصوابع
+      if (!(S.tool === 'note' || S.tool === 'select') || (!S.notes.length && !S.imgs.length)) return;
+      var wax = v0.x + (pa.x - sr.left) / v0.s, way = v0.y + (pa.y - sr.top) / v0.s;
+      var wbx = v0.x + (pb.x - sr.left) / v0.s, wby = v0.y + (pb.y - sr.top) / v0.s;
+      var ia = imgAt(wax, way), ib = imgAt(wbx, wby);
+      if (ia && ia === ib) {
+        var cxw2 = (wax + wbx) / 2, cyw2 = (way + wby) / 2;
+        pinch.img = ia;
+        pinch.n0 = { w: ia.w, h: ia.h, x: ia.x, y: ia.y };
+        pinch.d0 = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+        pinch.ax = cxw2; pinch.ay = cyw2;
+        pinch.rx = (cxw2 - ia.x) / ia.w; pinch.ry = (cyw2 - ia.y) / ia.h;
+        selectedImg = ia; selectedNote = null;
+        return;
+      }
+      var na = noteAt(wax, way), nb = noteAt(wbx, wby);
+      if (na && na === nb) {
+        var cxw = (wax + wbx) / 2, cyw = (way + wby) / 2;
+        pinch.note = na;
+        pinch.n0 = { w: na.w, h: na.h, x: na.x, y: na.y };
+        pinch.d0 = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+        pinch.ax = cxw; pinch.ay = cyw;
+        pinch.rx = (cxw - na.x) / na.w; pinch.ry = (cyw - na.y) / na.h;
+        selectedNote = na;
       }
     }
     drawCv.addEventListener('pointermove', function (e) {
-      if (!pts[e.pointerId] || !pinch) { if (pts[e.pointerId]) { pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY; } return; }
+      if (!pts[e.pointerId]) return;
       pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY;
+      if (!pinch) return;
       var ids = Object.keys(pts);
       if (ids.length !== 2) return;
       var a = pts[ids[0]], b = pts[ids[1]];
@@ -2485,7 +2866,7 @@
           iz.w = iw2; iz.h = iw2 / ratioI;
           iz.x = pinch.ax - pinch.rx * iz.w;
           iz.y = pinch.ay - pinch.ry * iz.h;
-          redraw();
+          queueRedraw();
         }
         return;
       }
@@ -2498,21 +2879,16 @@
           nz.w = nw2; nz.h = nh2;
           nz.x = pinch.ax - pinch.rx * nw2;
           nz.y = pinch.ay - pinch.ry * nh2;
-          redraw();
+          queueRedraw();
         }
         return;
       }
-      var v = S.view;
-      var sx = mx - pinch.left, sy = my - pinch.top;
-      var ns = v.s;
-      if (pinch.d) ns = Math.max(pinch.fs * 0.25, Math.min(pinch.fs * 4, v.s * (nd / pinch.d)));
-      // world point under the midpoint before this frame
-      var wx = v.x + sx / v.s, wy = v.y + sy / v.s;
-      // where the midpoint has moved to (two-finger pan comes from this)
-      var tx = sx, ty = sy;
-      if (pinch.pmx !== undefined) { tx = sx + (mx - pinch.pmx); ty = sy + (my - pinch.pmy); }
-      pinch.d = nd; pinch.pmx = mx; pinch.pmy = my;
-      S.view = { x: wx - tx / ns, y: wy - ty / ns, s: ns };
+      if (!pinch.w0 || !pinch.d0) return;
+      var ns = pinch.v0.s;
+      if (pinch.d0 > 12) ns = pinch.v0.s * (nd / pinch.d0);
+      ns = Math.max(pinch.fs * 0.25, Math.min(pinch.fs * 5, ns));
+      // نفس النقطة العالمية تفضل تحت نص المسافة بين الصوابع: الزووم والتحريك في خطوة واحدة
+      S.view = { x: pinch.w0.x - (mx - pinch.left) / ns, y: pinch.w0.y - (my - pinch.top) / ns, s: ns };
       flushPan();
     }, true);
     function commitPinch() {
@@ -2536,17 +2912,23 @@
         return;
       }
       dropRect();
-      paint();
-      zoomLabel();
+      // إعادة الرسم مرة واحدة بعد ما الصوابع تشيل، مش في كل حركة
+      requestAnimationFrame(function () { paint(); zoomLabel(); });
       if (S.kind === 'pdf' && S.pdf) scheduleHiRes();
     }
     drawCv.addEventListener('pointerup', function (e) { delete pts[e.pointerId]; }, true);
     drawCv.addEventListener('pointercancel', function (e) { delete pts[e.pointerId]; }, true);
 
+    // على الكمبيوتر: Ctrl + عجلة الماوس بتزوّم حوالين المؤشر نفسه
     drawCv.addEventListener('wheel', function (e) {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
-      setZoom(zoomPct() * (e.deltaY < 0 ? 1.12 : 0.9));
+      var r = rect(), v = S.view, fs = fitScale();
+      var f = e.deltaY < 0 ? 1.12 : 0.9;
+      var ns = Math.max(fs * 0.25, Math.min(fs * 5, v.s * f));
+      var px = e.clientX - r.left, py = e.clientY - r.top;
+      var wx = v.x + px / v.s, wy = v.y + py / v.s;
+      setView({ x: wx - px / ns, y: wy - py / ns, s: ns });
     }, { passive: false });
   }
 
@@ -3274,7 +3656,17 @@
       + '.wbBtn{border:none;border-radius:12px;padding:10px 13px;background:var(--teal,#1d4f47);color:#fff;font-size:13px;font-weight:800;font-family:inherit;letter-spacing:0}'
       + '.wbBtn.ghost{background:#e7f0ee;color:#1d4f47}'
       + 'body.dark .wbBtn.ghost{background:#2a3b37;color:#cfe9e2}'
-      + '.wbTools{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(126px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center;max-width:94vw;background:rgba(23,22,26,.97);border-radius:20px;padding:9px 10px;box-shadow:0 10px 30px rgba(0,0,0,.32);z-index:61}'
+      + '.wbTools{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center;width:max-content;max-width:96vw;box-sizing:border-box;background:rgba(23,22,26,.98);border-radius:20px;padding:8px 9px;box-shadow:0 10px 30px rgba(0,0,0,.34);z-index:61}'
++ '.wbP1{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:1px}'
++ '.wbP1::-webkit-scrollbar{display:none}'
++ '.wbExtra{display:none;flex-direction:column;align-items:center;gap:6px;width:100%}'
++ '.wbTools.open .wbExtra{display:flex}'
++ '.wbMoreToggle{width:100%;height:30px;border:0;border-radius:11px;background:rgba(255,255,255,.12);color:#e9e7f0;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:0}'
++ '.wbMoreToggle:active{background:rgba(255,255,255,.22)}'
++ '.wbZoomRow{gap:8px}'
++ '.wbZoomBtn{min-width:56px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.13);color:#fff;font-family:inherit;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}'
++ '.wbZoomBtn:active{background:rgba(255,255,255,.24)}'
++ '.wbZoom100{font-size:12px;font-weight:800}'
       + '.wbNav{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;flex-wrap:nowrap;background:rgba(23,22,26,.94);border-radius:18px;padding:5px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:8}'
       + '.wbTools::-webkit-scrollbar,.wbNav::-webkit-scrollbar{display:none}'
       + '.wbThick{width:40px;height:34px;border-radius:11px;border:1px solid transparent;background:rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center;padding:0;flex:0 0 auto}'
@@ -3282,8 +3674,10 @@
       + '.wbThick.on{background:#f4f2f7}'
       + '.wbThick.on i{background:#17161a}'
 
-      + '.wbBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;padding:5px;border-radius:26px;background:rgba(23,22,26,.95);box-shadow:0 8px 26px rgba(0,0,0,.3);z-index:62}'
-      + '.wbBarBtn{min-width:46px;height:44px;padding:0 6px;border:0;border-radius:21px;background:transparent;color:#fbfaff;font-size:19px;font-weight:500;font-family:inherit;display:flex;align-items:center;justify-content:center;letter-spacing:0}'
+      + '.wbBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:1px;padding:4px;border-radius:26px;background:rgba(23,22,26,.96);box-shadow:0 8px 26px rgba(0,0,0,.32);z-index:62;max-width:98vw}'
++ '.wbZoomPill{position:absolute;top:8px;left:8px;min-width:52px;height:30px;padding:0 8px;border:0;border-radius:15px;background:rgba(23,22,26,.82);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;z-index:9;display:flex;align-items:center;justify-content:center}'
++ '.wbZoomPill:active{background:rgba(23,22,26,1)}'
+      + '.wbBarBtn{min-width:44px;height:46px;padding:0 4px;border:0;border-radius:21px;background:transparent;color:#fbfaff;font-size:19px;font-weight:500;font-family:inherit;display:flex;align-items:center;justify-content:center;letter-spacing:0}'
       + '.wbBarNum{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;min-width:54px;color:#fff}'
       + '.wbBarBtn:active{background:rgba(255,255,255,.14)}'
       + '.wbBarBtn.on{background:rgba(255,255,255,.18)}'
@@ -3296,8 +3690,8 @@
       + 'body.wbSolo main{padding-left:0 !important;padding-right:0 !important}'
       + 'body.wbSolo .wbStage{width:100%;margin:0}'
       + 'body.wbSolo #tabWb{padding-bottom:0}'
-      + 'body.wbSolo .wbBar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}'
-      + 'body.wbSolo .wbTools{bottom:calc(78px + env(safe-area-inset-bottom,0px))}'
+      + 'body.wbSolo .wbBar{bottom:calc(10px + env(safe-area-inset-bottom,0px))}'
+      + 'body.wbSolo .wbTools{bottom:calc(66px + env(safe-area-inset-bottom,0px))}'
       + 'body.wbSolo .wbEye{top:40%}'
       + '.wbZoomPop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(118px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px;background:rgba(23,22,26,.97);box-shadow:0 8px 26px rgba(0,0,0,.3);z-index:63}'
       + '.wbPopBtn{width:46px;height:42px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:19px;font-family:inherit;display:flex;align-items:center;justify-content:center;letter-spacing:0}'
@@ -3332,7 +3726,7 @@
 
       + '.wbTool,.wbColor,.wbSep{flex:0 0 auto}'
       + 'body.dark .wbTools,body.dark .wbNav{background:#201c26}'
-      + '.wbTool{width:50px;height:50px;border:none;border-radius:14px;background:rgba(255,255,255,.10);color:#f4f2f7;font-size:19px;line-height:1;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}'
+      + '.wbTool{width:46px;height:46px;min-width:46px;border:none;border-radius:14px;background:rgba(255,255,255,.10);color:#f4f2f7;font-size:19px;line-height:1;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}'
       + '.wbIc{font-size:18px;line-height:1}'
       + '.wbRow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;max-width:100%}'
       + '.wbBarBtn svg{display:block}'
@@ -3394,10 +3788,76 @@
     document.head.appendChild(st);
   }
 
+  // قياس الأداء: نفس الرسمة الطويلة، مرة بالطريقة القديمة (مسح + إعادة رسم
+  // الرسمة كلها مع كل حركة) ومرة بالطريقة الجديدة (الديل الجديد بس)
+  W.bench = function () {
+    var d = 2, W2 = 390, H2 = 844;
+    var c = document.createElement('canvas');
+    c.width = W2 * d; c.height = H2 * d;
+    var g = c.getContext('2d');
+    var v = { x: 0, y: 0, s: 1 };
+    var s = { t: 'pen', c: '#111', th: 1, pts: [], sp: [], z: 1 };
+    var N = 600;
+    for (var i = 0; i < N; i++) {
+      s.pts.push(40 + (i % 300) * 1.1, 300 + Math.sin(i / 6) * 60 + (i > 299 ? 40 : 0));
+      s.sp.push(1);
+    }
+    var moves = 200;
+    function paintFull() {
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+      g.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function flushPix() { try { g.getImageData(0, 0, 1, 1); } catch (e) {} }
+    var t0 = performance.now();
+    for (var m = 0; m < moves; m++) {
+      var upto = Math.max(2, Math.floor((m + 1) * N / moves) * 2);
+      var part = { t: s.t, c: s.c, th: s.th, pts: s.pts.slice(0, upto), sp: s.sp.slice(0, upto / 2) };
+      paintFull();
+      drawStroke(g, part, v);
+      flushPix();
+    }
+    var oldMs = performance.now() - t0;
+    paintFull();
+    var drawn = 1;
+    var t1 = performance.now();
+    for (var m2 = 0; m2 < moves; m2++) {
+      var upto2 = Math.floor((m2 + 1) * N / moves);
+      if (upto2 <= drawn) continue;
+      drawTail(g, s, Math.max(0, drawn - 1), v, false);
+      drawn = upto2;
+      flushPix();
+    }
+    var newMs = performance.now() - t1;
+    // إعادة رسم صفحة كاملة فيها ٢٠٠ رسمة (بتحصل مرة عند نهاية الزووم)
+    var saved = S.strokes;
+    var tmp = [];
+    for (var k = 0; k < 200; k++) {
+      var st = { t: 'pen', c: '#111', th: 1, pts: [], sp: [], z: k };
+      for (var q = 0; q < 40; q++) { st.pts.push(20 + q * 4 + (k % 20) * 15, 40 + (k % 10) * 60 + Math.sin(q) * 20); st.sp.push(1); }
+      bboxOf(st); tmp.push(st);
+    }
+    S.strokes = tmp;
+    var t2 = performance.now();
+    for (var r = 0; r < 3; r++) { redraw(); try { ctxI.getImageData(0, 0, 1, 1); } catch (e) {} }
+    var redrawMs = (performance.now() - t2) / 3;
+    S.strokes = saved;
+    redraw();
+    return {
+      points: N, moves: moves,
+      oldFullRedrawPerMoveMs: +(oldMs / moves).toFixed(2),
+      newTailPerMoveMs: +(newMs / moves).toFixed(2),
+      oldTotalMs: +oldMs.toFixed(1),
+      newTotalMs: +newMs.toFixed(1),
+      speedup: +(oldMs / Math.max(0.001, newMs)).toFixed(1),
+      fullPageRedraw200StrokesMs: +redrawMs.toFixed(1)
+    };
+  };
+
   W.open = openFile; W.state = S; W.goPage = goPage; W.flush = flush; W.mount = mount;
-  W.ver = 'v199';
+  W.ver = 'v200';
   W.paint = paint; W.redraw = redraw; W.setView = setView; W.homeView = homeView; W.fitScale = fitScale;
   W.dbg = function () { return { name: !!nameEl, stage: !!stage, wrap: !!wrap, root: !!root }; };
+  W.dbgSel = function () { return { n: SEL.length, box: selBox, tool: S.tool, zoom: zoomPct(), strokes: S.strokes.length, marq: marq ? { x0: marq.x0, y0: marq.y0, x1: marq.x1, y1: marq.y1 } : null, lasso: lasso ? lasso.pts.length : 0 }; };
 
   function boot() {
     style();

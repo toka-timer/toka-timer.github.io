@@ -943,7 +943,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 <div id="tabMushaf" style="display:none">
   <section>
     <h2>اقرأ كتاب ربك 📖</h2>
-    <div id="mWird"></div>
+    <div id="mWird" data-gk></div>
     <div class="mtop">
       <button id="mIdxBtn"><span class="ic sm" data-ic="list"></span> الفهرس</button>
       <button id="mBm">🔖 علّمي الصفحة</button>
@@ -962,7 +962,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
       <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><input type="time" id="mWTime" class="field" style="flex:1"><label><input type="checkbox" id="mWOn"> شغّال</label></div>
     </div>
   </section>
-  <div id="mIdx"><div class="sheet"><div class="tabs"><button data-k="s" class="sel">السور</button><button data-k="j">الأجزاء</button><button data-k="h">الأحزاب</button><button data-k="b">علاماتي</button></div><div id="mList"></div><button class="outline" id="mIdxX" style="margin:8px 0 0">إغلاق</button></div></div>
+  <div id="mIdx"><div class="sheet"><div class="tabs"><button data-k="s" class="sel">السور</button><button data-k="j">الأجزاء</button><button data-k="h">الأحزاب</button><button data-k="b">علاماتي</button></div><div id="mList" data-gk></div><button class="outline" id="mIdxX" style="margin:8px 0 0">إغلاق</button></div></div>
 </div>
 <div id="tabTasks" style="display:none">
   <section style="padding-bottom:0"><h2>مهامي 📚</h2><p class="cap">دوسي على اسم المهمة تفتحلها تايمرها الخاص. تايمر واحد بس شغال في نفس الوقت: لما تفتحي مهمة تانية، التايمر الشغال بيقف ومكانه بيتحفظ.</p></div>
@@ -1334,6 +1334,119 @@ function fmt(t) { if (t >= 3600) { return String(Math.floor(t/3600)) + ':' + Str
 
 var userName = read('user-name.v1', '');
 var userGender = read('user-gender.v1', '');
+
+/* ===== g: مخاطبة المستخدم حسب نوعه (بنت = مؤنث، ولد = مذكر، محايد = صيغة محايدة) ===== */
+var G_F2M = {
+ 'دوّسي':'دوّس','دوسي':'دوس','اختاري':'اختار','اكتبي':'اكتب','افتحي':'افتح','ضيفي':'ضيف','إنتي':'إنت','انتي':'انت',
+ 'اضغطي':'اضغط','تقدري':'تقدر','وتقدري':'وتقدر','اعملي':'اعمل','تختاري':'تختار','اقفلي':'اقفل','تفتحي':'تفتح',
+ 'اتأكدي':'اتأكد','واختاري':'واختار','عليكي':'عليك','خلصتي':'خلصت','تشوفي':'تشوف','جربي':'جرب','جرّبي':'جرّب',
+ 'الصقي':'الصق','ارسمي':'ارسم','واكتبي':'واكتب','تلزقي':'تلزق','تلحقي':'تلحق','واستني':'واستنى','هتلاقي':'هتلاقى',
+ 'تسمعي':'تسمع','ووافقي':'ووافق','تتنقلي':'تتنقل','والزقي':'والزق','تدخلي':'تدخل','ابدأي':'ابدأ','ادخلي':'ادخل',
+ 'أعيدي':'أعيد','اسألي':'اسأل','تبدأي':'تبدأ','تقللي':'تقلل','راجعي':'راجع','الزقي':'الزق','واستبدلي':'واستبدل',
+ 'استخدمي':'استخدم','استوردي':'استورد','قولي':'قول','وصلتي':'وصلت','ليكي':'ليك','تقفلي':'تقفل','توقفي':'توقف',
+ 'تعملي':'تعمل','وإنتي':'وإنت','خلّصي':'خلّص','كمّلي':'كمّل','علّمي':'علّم','نزّلي':'نزّل','عيّني':'عيّن',
+ 'ثبّتي':'ثبّت','شغّلي':'شغّل','حدّدي':'حدّد','سجّلي':'سجّل','ركّزي':'ركّز','حاولي':'حاول','اظبطي':'اظبط',
+ 'شوفي':'شوف','خدي':'خد','بصي':'بص','اسمعي':'اسمع','اقري':'اقرا','احفظي':'احفظ','نامي':'نام','قرّري':'قرّر',
+ 'جهّزي':'جهّز','حضّري':'حضّر','طبّقي':'طبّق','اكسبي':'اكسب','شجّعي':'شجّع','طوّري':'طوّر','غيّري':'غيّر',
+ 'صلّحي':'صلّح','نضّفي':'نضّف','شاركي':'شارك','ساعديني':'ساعدني','عايزة':'عايز','محتاجة':'محتاج','عارفة':'عارف',
+ 'قادرة':'قادر','شاطرة':'شاطر','مقدرة':'مقدر','عايزاها':'عايزها','مستنياكي':'مستنيك','شايفاكي':'شايفك','خليكي':'خليك',
+ 'بتاعتك':'بتاعك','معاكي':'معاك','فيكي':'فيك','بيكي':'بيك','عندكي':'عندك','منكي':'منك','عليكِ':'عليك','لكِ':'لك',
+ 'بتعملي':'بتعمل','بتذاكري':'بتذاكر','بتشتغلي':'بتشتغل','بتلحقي':'بتلحق','هتعملي':'هتعمل','هتفتحي':'هتفتح',
+ 'هتختاري':'هتختار','هتشوفي':'هتشوف','تخلصيها':'تخلصها','تدوسي':'تدوس','بتدوسي':'بتدوس','اتبعي':'اتبع','وتأكدي':'وتأكد','تضيفي':'تضيف','تضبطي':'تضبط','تضغطي':'تضغط','بتقدري':'بتقدر','بتختاري':'بتختار','خرجتي':'خرجت','ورجعتي':'ورجعت','ترجعي':'ترجع','وهتلاقي':'وهتلاقى','امسحي':'امسح','كمّلي':'كمّل','تروحي':'تروح', 'هتروحي':'هتروح','اخرجي':'اخرج','انسخي':'انسخ','ابعتهالي':'ابعتها لي','قوليلي':'قوللي','اشرحلي':'اشرح لي','شيلي':'شيل','اتصلي':'اتصل','تخرجي':'تخرج','تحذفي':'تحذف','وابعتي':'وابعت','استرجعي':'استرجع','تحبي':'تحب','اسحبي':'اسحب','تسمحي':'تسمح','تمسحي':'تمسح','تقري':'تقرا','بتتخلي':'بتتخلى','هتصحي':'هتصحى','تنسي':'تنسى','بتتفرجي':'بتتفرج','هتبقي':'هتبقى','بتبقي':'بتبقى','مستنية':'مستني','ناسية':'ناسي','فاكرة':'فاكر','إنتِ':'إنت','ليكِ':'ليك','بيكِ':'بيك','فيكِ':'فيك','معاكِ':'معاك','عندكِ':'عندك', 'تكمّلي':'تكمّل','تشغّلي':'تشغّل','بتشغّلي':'بتشغّل','شغّلتي':'شغّلت','وقّفتي':'وقّفت','بتتعلّمي':'بتتعلّم','تعدّلي':'تعدّل','وقّفي':'وقّف','وزّعي':'وزّع','خلّطي':'خلّط','تصدّري':'تصدّر','وصّلي':'وصّل', 'فاتحة':'فاتح','تشغّليها':'تشغّلها','متأخرة':'متأخر','خلصتيه':'خلصته','خزّنيه':'خزّنه','ابعتيها':'ابعتها','نزّلتيه':'نزّلته','بتكتبيه':'بتكتبه','تغيّريها':'تغيّرها', 'احفظيها':'احفظها','اسحبيه':'اسحبه','اسحبيها':'اسحبها','افتحيه':'افتحه','انسخيه':'انسخه','ثبّتيه':'ثبّته','جربيه':'جربه','راجعيه':'راجعه','سجّليها':'سجّلها','شاركيها':'شاركها','صوّريها':'صوّرها','ضيفيها':'ضيفها','علّميه':'علّمه','نزّليها':'نزّلها', 'شغّليها':'شغّلها'
+};
+var G_RE = null, G_BUSY = false, G_OBS = null, G_STAT = {ms:0,nodes:0,runs:0};
+function gRe() {
+  if (!G_RE) {
+    var ks = Object.keys(G_F2M).sort(function(a,b){ return b.length - a.length; });
+    G_RE = new RegExp('(^|[^\\u0621-\\u0652]|[وف])(?:' + ks.join('|') + ')(?=$|[^\\u0621-\\u0652])', 'g');
+  }
+  return G_RE;
+}
+function gSwap(s) { var re = gRe(); re.lastIndex = 0; return s.replace(re, function(m, p1) { var w = m.slice(p1.length); return p1 + (G_F2M[w] || w); }); }
+function gSkip(el) {
+  for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+    if (e.hasAttribute('data-gk')) return true;
+    var t = e.tagName;
+    if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA' || t === 'INPUT' || t === 'CODE' || t === 'PRE' || t === 'CANVAS' || t === 'svg' || t === 'SVG') return true;
+  }
+  return false;
+}
+function gText(n) {
+  var d = n.data; if (!d || d.length < 2) return 0;
+  if (gSkip(n.parentElement)) return 0;
+  if (userGender === 'f') { if (n._g0 && n._g0 !== d) { n.data = n._g0; return 1; } return 0; }
+  if (!n._g0) n._g0 = d;
+  var s = gSwap(n._g0);
+  if (s !== d) { n.data = s; return 1; }
+  return 0;
+}
+function gSkipA(el) { for (var e = el; e && e.nodeType === 1; e = e.parentElement) { if (e.hasAttribute && e.hasAttribute('data-gk')) return true; } return false; }
+function gAttrs(root) {
+  var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : [];
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i]; if (gSkipA(el)) continue;
+    if (!el._gA) el._gA = {};
+    ['placeholder','title','aria-label'].forEach(function(a){
+      if (!el.hasAttribute(a)) return;
+      if (el._gA[a] === undefined) el._gA[a] = el.getAttribute(a);
+      var want = userGender === 'f' ? el._gA[a] : gSwap(el._gA[a]);
+      if (el.getAttribute(a) !== want) el.setAttribute(a, want);
+    });
+  }
+}
+function gApply(root) {
+  if (G_BUSY) return; G_BUSY = true;
+  var t0 = (window.performance && performance.now) ? performance.now() : 0, hits = 0;
+  root = root || document.body;
+  try {
+    if (root.nodeType === 3) hits += gText(root);
+    else if (root.nodeType === 1) {
+      if (!gSkip(root)) {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+        while ((n = w.nextNode())) hits += gText(n);
+        gAttrs(root);
+      }
+    }
+    if (root === document.body) gAttrs(document.body);
+  } catch (e) {}
+  if (t0) { G_STAT.ms += (performance.now() - t0); G_STAT.runs++; }
+  G_STAT.nodes += hits;
+  window.__gStat = G_STAT;
+  G_BUSY = false;
+}
+function gBoot() {
+  if (userGender !== 'f') gApply(document.body);
+  if (!window.MutationObserver) return;
+  var G_PRE = null, G_Q = [], G_RAF = 0;
+  function pre() { if (!G_PRE) G_PRE = new RegExp('(?:' + Object.keys(G_F2M).join('|') + ')'); return G_PRE; }
+  function flush() {
+    G_RAF = 0;
+    var q = G_Q; G_Q = [];
+    for (var i = 0; i < q.length; i++) {
+      var n = q[i];
+      if (n.nodeType === 3) { if (pre().test(n.data)) gText(n); }
+      else if (n.nodeType === 1) { var t = n.textContent; if (t && pre().test(t)) gApply(n); }
+    }
+  }
+  G_OBS = new MutationObserver(function(muts) {
+    if (userGender === 'f') return;
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === 'attributes') { if (m.target) G_Q.push(m.target); }
+      else if (m.type === 'characterData') {
+        var tn = m.target;
+        if (!tn) continue;
+        if (tn._g0 && tn.data === gSwap(tn._g0)) continue; /* our own write */
+        if (pre().test(tn.data || '')) G_Q.push(tn);
+      }
+      else if (m.addedNodes) { for (var j = 0; j < m.addedNodes.length; j++) { var a = m.addedNodes[j]; if (a.nodeType === 1 || a.nodeType === 3) G_Q.push(a); } }
+    }
+    if (!G_Q.length || G_RAF) return;
+    G_RAF = requestAnimationFrame(flush);
+  });
+  G_OBS.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder','title','aria-label'] });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gBoot); else gBoot();
 var userDream = read('user-dream.v1', '');
 var minutes = read('timer-minutes.v1', 25);
 var theme = read('timer-theme.v1', 'dawn');
@@ -2565,6 +2678,7 @@ function pickGender(g) {
   userGender = g; store('user-gender.v1', userGender);
   $('overlay').style.display = 'none';
   applyGender();
+  try { gApply(document.body); } catch(e) {}
   render();
 }
 $('oGirl').onclick = function() { pickGender('f'); };
@@ -2589,8 +2703,7 @@ function hqGender(t) {
   return t.replace(/\{([^|}]*)\|([^}]*)\}/g, function(m, a, b) {
     if (userGender === 'f') return b;
     if (userGender === 'm') return a;
-    if (!a) return '(' + b + ')';
-    return a + '/' + b;
+    return a;
   });
 }
 function hdKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -3800,7 +3913,7 @@ chat.send=function(c){
 };
 chat.card=function(c){
  var el=document.createElement('div');el.className='rmcard rmc';el.setAttribute('data-chat',c);
- el.innerHTML='<div class="rmchd"><b>💬 الشات</b> <small style="color:#8a7f79;font-size:12px;direction:ltr">'+esc(c)+'</small> <span class="rmcst"></span></div><div class="rmcmsgs"></div>'
+ el.innerHTML='<div class="rmchd"><b>💬 الشات</b> <small style="color:#8a7f79;font-size:12px;direction:ltr">'+esc(c)+'</small> <span class="rmcst"></span></div><div class="rmcmsgs" data-gk></div>'
   +'<div class="rmcrow"><input class="field" id="rmc-'+c+'" type="text" maxlength="500" placeholder="اكتبي رسالة…" autocomplete="off"><button type="button" data-send>إرسال</button></div>'
   +'<div class="rmcown"></div>';
  var box=el.querySelector('input'),btn=el.querySelector('[data-send]');
@@ -3882,7 +3995,7 @@ function rmCard(o){var g=(o.g==='f'||o.g==='m')?o.g:'n',mins=null,b=null,wk=null
  if(b&&b.cap)h+=RB.cap();
  h+=window.RB?RB.avatar(g):'';
  h+='<span class="rmdot" style="background:'+dotc+'"></span></div>';
- h+='<div class="rmnm">'+esc(o.name)+(o.me?' (إنتي)':'')+(o.top?' 🏆':'')+'</div>';
+ h+='<div class="rmnm"><span data-gk>'+esc(o.name)+'</span>'+(o.me?' (إنتي)':'')+(o.top?' 🏆':'')+'</div>';
  h+='<div class="rmlb">'+(b?b.label:'–')+'</div>';
  h+='<div class="rmmn">'+(mins===null?'–':fdur(mins))+'</div>';
  if(wk)h+='<div class="rmwk">أسبوع '+fdur(wk)+'</div>';
@@ -5163,9 +5276,10 @@ body.dark .mkTrack{background:#3a3444}
   var AD_SRC='adhan.m4a', AD_CACHE='adhan-audio-v1';
   var AD_DUA='dua.m4a', AD_DUA_CACHE='adhan-dua-v1';
   var adDuaUrl=null, adDuaBusy=false, adMode='adhan';
-  var adEl=null, adUrl=null, adBusy=false, adLast=Date.now();
+  var adEl=null, adUrl=null, adBusy=false, adLast=Date.now(), adFrom=0;
 
   function adOn(){ return !!state().ad; }
+  function adSay(m){ var n=$i('adNote'); if(n) n.textContent=m; }
 
   function adLoad(){
     if(adUrl) return Promise.resolve(adUrl);
@@ -5214,10 +5328,19 @@ body.dark .mkTrack{background:#3a3444}
             .catch(function(){ adDuaBusy=false; return null; });
   }
 
-  /* الأذان خلص -> نشغّل الدعاء على نفس المشغّل، فزرار الوقف واحد للاتنين */
+  /* الأذان خلص -> نشغّل الدعاء على نفس المشغّل، فزرار الوقف واحد للاتنين.
+     الدعاء مابيشتغلش غير بعد أذان عدّى كامل: لو الملف ناقص، أو المتصفح منع
+     التشغيل، أو الأذان وقف بدري، مفيش دعاء خالص. */
   function adEnded(){
     if(adMode!=='adhan'){ adStop(); return; }
+    var played=(Date.now()-(adFrom||0))/1000;
+    var real=(adEl && isFinite(adEl.duration) && adEl.duration>30) ? adEl.duration : 0;
+    if(!real || played < Math.min(20, real*0.5)){
+      adSay('الأذان وقف قبل ما يخلص، فمفيش دعاء. دوس «اسمع الأذان» لو عايزة تسمعه.');
+      adStop(); return;
+    }
     adMode='dua';
+    adSay('الأذان خلص — الدعاء شغال دلوقتي.');
     adDuaLoad().then(function(u){
       if(!u || document.hidden){ adStop(); return; }
       try{
@@ -5229,7 +5352,7 @@ body.dark .mkTrack{background:#3a3444}
   }
 
   function adStop(){
-    adMode='adhan';
+    adMode='adhan'; adFrom=0;
     if(adEl){ try{ adEl.pause(); adEl.currentTime=0; }catch(e){} }
     try{ ambDuck('adhan', false); }catch(e){}
     var b=$i('adPrev'); if(b) b.textContent='اسمع الأذان';
@@ -5237,7 +5360,11 @@ body.dark .mkTrack{background:#3a3444}
 
   function adPlay(btn){
     adLoad().then(function(u){
-      if(!u){ if(btn) btn.textContent='مش قادر أنزّل الصوت'; return; }
+      if(!u){
+        if(btn) btn.textContent='مش قادر أنزّل الأذان';
+        adSay('ملف الأذان مش متحمّل على الجهاز. لو النت شغال، اقفلي التطبيق وافتحيه تاني وهو بينزّله — والدعاء مابيشتغلش لوحده في أي حال.');
+        return;
+      }
       if(!adEl){
         adEl=new Audio();
         adEl.preload='auto';
@@ -5245,10 +5372,17 @@ body.dark .mkTrack{background:#3a3444}
       }
       adMode='adhan';
       adEl.src=u;
+      adFrom=Date.now();
       try{ ambDuck('adhan', true); }catch(e){}
       var r=adEl.play();
-      if(r && r.catch) r.catch(function(){ try{ ambDuck('adhan', false); }catch(e){} if(btn) btn.textContent='دوس تاني للسماع'; });
+      if(r && r.catch) r.catch(function(){
+        try{ ambDuck('adhan', false); }catch(e){}
+        adFrom=0;
+        if(btn) btn.textContent='دوس تاني للسماع';
+        adSay('المتصفح منع تشغيل الصوت لوحده. دوس «اسمع الأذان» عشان يشتغل.');
+      });
       if(btn) btn.textContent='وقف الأذان';
+      else adSay('وقت الصلاة دخل — الأذان شغال.');
     });
   }
 
@@ -5264,7 +5398,12 @@ body.dark .mkTrack{background:#3a3444}
     var ks=['fajr','dhuhr','asr','maghrib','isha'];
     for(var i=0;i<ks.length;i++){
       var ts=t[ks[i]].getTime();
-      if(ts>prev && ts<=now){ adPlay(null); return; }
+      if(ts>prev && ts<=now){
+        adPlay(null);
+        var nm={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'}[ks[i]];
+        adSay('أذان '+nm+' اشتغل الساعة '+t[ks[i]].toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+'، وبعده الدعاء.');
+        return;
+      }
     }
   }
   setInterval(adTick, 20000);
@@ -5534,7 +5673,7 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     var h='<div class="tkItem'+(isOpen?' open':'')+(t.done?' done':'')+'" data-id="'+esc(t.id)+'">';
     h+='<div class="tkRow">';
     h+='<span class="tkSub" style="background:'+bg+';color:'+fg+'">'+esc(letter)+'</span>';
-    h+='<span class="tkTxt"><b>'+esc(t.t)+'</b>'+(durTxt(t)?'<small>'+esc(durTxt(t))+'</small>':'')+'</span>';
+    h+='<span class="tkTxt"><b data-gk>'+esc(t.t)+'</b>'+(durTxt(t)?'<small>'+esc(durTxt(t))+'</small>':'')+'</span>';
     if(t.done)h+='<button class="tkChk" data-a="undone" aria-label="رجّعيها">✓</button>';
     else h+='<button class="tkPlay" data-a="play" aria-label="شغّلي التايمر"><span class="ic sm" data-ic="play"></span></button>';
     h+='</div>';
@@ -5732,10 +5871,10 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     }
     list.forEach(function(it){
       var meta=(it.chap?esc(it.chap):'من غير فصل')+(it.lec?' · '+esc(it.lec):'');
-      h+='<div class="mkItem"><div class="mkMeta"><span>'+meta+'</span><span>'+dLab(it.date)+'</span></div>'+
-        '<div class="mkQ">'+esc(it.q||'')+'</div>'+
-        (it.wrong?'<div class="mkBox wrong"><b>غلطتي:</b> '+esc(it.wrong)+'</div>':'')+
-        (it.right?'<div class="mkBox right"><b>الصح:</b> '+esc(it.right)+'</div>':'')+
+      h+='<div class="mkItem"><div class="mkMeta"><span data-gk>'+meta+'</span><span>'+dLab(it.date)+'</span></div>'+
+        '<div class="mkQ" data-gk>'+esc(it.q||'')+'</div>'+
+        (it.wrong?'<div class="mkBox wrong" data-gk><b>غلطتي:</b> '+esc(it.wrong)+'</div>':'')+
+        (it.right?'<div class="mkBox right" data-gk><b>الصح:</b> '+esc(it.right)+'</div>':'')+
         (it.done?'<div class="mkDone">✓ اتظبطت</div>':'<div style="margin-top:10px;display:flex;gap:8px"><button class="mkCh" data-mk="mark" data-v="'+it.id+'" data-d="1">✓ اتظبطت</button><button class="mkCh" data-mk="del" data-v="'+it.id+'">مسح</button></div>')+
       '</div>';
     });
@@ -5765,9 +5904,9 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     }else{
       var it=pend[0],ix=all.filter(function(i){return !i.done;}).findIndex(function(i){return i.id===it.id;});
       h+='<div class="mkRCard"><div class="mkRTop"><span>'+SUBJ[it.subj].n+(it.chap?' · '+esc(it.chap):'')+(it.lec?' · '+esc(it.lec):'')+'</span><i>سؤال '+ar(ix+1)+' من '+ar(pend.length)+'</i></div>'+
-        '<div class="mkQ">'+esc(it.q||'')+'</div>'+
-        (it.wrong?'<div class="mkBox wrong"><b>غلطتي القديمة:</b> '+esc(it.wrong)+'</div>':'')+
-        (it.right?'<div class="mkBox right"><b>الصح:</b> '+esc(it.right)+'</div>':'')+
+        '<div class="mkQ" data-gk>'+esc(it.q||'')+'</div>'+
+        (it.wrong?'<div class="mkBox wrong" data-gk><b>غلطتي القديمة:</b> '+esc(it.wrong)+'</div>':'')+
+        (it.right?'<div class="mkBox right" data-gk><b>الصح:</b> '+esc(it.right)+'</div>':'')+
         '<div class="mkRBtns"><button class="ok" data-mk="mark" data-v="'+it.id+'" data-d="1">✓ اتظبطت</button><button data-mk="mark" data-v="'+it.id+'" data-d="0">لسه محتاجة مراجعة</button></div>'+
       '</div>';
       h+='<p class="cap" style="text-align:center;margin:12px 2px 0">الغلطة اللي بتتعلّمي عليها ✓ بتخرج من المراجعة، واللي بتسيبيها بترجعلك تاني بكره.</p>';
