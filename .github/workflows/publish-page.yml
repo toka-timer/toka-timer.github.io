@@ -5,11 +5,12 @@ on:
       source:
         description: "الملف اللي هيتنشر فوق index.html"
         required: true
-        default: "index-zkfix.html"
+        default: "index-zkfix2.html"
   push:
     paths:
       - index-zkfix.html
       - index-zkfix2.html
+      - .github/workflows/publish-page.yml
 permissions:
   contents: write
 env:
@@ -24,7 +25,7 @@ jobs:
         run: |
           set -e
           SRC="${{ inputs.source }}"
-          if [ -z "$SRC" ]; then SRC="index-zkfix.html"; fi
+          if [ -z "$SRC" ]; then SRC="index-zkfix2.html"; fi
           echo "source: $SRC"
           test -f "$SRC"
           SUM="$(md5sum "$SRC" | cut -d' ' -f1)"
@@ -40,7 +41,7 @@ jobs:
         run: |
           set -e
           SRC="${{ inputs.source }}"
-          if [ -z "$SRC" ]; then SRC="index-zkfix.html"; fi
+          if [ -z "$SRC" ]; then SRC="index-zkfix2.html"; fi
           cp "$SRC" index.html
           echo "index.html md5 after copy: $(md5sum index.html | cut -d' ' -f1)"
           echo "index.html bytes after copy: $(wc -c < index.html)"
