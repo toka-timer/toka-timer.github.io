@@ -20,6 +20,7 @@
     return r.text();
   }).then(function (t) {
     t = t.replace("if (!('serviceWorker' in navigator)) return;", 'return;');
+    t = t.replace('</body>', '<script src="tour.js"><\/script>\n</body>');
     swaps.forEach(function (p) {
       if (t.indexOf(p[0]) < 0) throw new Error('anchor missing: ' + p[0]);
       t = t.replace(p[0], p[1]);
