@@ -28,6 +28,14 @@
     document.open();
     document.write(t);
     document.close();
+    /* تثبيت «احصل على التطبيق» أسفل القائمة الجانبية عشان يبان من غير تمرير */
+    try {
+      var st = document.createElement('style');
+      st.textContent = '#drGetApp{position:sticky!important;bottom:0!important;z-index:9;'
+        + 'background:var(--page,#fff);border-top:1px solid var(--hair,rgba(0,0,0,.12));'
+        + 'box-shadow:0 -8px 14px rgba(0,0,0,.07);padding-bottom:calc(6px + env(safe-area-inset-bottom))}';
+      document.head.appendChild(st);
+    } catch (e) {}
   }).catch(function (e) {
     document.body.textContent = 'صفحة التجربة مش حملت: ' + (e && e.message);
   });
