@@ -3496,7 +3496,7 @@ var times = read('azkar-times.v1', null) || {};
 if (!/^\d\d:\d\d$/.test(times.sabah || '')) times.sabah = '05:30';
 if (!/^\d\d:\d\d$/.test(times.masaa || '')) times.masaa = '17:30';
 var last = read('azkar-last.v1', null) || {};
-var el = null, urls = {}, busy = {}, playing = null;
+var el = null, urls = {}, busy = {}, playing = null, natPlaying = null;
 
 var btn = document.getElementById('azBtn'),
     tSab = document.getElementById('azSabahT'), tMas = document.getElementById('azMasaaT'),
@@ -3559,7 +3559,44 @@ function play(k, ok){
     paintBar();
   });
 }
-function toggle(k){ if (playing === k) stop(); else play(k); }
+function toggle(k){
+  /* in the app the test button plays the same track the alarm plays, through the native service */
+  if (nativeAdhkar()) {
+    var N = window.RafeeqNative;
+    try {
+      if (natPlaying === k) { if (typeof N.stopAdhkar === 'function') N.stopAdhkar(); natPlaying = null; }
+      else {
+        if (natPlaying && typeof N.stopAdhkar === 'function') { try { N.stopAdhkar(); } catch(e) {} }
+        N.testAdhkar(k); natPlaying = k;
+      }
+      return;
+    } catch(e) { natPlaying = null; }
+  }
+  if (playing === k) stop(); else play(k);
+}
+
+/* app copy only: hand the adhkar times to the Android alarm scheduler, so they ring with the app closed.
+   Same shape as the adhan push: the page owns the times, Android owns the waking up. */
+function nativeAdhkar(){ return !!(window.RafeeqNative && typeof window.RafeeqNative.scheduleAdhkarAlarms === 'function'); }
+function adhkarList(){
+  var out = [], now = Date.now();
+  ['sabah', 'masaa'].forEach(function(n){
+    var p = String(times[n] || '').split(':'), hh = +p[0] || 0, mm = +p[1] || 0;
+    for (var k = 0; k < 8; k++) {
+      var d = new Date(); d.setDate(d.getDate() + k);
+      var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0, 0).getTime();
+      if (t > now + 60000) out.push({ n: n, t: t });
+    }
+  });
+  out.sort(function(a, b){ return a.t - b.t; });
+  return out;
+}
+function pushAdhkar(){
+  try {
+    if (!nativeAdhkar()) return;
+    window.RafeeqNative.scheduleAdhkarAlarms(JSON.stringify({ on: !!on, list: on ? adhkarList() : [] }));
+  } catch(e) {}
+}
 
 function prefetch(){
   say('بيتحمّل…');
@@ -3570,6 +3607,7 @@ function prefetch(){
 }
 
 function tick(){
+  if (nativeAdhkar()) return; /* the app's alarms fire it, so it never plays twice */
   if (!on || document.hidden) return;
   var n = mins(nowHM()), tk = todayKey();
   ['sabah', 'masaa'].forEach(function(k){
@@ -3588,14 +3626,17 @@ function paint(){
 if (btn) btn.onclick = function(){
   on = !on; store('azkar-on.v1', on); paint();
   if (on) prefetch(); else { stop(); say('أول ما تتشغّل بتنزّل مرة واحدة، وبعد كده بتشتغل من غير نت.'); }
+  pushAdhkar();
 };
-if (tSab) tSab.onchange = function(){ times.sabah = this.value || '05:30'; store('azkar-times.v1', times); paint(); };
-if (tMas) tMas.onchange = function(){ times.masaa = this.value || '17:30'; store('azkar-times.v1', times); paint(); };
+if (tSab) tSab.onchange = function(){ times.sabah = this.value || '05:30'; store('azkar-times.v1', times); paint(); pushAdhkar(); };
+if (tMas) tMas.onchange = function(){ times.masaa = this.value || '17:30'; store('azkar-times.v1', times); paint(); pushAdhkar(); };
 if (pSab) pSab.onclick = function(){ toggle('sabah'); };
 if (pMas) pMas.onclick = function(){ toggle('masaa'); };
 if (barS) barS.onclick = stop;
-document.addEventListener('visibilitychange', function(){ if (!document.hidden && on) tick(); });
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) { pushAdhkar(); if (on) tick(); } });
 paint(); paintBar();
+if (on) pushAdhkar();
+setTimeout(pushAdhkar, 1500);
 setInterval(tick, 20000);
 window.__azPlay = play;
 })();
