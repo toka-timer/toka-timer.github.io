@@ -2806,7 +2806,7 @@ document.getElementById('menuBtn').onclick = function() { if (document.getElemen
 document.getElementById('drawerBg').onclick = closeDrawer;
 document.getElementById('drawer').addEventListener('click', function(e) {
   var b = e.target.closest ? e.target.closest('.dritem') : null; if (!b) return;
-  if (!b.getAttribute('data-go')) return;
+  if (!b.getAttribute('data-go')) { try { closeDrawer(); } catch (e) {} return; }
   if (activeTab === 'hudoo') hdSave();
   try { deenClose(); } catch (e) {}
   showTab(b.getAttribute('data-go'));
