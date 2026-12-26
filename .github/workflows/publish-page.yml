@@ -5,7 +5,7 @@ on:
       source:
         description: "الملف اللي هيتنشر فوق index.html"
         required: true
-        default: "index-zkfix2.html"
+        default: "index-zkfix3.html"
   push:
     paths:
       - index-zkfix.html
@@ -16,6 +16,7 @@ permissions:
 env:
   MD5_INDEX_ZKFIX: a44837c22b2a38c8ad95452f88ef85ab
   MD5_INDEX_ZKFIX2: 30ce502556fe941beae8fd185df2831e
+  MD5_INDEX_ZKFIX3: 4cd37a65b9514bb078d2f23748ac2ff3
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -25,7 +26,7 @@ jobs:
         run: |
           set -e
           SRC="${{ inputs.source }}"
-          if [ -z "$SRC" ]; then SRC="index-zkfix2.html"; fi
+          if [ -z "$SRC" ]; then SRC="index-zkfix3.html"; fi
           echo "source: $SRC"
           test -f "$SRC"
           SUM="$(md5sum "$SRC" | cut -d' ' -f1)"
@@ -34,6 +35,7 @@ jobs:
           case "$SRC" in
             index-zkfix.html)  WANT="$MD5_INDEX_ZKFIX" ;;
             index-zkfix2.html) WANT="$MD5_INDEX_ZKFIX2" ;;
+            index-zkfix3.html) WANT="$MD5_INDEX_ZKFIX3" ;;
             *) echo "unknown source"; exit 1 ;;
           esac
           test "$SUM" = "$WANT"
@@ -41,7 +43,7 @@ jobs:
         run: |
           set -e
           SRC="${{ inputs.source }}"
-          if [ -z "$SRC" ]; then SRC="index-zkfix2.html"; fi
+          if [ -z "$SRC" ]; then SRC="index-zkfix3.html"; fi
           cp "$SRC" index.html
           echo "index.html md5 after copy: $(md5sum index.html | cut -d' ' -f1)"
           echo "index.html bytes after copy: $(wc -c < index.html)"
