@@ -1,9 +1,13 @@
 name: Publish latest APK
 
-# Keeps one stable download URL working for every release:
+# Keeps two stable download URLs working for every release:
 #   https://github.com/toka-timer/toka-timer.github.io/releases/latest/download/Rafeeq-El-Darb-latest.apk
-# On each published release it copies the release's .apk asset to that fixed
-# name inside the same release, replacing any earlier copy.
+#   https://github.com/toka-timer/toka-timer.github.io/releases/latest/download/version.json
+#
+# On each published release it copies the release's .apk asset to that fixed name inside the
+# same release, then writes version.json from the APK itself (versionCode, versionName, sha256,
+# size, the lowest build still allowed to run, and the release notes). The app's in-app update
+# screen reads that file; because it is generated from the APK, the two can never disagree.
 
 on:
   release:
@@ -62,3 +66,76 @@ jobs:
           set -euo pipefail
           gh release upload "$TAG" out/Rafeeq-El-Darb-latest.apk --clobber --repo "$GITHUB_REPOSITORY"
           echo "Stable URL: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Rafeeq-El-Darb-latest.apk"
+
+      # version.json is what the app checks. Read the numbers out of the APK, never out of the
+      # tag: the tag is a label, the APK is what gets installed.
+      - name: Write version.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, hashlib, json, os, re, subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ["TAG"]
+          apk = "out/Rafeeq-El-Darb-latest.apk"
+
+          aapt2 = sorted(glob.glob(os.path.join(os.environ["ANDROID_HOME"], "build-tools", "*", "aapt2")))
+          if not aapt2:
+              raise SystemExit("aapt2 not found under $ANDROID_HOME/build-tools")
+          badging = subprocess.run([aapt2[-1], "dump", "badging", apk],
+                                   capture_output=True, text=True, check=True).stdout
+          first = badging.splitlines()[0]
+          code = int(re.search(r"versionCode='(\d+)'", first).group(1))
+          name = re.search(r"versionName='([^']*)'", first).group(1)
+
+          h = hashlib.sha256()
+          with open(apk, "rb") as f:
+              for chunk in iter(lambda: f.read(1 << 20), b""):
+                  h.update(chunk)
+
+          # one version of slack: the previous release's versionCode is the lowest build
+          # still allowed to run, so anyone two builds behind must update
+          floor = 0
+          tags = subprocess.run(["gh", "release", "list", "--repo", repo, "--limit", "10",
+                                 "--json", "tagName", "-q", ".[].tagName"],
+                                capture_output=True, text=True, check=True).stdout.split()
+          previous = [t for t in tags if t != tag]
+          if previous:
+              subprocess.run(["gh", "release", "download", previous[0], "--repo", repo,
+                              "--pattern", "version.json", "--dir", "prev", "--clobber"],
+                             capture_output=True, text=True)
+              if os.path.exists("prev/version.json"):
+                  try:
+                      floor = int(json.load(open("prev/version.json")).get("versionCode", 0))
+                  except Exception:
+                      floor = 0
+
+          body = subprocess.run(["gh", "release", "view", tag, "--repo", repo,
+                                 "--json", "body", "-q", ".body"],
+                                capture_output=True, text=True).stdout.strip()
+
+          out = {
+              "versionCode": code,
+              "versionName": name,
+              "apk": "Rafeeq-El-Darb-latest.apk",
+              "sha256": h.hexdigest(),
+              "size": os.path.getsize(apk),
+              "minSupportedVersionCode": floor,
+              "notes": body[:500],
+          }
+          with open("out/version.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=1)
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+
+      - name: Upload version.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" out/version.json --clobber --repo "$GITHUB_REPOSITORY"
+          echo "Stable URL: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/version.json"
