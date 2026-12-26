@@ -1183,7 +1183,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
   <button class="dritem" data-go="adhkar"><span class="dri" data-ic="adhkar"></span>الأذكار</button>
   <a class="dritem" id="drGetApp" href="https://github.com/toka-timer/toka-timer.github.io/releases/latest/download/Rafeeq-El-Darb-latest.apk" rel="noopener">
     <span class="dri" data-ic="download"></span>
-    <span class="drga"><span>احصل على التطبيق</span><span class="drgaS">مفيش فرق بينه وبين الويب — التطبيق بس أحسن في الاستعمال</span></span>
+    <span class="drga"><span>احصل على التطبيق</span><span class="drgaS">التطبيق أحسن في الاستعمال</span></span>
   </a>
 </aside>
 <nav class="tabbar">
@@ -7001,5 +7001,11 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
 })();
 </script>
 
+<style>
+/* «احصل على التطبيق» مثبّت في آخر القائمة الجانبية، بارتفاع الشاشة الظاهر فعلاً */
+#drawer{top:0!important;bottom:auto!important;height:100vh!important;height:100svh!important;height:100dvh!important;padding-bottom:0!important}
+#drGetApp{position:sticky!important;bottom:0!important;z-index:9;margin:0!important;border-radius:0!important;background:var(--page,#fff);border-top:1px solid var(--hair,#eae9ea);box-shadow:0 -8px 14px rgba(0,0,0,.07);padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
+#drGetApp .drgaS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 </body>
 </html>
