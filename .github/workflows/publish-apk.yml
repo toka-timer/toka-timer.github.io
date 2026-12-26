@@ -1,0 +1,64 @@
+name: Publish latest APK
+
+# Keeps one stable download URL working for every release:
+#   https://github.com/toka-timer/toka-timer.github.io/releases/latest/download/Rafeeq-El-Darb-latest.apk
+# On each published release it copies the release's .apk asset to that fixed
+# name inside the same release, replacing any earlier copy.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (leave empty for the latest release)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Work out which release to publish
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="${INPUT_TAG:-$EVENT_TAG}"
+          if [ -z "$tag" ]; then
+            tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Publishing release $tag"
+
+      - name: Download the release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir out
+          apk="$(find out -maxdepth 1 -type f -name '*.apk' ! -name 'Rafeeq-El-Darb-latest.apk' | head -n 1)"
+          if [ -z "$apk" ]; then
+            echo "No .apk asset found in release $TAG" >&2
+            exit 1
+          fi
+          cp "$apk" out/Rafeeq-El-Darb-latest.apk
+          ls -l out
+          sha256sum out/Rafeeq-El-Darb-latest.apk
+
+      - name: Upload it under the fixed name
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" out/Rafeeq-El-Darb-latest.apk --clobber --repo "$GITHUB_REPOSITORY"
+          echo "Stable URL: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Rafeeq-El-Darb-latest.apk"
