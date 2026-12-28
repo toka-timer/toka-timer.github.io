@@ -3328,7 +3328,7 @@ renderPicker(); render(); refreshHave().then(render);
     refreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=116', { updateViaCache: 'none' }).catch(function(){ return null; }).then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=117', { updateViaCache: 'none' }).catch(function(){ return null; }).then(function(reg){
   if (!reg) return;
     window.__swReg = reg;
     reg.update();
@@ -3962,7 +3962,8 @@ renderTasks=function(){ensureIds();var list=$t('taskList');
  q=list.querySelectorAll('button[data-o]');for(var j=0;j<q.length;j++)q[j].onclick=function(){openTask(tasks[+this.dataset.o].id);};
  q=list.querySelectorAll('button[data-c]');for(var k2=0;k2<q.length;k2++)q[k2].onclick=function(){var t=tasks[+this.dataset.c];if(t.done){t.done=false;store('session-tasks.v1',tasks);render();}else completeTask(t);};
  buildDrawer();};
-var _r=render;render=function(){_r();try{barRender();}catch(e){}};
+var _r=render;render=function(){try{var _f=$('tkForm'),_n=$('tkName');var open=_f&&_f.style.display!=='none';var typing=_n&&document.activeElement===_n;if(open&&typing){try{barRender();}catch(e){}return;}}catch(e){}
+ _r();try{barRender();}catch(e){}};
 // showTab wrapper
 var _st=showTab;showTab=function(t){_st(t);$t('tabTasks').style.display=t==='tasks'?'block':'none';$t('tabRemind').style.display=t==='remind'?'block':'none';
  if(t==='tasks'||t==='remind'){window.scrollTo(0,0);}if(t==='remind')rem();
@@ -6063,8 +6064,15 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     if(!total)h+='<p class="cap" style="text-align:center;margin:20px 0">لسه مفيش مهام. ضيفي أول مهمة.</p>';
     h+='<button id="tkAdd" class="tkAdd">+ ضيفي مهمة</button>';
     h+=formHTML();
+    var _f0=$('tkForm'),_n0=$('tkName');
+    var _wasOpen=!!(_f0&&_f0.style.display!=='none');
+    var _prevVal=_n0?_n0.value:'';
+    var _hadFocus=!!(_n0&&document.activeElement===_n0);
+    var _sel0=null;try{_sel0=_n0?[_n0.selectionStart,_n0.selectionEnd]:null;}catch(e){}
     wrap.innerHTML=h;
     bind();
+    if(_wasOpen){var _f1=$('tkForm'),_n1=$('tkName');if(_f1)_f1.style.display='block';
+      if(_n1){_n1.value=_prevVal;if(_hadFocus){try{_n1.focus();if(_sel0)_n1.setSelectionRange(_sel0[0],_sel0[1]);}catch(e){}}}}
     drawerLabel();
   }
   function findTask(id){for(var i=0;i<tasks.length;i++)if(tasks[i].id===id)return tasks[i];return null;}
@@ -6077,7 +6085,10 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     tasks.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:name,done:false,day:day,dur:dur,subj:curSubj,mins:0});
     store('session-tasks.v1',tasks);
     curSubj='';
-    if(typeof render==='function')render();else renderTasksNew();
+    try{if(typeof render==='function')render();}catch(e){}
+    try{renderTasksNew();}catch(e){}
+    try{var _f=$('tkForm');if(_f)_f.style.display='none';}catch(e){}
+    try{if(typeof barRender==='function')barRender();}catch(e){}
   }
   function bind(){
     var add=$('tkAdd');if(add)add.onclick=function(){var f=$('tkForm');f.style.display=(f.style.display==='none'?'block':'none');if(f.style.display==='block'){var n=$('tkName');if(n)setTimeout(function(){n.focus();},60);}};
@@ -6091,6 +6102,7 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     }
   }
   wrap.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#tkForm'))return;
     var item=e.target.closest('.tkItem');if(!item)return;
     var t=findTask(item.getAttribute('data-id'));if(!t)return;
     var b=e.target.closest('button');
