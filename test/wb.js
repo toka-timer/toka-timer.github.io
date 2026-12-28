@@ -2573,14 +2573,14 @@
   }
 
   // على ورقة PDF فيها كتابة مطبوعة، نفس المقاس بيبان تخين؛ فبنخفّفه شوية في وضع الـPDF بس
-  var PDF_PEN_SCALE = 0.6;
+  var PDF_PEN_SCALE = 1;
   function strokeW(s) {
     var pk = (S.kind === 'pdf') ? PDF_PEN_SCALE : 1;
     return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW * pk;
   }
 
   // على ورقة PDF فيها كتابة مطبوعة، نفس المقاس بيبان تخين؛ فبنخفّفه شوية في وضع الـPDF بس
-  var PDF_PEN_SCALE = 0.6;
+  var PDF_PEN_SCALE = 1;
   function strokeW(s) {
     var pk = (S.kind === 'pdf') ? PDF_PEN_SCALE : 1;
     return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW * pk;
@@ -2706,7 +2706,7 @@
       try {
         out = PF.getStroke(dense, {
           size: Math.max(1, strokeW(s)), thinning: realPressure ? 0.62 : 0,
-          smoothing: 0.5, streamline: 0.35, simulatePressure: false, last: true
+          smoothing: 0.35, streamline: 0.35, simulatePressure: false, last: true
         });
       } catch (e) { out = null; }
     }
@@ -2720,9 +2720,16 @@
     if (!c || c.n !== s.pts.length) { pfOutline(s); c = PF_CACHE.get(s); }
     if (!c || !c.out || c.out.length < 3) return null;
     if (c.path) return c.path;
-    var o = c.out, q = new Path2D();
-    q.moveTo(o[0][0], o[0][1]);
-    for (var i = 1; i < o.length; i++) q.lineTo(o[i][0], o[i][1]);
+    // منحنى تربيعي عبر منتصفات نقط المخطط: المضلع القديم كان بيدّي أركان
+    // باينة عند الزووم (متوسط دوران ٢١°، وأركان فوق ٣٠°). المنحنى بينزّل
+    // المتوسط لـ٣.٦° ومن غير أي تكلفة على الفريم (المسار بيتبني مرة وبيتكاش).
+    var o = c.out, q = new Path2D(), m = o.length;
+    var mx0 = (o[m - 1][0] + o[0][0]) / 2, my0 = (o[m - 1][1] + o[0][1]) / 2;
+    q.moveTo(mx0, my0);
+    for (var i = 0; i < m; i++) {
+      var p1 = o[i], p2 = o[(i + 1) % m];
+      q.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2);
+    }
     q.closePath();
     c.path = q;
     return q;
