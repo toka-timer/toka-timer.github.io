@@ -558,6 +558,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 #hmOvl.tcctx #mkNotePill{display:none!important}
 #tcRoot .tcs,#cpRoot .tcs{margin:14px 0 6px}
 #tcRoot .tch,#cpRoot .tch{font-size:18px;margin:10px 0 8px}
+#tabHimma #hmRoot .hmgrid{display:none}
 #tcRoot .tcsgrid,#cpRoot .tcsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:6px 0 10px}
 @media(min-width:700px){#tcRoot .tcsgrid,#cpRoot .tcsgrid{grid-template-columns:repeat(3,1fr)}}
 #tcRoot .tccard,#cpRoot .tccard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 10px;border:1px solid #e6e3da;border-radius:16px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:center;min-height:82px}
@@ -566,6 +567,8 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 #tcRoot .tccard.on,#cpRoot .tccard.on{border-color:#1f7a6d;background:#f2f8f6}
 #tcRoot .tcdhead,#cpRoot .tcdhead{display:flex;align-items:center;gap:8px;margin:6px 0 8px}
 #tcRoot .tcdhead b,#cpRoot .tcdhead b{flex:1;font-size:17px;font-weight:700}
+#tcRoot .tcplan{width:100%;margin:2px 0 10px;padding:12px;border:1px solid #1f7a6d;border-radius:12px;background:#f2f8f6;color:#1f7a6d;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+#tcRoot .tccardplan{border-style:dashed}
 #tcRoot .tcdclose,#cpRoot .tcdclose{border:0;background:#f2efe7;border-radius:50%;width:32px;height:32px;font-size:14px;cursor:pointer;color:#2b2434}
 #tcRoot .tcsub,#cpRoot .tcsub{margin:6px 0;border:1px solid #e6e3da;border-radius:14px;overflow:hidden;background:#fff}
 #tcRoot .tcsubbtn,#cpRoot .tcsubbtn{width:100%;display:flex;align-items:center;gap:8px;padding:12px 14px;background:none;border:0;font:inherit;font-size:15px;color:inherit;text-align:right;cursor:pointer}
@@ -609,6 +612,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     document.body.appendChild(o);
     o.addEventListener('click',function(e){ if(e.target===o) o.remove(); });
     o.querySelector('.hmpclose').onclick=function(){ o.remove(); }; }
+  var PLANKEY={'عربي':'ar','كيمياء':'ch','فيزياء':'ph','أحياء':'bio','إنجليزي':'en'};
   var SUBMAP={'فيزياء':'ph','كيمياء':'ch','أحياء':'bio','جيولوجيا':'gy','جغرافيا':'ge','عربي':'ar','إنجليزي':'en','رياضة':'math','إحصاء':'st','تاريخ':'hi'};
   function openNote(ctx){
     if(!ctx||!ctx.subj||document.getElementById('tcNote')) return;
@@ -661,6 +665,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
       var keys=[]; its.forEach(function(x){ var k=showTeacher?x.teacher:x.ch; if(keys.indexOf(k)<0) keys.push(k); });
       h+='<button class="tccard" data-sub="'+esc(sub)+'"><b>'+esc(sub)+'</b><small>'+keys.length+(showTeacher?' مدرس':' باب')+' — '+its.length+(showTeacher?' عنصر':' ورشة')+'</small></button>';
     });
+    if(showTeacher) h+='<button class="tccard tccardplan" data-plan="1"><b>🧮 خطة مشتركة</b><small>خلّطي كذا مادة في خطة واحدة</small></button>';
     h+='</div><div class="tcdetail" style="display:none"></div>';
     root.innerHTML=h;
   }
@@ -670,6 +675,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     var its=list.filter(function(x){return x.subject===sub;});
     var keys=[]; its.forEach(function(x){ var k=showTeacher?x.teacher:x.ch; if(keys.indexOf(k)<0) keys.push(k); });
     var h='<div class="tcdhead"><b>'+esc(sub)+'</b><button class="tcdclose" aria-label="إغلاق">✕</button></div>';
+    if(showTeacher&&PLANKEY[sub]) h+='<button class="tcplan" data-pk="'+PLANKEY[sub]+'">📋 افتح مخطط '+esc(sub)+' — علّم اللي خلص ووزّع الباقي</button>';
     keys.forEach(function(k){
       var own=its.filter(function(x){ return (showTeacher?x.teacher:x.ch)===k; });
       h+='<div class="tcteach"><button class="tctbtn"><span>'+esc(k)+'</span><i>'+own.length+'</i><b>›</b></button><div class="tcown" style="display:none">';
@@ -691,7 +697,9 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     if(!root) return;
     root.addEventListener('click',function(e){
       var card=e.target.closest?e.target.closest('.tccard'):null;
-      if(card){ detail(root, card.getAttribute('data-sub')); return; }
+      if(card){ if(card.getAttribute('data-plan')){ var sp=document.querySelector('#hmRoot .hmcard[data-ha="sh"]'); if(sp){ sp.click(); window.scrollTo(0,0); } return; } detail(root, card.getAttribute('data-sub')); return; }
+      var pl=e.target.closest?e.target.closest('.tcplan'):null;
+      if(pl){ var pk=pl.getAttribute('data-pk'); var pc=document.querySelector('#hmRoot .hmcard[data-id="'+pk+'"]'); if(pc){ pc.click(); window.scrollTo(0,0); } return; }
       var cl=e.target.closest?e.target.closest('.tcdclose'):null;
       if(cl){ var box=root.querySelector('.tcdetail'); if(box){ box.style.display='none'; box.innerHTML=''; } var cs=root.querySelectorAll('.tccard'); for(var i=0;i<cs.length;i++) cs[i].classList.remove('on'); return; }
       var tb=e.target.closest?e.target.closest('.tctbtn'):null;
