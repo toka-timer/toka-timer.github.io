@@ -555,6 +555,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 
 <style>
 #tcRoot,#cpRoot{padding:4px 0 96px}
+#hmOvl.tcctx #mkNotePill{display:none!important}
 #tcRoot,#cpRoot .tcs{margin:14px 0 6px}
 #tcRoot,#cpRoot .tch{font-size:18px;margin:10px 0 8px}
 #tcRoot,#cpRoot .tcsub{margin:6px 0;border:1px solid #e6e3da;border-radius:14px;overflow:hidden;background:#fff}
@@ -624,6 +625,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     b.innerHTML='✎'; b.style.marginRight='8px';
     b.onclick=function(e){ e.stopPropagation(); openNote(ctx); };
     var cl=ph.querySelector('.hmpclose'); if(cl) ph.insertBefore(b,cl); else ph.appendChild(b);
+    ov.classList.add('tcctx');
   }
   function play(u,title,item){
     var v=vidOf(u);
