@@ -1997,6 +1997,17 @@
     syncBar(); redraw(); scheduleSave();
     toastFn('اتمسح — سهم التراجع ↶ بيرجّعه.');
   }
+  // حذف عنصر واحد مختار (ملاحظة/صورة) من غير ما تحتاج أداة التحديد
+  function delOne(sq) {
+    var k = sq.img ? 'i' : 'n', arr = arrOf(k), i = arr.indexOf(sq.o);
+    if (i < 0) return false;
+    arr.splice(i, 1);
+    pushAct({ type: 'groupdel', items: [{ k: k, o: sq.o, i: i }] });
+    if (sq.img) selectedImg = null; else selectedNote = null;
+    syncBar(); redraw(); scheduleSave();
+    toastFn('اتمسح — سهم التراجع ↶ بيرجّعه.');
+    return true;
+  }
   function cloneItem(k, o, dx, dy) {
     var rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     if (k === 's') {
@@ -3297,6 +3308,13 @@
       }
 
       var pA = toRefPt(e);
+      // شريط ✕/⋯ بيترسم على أي عنصر مختار، فلازم يبقى قابل للضغط بأي أداة
+      var sqAny = selNow();
+      if (sqAny) {
+        var rrAny = rect(), sxAny = e.clientX - rrAny.left, syAny = e.clientY - rrAny.top;
+        var HAny = noteHandles(sqAny.o, S.rview, sqAny.img);
+        if (inBox(sxAny, syAny, HAny.del)) { delOne(sqAny); dropRect(); return; }
+      }
       if (S.tool === 'select' || S.tool === 'lasso') {
         var rrSel = rect(), sxSel = e.clientX - rrSel.left, sySel = e.clientY - rrSel.top;
         if (selAlive()) {
