@@ -552,6 +552,92 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
   body.dark #xfCode{background:#1b1722;border-color:#3a3540;color:#9fd8c9}
   body.dark #xfIn,body.dark #xfCodeBox{background:#1b1722;color:#9fd8c9}
 </style>
+
+<style>
+#tcRoot{padding:4px 0 96px}
+#tcRoot .tcs{margin:14px 0 6px}
+#tcRoot .tch{font-size:18px;margin:10px 0 8px}
+#tcRoot .tcsub{margin:6px 0;border:1px solid #e6e3da;border-radius:14px;overflow:hidden;background:#fff}
+#tcRoot .tcsubbtn{width:100%%;display:flex;align-items:center;gap:8px;padding:12px 14px;background:none;border:0;font:inherit;font-size:15px;color:inherit;text-align:right;cursor:pointer}
+#tcRoot .tcsubbtn span{flex:1;font-weight:700}
+#tcRoot .tcsubbtn i{font-style:normal;font-size:12px;color:#7a7468;background:#f2efe7;border-radius:999px;padding:2px 8px}
+#tcRoot .tcsubbtn b{transition:transform .18s;color:#8a8478}
+#tcRoot .tcsubbtn.on b{transform:rotate(90deg)}
+#tcRoot .tclist{border-top:1px solid #efede6;padding:4px 0}
+#tcRoot .tcrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #f4f2ec}
+#tcRoot .tcrow:last-child{border-bottom:0}
+#tcRoot .tct{flex:1;min-width:0}
+#tcRoot .tct b{display:block;font-size:14px}
+#tcRoot .tct small{display:block;font-size:12px;color:#6f6a60;line-height:1.5;margin-top:2px}
+#tcRoot .tcchan{background:#f2efe7;color:#3a352c;text-decoration:none;border:1px solid #e0dbcf}
+#tcRoot .tcplay{flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;background:var(--ink,#1d1d1f);color:#fff;cursor:pointer}
+</style>
+
+<script>
+/* ===== ركن المدرسين: قسمين، كل قسم قايمة مواد، والمادة بتفتح عناصرها ===== */
+var TC_ITEMS = [{"section":"خلص بدري","subject":"فيزياء","teacher":"محمود النوحي","url":"https://www.youtube.com/@mahmoudel-nouhy","note":"قناة، شرح محاضرات درس درس ٢٠٢٧ لسه بتنزل (وصل الفصل الثاني/المغناطيسية)، مفيش قائمة مجمعة"},{"section":"خلص بدري","subject":"فيزياء","teacher":"القناة الرسمية للمهندس أشرف حسام","url":"https://www.youtube.com/playlist?list=PLMWfQRE6SRp8","note":"٢٣ فيديو، شرح وحل منهج الفيزياء بالكامل ٢٠٢٧، من أول المنهج"},{"section":"معسكرات","subject":"فيزياء","teacher":"متبقاش جهاز","url":"https://youtu.be/XPPTR3iHWaE","note":"مراجعة الفصل الثاني كامل + حل أسئلة امتحانات"},{"section":"معسكرات","subject":"فيزياء","teacher":"Physics Society (مستر محمود مجدي)","url":"https://youtu.be/qnw8MIriAB4","note":"ملخص الفصل الأول"},{"section":"معسكرات","subject":"فيزياء","teacher":"Physics Society (مستر محمود مجدي)","url":"https://youtu.be/LqXG0xbtjNk","note":"ورشة الفصل الأول كامل"},{"section":"معسكرات","subject":"فيزياء","teacher":"Physics Society (مستر محمود مجدي)","url":"https://youtu.be/EeHiLAvu0aQ","note":"حل كتيب الفصل الثاني كامل"},{"section":"معسكرات","subject":"فيزياء","teacher":"Physics Society (مستر محمود مجدي)","url":"https://youtu.be/ambCoaB7U-Y","note":"ملخص الفصل الثالث"},{"section":"معسكرات","subject":"فيزياء","teacher":"القناة الرسمية للمهندس أشرف حسام","url":"https://youtu.be/3ZICWmN0plQ","note":"ورشة شرح وحل الفصل الثاني (التأثير المغناطيسي)"},{"section":"معسكرات","subject":"فيزياء","teacher":"القناة الرسمية للمهندس أشرف حسام","url":"https://youtu.be/BPpZjhQhD18","note":"مراجعة الفصل الثالث (معسكر الباب الثالث)"},{"section":"معسكرات","subject":"فيزياء","teacher":"MR Hassan Elhabiby","url":"https://youtu.be/fLiPXlQ3P54","note":"ورشة الفصل الثاني (التأثير المغناطيسي)"},{"section":"معسكرات","subject":"فيزياء","teacher":"المفكر | Tawfiq Medhat","url":"https://youtu.be/2rHcuYchzu8","note":"مراجعة الفصل الثاني كامل شرح + حل"},{"section":"معسكرات","subject":"فيزياء","teacher":"قاقاغورث","url":"https://youtu.be/_sxy79EoelI","note":"ورشة الفصل الثاني بكل أفكاره"},{"section":"معسكرات","subject":"فيزياء","teacher":"الدكتور في الفيزياء - دكتور كيرلس","url":"https://youtu.be/AFoFQwYocMQ","note":"الفصل الثاني كامل شرح وحل"},{"section":"خلص بدري","subject":"كيمياء","teacher":"الكيميائي محمد رشاد","url":"https://www.youtube.com/@mohammedelsayedrashad7838","note":"قناة، شرح وحل درس درس ٢٠٢٧، مفيش قائمة مجمعة"},{"section":"معسكرات","subject":"كيمياء","teacher":"دكتور جون - جهبذ الكيمياء","url":"https://youtu.be/qA4INvhavLk","note":"المحاضرة الأولى من معسكر نص المنهج: مراجعة الباب الأول كامل"},{"section":"خلص بدري","subject":"أحياء","teacher":"Mr.Abdelrahman Elbaz","url":"https://www.youtube.com/playlist?list=PLGkwNWEpG0aQ","note":"٢٧ فيديو، شرح منهج الأحياء كامل، ونفس القائمة فيها فيديوهات جيولوجيا"},{"section":"خلص بدري","subject":"أحياء","teacher":"الخطة التعليمية - الثالث الثانوي (مستر إسلام مرسى)","url":"https://www.youtube.com/playlist?list=PLWpyLhH8I4e4","note":"قائمة شرح أحياء ٢٠٢٧"},{"section":"خلص بدري","subject":"أحياء","teacher":"Ahmed Mokhtar - د.أحمد مختار","url":"https://www.youtube.com/playlist?list=PLaE0BBMjpsnI","note":"٢٢ فيديو شرح من أول المنهج، جواها كام فيديو مراجعة"},{"section":"معسكرات","subject":"أحياء","teacher":"Ahmed Kotb - أ/أحمد قطب","url":"https://youtu.be/twr4Qj8rRTM","note":"الهرمونات شرح تفصيلي وورشة"},{"section":"معسكرات","subject":"أحياء","teacher":"Ahmed Kotb - أ/أحمد قطب","url":"https://youtu.be/psDkuF5WhSw","note":"معسكر الدعامة والحركة"},{"section":"معسكرات","subject":"أحياء","teacher":"Isaac Zekry","url":"https://youtu.be/ksSk2MlNyhw","note":"ورشة الهرمونات ج١"},{"section":"معسكرات","subject":"أحياء","teacher":"Isaac Zekry","url":"https://youtu.be/KstUDzK8jVo","note":"ورشة الهرمونات ج٢"},{"section":"معسكرات","subject":"أحياء","teacher":"Isaac Zekry","url":"https://youtu.be/CB3pEpIMxso","note":"معسكر الدعامة والحركة شرح ومراجعة وحل"},{"section":"معسكرات","subject":"أحياء","teacher":"Isaac Zekry","url":"https://youtu.be/NSbZRYLaizM","note":"فنيات وتريكات أسئلة الدعامة والحركة"},{"section":"معسكرات","subject":"أحياء","teacher":"DrHossamEissa","url":"https://youtu.be/kXA7CZ86gsI","note":"ورشة باب التكاثر كامل"},{"section":"معسكرات","subject":"أحياء","teacher":"DrHossamEissa","url":"https://youtu.be/lk5l_yjPOqw","note":"ورشة التكاثر في الإنسان كاملة"},{"section":"معسكرات","subject":"أحياء","teacher":"Dr.eslam( elshafie )","url":"https://youtu.be/h_oPskrKftg","note":"مراجعة فصل التكاثر كامل (٤:٤٩)"},{"section":"معسكرات","subject":"أحياء","teacher":"Dr.eslam( elshafie )","url":"https://youtu.be/WmihNNQEDXU","note":"الدعامة والحركة كامل (٥ ساعات)"},{"section":"معسكرات","subject":"أحياء","teacher":"Dr.eslam( elshafie )","url":"https://youtu.be/eBL26M0XJeQ","note":"التكاثر في الإنسان كامل (٣:٣٥)"},{"section":"معسكرات","subject":"أحياء","teacher":"د عبدالوهاب حمدي | Doctor HOopa","url":"https://youtu.be/EdME98WyWnQ","note":"التنسيق الهرموني كامل (٢:٢٨)"},{"section":"معسكرات","subject":"أحياء","teacher":"Dr Mohamed Ayman - د.محمد أيمن","url":"https://youtu.be/D_lKmFGqLaI","note":"أحياء + جيولوجيا في فيديو واحد: الهرمونات كاملة + التراكيب الجيولوجية + ١٢٠ سؤال (٧:٢٤)"},{"section":"معسكرات","subject":"أحياء","teacher":"Ahmed Mokhtar - د.أحمد مختار","url":"https://www.youtube.com/playlist?list=PLb8V6leVpeJw","note":"١٩ فيديو حل أسئلة كتاب الامتحان على كل الفصول"},{"section":"خلص بدري","subject":"جيولوجيا","teacher":"Ahmed Mokhtar - د.أحمد مختار","url":"https://www.youtube.com/playlist?list=PLcwymC-In_t4","note":"٥ فيديوهات شرح جيولوجيا ٢٠٢٧ من الأول، لسه بتنزل"},{"section":"معسكرات","subject":"جيولوجيا","teacher":"Dr Mohamed Ayman - د.محمد أيمن","url":"https://youtu.be/D_lKmFGqLaI","note":"نفس فيديو الأحياء المشترك: الهرمونات + التراكيب الجيولوجية + ١٢٠ سؤال"},{"section":"خلص بدري","subject":"عربي","teacher":"الخطة التعليمية - الثالث الثانوي (مستر تامر العربي)","url":"https://www.youtube.com/playlist?list=PLHCuB631T2xE","note":"شرح ٢٠٢٧ درس درس، لسه بتنزل"},{"section":"معسكرات","subject":"عربي","teacher":"عبدالله الشهاوي abdullah alshahawy","url":"https://youtu.be/NkCjQuGPB40","note":"مراجعة ربع المنهج كامل"},{"section":"معسكرات","subject":"عربي","teacher":"عبدالله الشهاوي abdullah alshahawy","url":"https://youtu.be/Z12xVyz6tt0","note":"مراجعة نص منهج النصوص"},{"section":"معسكرات","subject":"عربي","teacher":"مستر محمد زيدان","url":"https://youtu.be/iJxgvTWJTmU","note":"معسكر نص السنة عربي كامل (نحو وأدب وبلاغة ونصوص) ٨ ساعات"},{"section":"خلص بدري","subject":"انجليزي","teacher":"الخطة التعليمية - الثالث الثانوي (مستر حسام العشري)","url":"https://www.youtube.com/playlist?list=PLBAuUkYW1pKg","note":"شرح ٢٠٢٧ درس درس، لسه بتنزل"},{"section":"خلص بدري","subject":"رياضة","teacher":"السير الشامي","url":"https://www.youtube.com/playlist?list=PLFsLtsXWYMcY","note":"١٧ فيديو، شرح ٢٠٢٧ لكل فروع الرياضة من الأول"},{"section":"خلص بدري","subject":"رياضة","teacher":"Eng.Rafeak Mousalam الرياضيات مع المهندس رفيق مسلم (تفاضل وتكامل)","url":"https://www.youtube.com/playlist?list=PLBJj4C-KNyOSHqql0gRyNtyCnMGpjy_yG","note":"٤١ فيديو محاضرات من الحصة التأسيسية"},{"section":"خلص بدري","subject":"رياضة","teacher":"Eng.Rafeak Mousalam الرياضيات مع المهندس رفيق مسلم (هندسة فراغية)","url":"https://www.youtube.com/playlist?list=PLBJj4C-KNyORz8SYdhUOyY78Td1J5nNiu","note":"٢٣ فيديو محاضرات"},{"section":"خلص بدري","subject":"رياضة","teacher":"Eng.Rafeak Mousalam الرياضيات مع المهندس رفيق مسلم (استاتيكا)","url":"https://www.youtube.com/playlist?list=PLBJj4C-KNyOQVtb7xUybPJ5QnT2QAzPUe","note":"١٩ فيديو محاضرات"},{"section":"خلص بدري","subject":"رياضة","teacher":"Eng.Rafeak Mousalam الرياضيات مع المهندس رفيق مسلم (ديناميكا)","url":"https://www.youtube.com/playlist?list=PLBJj4C-KNyOTaJiZpwd52rx0nQoKpCr_h","note":"١٩ فيديو محاضرات"},{"section":"خلص بدري","subject":"رياضة","teacher":"Eng.Rafeak Mousalam الرياضيات مع المهندس رفيق مسلم (جبر)","url":"https://www.youtube.com/playlist?list=PLBJj4C-KNyOTxAkvvKUByZ1QnbE3RRAwI","note":"١٠ فيديوهات: تأسيس + دروس ٠١ ل٠٧ + مراجعة"},{"section":"خلص بدري","subject":"رياضة","teacher":"هنحلها l علاء مرعي (جبر)","url":"https://www.youtube.com/playlist?list=PLF7NzqHiecH4","note":"١١ فيديو شرح جبر ٢٠٢٧ درس درس + ورشتين، الأحدث في الجبر"},{"section":"خلص بدري","subject":"رياضة","teacher":"مستر / رأفت رشدان - Mr / Rafat Rashdan (جبر)","url":"https://www.youtube.com/playlist?list=PLOEdI9Ai47pw","note":"١٣ فيديو شرح + حل تمارين كتاب المدرسة والمعاصر ٢٠٢٧"},{"section":"خلص بدري","subject":"رياضة","teacher":"الخوارزمي (جبر)","url":"https://www.youtube.com/playlist?list=PLNE5Y0x_fVs8WiYghVcqfRD-qnXk-ADbh","note":"١٢ فيديو شرح درس درس ٢٠٢٦"},{"section":"خلص بدري","subject":"رياضة","teacher":"Mr.Hassan Mamdouh - أ/حسن ممدوح (جبر + فراغية)","url":"https://www.youtube.com/playlist?list=PLy9znMTKIHru-CSde9d16mW8BenHmMe_P","note":"١٢ فيديو شرح دروس، جبر وهندسة فراغية في قائمة واحدة، ٢٠٢٥"},{"section":"خلص بدري","subject":"رياضة","teacher":"Hossam Mirah Math (جبر)","url":"https://www.youtube.com/playlist?list=PLCYvJMaZDizSo5LnZ2CQkG69QaK4glj1d","note":"١٤ درس، ٢٠٢٣"},{"section":"معسكرات","subject":"رياضة","teacher":"الرياضيات مع اسامة سعدالله","url":"https://www.youtube.com/playlist?list=PLXAh57sbTMjI","note":"٥ فيديوهات مراجعة: فراغية باب ١ و٢، تفاضل باب ١، ورشة استاتيكا كاملة، المعدلات الزمنية"},{"section":"معسكرات","subject":"رياضة","teacher":"Hossam Mirah Math","url":"https://youtu.be/9RI4HASxmco","note":"ورشة الوحدة الأولى تفاضل (٨:١٢)"},{"section":"معسكرات","subject":"رياضة","teacher":"Mr-Mahmoud AboZaid","url":"https://youtu.be/RQzlaMZFXpE","note":"جبر: شرح الفرع كامل في فيديو واحد (٤:١٥)"},{"section":"معسكرات","subject":"إحصاء","teacher":"جمهورية الرياضيات - Mohamed Gaber","url":"https://youtu.be/dG5VZjraM0A","note":"الباب الأول إحصاء كامل (الارتباط والانحدار) ٢:٤٠"},{"section":"خلص بدري","subject":"تاريخ","teacher":"تاريخ عمو خليل - Mr Mohamed Khalil","url":"https://www.youtube.com/playlist?list=PLeyZQ2dglazE","note":"١٥ فيديو شرح المنهج من الأول + مراجعات فصول جواها"},{"section":"معسكرات","subject":"تاريخ","teacher":"الخديوي ابراهيم بحيري - Ibrahim behary","url":"https://youtu.be/G-tZ7ErcfyM","note":"الفصل الثاني كامل (٤:٥١)"},{"section":"معسكرات","subject":"تاريخ","teacher":"Mr Ahmed adel كلام مؤرخين","url":"https://youtu.be/AjILI8TGGz4","note":"الفصل الأول كامل (٤:٢٩)"},{"section":"معسكرات","subject":"تاريخ","teacher":"Mr Ahmed adel كلام مؤرخين","url":"https://youtu.be/rTveiSVdXgI","note":"الفصل الثاني كامل (٧:٠٩)"}];
+(function(){
+  function boot(){
+  var root = document.getElementById('tcRoot');
+  if (!root) return;
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function vidOf(u){
+    u=String(u||'');
+    var m=/youtu\.be\/([\w-]{11})/.exec(u); if(m) return {kind:'v',id:m[1]};
+    m=/[?&]v=([\w-]{11})/.exec(u); if(m) return {kind:'v',id:m[1]};
+    m=/[?&]list=([\w-]+)/.exec(u); if(m) return {kind:'p',id:m[1]};
+    if(/\/playlist\?list=/.test(u)) return {kind:'p',id:''};
+    return {kind:'c'};
+  }
+  function play(u,title){
+    var v=vidOf(u);
+    if(v.kind==='v'){ try{ hmPlay(v.id,title,0); }catch(e){} return; }
+    if(v.kind==='p' && v.id){ tcEmbed('https://www.youtube-nocookie.com/embed/videoseries?list='+v.id+'&rel=0',title,u); return; }
+    window.open(u,'_blank','noopener');
+  }
+  function tcEmbed(src,title,raw){
+    var o=document.createElement('div'); o.className='hmovl'; o.id='hmOvl';
+    o.innerHTML='<div class="hmbox"><div class="hmph"><b>'+esc(title)+'</b><button class="hmpclose" aria-label="إغلاق">✕</button></div>'+
+      '<div class="hmpwrap"><iframe src="'+src+'" title="مشغّل الفيديو" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'+
+      '<a class="hmpbtn hmpyt" href="'+esc(raw)+'" target="_blank" rel="noopener">افتح على يوتيوب</a></div>';
+    document.body.appendChild(o);
+    o.addEventListener('click',function(e){ if(e.target===o) o.remove(); });
+    o.querySelector('.hmpclose').onclick=function(){ o.remove(); };
+  }
+  window.tcPlay=play;
+  var SEC=['خلص بدري','معسكرات'];
+  var h='';
+  SEC.forEach(function(sec){
+    var list=TC_ITEMS.filter(function(x){return x.section===sec;});
+    if(!list.length) return;
+    var subs=[]; list.forEach(function(x){ if(subs.indexOf(x.subject)<0) subs.push(x.subject); });
+    h+='<section class="tcs"><h2 class="tch">'+esc(sec)+'</h2>';
+    subs.forEach(function(sub){
+      var its=list.filter(function(x){return x.subject===sub;});
+      h+='<div class="tcsub"><button class="tcsubbtn" data-sub="'+esc(sec)+'|'+esc(sub)+'"><span>'+esc(sub)+'</span><i>'+its.length+'</i><b>›</b></button><div class="tclist" style="display:none">';
+      its.forEach(function(x){
+        var k=vidOf(x.url).kind;
+        var act = (k==='c')
+          ? '<a class="tcplay tcchan" href="'+esc(x.url)+'" target="_blank" rel="noopener">القناة ↗</a>'
+          : '<button class="tcplay" data-u="'+esc(x.url)+'" data-t="'+esc(x.teacher)+'">▶ شغّل</button>';
+        h+='<div class="tcrow"><div class="tct"><b>'+esc(x.teacher)+'</b><small>'+esc(x.note||'')+'</small></div>'+act+'</div>';
+      });
+      h+='</div></div>';
+    });
+    h+='</section>';
+  });
+  root.innerHTML=h;
+  root.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.tcsubbtn'):null;
+    if(b){ var box=b.parentNode.querySelector('.tclist'); var on=box.style.display!=='none';
+      box.style.display=on?'none':'block'; b.classList.toggle('on',!on); return; }
+    var p=e.target.closest?e.target.closest('.tcplay'):null;
+    if(p){ play(p.getAttribute('data-u'), p.getAttribute('data-t')); }
+  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
 </head>
 <body>
 <div id="rainDbg" style="display:none;position:fixed;bottom:72px;right:12px;left:12px;z-index:95;background:#20242a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
@@ -952,6 +1038,7 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
   <h1>خلّص بدري 🏁</h1>
   <p class="cap">متأخرة في محاضرات يوتيوب؟ علّمي على اللي خلصتيه، ووزّعي الباقي على أيامك. الفيديوهات بتشتغل جوه التطبيق — والتشغيل محتاج نت.</p>
   <div id="hmRoot"></div>
+  <div id="tcRoot"></div>
 </div>
 <div id="tabMushaf" style="display:none">
   <section>
