@@ -114,12 +114,11 @@
     root = $('tabWb');
     stage = $('wbStage'); wrap = $('wbWrap'); baseCv = $('wbBase');
     inkCv = $('wbInk'); liveCv = $('wbLive'); drawCv = liveCv;
-    // desynchronized: بيقلّل التأخير بين القلم والخط على أندرويد (لو الجهاز بيدعمه)
-    // desynchronized على كانفس الخط الجاري بس: هو اللي التأخير بيبان فيه،
+    // مفيش desynchronized: على كروت أندرويد كتير بيترسم أسود ومش شفاف فوق السبورة
     // والكانفس التانيين بيفضلوا عاديين عشان قراءة البكسلات والاختبارات تفضل سليمة
     ctxB = baseCv.getContext('2d'); ctxI = inkCv.getContext('2d');
-    ctxL = liveCv.getContext('2d', { desynchronized: true, alpha: true }); ctxD = ctxI;
-    try { W.desync = !!(ctxL && ctxL.getContextAttributes && ctxL.getContextAttributes().desynchronized); } catch (e) { W.desync = false; }
+    ctxL = liveCv.getContext('2d'); ctxD = ctxI;
+    W.desync = false;
     nameEl = $('wbName'); pageEl = $('wbNavPages'); emptyEl = $('wbEmpty');
   }
 
@@ -4885,7 +4884,7 @@
       + '.wbStage{position:relative;background:#fbfaf7;height:calc(100vh - 200px);min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;width:calc(100% + 32px);margin:0 -16px}'
       + '.wbStage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(96,112,146,.30) 1.1px,transparent 1.2px);background-size:16px 16px;pointer-events:none}'
       + 'body.dark .wbStage{background:#15131a}'
-      + '.wbWrap{position:absolute;top:0;left:0;overflow:hidden;will-change:transform;z-index:1}'
+      + '.wbWrap{position:absolute;top:0;left:0;overflow:hidden;z-index:1}'
       + '.wbWrap canvas{position:absolute;top:0;left:0;display:block;touch-action:none}'
       + '#wbDraw{cursor:crosshair}'
       + '.wbEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:6px}'
