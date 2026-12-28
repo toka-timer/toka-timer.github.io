@@ -629,11 +629,23 @@
     }
     return { x: (800 - viewW() / fs) / 2, y: (1130 - viewH() / fs) / 2, s: fs };
   }
+  var zoomT = 0;
+  // الرسم بعد ما الزووم يهدى: أثناء الإيماءة بنكبّر الصورة الموجودة بالـCSS (رخيص)،
+  // وبعدها بنعمل رسمة واحدة. قبل كده كان بيترسم مع كل خطوة زووم.
+  function scheduleZoomSettle() {
+    if (zoomT) clearTimeout(zoomT);
+    zoomT = setTimeout(function () {
+      zoomT = 0;
+      if (!S.view) return;
+      if (S.kind === 'pdf' && S.pdf) renderBase(); else paint();
+    }, 200);
+  }
   function setView(v, paintNow) {
     S.view = { x: v.x, y: v.y, s: v.s };
     applyView();
     zoomLabel();
-    if (paintNow !== false) paint();
+    if (paintNow === false) { scheduleZoomSettle(); return; }
+    paint();
     // the page bitmap is tied to the zoom level: without this the PDF stays at the old
     // resolution and looks blurry the moment she zooms in
     if (S.kind === 'pdf' && S.pdf) scheduleHiRes();
@@ -665,6 +677,7 @@
   /* rasterise the whole view: paper, then every stroke */
   function paint() {
     if (!stage || wrap.style.display === 'none') return;
+    W.paints = (W.paints || 0) + 1;
     sizeCanvases();
     S.rview = { x: S.view.x, y: S.view.y, s: S.view.s };
     wrap.style.transform = 'none';
@@ -685,7 +698,7 @@
     var target = Math.max(fs * ZOOM_MIN, Math.min(fs * ZOOM_MAX, fs * (z / 100)));
     var v = S.view, cx = viewW() / 2, cy = viewH() / 2;
     var wx = v.x + cx / v.s, wy = v.y + cy / v.s;
-    setView({ x: wx - cx / target, y: wy - cy / target, s: target });
+    setView({ x: wx - cx / target, y: wy - cy / target, s: target }, false);
   }
   function showNav(on) {
     var n = $('wbNav');
@@ -801,7 +814,7 @@
       if (S.kind === 'pdf' && S.pdf) renderBase(); else paint();
     }, 220);
   }
-  function showBoard() { fitStage(); emptyEl.style.display = 'none'; wrap.style.display = 'block'; if (!S.view) S.view = homeView(); layout(); }
+  function showBoard() { fitStage(); emptyEl.style.display = 'none'; wrap.style.display = 'block'; if (!S.view) S.view = homeView(); layout(); try { loadPdfjs(); } catch (e) {} }
 
   /* ---------------- pdf ---------------- */
   var pdfjsP = null;
@@ -906,6 +919,7 @@
   }
 
   var pageCv = document.createElement('canvas');
+  var pageTmp = document.createElement('canvas');
   var pagePxScale = 0;
 
   // الصفحة بتترسم بالحجم اللي بتتعرض بيه على الشاشة، وللمنطقة الظاهرة بس (زائد هامش).
@@ -925,16 +939,22 @@
 
   function renderBase() {
     if (!S.pdf || S.kind !== 'pdf') return Promise.resolve();
+    // مش بنرسم وإحنا لسه من غير مقاس (كان بيطلع صورة ٣٠٠ بكسل وبعدها رسمة تانية على الفاضي)
+    if (!viewW() || !viewH()) { scheduleHiRes(); return Promise.resolve(); }
+    W.renders = (W.renders || 0) + 1;
     var idx = S.pageIndex;
     var dpr = DPR();
     var crop = pdfCropRect();
     // بيكسل الجهاز الحقيقي × التكبير: الرسمة تطلع حادّة زي الخط اللي بترسمه
     // سقف الدقة لازم يغطي أقصى زووم: عند ٤٠٠٠٪ إحنا محتاجين ~٦٠ بيكسل لكل نقطة.
     // الـ6MP تحت بيتحسب على المنطقة الظاهرة بس، فالذاكرة تفضل صغيرة
-    var want = Math.max(0.5, Math.min(72, (S.view ? S.view.s : 1) * dpr * 1.15));
-    // سقف ذاكرة: ٦ مليون بكسل للصورة الواحدة (التابلت الضعيف مايتخنقش)
-    var cap = Math.sqrt(6000000 / Math.max(1, crop.w * crop.h));
+    // سقف الدقة: مش بنزوّد دقة الرسم مع الزووم بلا حدود، وبنسقّف الصفحة بـ٣ مليون بكسل
+    var want = Math.max(0.5, Math.min(8, (S.view ? S.view.s : 1) * dpr * 1.15));
+    var cap = Math.sqrt(3000000 / Math.max(1, crop.w * crop.h));
     if (want > cap) want = Math.max(0.5, cap);
+    // أول صورة للصفحة بتترسم بدقة أخف عشان تظهر بسرعة، وبعدها بنرقّيها
+    var firstPass = !pageCv.width || !pageCv.height;
+    if (firstPass && want > 1.5) want = 1.5;
     var needRender = !(S.renderedPage === idx && pagePxScale && pageCv.width && pageCv.height && S.pageCrop);
     if (!needRender) {
       var cr = S.pageCrop, sc = (S.view ? S.view.s : 1) || 1;
@@ -949,33 +969,38 @@
     if (S.renderTask) {
       try { S.renderTask.cancel(); } catch (e) {}
       S.renderTask = null;
-      // الصورة القديمة بتتمسح قبل الرسم الجديد، فلو فشل مايفضلش علامة إن الصفحة مرسومة
-      S.renderedPage = -1; pagePxScale = 0;
+      // الصورة القديمة بتفضل معروضة (متكبّرة بالـCSS) لحد ما الجديدة تخلص
     }
     return S.pdf.getPage(idx + 1).then(function (page) {
       if (idx !== S.pageIndex) return;
       var vp = page.getViewport({ scale: 1 });
       S.refW = vp.width; S.refH = vp.height;
       crop = pdfCropRect();          // بعد ما عرفنا مقاس الصفحة
-      pageCv.width = Math.max(1, Math.round(crop.w * want));
-      pageCv.height = Math.max(1, Math.round(crop.h * want));
+      pageTmp.width = Math.max(1, Math.round(crop.w * want));
+      pageTmp.height = Math.max(1, Math.round(crop.h * want));
       var view = page.getViewport({ scale: want });
       S.renderKey = rk;
       S.renderTask = page.render({
-        canvasContext: pageCv.getContext('2d'),
+        canvasContext: pageTmp.getContext('2d'),
         viewport: view,
         transform: [1, 0, 0, 1, -crop.x * want, -crop.y * want]
       });
       return S.renderTask.promise.then(function () {
-        S.renderTask = null; S.renderedPage = idx; pagePxScale = want; S.pageCrop = crop;
+        S.renderTask = null;
+        // بنحوّل الصورة الجديدة مكان القديمة مرة واحدة، فمفيش لحظة صفحة فاضية
+        try {
+          pageCv.width = pageTmp.width; pageCv.height = pageTmp.height;
+          pageCv.getContext('2d').drawImage(pageTmp, 0, 0);
+        } catch (x) {}
+        S.renderedPage = idx; pagePxScale = want; S.pageCrop = crop;
         try { page.cleanup(); } catch (e) {}
         paint();
+        if (firstPass) scheduleHiRes();   // بعد ما الصفحة بانت، نرقّي الدقة في الخلفية
       }).catch(function (e) {
         S.renderTask = null; S.renderKey = null;
-        S.renderedPage = -1; pagePxScale = 0; S.lastRenderErr = String(e && (e.message || e));
+        S.lastRenderErr = String(e && (e.message || e));
       });
     }).catch(function (e) {
-      S.renderedPage = -1; pagePxScale = 0;
       S.lastRenderErr = String(e && (e.message || e));
     });
   }
@@ -3917,7 +3942,7 @@
       var ns = Math.max(fs * ZOOM_MIN, Math.min(fs * ZOOM_MAX, v.s * f));
       var px = e.clientX - r.left, py = e.clientY - r.top;
       var wx = v.x + px / v.s, wy = v.y + py / v.s;
-      setView({ x: wx - px / ns, y: wy - py / ns, s: ns });
+      setView({ x: wx - px / ns, y: wy - py / ns, s: ns }, false);
     }, { passive: false });
   }
 
