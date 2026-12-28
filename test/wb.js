@@ -3308,13 +3308,16 @@
       }
 
       var pA = toRefPt(e);
-      // شريط ✕/⋯ بيترسم على أي عنصر مختار، فلازم يبقى قابل للضغط بأي أداة
-      var sqAny = selNow();
-      if (sqAny) {
-        var rrAny = rect(), sxAny = e.clientX - rrAny.left, syAny = e.clientY - rrAny.top;
-        var HAny = noteHandles(sqAny.o, S.rview, sqAny.img);
-        if (inBox(sxAny, syAny, HAny.del)) { delOne(sqAny); dropRect(); return; }
-      }
+      // شريط ✕/⋯ بيترسم على أي عنصر مختار، فلازم يبقى قابل للضغط بأي أداة.
+      // ملفوف في try: أي غلط هنا مايقفلش باقي المعالجة (الأستيكة والقلم).
+      try {
+        var sqAny = selNow();
+        if (sqAny) {
+          var rrAny = rect(), sxAny = e.clientX - rrAny.left, syAny = e.clientY - rrAny.top;
+          var HAny = noteHandles(sqAny.o, S.rview, sqAny.img);
+          if (inBox(sxAny, syAny, HAny.del)) { delOne(sqAny); dropRect(); return; }
+        }
+      } catch (xDel) {}
       if (S.tool === 'select' || S.tool === 'lasso') {
         var rrSel = rect(), sxSel = e.clientX - rrSel.left, sySel = e.clientY - rrSel.top;
         if (selAlive()) {
