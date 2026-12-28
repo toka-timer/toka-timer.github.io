@@ -599,11 +599,46 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     document.body.appendChild(o);
     o.addEventListener('click',function(e){ if(e.target===o) o.remove(); });
     o.querySelector('.hmpclose').onclick=function(){ o.remove(); }; }
-  function play(u,title){
+  var SUBMAP={'فيزياء':'ph','كيمياء':'ch','أحياء':'bio','جيولوجيا':'gy','جغرافيا':'ge','عربي':'ar','إنجليزي':'en','رياضة':'math','إحصاء':'st','تاريخ':'hi'};
+  function openNote(ctx){
+    if(!ctx||!ctx.subj||document.getElementById('tcNote')) return;
+    var d=document.createElement('div'); d.id='tcNote'; d.className='mkShade';
+    d.innerHTML='<div class="mkSheet"><div class="mkShHead"><b>ملاحظة</b><span>'+esc(ctx.subjName||'')+(ctx.chap?' • '+esc(ctx.chap):'')+'</span></div>'+
+      '<div class="mkNoteHead"><span>⏱</span><span>'+esc(ctx.lec||'')+'</span></div>'+
+      '<textarea class="mkIn" id="tcNoteTxt" style="min-height:110px" placeholder="اكتب غلطك أو ملاحظتك، والفيديو بيكمل عادي"></textarea>'+
+      '<button class="mkSave" id="tcNoteSave">تم</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){ if(e.target===d) d.remove(); });
+    document.getElementById('tcNoteSave').onclick=function(){
+      var t=document.getElementById('tcNoteTxt').value;
+      var ok=window.MKADD?window.MKADD({subj:ctx.subj,chap:ctx.chap,lec:ctx.lec,txt:t,vid:ctx.vid}):false;
+      if(ok){ d.remove(); try{toast('✓ اتحفظت في كراسة الأخطاء');}catch(e){} }
+      else { var ta=document.getElementById('tcNoteTxt'); if(ta) ta.focus(); }
+    };
+    setTimeout(function(){var t=document.getElementById('tcNoteTxt'); if(t)t.focus();},120);
+  }
+  function penInto(ctx){
+    var ov=document.getElementById('hmOvl'); if(!ov||!ctx||!ctx.subj) return;
+    var ph=ov.querySelector('.hmph'); if(!ph||ph.querySelector('.tcpen')) return;
+    var b=document.createElement('button'); b.className='hmpclose tcpen'; b.setAttribute('aria-label','اكتب ملاحظة');
+    b.innerHTML='✎'; b.style.marginRight='8px';
+    b.onclick=function(e){ e.stopPropagation(); openNote(ctx); };
+    var cl=ph.querySelector('.hmpclose'); if(cl) ph.insertBefore(b,cl); else ph.appendChild(b);
+  }
+  function play(u,title,item){
     var v=vidOf(u);
-    if(v.kind==='v'){ try{ hmPlay(v.id,title,0); return; }catch(e){} }
-    if(v.kind==='p'&&v.id){ tcEmbed('https://www.youtube-nocookie.com/embed/videoseries?list='+v.id+'&rel=0',title,u); return; }
+    var ctx=null;
+    if(item&&SUBMAP[item.subject]) ctx={subj:SUBMAP[item.subject],subjName:item.subject,chap:item.ch||'',lec:(item.teacher?item.teacher+' — ':'')+(item.note||title||''),vid:v.id||''};
+    if(v.kind==='v'){ try{ hmPlay(v.id,title,0); setTimeout(function(){penInto(ctx);},350); return; }catch(e){} }
+    if(v.kind==='p'&&v.id){ tcEmbed('https://www.youtube-nocookie.com/embed/videoseries?list='+v.id+'&rel=0&enablejsapi=1',title,u); setTimeout(function(){penInto(ctx);},350); return; }
     window.open(u,'_blank','noopener'); }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(typeof d!=='string'||d.indexOf('"playerState":0')<0) return;
+    var ov=document.getElementById('hmOvl'); if(!ov) return;
+    var w=ov.querySelector('.hmpwrap'); if(!w||w.getAttribute('data-ended')) return;
+    w.setAttribute('data-ended','1');
+    w.innerHTML='<div class="hmpend"><b>✅ الفيديو خلص</b><span>مفيش اقتراحات هنا — كمّلي على اللي بعده 👇</span><div><button class="hmpbtn" data-ha="pclose">✕ إغلاق</button></div></div>';
+  });
   function build(root,list,showTeacher,emptyMsg){
     if(!root) return;
     if(!list.length){ root.innerHTML='<p class="cap">'+emptyMsg+'</p>'; return; }
@@ -619,7 +654,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
         own.forEach(function(x){
           var act=(vidOf(x.url).kind==='c')
             ? '<a class="tcplay tcchan" href="'+esc(x.url)+'" target="_blank" rel="noopener">القناة ↗</a>'
-            : '<button class="tcplay" data-u="'+esc(x.url)+'" data-t="'+esc(x.teacher)+'">▶ شغّل</button>';
+            : '<button class="tcplay" data-u="'+esc(x.url)+'" data-t="'+esc(x.teacher)+'" data-i="'+TC_ITEMS.indexOf(x)+'">▶ شغّل</button>';
           h+='<div class="tcrow"><div class="tct">'+(showTeacher?'':'<b class="tcn">'+esc(x.teacher)+'</b>')+'<small>'+esc(x.note||'')+'</small></div>'+act+'</div>';
         });
         h+='</div></div>';
@@ -638,7 +673,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
       if(tb){ var own=tb.parentNode.querySelector('.tcown'); var on2=own.style.display!=='none';
         own.style.display=on2?'none':'block'; tb.classList.toggle('on',!on2); return; }
       var pb=e.target.closest?e.target.closest('.tcplay'):null;
-      if(pb&&pb.getAttribute('data-u')){ play(pb.getAttribute('data-u'), pb.getAttribute('data-t')); }
+      if(pb&&pb.getAttribute('data-u')){ play(pb.getAttribute('data-u'), pb.getAttribute('data-t'), (TC_ITEMS[+pb.getAttribute('data-i')]||null)); }
     });
   }
   function boot(){
@@ -5995,8 +6030,8 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
 <script>/* ===== كراسة الأخطاء (نسخة التجربة) ===== */
 (function(){
   var K='mk.v1';
-  var SUBJ={ar:{n:'عربي',c:'ع'},en:{n:'إنجليزي',c:'E'},ch:{n:'كيمياء',c:'ك'},ph:{n:'فيزياء',c:'ف'},bio:{n:'أحياء',c:'أ'},math:{n:'رياضة',c:'ر'},hi:{n:'تاريخ',c:'ت'},ge:{n:'جغرافيا',c:'ج'},st:{n:'إحصاء',c:'ح'}};
-  var SETS={'sci.bio':['ar','en','ch','ph','bio'],'sci.math':['ar','en','ch','ph','math'],'lit.bio':['ar','en','hi','ge','st']};
+  var SUBJ={ar:{n:'عربي',c:'ع'},en:{n:'إنجليزي',c:'E'},ch:{n:'كيمياء',c:'ك'},ph:{n:'فيزياء',c:'ف'},bio:{n:'أحياء',c:'أ'},gy:{n:'جيولوجيا',c:'جي'},math:{n:'رياضة',c:'ر'},hi:{n:'تاريخ',c:'ت'},ge:{n:'جغرافيا',c:'ج'},st:{n:'إحصاء',c:'ح'}};
+  var SETS={'sci.bio':['ar','en','ch','ph','bio','gy'],'sci.math':['ar','en','ch','ph','math'],'lit.bio':['ar','en','hi','ge','st']};
   var ARD=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d];});}
@@ -6278,6 +6313,15 @@ var RAF_ICONS = {"adhkar":"<circle cx=\"12\" cy=\"12\" r=\"8.2\" fill=\"none\" s
     toast('✓ اتحفظت في كراسة الأخطاء');
     if(view==='subj'||view==='review')render();
   }
+  window.MKADD=function(o){
+    if(!o||!String(o.txt||'').trim())return false;
+    try{
+      M.items.push({id:uid(),subj:o.subj||himSubj(),chap:o.chap||'',lec:o.lec||'',q:String(o.txt).trim(),wrong:'',right:'',date:today(),done:false,src:'note',vid:o.vid||'',min:(o.min==null?null:o.min)});
+      save();
+      if(view==='subj'||view==='review')render();
+      return true;
+    }catch(e){return false;}
+  };
 
   /* ---------- أحداث ---------- */
   document.addEventListener('click',function(e){
