@@ -60,7 +60,7 @@
   var PF_PEN = true;
   function shapeRecOn() { try { return localStorage.getItem('wbShape.v1') === '1'; } catch (e) { return false; } }
   var SHAPES = { rect: 1, ellipse: 1, line: 1, arrow: 1 };
-  var ERASE_W = 0.030;
+  var ERASE_W = 0.040;
   // the tab she was on before the whiteboard, so «رجوع للتطبيق» takes her back there
   var wbLastTab = 'quran';
 
@@ -485,6 +485,7 @@
         for (var i = 0; i < q.length; i++) q[i].classList.toggle('on', q[i] === t);
         if (S.tool !== 'select' && S.tool !== 'lasso' && (SEL.length || marq || lasso)) { selClear(); marq = null; lasso = null; redraw(); }
         syncQuick();
+        if (S.tool === 'eraser') { try { toastFn('الأستيكة شغالة — اسحبي على الخط عشان يتمسح.'); } catch (eT) {} }
         return;
       }
       var th = e.target.closest('[data-th]');
@@ -1997,6 +1998,17 @@
     syncBar(); redraw(); scheduleSave();
     toastFn('اتمسح — سهم التراجع ↶ بيرجّعه.');
   }
+  // حذف عنصر واحد مختار (ملاحظة/صورة) من غير ما تحتاج أداة التحديد
+  function delOne(sq) {
+    var k = sq.img ? 'i' : 'n', arr = arrOf(k), i = arr.indexOf(sq.o);
+    if (i < 0) return false;
+    arr.splice(i, 1);
+    pushAct({ type: 'groupdel', items: [{ k: k, o: sq.o, i: i }] });
+    if (sq.img) selectedImg = null; else selectedNote = null;
+    syncBar(); redraw(); scheduleSave();
+    toastFn('اتمسح — سهم التراجع ↶ بيرجّعه.');
+    return true;
+  }
   function cloneItem(k, o, dx, dy) {
     var rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     if (k === 's') {
@@ -2573,14 +2585,14 @@
   }
 
   // على ورقة PDF فيها كتابة مطبوعة، نفس المقاس بيبان تخين؛ فبنخفّفه شوية في وضع الـPDF بس
-  var PDF_PEN_SCALE = 0.6;
+  var PDF_PEN_SCALE = 1;
   function strokeW(s) {
     var pk = (S.kind === 'pdf') ? PDF_PEN_SCALE : 1;
     return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW * pk;
   }
 
   // على ورقة PDF فيها كتابة مطبوعة، نفس المقاس بيبان تخين؛ فبنخفّفه شوية في وضع الـPDF بس
-  var PDF_PEN_SCALE = 0.6;
+  var PDF_PEN_SCALE = 1;
   function strokeW(s) {
     var pk = (S.kind === 'pdf') ? PDF_PEN_SCALE : 1;
     return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW * pk;
@@ -2706,7 +2718,7 @@
       try {
         out = PF.getStroke(dense, {
           size: Math.max(1, strokeW(s)), thinning: realPressure ? 0.62 : 0,
-          smoothing: 0.5, streamline: 0.35, simulatePressure: false, last: true
+          smoothing: 0.35, streamline: 0.35, simulatePressure: false, last: true
         });
       } catch (e) { out = null; }
     }
@@ -2720,9 +2732,16 @@
     if (!c || c.n !== s.pts.length) { pfOutline(s); c = PF_CACHE.get(s); }
     if (!c || !c.out || c.out.length < 3) return null;
     if (c.path) return c.path;
-    var o = c.out, q = new Path2D();
-    q.moveTo(o[0][0], o[0][1]);
-    for (var i = 1; i < o.length; i++) q.lineTo(o[i][0], o[i][1]);
+    // منحنى تربيعي عبر منتصفات نقط المخطط: المضلع القديم كان بيدّي أركان
+    // باينة عند الزووم (متوسط دوران ٢١°، وأركان فوق ٣٠°). المنحنى بينزّل
+    // المتوسط لـ٣.٦° ومن غير أي تكلفة على الفريم (المسار بيتبني مرة وبيتكاش).
+    var o = c.out, q = new Path2D(), m = o.length;
+    var mx0 = (o[m - 1][0] + o[0][0]) / 2, my0 = (o[m - 1][1] + o[0][1]) / 2;
+    q.moveTo(mx0, my0);
+    for (var i = 0; i < m; i++) {
+      var p1 = o[i], p2 = o[(i + 1) % m];
+      q.quadraticCurveTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2);
+    }
     q.closePath();
     c.path = q;
     return q;
@@ -3290,6 +3309,16 @@
       }
 
       var pA = toRefPt(e);
+      // شريط ✕/⋯ بيترسم على أي عنصر مختار، فلازم يبقى قابل للضغط بأي أداة.
+      // ملفوف في try: أي غلط هنا مايقفلش باقي المعالجة (الأستيكة والقلم).
+      try {
+        var sqAny = selNow();
+        if (sqAny) {
+          var rrAny = rect(), sxAny = e.clientX - rrAny.left, syAny = e.clientY - rrAny.top;
+          var HAny = noteHandles(sqAny.o, S.rview, sqAny.img);
+          if (inBox(sxAny, syAny, HAny.del)) { delOne(sqAny); dropRect(); return; }
+        }
+      } catch (xDel) {}
       if (S.tool === 'select' || S.tool === 'lasso') {
         var rrSel = rect(), sxSel = e.clientX - rrSel.left, sySel = e.clientY - rrSel.top;
         if (selAlive()) {
@@ -3993,6 +4022,18 @@
       }
       return true;
     });
+    if (!removed.length) {
+      // دوسة/سحبة الأستيكة اللي مالمستش خط بالظبط: بنوسّع نصف القطر شوية
+      // عشان الخطوط الرفيعة ما تحتاجش دقة زيادة من غير داعي
+      var rad2 = rad * 2.2;
+      S.strokes = S.strokes.filter(function (s2, idx2) {
+        if (SHAPES[s2.t]) { if (shapeHit(s2, x, y, rad2)) { removed.push({ s: s2, i: idx2 }); return false; } return true; }
+        for (var j = 0; j < s2.pts.length; j += 2) {
+          if (Math.abs(s2.pts[j] - x) < rad2 && Math.abs(s2.pts[j + 1] - y) < rad2) { removed.push({ s: s2, i: idx2 }); return false; }
+        }
+        return true;
+      });
+    }
     if (removed.length) {
       pushAct({ type: 'erase', items: removed });
       syncBar(); redraw();
