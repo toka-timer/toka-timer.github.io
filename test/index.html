@@ -3766,7 +3766,7 @@ function adhkarList(){
   var out = [], now = Date.now();
   ['sabah', 'masaa'].forEach(function(n){
     var p = String(times[n] || '').split(':'), hh = +p[0] || 0, mm = +p[1] || 0;
-    for (var k = 0; k < 8; k++) {
+    for (var k = 0; k < 30; k++) {
       var d = new Date(); d.setDate(d.getDate() + k);
       var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0, 0).getTime();
       if (t > now + 60000) out.push({ n: n, t: t });
@@ -3787,6 +3787,7 @@ function prefetch(){
   Promise.all([load('sabah'), load('masaa')]).then(function(r){
     if (r[0] && r[1]) say('جاهزة بدون نت ✓');
     else say('التحميل ما كملش — هيحاول تاني لما تتشغّل.');
+    try { setTimeout(function(){ try { statusLine(); } catch(e){} }, 1800); } catch(e){}
   });
 }
 
@@ -3802,8 +3803,22 @@ function tick(){
   });
 }
 
+function statusLine(){
+  if (!on) return;
+  var blocked = false;
+  try { blocked = !!(window.RafeeqNative && typeof window.RafeeqNative.notifAllowed === 'function' && !window.RafeeqNative.notifAllowed()); } catch (eN) {}
+  if (blocked) {
+    say('⚠️ الإشعارات مقفولة للتطبيق — من إعدادات التليفون فعّلي إشعارات «رفيق الدرب» عشان الأذكار تسمعك.');
+    return;
+  }
+  var lk = read('azkar-last.v1', null) || {}, parts = [];
+  if (lk.sabah) parts.push('صباح ' + lk.sabah);
+  if (lk.masaa) parts.push('مساء ' + lk.masaa);
+  say((parts.length ? ('آخر مرة اشتغلت: ' + parts.join(' — ')) : 'لسه ما اشتغلتش ولا مرة') + ' • محجوزة ٣٠ يوم جدام.');
+}
 function paint(){
   if (btn) btn.textContent = on ? 'أذكار الصباح والمساء: شغّالة ✓' : 'أذكار الصباح والمساء: مقفولة';
+  try { statusLine(); } catch (eP) {}
   if (tSab) tSab.value = times.sabah;
   if (tMas) tMas.value = times.masaa;
 }
