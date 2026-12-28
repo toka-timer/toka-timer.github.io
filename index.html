@@ -554,11 +554,11 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
 </style>
 
 <style>
-#tcRoot,#cpRoot{padding:4px 0 96px}
+#tcRoot{display:none}#cpRoot{padding:4px 0 96px}
 #hmOvl.tcctx #mkNotePill{display:none!important}
 #tcRoot .tcs,#cpRoot .tcs{margin:14px 0 6px}
 #tcRoot .tch,#cpRoot .tch{font-size:18px;margin:10px 0 8px}
-#tabHimma #hmRoot .hmgrid{display:none}
+
 #tcRoot .tcsgrid,#cpRoot .tcsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:6px 0 10px}
 @media(min-width:700px){#tcRoot .tcsgrid,#cpRoot .tcsgrid{grid-template-columns:repeat(3,1fr)}}
 #tcRoot .tccard,#cpRoot .tccard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 10px;border:1px solid #e6e3da;border-radius:16px;background:#fff;font:inherit;color:inherit;cursor:pointer;text-align:center;min-height:82px}
@@ -713,7 +713,6 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     var himma=TC_ITEMS.filter(function(x){ return !x.ch; });
     var camps=TC_ITEMS.filter(function(x){ return !!x.ch; });
     var a=document.getElementById('tcRoot'), b=document.getElementById('cpRoot');
-    build(a,himma,true,'مفيش حاجة متسجلة لسه.');
     build(b,camps,false,'مفيش معسكرات متسجلة لسه.');
     bind(a); bind(b);
     if(typeof showTab==='function'){
