@@ -60,7 +60,7 @@
   var PF_PEN = true;
   function shapeRecOn() { try { return localStorage.getItem('wbShape.v1') === '1'; } catch (e) { return false; } }
   var SHAPES = { rect: 1, ellipse: 1, line: 1, arrow: 1 };
-  var ERASE_W = 0.030;
+  var ERASE_W = 0.040;
   // the tab she was on before the whiteboard, so «رجوع للتطبيق» takes her back there
   var wbLastTab = 'quran';
 
@@ -485,6 +485,7 @@
         for (var i = 0; i < q.length; i++) q[i].classList.toggle('on', q[i] === t);
         if (S.tool !== 'select' && S.tool !== 'lasso' && (SEL.length || marq || lasso)) { selClear(); marq = null; lasso = null; redraw(); }
         syncQuick();
+        if (S.tool === 'eraser') { try { toastFn('الأستيكة شغالة — اسحبي على الخط عشان يتمسح.'); } catch (eT) {} }
         return;
       }
       var th = e.target.closest('[data-th]');
@@ -4021,6 +4022,18 @@
       }
       return true;
     });
+    if (!removed.length) {
+      // دوسة/سحبة الأستيكة اللي مالمستش خط بالظبط: بنوسّع نصف القطر شوية
+      // عشان الخطوط الرفيعة ما تحتاجش دقة زيادة من غير داعي
+      var rad2 = rad * 2.2;
+      S.strokes = S.strokes.filter(function (s2, idx2) {
+        if (SHAPES[s2.t]) { if (shapeHit(s2, x, y, rad2)) { removed.push({ s: s2, i: idx2 }); return false; } return true; }
+        for (var j = 0; j < s2.pts.length; j += 2) {
+          if (Math.abs(s2.pts[j] - x) < rad2 && Math.abs(s2.pts[j + 1] - y) < rad2) { removed.push({ s: s2, i: idx2 }); return false; }
+        }
+        return true;
+      });
+    }
     if (removed.length) {
       pushAct({ type: 'erase', items: removed });
       syncBar(); redraw();
