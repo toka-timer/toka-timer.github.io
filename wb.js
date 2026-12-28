@@ -2,6 +2,24 @@
 (function () {
   'use strict';
   var W = {};
+  // أيقونات مرسومة بدل الإيموجي: الإيموجي بيتطلع مربع فاضي على أجهزة مافهاش الخط
+  var ICON_PATHS = {
+    share: '<path d="M12 3.5v10.5"/><path d="M12 3.5 8.5 7"/><path d="M12 3.5 15.5 7"/><path d="M5 13v5.6c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V13"/>',
+    save: '<path d="M12 3.5v10"/><path d="M7.8 9.3 12 13.5l4.2-4.2"/><path d="M4.5 16.5v2.2c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-2.2"/>',
+    open: '<path d="M6.2 3.8h7.1l4.5 4.4V20c0 .3-.2.5-.5.5H6.7c-.3 0-.5-.2-.5-.5V3.8z"/><path d="M13.3 3.8v4.4h4.5"/><path d="M9 13h6"/><path d="M9 16.5h6"/>',
+    pen: '<path d="M4 20.5l.7-3.4L16.2 5.6l2.7 2.7L7.4 19.8 4 20.5z"/><path d="M14.4 7.4l2.7 2.7"/>',
+    files: '<path d="M4.5 6.5c0-.6.4-1 1-1h4l1.6 1.8h7.4c.6 0 1 .4 1 1v9.2c0 .6-.4 1-1 1h-13c-.6 0-1-.4-1-1V6.5z"/><path d="M4.5 10.5h15"/>',
+    paper: '<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/><path d="M9 12.5h6.5"/><path d="M9 16h4"/>',
+    trash: '<path d="M5.5 7h13"/><path d="M9.5 7V4.8h5V7"/><path d="M7.5 7l.8 12.2c0 .5.4.8.9.8h5.6c.5 0 .9-.3.9-.8L16.5 7"/><path d="M10.5 10.5v6"/><path d="M13.5 10.5v6"/>',
+    close: '<path d="M6.5 6.5l11 11"/><path d="M17.5 6.5l-11 11"/>'
+  };
+  function ICON(k) {
+    var p = ICON_PATHS[k];
+    if (!p) return '';
+    return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ' +
+      'style="vertical-align:-3.5px;margin-inline-end:7px">' + p + '</svg>';
+  }
   window.__wb = W;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -37,7 +55,10 @@
     tool: 'pen', color: '#1d1d1f', thick: 1, paper: 'dots', strokes: [], notes: [], texts: [], imgs: [], audios: [], undo: [], redo: [], dirty: false,
     pdf: null, renderTask: null, loading: false, hiResT: null, drawing: false
   };
-  var TOOL_W = { pen: 0.0056, ink: 0.0027, brush: 0.0056, marker: 0.020, eraser: 0.034, rect: 0.0042, ellipse: 0.0042, line: 0.0042, arrow: 0.0042 };
+  var TOOL_W = { pen: 0.0056, pf: 0.0056, ink: 0.0027, brush: 0.0056, marker: 0.020, eraser: 0.034, rect: 0.0042, ellipse: 0.0042, line: 0.0042, arrow: 0.0042 };
+  // perfect-freehand للخطوط الجديدة بس؛ الخطوط القديمة شايلة نوعها وبترسم زي ما هي
+  var PF_PEN = true;
+  function shapeRecOn() { try { return localStorage.getItem('wbShape.v1') === '1'; } catch (e) { return false; } }
   var SHAPES = { rect: 1, ellipse: 1, line: 1, arrow: 1 };
   var ERASE_W = 0.030;
   // the tab she was on before the whiteboard, so «رجوع للتطبيق» takes her back there
@@ -93,7 +114,11 @@
     root = $('tabWb');
     stage = $('wbStage'); wrap = $('wbWrap'); baseCv = $('wbBase');
     inkCv = $('wbInk'); liveCv = $('wbLive'); drawCv = liveCv;
-    ctxB = baseCv.getContext('2d'); ctxI = inkCv.getContext('2d'); ctxL = liveCv.getContext('2d'); ctxD = ctxI;
+    // مفيش desynchronized: على كروت أندرويد كتير بيترسم أسود ومش شفاف فوق السبورة
+    // والكانفس التانيين بيفضلوا عاديين عشان قراءة البكسلات والاختبارات تفضل سليمة
+    ctxB = baseCv.getContext('2d'); ctxI = inkCv.getContext('2d');
+    ctxL = liveCv.getContext('2d'); ctxD = ctxI;
+    W.desync = false;
     nameEl = $('wbName'); pageEl = $('wbNavPages'); emptyEl = $('wbEmpty');
   }
 
@@ -117,7 +142,7 @@
       + '    <div class="wbEmptyIc">🖊️</div>'
       + '    <b>السبورة جاهزة</b>'
       + '    <p>افتحي ملف PDF من جهازك واكتبي فوقه، أو اكتبي على سبورة فاضية. كل حاجة بتتحفظ على جهازك بس.</p>'
-      + '    <div class="wbEmptyBtns"><button id="wbOpen2" class="wbBtn">📄 افتحي PDF</button><button id="wbBlank2" class="wbBtn ghost">✏️ سبورة فاضية</button></div>'
+      + '    <div class="wbEmptyBtns"><button id="wbOpen2" class="wbBtn">' + ICON('open') + 'افتحي PDF</button><button id="wbBlank2" class="wbBtn ghost">' + ICON('pen') + 'سبورة فاضية</button></div>'
       + '  </div>'
       + '  <div class="wbWrap" id="wbWrap" style="display:none">'
       + '    <canvas id="wbBase"></canvas><canvas id="wbInk"></canvas><canvas id="wbLive"></canvas>'
@@ -167,8 +192,9 @@
       + '<button class="wbTool" data-insert="audiofile" aria-label="ملف صوتي"><span class="wbIc">🎵</span><span class="wbTbLbl">ملف صوت</span></button>'
       + '</div>'
       + '<div class="wbRow wbThickRow">'
-      + '<button class="wbThick" data-th="0.7" aria-label="رقيق"><i style="width:3px;height:3px"></i></button>'
-      + '<button class="wbThick on" data-th="1" aria-label="متوسط"><i style="width:6px;height:6px"></i></button>'
+      + '<button class="wbThick" data-th="0.35" aria-label="شعرة"><i style="width:2px;height:2px"></i></button>'
+      + '<button class="wbThick" data-th="0.7" aria-label="رقيق"><i style="width:4px;height:4px"></i></button>'
+      + '<button class="wbThick on" data-th="1" aria-label="متوسط"><i style="width:7px;height:7px"></i></button>'
       + '<button class="wbThick" data-th="1.7" aria-label="عريض"><i style="width:9px;height:9px"></i></button>'
       + '<button class="wbThick" data-th="2.6" aria-label="عريض جدًا"><i style="width:13px;height:13px"></i></button>'
       + '</div>'
@@ -188,6 +214,15 @@
       + '</div>'
       + '<button class="wbMoreToggle" id="wbMoreToggle" aria-label="أدوات أكتر">المزيد ⌄</button>'
       + '</div>'
+      + '<div class="wbQuick" id="wbQuick">'
+      + '<button class="wbQPen on" data-qpen="pen" aria-label="قلم عادي">عادي</button>'
+      + '<button class="wbQPen" data-qpen="marker" aria-label="ماركر">ماركر</button>'
+      + '<button class="wbQPen" data-qpen="ink" aria-label="قلم جاف">جاف</button>'
+      + '<span class="wbQSep"></span>'
+      + '<button class="wbQCol on" data-qc="#1d1d1f" style="--c:#1d1d1f" aria-label="أسود"></button>'
+      + '<button class="wbQCol" data-qc="#1f6feb" style="--c:#1f6feb" aria-label="أزرق"></button>'
+      + '<button class="wbQCol" data-qc="#c0392b" style="--c:#c0392b" aria-label="أحمر"></button>'
+      + '</div>'
       + '<div class="wbBar" id="wbZoomBox">'
       + '<button id="wbBackApp" class="wbBarBtn" aria-label="رجوع للتطبيق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/><path d="M9 12h9"/></svg></button>'
       + '<button id="wbUndo" class="wbBarBtn" aria-label="تراجع">↶</button>'
@@ -205,12 +240,13 @@
       + '<div class="wbSheet" id="wbMoreSheet" style="display:none"><div class="wbSheetIn wbMoreIn">'
       + '  <b>المزيد</b>'
       + '  <p class="wbMuted" id="wbMoreName" style="margin:2px 0 8px"></p>'
-      + '  <button class="wbMoreBtn" data-more="open">📄 فتح PDF</button>'
-      + '  <button class="wbMoreBtn" data-more="new">✏️ سبورة جديدة</button>'
-      + '  <button class="wbMoreBtn" data-more="files">📚 سبوراتي</button>'
-      + '  <button class="wbMoreBtn" data-more="paper">📐 ورق السبورة</button>'
-      + '  <button class="wbMoreBtn" data-more="share">📤 مشاركة</button>'
-      + '  <button class="wbMoreBtn" data-more="clear">🗑️ امسح الصفحة</button>'
+      + '  <button class="wbMoreBtn" data-more="open">' + ICON('open') + 'فتح PDF</button>'
+      + '  <button class="wbMoreBtn" data-more="new">' + ICON('pen') + 'سبورة جديدة</button>'
+      + '  <button class="wbMoreBtn" data-more="files">' + ICON('files') + 'سبوراتي</button>'
+      + '  <button class="wbMoreBtn" data-more="paper">' + ICON('paper') + 'ورق السبورة</button>'
+      + '  <button class="wbMoreBtn" data-more="share">' + ICON('share') + 'مشاركة</button>'
+      + '  <button class="wbMoreBtn" data-more="shapes" id="wbShapeBtn">✏️ تحويل الخط لشكل: مقفول</button>'
+      + '  <button class="wbMoreBtn" data-more="clear">' + ICON('trash') + 'امسح الكتابة على الصفحة</button>'
       + '  <button class="wbMoreBtn" data-more="back">↩ رجوع للتطبيق</button>'
       + '  <button class="wbMoreBtn ghost" data-more="close">إغلاق</button>'
       + '</div></div>'
@@ -261,8 +297,8 @@
     $('wbUndo').onclick = undo;
     $('wbRedo').onclick = redo;
     $('wbClear').onclick = clearPage;
-    $('wbZoomIn').onclick = function () { setZoom(zoomPct() * 1.4); };
-    $('wbZoomOut').onclick = function () { setZoom(zoomPct() / 1.4); };
+    $('wbZoomIn').onclick = function () { setZoom(zoomPct() * zoomStepUp()); };
+    $('wbZoomOut').onclick = function () { setZoom(zoomPct() / zoomStepDown()); };
     $('wbHome').onclick = function () {
       setView(homeView());
       hideTools();
@@ -286,11 +322,18 @@
       if (!b) { if (e.target === $('wbMoreSheet')) $('wbMoreSheet').style.display = 'none'; return; }
       var k = b.getAttribute('data-more');
       $('wbMoreSheet').style.display = 'none';
+      var sb0 = $('wbShapeBtn'); if (sb0) sb0.textContent = '✏️ تحويل الخط لشكل: ' + (shapeRecOn() ? 'مفتوح' : 'مقفول');
       if (k === 'open') $('wbOpen').click();
       else if (k === 'new') $('wbNew').click();
       else if (k === 'files') $('wbFiles').click();
       else if (k === 'paper') patternSheet();
       else if (k === 'share') $('wbShare').click();
+      else if (k === 'shapes') {
+        var onS = !shapeRecOn();
+        try { localStorage.setItem('wbShape.v1', onS ? '1' : '0'); } catch (e) {}
+        var sbS = $('wbShapeBtn'); if (sbS) sbS.textContent = '✏️ تحويل الخط لشكل: ' + (onS ? 'مفتوح' : 'مقفول');
+        toastFn(onS ? 'تحويل الخط لشكل: مفتوح — امسكي إيدك ساكنة في آخر الخط.' : 'تحويل الخط لشكل: مقفول.');
+      }
       else if (k === 'clear') $('wbClear').click();
       else if (k === 'back') backToApp();
     });
@@ -423,8 +466,8 @@
       var zb = e.target.closest('[data-zoom]');
       if (zb) {
         var zv = zb.getAttribute('data-zoom');
-        if (zv === 'in') setZoom(zoomPct() * 1.4);
-        else if (zv === 'out') setZoom(zoomPct() / 1.4);
+        if (zv === 'in') setZoom(zoomPct() * zoomStepUp());
+        else if (zv === 'out') setZoom(zoomPct() / zoomStepDown());
         else { setView(homeView()); toastFn('رجعت لـ١٠٠٪.'); }
         return;
       }
@@ -441,6 +484,7 @@
         var q = tb.querySelectorAll('[data-tool]');
         for (var i = 0; i < q.length; i++) q[i].classList.toggle('on', q[i] === t);
         if (S.tool !== 'select' && S.tool !== 'lasso' && (SEL.length || marq || lasso)) { selClear(); marq = null; lasso = null; redraw(); }
+        syncQuick();
         return;
       }
       var th = e.target.closest('[data-th]');
@@ -457,19 +501,45 @@
         if (S.tool === 'eraser') { S.tool = 'pen'; var q2 = tb.querySelectorAll('[data-tool]'); for (var j = 0; j < q2.length; j++) q2[j].classList.toggle('on', q2[j].getAttribute('data-tool') === 'pen'); }
         var q3 = tb.querySelectorAll('[data-c]');
         for (var k = 0; k < q3.length; k++) q3[k].classList.toggle('on', q3[k] === c);
+        syncQuick();
       }
     });
 
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (x) {}
     bindDraw();
+    bindQuick();
+    var resizeT = null;
     window.addEventListener('resize', function () {
+      // split screen and rotation fire a burst of resize events; wait until the size settles
+      if (resizeT) clearTimeout(resizeT);
+      resizeT = setTimeout(function () { resizeT = null; afterResize(); }, 90);
+    });
+    function afterResize() {
+      // the window has already changed size, so the old view was drawn for the size in S.vw/S.vh
       var ow = S.vw || viewW(), oh = S.vh || viewH();
       var cx = S.view ? S.view.x + ow / 2 / S.view.s : 0;
       var cy = S.view ? S.view.y + oh / 2 / S.view.s : 0;
+      // was the whole page on screen before the change? then keep the whole page on screen
+      var pw = (S.kind === 'pdf' && S.pdf) ? S.refW : 800, ph = (S.kind === 'pdf' && S.pdf) ? S.refH : 1130;
+      var wasFit = S.view ? (pw * S.view.s <= ow * 1.03 && ph * S.view.s <= oh * 1.03) : true;
       fitStage();
-      if (S.view) { S.view.x = cx - viewW() / 2 / S.view.s; S.view.y = cy - viewH() / 2 / S.view.s; }
-      if (root.style.display !== 'none' && wrap.style.display !== 'none') layout(true);
-    });
+      if (S.view) {
+        if (wasFit) {
+          // she was looking at the whole page: a split screen shows the whole page too
+          S.view = homeView();
+        } else {
+          // zoomed in on purpose: keep the same zoom and the same spot in the middle
+          S.view.x = cx - viewW() / 2 / S.view.s;
+          S.view.y = cy - viewH() / 2 / S.view.s;
+        }
+      }
+      // the canvas is changing size, so the rendered page bitmap no longer matches it:
+      // drop the "already drawn" marker, or the board keeps a blank page forever
+      S.renderedPage = -1; pagePxScale = 0; S.renderKey = null;
+      if (root.style.display === 'none' || wrap.style.display === 'none') return;
+      layout(true);
+      if (S.kind === 'pdf' && S.pdf) scheduleHiRes();
+    }
     document.addEventListener('visibilitychange', function () { if (document.hidden) { flush(); stopVoice(); } });
     window.addEventListener('pagehide', flush);
   }
@@ -543,10 +613,15 @@
 
   /* the scale at which 100% is shown: a PDF page fitted to the screen, or the
      old 800x1130 board for a blank canvas (keeps every old stroke where it was) */
-  function fitScale() {
-    if (S.kind === 'pdf' && S.pdf) return Math.min(viewW() / S.refW, viewH() / S.refH) * 0.97;
-    return Math.min(viewW() / 800, viewH() / 1130);
+  function fitScaleFor(w, h) {
+    if (S.kind === 'pdf' && S.pdf) return Math.min(w / S.refW, h / S.refH) * 0.97;
+    return Math.min(w / 800, h / 1130);
   }
+  function fitScale() { return fitScaleFor(viewW(), viewH()); }
+  var ZOOM_MIN = 0.20;   // ٢٠٪ من مقاس «الصفحة كاملة» = الصفحة صغيرة وواضحة
+  var ZOOM_MAX = 40;     // ٤٠٠٠٪ = ~٦٢ بيكسل جهاز لكل نقطة PDF، الحرف بيملا الشاشة
+  function zoomStepUp() { return zoomPct() < 400 ? 1.4 : 1.7; }
+  function zoomStepDown() { return zoomPct() > 500 ? 1.7 : 1.4; }
   function homeView() {
     var fs = fitScale();
     if (S.kind === 'pdf' && S.pdf) {
@@ -554,11 +629,26 @@
     }
     return { x: (800 - viewW() / fs) / 2, y: (1130 - viewH() / fs) / 2, s: fs };
   }
+  var zoomT = 0;
+  // الرسم بعد ما الزووم يهدى: أثناء الإيماءة بنكبّر الصورة الموجودة بالـCSS (رخيص)،
+  // وبعدها بنعمل رسمة واحدة. قبل كده كان بيترسم مع كل خطوة زووم.
+  function scheduleZoomSettle() {
+    if (zoomT) clearTimeout(zoomT);
+    zoomT = setTimeout(function () {
+      zoomT = 0;
+      if (!S.view) return;
+      if (S.kind === 'pdf' && S.pdf) renderBase(); else paint();
+    }, 200);
+  }
   function setView(v, paintNow) {
     S.view = { x: v.x, y: v.y, s: v.s };
     applyView();
     zoomLabel();
-    if (paintNow !== false) paint();
+    if (paintNow === false) { scheduleZoomSettle(); return; }
+    paint();
+    // the page bitmap is tied to the zoom level: without this the PDF stays at the old
+    // resolution and looks blurry the moment she zooms in
+    if (S.kind === 'pdf' && S.pdf) scheduleHiRes();
   }
   function applyView() {
     var rv = S.rview, v = S.view;
@@ -587,6 +677,7 @@
   /* rasterise the whole view: paper, then every stroke */
   function paint() {
     if (!stage || wrap.style.display === 'none') return;
+    W.paints = (W.paints || 0) + 1;
     sizeCanvases();
     S.rview = { x: S.view.x, y: S.view.y, s: S.view.s };
     wrap.style.transform = 'none';
@@ -604,10 +695,10 @@
   function zoomPct() { return Math.round((S.view.s / fitScale()) * 100); }
   function setZoom(z) {   // z = fraction of 100%
     var fs = fitScale();
-    var target = Math.max(fs * 0.25, Math.min(fs * 4, fs * (z / 100)));
+    var target = Math.max(fs * ZOOM_MIN, Math.min(fs * ZOOM_MAX, fs * (z / 100)));
     var v = S.view, cx = viewW() / 2, cy = viewH() / 2;
     var wx = v.x + cx / v.s, wy = v.y + cy / v.s;
-    setView({ x: wx - cx / target, y: wy - cy / target, s: target });
+    setView({ x: wx - cx / target, y: wy - cy / target, s: target }, false);
   }
   function showNav(on) {
     var n = $('wbNav');
@@ -644,6 +735,7 @@
   }
   function hideTools() {
     var t = $('wbTools'); if (t) t.style.display = 'none';
+    var qk0 = $('wbQuick'); if (qk0) qk0.style.display = 'flex';
     var mt = $('wbMoreToggle'); if (mt && t && t.classList.contains('open')) { t.classList.remove('open'); mt.textContent = 'المزيد ⌄'; }
     var p = $('wbZoomPop'); if (p) p.style.display = 'none';
   }
@@ -671,7 +763,39 @@
     var t = $('wbTools'); if (!t) return;
     var pop = $('wbZoomPop'); if (pop) pop.style.display = 'none';
     t.style.display = (t.style.display === 'flex') ? 'none' : 'flex';
+    // الشيت لما يفتح بياخد مكان الصف السريع، ويرجع تاني لما يقفل
+    var qk1 = $('wbQuick'); if (qk1) qk1.style.display = (t.style.display === 'flex') ? 'none' : 'flex';
     if (t.style.display === 'flex') { fitPanel(); requestAnimationFrame(fitPanel); }
+  }
+  // الصف السريع: ٣ أقلام و٣ ألوان ظاهرين دايمًا، دوسة واحدة
+  function syncQuick() {
+    var qk = $('wbQuick');
+    if (!qk) return;
+    var qp = qk.querySelectorAll('[data-qpen]'), i;
+    for (i = 0; i < qp.length; i++) qp[i].classList.toggle('on', qp[i].getAttribute('data-qpen') === S.tool);
+    var qc = qk.querySelectorAll('[data-qc]');
+    for (i = 0; i < qc.length; i++) qc[i].classList.toggle('on', qc[i].getAttribute('data-qc') === S.color);
+  }
+  function bindQuick() {
+    var qk = $('wbQuick');
+    if (!qk) return;
+    qk.addEventListener('click', function (e) {
+      var pb = e.target.closest('[data-qpen]');
+      if (pb) {
+        S.tool = pb.getAttribute('data-qpen');
+        if (SEL.length || marq || lasso) { selClear(); marq = null; lasso = null; }
+        syncBar(); syncQuick(); redraw();
+        return;
+      }
+      var cb = e.target.closest('[data-qc]');
+      if (cb) {
+        S.color = cb.getAttribute('data-qc');
+        if (selectedNote) setNoteColour(selectedNote, S.color);
+        if (S.tool === 'eraser') S.tool = 'pen';
+        syncBar(); syncQuick(); redraw();
+      }
+    });
+    syncQuick();
   }
   function syncBar() {
     var pen = $('wbPenBtn'), er = $('wbEraserBtn'), selb = $('wbSelBtn');
@@ -690,7 +814,7 @@
       if (S.kind === 'pdf' && S.pdf) renderBase(); else paint();
     }, 220);
   }
-  function showBoard() { fitStage(); emptyEl.style.display = 'none'; wrap.style.display = 'block'; if (!S.view) S.view = homeView(); layout(); }
+  function showBoard() { fitStage(); emptyEl.style.display = 'none'; wrap.style.display = 'block'; if (!S.view) S.view = homeView(); layout(); try { loadPdfjs(); } catch (e) {} }
 
   /* ---------------- pdf ---------------- */
   var pdfjsP = null;
@@ -717,9 +841,21 @@
     return Promise.resolve('h' + h.toString(16) + '_' + v.length);
   }
 
+  function looksPdf(buf) {
+    try {
+      var v = new Uint8Array(buf, 0, Math.min(1024, buf.byteLength || 0));
+      for (var i = 0; i + 4 < v.length; i++) if (v[i] === 0x25 && v[i + 1] === 0x50 && v[i + 2] === 0x44 && v[i + 3] === 0x46) return true;
+      return false;
+    } catch (e) { return true; }
+  }
+
   function openFile(file) {
+    if (!file) { toastFn('الملف مش راضي يوصل. جرّبي تختاريه تاني.'); return; }
     if (/^rafeeq-data-.*\.txt$/i.test(file.name) || /\.rafeeq$/i.test(file.name)) { toastFn('ده ملف نقل بيانات، افتحيه من شاشة «نقل البيانات».'); return; }
-    if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { toastFn('اختاري ملف PDF.'); return; }
+    var okName = /\.pdf$/i.test(String(file.name || ''));
+    var okType = file.type === 'application/pdf' || file.type === 'application/octet-stream' || !file.type;
+    if (!okName && !okType) { toastFn('اختاري ملف PDF.'); return; }
+    if (!file.size) { toastFn('الملف اللي وصل فاضي (٠ بايت) — يمكن النقل ما كمّلش. جرّبي تبعته تاني.'); return; }
     toastFn('بفتح الملف…');
     var reader = new FileReader();
     reader.onload = function () {
@@ -774,39 +910,99 @@
     }).catch(function (e) {
       S.loading = false;
       W.lastErr = String(e && (e.stack || e.message || e));
-      toastFn('الملف مش راضي يفتح (ممكن يكون تالف أو محمي). جرّبي ملف تاني.');
+      var nm = (doc && doc.name) || 'الملف';
+      var sz = (buf && buf.byteLength) ? Math.round(buf.byteLength / 1024) + ' كيلو' : '';
+      if (e && e.name === 'PasswordException') toastFn('«' + nm + '» متقفل بكلمة سر، فمش هينفع يفتح هنا. افتحيه في قارئ PDF وشيلي الباسورد الأول.');
+      else if (buf && !looksPdf(buf)) toastFn('«' + nm + '» مش ملف PDF أصلي' + (sz ? ' (حجمه ' + sz + ')' : '') + '. جرّبي تنزّليه تاني.');
+      else toastFn('الملف مش راضي يفتح' + (sz ? ' (حجمه ' + sz + ')' : '') + '. ممكن يكون تالف. جرّبي ملف تاني.');
     });
   }
 
   var pageCv = document.createElement('canvas');
+  var pageTmp = document.createElement('canvas');
   var pagePxScale = 0;
+
+  // الصفحة بتترسم بالحجم اللي بتتعرض بيه على الشاشة، وللمنطقة الظاهرة بس (زائد هامش).
+  // قبل كده كانت بتترسم مرة واحدة بمقاس محدود وبعدين تتكبّر، فكانت بتبان مهزوزة وباهتة.
+  function pdfCropRect() {
+    var v = S.view || homeView();
+    var ww = viewW() / v.s, hh = viewH() / v.s;
+    var pad = 0.12;
+    var x0 = Math.max(0, v.x - ww * pad), y0 = Math.max(0, v.y - hh * pad);
+    var x1 = v.x + ww * (1 + pad), y1 = v.y + hh * (1 + pad);
+    if (S.refW) x1 = Math.min(S.refW, x1);
+    if (S.refH) y1 = Math.min(S.refH, y1);
+    if (!(x1 > x0)) x1 = x0 + 1;
+    if (!(y1 > y0)) y1 = y0 + 1;
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
 
   function renderBase() {
     if (!S.pdf || S.kind !== 'pdf') return Promise.resolve();
+    // مش بنرسم وإحنا لسه من غير مقاس (كان بيطلع صورة ٣٠٠ بكسل وبعدها رسمة تانية على الفاضي)
+    if (!viewW() || !viewH()) { scheduleHiRes(); return Promise.resolve(); }
+    W.renders = (W.renders || 0) + 1;
     var idx = S.pageIndex;
-    var want = Math.max(0.5, Math.min(3.2, S.view.s * DPR() * 1.35));
-    if (S.renderedPage === idx && pagePxScale && Math.abs(Math.log(want / pagePxScale)) < 0.45) {
-      paint(); return Promise.resolve();
+    var dpr = DPR();
+    var crop = pdfCropRect();
+    // بيكسل الجهاز الحقيقي × التكبير: الرسمة تطلع حادّة زي الخط اللي بترسمه
+    // سقف الدقة لازم يغطي أقصى زووم: عند ٤٠٠٠٪ إحنا محتاجين ~٦٠ بيكسل لكل نقطة.
+    // الـ6MP تحت بيتحسب على المنطقة الظاهرة بس، فالذاكرة تفضل صغيرة
+    // سقف الدقة: مش بنزوّد دقة الرسم مع الزووم بلا حدود، وبنسقّف الصفحة بـ٣ مليون بكسل
+    var want = Math.max(0.5, Math.min(8, (S.view ? S.view.s : 1) * dpr * 1.15));
+    var cap = Math.sqrt(3000000 / Math.max(1, crop.w * crop.h));
+    if (want > cap) want = Math.max(0.5, cap);
+    // أول صورة للصفحة بتترسم بدقة أخف عشان تظهر بسرعة، وبعدها بنرقّيها
+    var firstPass = !pageCv.width || !pageCv.height;
+    if (firstPass && want > 1.5) want = 1.5;
+    var needRender = !(S.renderedPage === idx && pagePxScale && pageCv.width && pageCv.height && S.pageCrop);
+    if (!needRender) {
+      var cr = S.pageCrop, sc = (S.view ? S.view.s : 1) || 1;
+      var moved = Math.abs(cr.x - crop.x) > 4 / sc || Math.abs(cr.y - crop.y) > 4 / sc ||
+                  Math.abs(cr.w - crop.w) > 8 / sc || Math.abs(cr.h - crop.h) > 8 / sc;
+      var ratio = want / pagePxScale;
+      needRender = moved || ratio > 1.06 || ratio < (1 / 1.6);
     }
-    var rk = idx + '@' + want.toFixed(2);
+    if (!needRender) { paint(); return Promise.resolve(); }
+    var rk = idx + '@' + want.toFixed(2) + '#' + crop.x.toFixed(1) + ',' + crop.y.toFixed(1) + ',' + crop.w.toFixed(1);
     if (S.renderTask && S.renderKey === rk) return S.renderTask.promise.catch(function () {});
-    if (S.renderTask) { try { S.renderTask.cancel(); } catch (e) {} S.renderTask = null; }
+    if (S.renderTask) {
+      try { S.renderTask.cancel(); } catch (e) {}
+      S.renderTask = null;
+      // الصورة القديمة بتفضل معروضة (متكبّرة بالـCSS) لحد ما الجديدة تخلص
+    }
     return S.pdf.getPage(idx + 1).then(function (page) {
       if (idx !== S.pageIndex) return;
       var vp = page.getViewport({ scale: 1 });
       S.refW = vp.width; S.refH = vp.height;
-      var scale = want;
-      pageCv.width = Math.max(1, Math.round(vp.width * scale));
-      pageCv.height = Math.max(1, Math.round(vp.height * scale));
-      var view = page.getViewport({ scale: scale });
+      crop = pdfCropRect();          // بعد ما عرفنا مقاس الصفحة
+      pageTmp.width = Math.max(1, Math.round(crop.w * want));
+      pageTmp.height = Math.max(1, Math.round(crop.h * want));
+      var view = page.getViewport({ scale: want });
       S.renderKey = rk;
-      S.renderTask = page.render({ canvasContext: pageCv.getContext('2d'), viewport: view });
+      S.renderTask = page.render({
+        canvasContext: pageTmp.getContext('2d'),
+        viewport: view,
+        transform: [1, 0, 0, 1, -crop.x * want, -crop.y * want]
+      });
       return S.renderTask.promise.then(function () {
-        S.renderTask = null; S.renderedPage = idx; pagePxScale = scale;
+        S.renderTask = null;
+        // بنحوّل الصورة الجديدة مكان القديمة مرة واحدة، فمفيش لحظة صفحة فاضية
+        try {
+          pageCv.width = pageTmp.width; pageCv.height = pageTmp.height;
+          pageCv.getContext('2d').drawImage(pageTmp, 0, 0);
+        } catch (x) {}
+        S.renderedPage = idx; pagePxScale = want; S.pageCrop = crop;
         try { page.cleanup(); } catch (e) {}
         paint();
-      }).catch(function (e) { S.renderTask = null; S.renderKey = null; });
-    }).catch(function (e) { S.lastRenderErr = String(e && (e.message || e)); });
+        if (firstPass) scheduleHiRes();   // بعد ما الصفحة بانت، نرقّي الدقة في الخلفية
+      }).catch(function (e) {
+        S.renderTask = null; S.renderKey = null;
+        S.lastRenderErr = String(e && (e.message || e));
+      });
+    }).catch(function (e) {
+      S.lastRenderErr = String(e && (e.message || e));
+    });
   }
 
   /* paper is drawn in world space so it moves with the canvas when you pan */
@@ -859,15 +1055,24 @@
         ctxB.stroke();
       }
     }
+    if (S.kind === 'pdf' && !pageCv.width && !S.renderTask) { try { scheduleHiRes(); } catch (e) {} }
     if (S.kind === 'pdf' && pageCv.width) {
       var px = (0 - v.x) * v.s, py = (0 - v.y) * v.s;
       var pw = S.refW * v.s, ph = S.refH * v.s;
-      ctxB.save();
-      ctxB.shadowColor = 'rgba(24,20,32,.20)'; ctxB.shadowBlur = 14; ctxB.shadowOffsetY = 3;
+      // ظل بـshadowBlur كان بيكلّف كتير على تابلت ضعيف (بيتعاد رسمه مع كل خط).
+      // إطار رفيع بيدّي نفس الفصل بين الورقة والخلفية من غير التكلفة دي
       ctxB.fillStyle = '#ffffff';
       ctxB.fillRect(px, py, pw, ph);
-      ctxB.restore();
-      ctxB.drawImage(pageCv, px, py, pw, ph);
+      ctxB.strokeStyle = 'rgba(24,20,32,.16)';
+      ctxB.lineWidth = 1;
+      ctxB.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+      try { ctxB.imageSmoothingEnabled = true; ctxB.imageSmoothingQuality = 'high'; } catch (e) {}
+      var pc = S.pageCrop;
+      if (pc && pc.w > 0 && pc.h > 0) {
+        ctxB.drawImage(pageCv, (pc.x - v.x) * v.s, (pc.y - v.y) * v.s, pc.w * v.s, pc.h * v.s);
+      } else {
+        ctxB.drawImage(pageCv, px, py, pw, ph);
+      }
     }
   }
 
@@ -883,7 +1088,12 @@
       $('wbSub').textContent = 'صفحة ' + AR(i + 1) + ' من ' + AR(S.pageCount) + ' · بيتحفظ على جهازك';
       return loadStrokes();
     }).then(function (rec) {
-      S.strokes = rec.strokes || []; S.notes = rec.notes || []; S.texts = rec.texts || []; hist = []; rhist = [];
+      S.strokes = rec.strokes || []; S.notes = rec.notes || []; S.texts = rec.texts || [];
+      // الصور والتسجيلات بتاعة الصفحة دي كمان: من غير السطرين دول كانت صور السبورة القديمة
+      // بتفضل مرسومة فوق صفحة الـPDF، فتبان الصفحة كأنها مفتحتش
+      S.imgs = rec.imgs || []; S.audios = rec.audios || [];
+      selectedImg = null; selectedAudio = null;
+      hist = []; rhist = [];
       return renderBase();
     }).then(function () {
       if (!S.view) S.view = homeView();
@@ -1083,35 +1293,229 @@
   }
   var IMG_MAX_BYTES = 12 * 1024 * 1024;   // أقصى حجم للصورة الواحدة
   var IMG_MAX_COUNT = 20;                 // أقصى عدد صور في الفتحة الواحدة
+  var IMG_SMALL = 1200;   // محاولة تانية بحجم أصغر: كانفس ضخم ساعات مش بيتصدّر في WebView
+  function imgLog(step, file, extra) {
+    try {
+      console.log('[wb-img] ' + step + ' | name=' + ((file && file.name) || '?') +
+        ' type=' + ((file && file.type) || '-') + ' size=' + ((file && file.size) || 0) +
+        (extra ? ' | ' + extra : ''));
+    } catch (e) {}
+  }
+  // نوع الصورة من أول بايتات الملف — مش من الاسم ولا من نوع الـmime، لأن اللي جاي من
+  // content:// ساعات بيوصل من غير نوع ومن غير امتداد
+  function sniffImg(file) {
+    return new Promise(function (resolve) {
+      try {
+        if (!file || !file.size) { resolve({ kind: 'empty', head: '' }); return; }
+        var fr = new FileReader();
+        fr.onload = function () {
+          var b = new Uint8Array(fr.result || []), h = '';
+          for (var i = 0; i < Math.min(12, b.length); i++) h += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+          var t = 'unknown';
+          if (h.indexOf('ffd8ff') === 0) t = 'jpeg';
+          else if (h.indexOf('89504e47') === 0) t = 'png';
+          else if (h.indexOf('47494638') === 0) t = 'gif';
+          else if (h.indexOf('424d') === 0) t = 'bmp';
+          else if (h.indexOf('52494646') === 0 && h.indexOf('57454250') > 0) t = 'webp';
+          else if (h.indexOf('49492a00') === 0 || h.indexOf('4d4d002a') === 0) t = 'tiff';
+          else if (h.indexOf('66747970') > 0 || h.indexOf('68656963') > 0 || h.indexOf('6d696631') > 0) t = 'heic';
+          resolve({ kind: t, head: h.slice(0, 16) });
+        };
+        fr.onerror = function () { resolve({ kind: 'unknown', head: '' }); };
+        fr.readAsArrayBuffer(file.slice(0, 12));
+      } catch (e) { resolve({ kind: 'unknown', head: '' }); }
+    });
+  }
+  // ١) object URL  ٢) FileReader → data URL   (لو الأول اترفض في الـWebView)
+  function imgDecode(file) {
+    return new Promise(function (resolve, reject) {
+      var tries = [
+        function (ok, bad) {
+          var url = URL.createObjectURL(file);
+          var im = new Image();
+          im.onload = function () { ok(im, function () { try { URL.revokeObjectURL(url); } catch (e) {} }); };
+          im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} bad('objectURL'); };
+          im.src = url;
+        },
+        function (ok, bad) {
+          var fr = new FileReader();
+          fr.onload = function () {
+            var im = new Image();
+            im.onload = function () { ok(im, function () {}); };
+            im.onerror = function () { bad('dataURL'); };
+            im.src = String(fr.result);
+          };
+          fr.onerror = function () { bad('read'); };
+          fr.readAsDataURL(file);
+        }
+      ];
+      var i = 0, why = [];
+      (function next() {
+        if (i >= tries.length) { reject('decode:' + why.join('+')); return; }
+        tries[i++](function (im, release) { resolve({ im: im, release: release }); },
+                   function (r) { why.push(r); next(); });
+      })();
+    });
+  }
+  // الكاميرا بتكتب اتجاه الصورة في EXIF، وبعض إصدارات الـWebView بتتجاهله
+  // لما الصورة تتحوّل لـbitmap، فالصورة تطلع متقلوبة. بنقراه بنفسنا ونلفّها.
+  function exifOrientation(file) {
+    return new Promise(function (resolve) {
+      var res = { orient: 1, sw: 0, sh: 0 };
+      try {
+        var fr = new FileReader();
+        fr.onload = function () {
+          try {
+            var b = new DataView(fr.result);
+            if (b.byteLength < 4 || b.getUint16(0) !== 0xFFD8) { resolve(res); return; }
+            var off = 2, len = b.byteLength;
+            while (off + 4 < len) {
+              if (b.getUint8(off) !== 0xFF) { off++; continue; }
+              var marker = b.getUint8(off + 1);
+              var size = b.getUint16(off + 2);
+              if (marker === 0xE1) {
+                var p = off + 4;
+                if (b.getUint32(p) === 0x45786966) {   // 'Exif'
+                  var tiff = p + 6;
+                  var little = b.getUint16(tiff) === 0x4949;
+                  var ifd = tiff + b.getUint32(tiff + 4, little);
+                  var count = b.getUint16(ifd, little);
+                  for (var i = 0; i < count; i++) {
+                    var e = ifd + 2 + i * 12;
+                    if (b.getUint16(e, little) === 0x0112) { res.orient = b.getUint16(e + 8, little) || 1; }
+                  }
+                }
+              }
+              // أبعاد الصورة زي ما هي متخزنة (قبل أي لف)
+              if ((marker >= 0xC0 && marker <= 0xC3) || (marker >= 0xC5 && marker <= 0xC7) ||
+                  (marker >= 0xC9 && marker <= 0xCB) || (marker >= 0xCD && marker <= 0xCF)) {
+                res.sh = b.getUint16(off + 5); res.sw = b.getUint16(off + 7);
+              }
+              if (marker === 0xDA) break;
+              off += 2 + size;
+            }
+            resolve(res);
+          } catch (e) { resolve(res); }
+        };
+        fr.onerror = function () { resolve(res); };
+        fr.readAsArrayBuffer(file.slice(0, 262144));
+      } catch (e) { resolve(res); }
+    });
+  }
+  function imgEncode(im, maxEdge, orient) {
+    return new Promise(function (resolve, reject) {
+      var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+      if (!iw || !ih) { reject('size'); return; }
+      var sc = Math.min(1, maxEdge / Math.max(iw, ih));
+      var tw = Math.max(1, Math.round(iw * sc)), th = Math.max(1, Math.round(ih * sc));
+      var o = orient | 0;
+      var swap = (o >= 5 && o <= 8);          // ٥–٨ معناها الصورة متخزنة بالعرض
+      var c = document.createElement('canvas');
+      c.width = swap ? th : tw; c.height = swap ? tw : th;
+      var g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.save();
+      // اللف حسب اتجاه EXIF
+      if (o === 2) { g.translate(tw, 0); g.scale(-1, 1); }
+      else if (o === 3) { g.translate(tw, th); g.rotate(Math.PI); }
+      else if (o === 4) { g.translate(0, th); g.scale(1, -1); }
+      else if (o === 5) { g.translate(0, 0); g.rotate(Math.PI / 2); g.scale(1, -1); }
+      else if (o === 6) { g.translate(th, 0); g.rotate(Math.PI / 2); }
+      else if (o === 7) { g.translate(th, tw); g.rotate(Math.PI / 2); g.scale(-1, 1); }
+      else if (o === 8) { g.translate(0, tw); g.rotate(-Math.PI / 2); }
+      try { g.drawImage(im, 0, 0, tw, th); } catch (e) { g.restore(); reject('draw'); return; }
+      g.restore();
+      var done = false;
+      var okBlob = function (blob) {
+        if (done) return; done = true;
+        if (blob) { resolve({ blob: blob, tw: tw, th: th }); return; }
+        reject('encode');
+      };
+      try {
+        c.toBlob(function (blob) {
+          if (blob) { okBlob(blob); return; }
+          // بعض إصدارات الـWebView بترجع null من toBlob لكانفس كبير: نجرب dataURL
+          try {
+            var d = c.toDataURL('image/jpeg', 0.85);
+            var m = /^data:image\/jpeg;base64,(.+)$/.exec(d || '');
+            if (m) {
+              var bin = atob(m[1]), arr = new Uint8Array(bin.length);
+              for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+              okBlob(new Blob([arr], { type: 'image/jpeg' }));
+              return;
+            }
+          } catch (e) {}
+          okBlob(null);
+        }, 'image/jpeg', 0.85);
+      } catch (e) { okBlob(null); }
+    });
+  }
   function prepImage(file) {
     return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var im = new Image();
-      im.onload = function () {
-        var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
-        URL.revokeObjectURL(url);
-        if (!iw || !ih) { reject('bad'); return; }
-        var sc = Math.min(1, IMG_MAX / Math.max(iw, ih));
-        var tw = Math.max(1, Math.round(iw * sc)), th = Math.max(1, Math.round(ih * sc));
-        var c = document.createElement('canvas');
-        c.width = tw; c.height = th;
-        var g = c.getContext('2d');
-        g.fillStyle = '#fff'; g.fillRect(0, 0, tw, th);
-        g.drawImage(im, 0, 0, tw, th);
-        c.toBlob(function (blob) {
-          if (!blob) { reject('encode'); return; }
-          resolve({ blob: blob, tw: tw, th: th, name: (file.name || 'صورة') });
-        }, 'image/jpeg', 0.85);
-      };
-      im.onerror = function () { URL.revokeObjectURL(url); reject('format'); };
-      im.src = url;
+      if (!file || !file.size) { reject('empty'); return; }
+      imgDecode(file).then(function (d) {
+        exifOrientation(file).then(function (meta) {
+        // لو المتصفح لفّ الصورة بنفسه (الأبعاد بقت مقلوبة عن المتخزن) منلفّهاش تاني
+        var orient = (meta.orient > 1 && d.im.naturalWidth === meta.sw && d.im.naturalHeight === meta.sh) ? meta.orient : 1;
+        imgEncode(d.im, IMG_MAX, orient).then(function (r) {
+          try { d.release(); } catch (e) {}
+          resolve({ blob: r.blob, tw: r.tw, th: r.th, name: (file.name || 'صورة') });
+        }, function (e1) {
+          // فشل التصدير بالحجم الكامل: بنجرب ١٢٠٠ بكسل قبل ما نستسلم
+          imgEncode(d.im, IMG_SMALL, orient).then(function (r) {
+            try { d.release(); } catch (e) {}
+            resolve({ blob: r.blob, tw: r.tw, th: r.th, name: (file.name || 'صورة') });
+          }, function (e2) {
+            try { d.release(); } catch (e) {}
+            reject(e2 || e1 || 'encode');
+          });
+        });
+        });
+      }, function (e) { reject(e); });
     });
+  }
+  // الصورة بتتحفظ في الكاش كـbitmap؛ لو createImageBitmap مش راضي، بنحفظ <img> بدالها
+  // (drawImage بيقبل الاتنين)
+  function bitmapOrImage(blob) {
+    return new Promise(function (resolve, reject) {
+      var fallback = function () {
+        try {
+          var url = URL.createObjectURL(blob);
+          var im = new Image();
+          im.onload = function () { try { URL.revokeObjectURL(url); } catch (e) {} resolve(im); };
+          im.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject('bitmap+img'); };
+          im.src = url;
+        } catch (e) { reject('bitmap+img'); }
+      };
+      try {
+        if (typeof createImageBitmap !== 'function') { fallback(); return; }
+        createImageBitmap(blob).then(resolve, function () { fallback(); });
+      } catch (e) { fallback(); }
+    });
+  }
+  function imgWhy(e) {
+    var t = String(e || '');
+    if (t === 'empty') return 'الملف فاضي';
+    if (t.indexOf('decode') === 0) return 'فك الترميز';
+    if (t === 'encode') return 'تصدير';
+    if (t === 'draw') return 'رسم';
+    if (t === 'size') return 'أبعاد';
+    if (t === 'heic') return 'HEIC';
+    if (t.indexOf('bitmap') === 0) return 'bitmap';
+    if (t.indexOf('store') === 0) return 'حفظ';
+    return t || 'خطأ';
   }
   // صور كتير مرة واحدة: بنجهزهم واحد ورا التاني (ترتيب ثابت وذاكرة معقولة)،
   // وبعدين بنحطهم في شبكة وسط الشاشة من غير ما يركبوا على بعض
   function insertPictures(list) {
     var files = [].slice.call(list || []).filter(function (f) {
-      return f && (/^image\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name || ''));
+      if (!f) return false;
+      var ty = String(f.type || '').toLowerCase(), nm = String(f.name || '');
+      if (/^image\//.test(ty)) return true;
+      if (/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif|tiff?)$/i.test(nm)) return true;
+      // من content:// النوع والاسم ساعات بيوصلوا فاضيين — مش بنرفض قبل ما نشوف البايتات
+      if (!ty || ty === 'application/octet-stream') return true;
+      return false;
     });
     if (!files.length) { toastFn('اختاري صور.'); return; }
     var tooMany = Math.max(0, files.length - IMG_MAX_COUNT);
@@ -1123,21 +1527,29 @@
       return;
     }
     toastFn(take.length > 1 ? ('بجهّز ' + AR(take.length) + ' صور…') : 'بجهّز الصورة…');
-    var made = [], bad = 0, i = 0;
+    var made = [], bad = 0, why = [], i = 0;
     function step() {
       if (i >= take.length) { done(); return; }
       var f = take[i++];
-      prepImage(f).then(function (r) {
-        var id = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        return put('files', { id: id, blob: r.blob, name: r.name, kind: 'img', added: Date.now() })
-          .then(function () { return createImageBitmap(r.blob); })
-          .then(function (bm) { imgCache[id] = bm; made.push({ id: id, tw: r.tw, th: r.th }); })
-          .catch(function () { bad++; });
-      }).catch(function () { bad++; }).then(step);
+      imgLog('pick', f);
+      sniffImg(f).then(function (sn) {
+        imgLog('sniff', f, sn.kind + ' head=' + sn.head);
+        if (sn.kind === 'heic') { bad++; why.push('HEIC'); step(); return; }
+        return prepImage(f).then(function (r) {
+          var id = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          return put('files', { id: id, blob: r.blob, name: r.name, kind: 'img', added: Date.now() })
+            .then(function () { return bitmapOrImage(r.blob); })
+            .then(function (bm) { imgCache[id] = bm; made.push({ id: id, tw: r.tw, th: r.th }); imgLog('ok', f, r.tw + 'x' + r.th); })
+            .catch(function (e) { bad++; why.push('store:' + imgWhy(e)); imgLog('fail-store', f, e); });
+        }).catch(function (e) { bad++; why.push(imgWhy(e)); imgLog('fail', f, e); });
+      }).then(step, function () { bad++; why.push('sniff'); step(); });
     }
     function done() {
       if (!made.length) {
-        toastFn('مش عارفة أفتح الصور دي. جرّبي JPEG أو سكرين شوت.');
+        var uniq = [];
+        why.forEach(function (w) { if (uniq.indexOf(w) < 0) uniq.push(w); });
+        imgLog('all-failed', null, uniq.join(' + '));
+        toastFn('مش عارفة أفتح الصور دي' + (uniq.length ? ' (' + uniq.join(' + ') + ')' : '') + '. جرّبي JPEG أو سكرين شوت.');
         return;
       }
       var v = S.rview || S.view || homeView(), vw = viewW(), vh = viewH();
@@ -1282,6 +1694,8 @@
   // كل اللي جوه الخط الحر: رسمة قلم، منحنى، نص، صورة، ملاحظة، تسجيل صوتي.
   // بعد التحديد: سحب للتحريك، مقبضين للتكبير، وزراير نسخ/مسح/إلغاء.
   var selSet = [], selBox = null, marq = null, lasso = null, SEL = [];
+  // قفل النسبة: لما يتقفل، مقابض الحدود كمان بتحافظ على نسبة الصورة
+  var LOCK_AR = false;
   var lastPT = 'mouse';   // آخر نوع إصبع لمس السبورة: قلم / صباع / ماوس
 
   function translateStroke(s, dx, dy) {
@@ -1303,7 +1717,7 @@
   function itemBB(k, o) {
     if (k === 's') return o.bb || bboxOf(o);
     if (k === 'a') { var r = (o.r || audioR()) * 1.12; return [o.x - r, o.y - r, o.x + r, o.y + r]; }
-    if (k === 't') return [o.x, o.y, o.x + o.w, o.y + (o.h || 400)];
+    if (k === 't') return [o.x, o.y, o.x + o.w, o.y + (o.h || textRowsH(o))];
     return [o.x, o.y, o.x + o.w, o.y + o.h];
   }
   function selAdd(k, o) {
@@ -1312,6 +1726,12 @@
     SEL.push({ k: k, o: o });
   }
   function selClear() { SEL = []; selSet = []; selBox = null; }
+  // إطار التحديد بياكل الشاشة وبيقعد بعد ما تبدأ تكتب، فبنفضيه في أول أي حركة جديدة
+  function dropPicked() {
+    if (!selectedNote && !selectedImg && !selectedAudio) return false;
+    selectedNote = null; selectedImg = null; selectedAudio = null;
+    return true;
+  }
   function selSync() {
     SEL = SEL.filter(function (it) { return arrOf(it.k).indexOf(it.o) >= 0; });
     selSet = SEL.filter(function (it) { return it.k === 's'; }).map(function (it) { return it.o; });
@@ -1391,21 +1811,79 @@
     });
     selUnion();
   }
-  function selScaleFrom(snap, k, ax, ay) {
-    snap.forEach(function (it) {
-      var g = it.g, o = it.o;
-      if (it.k === 's') {
-        var p = g.pts.slice();
-        for (var i = 0; i < p.length; i += 2) { p[i] = ax + (p[i] - ax) * k; p[i + 1] = ay + (p[i + 1] - ay) * k; }
-        o.pts = p; o.bb = null;
-      } else if (it.k === 'a') {
-        o.x = ax + (g.x - ax) * k; o.y = ay + (g.y - ay) * k; o.r = Math.max(20, g.r * k);
-      } else {
-        o.x = ax + (g.x - ax) * k; o.y = ay + (g.y - ay) * k;
-        o.w = Math.max(28, g.w * k); o.h = Math.max(20, g.h * k);
-      }
-    });
+  // مقياس على اتجاهين: kx للعرض و ky للطول (قبل كده كانوا واحد على طول)
+  function scaleGeo(kind, o, g, kx, ky, ax, ay) {
+    if (kind === 's') {
+      var p = g.pts.slice();
+      for (var i = 0; i < p.length; i += 2) { p[i] = ax + (p[i] - ax) * kx; p[i + 1] = ay + (p[i + 1] - ay) * ky; }
+      o.pts = p; o.bb = null;
+    } else if (kind === 'a') {
+      var kk = (kx + ky) / 2;
+      o.x = ax + (g.x - ax) * kx; o.y = ay + (g.y - ay) * ky; o.r = Math.max(20, g.r * kk);
+    } else {
+      o.x = ax + (g.x - ax) * kx; o.y = ay + (g.y - ay) * ky;
+      o.w = Math.max(28, g.w * kx); o.h = Math.max(20, g.h * ky);
+    }
+  }
+  function selScaleFrom(snap, kx, ky, ax, ay) {
+    snap.forEach(function (it) { scaleGeo(it.k, it.o, it.g, kx, ky, ax, ay); });
     selUnion();
+  }
+  // الأركان بتاخد النسبة من المسافة (زي الأول)، والحدود بتفتل اتجاه واحد بس
+  function scaleAnchor(hid, b) {
+    var cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+    if (hid === 'tl') return { ax: b.x1, ay: b.y1, corner: 1 };
+    if (hid === 'tr') return { ax: b.x0, ay: b.y1, corner: 1 };
+    if (hid === 'bl') return { ax: b.x1, ay: b.y0, corner: 1 };
+    if (hid === 'br') return { ax: b.x0, ay: b.y0, corner: 1 };
+    // المقبض الجانبي بيفضل على محوره هو، والقفل بيخلي النسبة تتطبّق على الاتجاهين
+    if (hid === 'r') return LOCK_AR ? { ax: b.x0, ay: cy, ex: 1 } : { ax: b.x0, ay: b.y0, ex: 1 };
+    if (hid === 'l') return LOCK_AR ? { ax: b.x1, ay: cy, ex: 1 } : { ax: b.x1, ay: b.y0, ex: 1 };
+    if (hid === 'b') return LOCK_AR ? { ax: cx, ay: b.y0, ey: 1 } : { ax: b.x0, ay: b.y0, ey: 1 };
+    return LOCK_AR ? { ax: cx, ay: b.y1, ey: 1 } : { ax: b.x0, ay: b.y1, ey: 1 };
+  }
+  function scaleFactor(a, p, bw, bh, d0) {
+    if (a.corner) {
+      var kc = Math.hypot(p[0] - a.ax, p[1] - a.ay) / Math.max(14, d0);
+      kc = Math.max(0.05, Math.min(20, kc));
+      return { kx: kc, ky: kc };
+    }
+    var k = a.ex ? Math.abs(p[0] - a.ax) / Math.max(1, bw) : Math.abs(p[1] - a.ay) / Math.max(1, bh);
+    k = Math.max(0.05, Math.min(20, k));
+    if (LOCK_AR) return { kx: k, ky: k };
+    return a.ex ? { kx: k, ky: 1 } : { kx: 1, ky: k };
+  }
+  // ٨ مقابض على إطار التحديد: ٤ أركان + ٤ حدود
+  function boxHandleRects(x, y, w, h, hs) {
+    var hh = hs / 2, cx = x + w / 2, cy = y + h / 2;
+    return {
+      tl: { x: x - hh, y: y - hh, w: hs, h: hs },
+      tr: { x: x + w - hh, y: y - hh, w: hs, h: hs },
+      bl: { x: x - hh, y: y + h - hh, w: hs, h: hs },
+      br: { x: x + w - hh, y: y + h - hh, w: hs, h: hs },
+      t: { x: cx - hh, y: y - hh, w: hs, h: hs },
+      b: { x: cx - hh, y: y + h - hh, w: hs, h: hs },
+      l: { x: x - hh, y: cy - hh, w: hs, h: hs },
+      r: { x: x + w - hh, y: cy - hh, w: hs, h: hs }
+    };
+  }
+  var HANDLE_IDS = ['tl', 'tr', 'bl', 'br', 't', 'b', 'l', 'r'];
+  function handleAt(HS, sx, sy) {
+    if (!HS) return null;
+    for (var i = 0; i < HANDLE_IDS.length; i++) {
+      var hb = HS[HANDLE_IDS[i]];
+      if (hb && inBox(sx, sy, hb)) return HANDLE_IDS[i];
+    }
+    return null;
+  }
+  function drawLockGlyph(g, cx, cy, r, col) {
+    var bw2 = r * 0.62, bh2 = r * 0.52;
+    g.strokeStyle = col; g.lineWidth = Math.max(1.7, r * 0.15); g.lineCap = 'round';
+    g.beginPath();
+    g.arc(cx, cy - bh2 * 0.42, bw2 * 0.42, Math.PI * 1.02, Math.PI * 1.98);
+    g.stroke();
+    roundRectPath(g, cx - bw2 / 2, cy - bh2 * 0.1, bw2, bh2, r * 0.14);
+    g.stroke();
   }
   // زراير صغيرة فوق الإطار: نسخ / مسح / إلغاء
   function selBadges(v) {
@@ -1417,15 +1895,16 @@
     var xd = Math.max(4, Math.min(x + w - bs, vw - bs - 4));
     var xc = Math.max(4, Math.min(xd - bs - gap, vw - bs * 2 - gap - 4));
     var xx = Math.max(4, Math.min(xc - bs - gap, vw - bs * 3 - gap * 2 - 4));
-    return { del: { x: xd, y: by, w: bs, h: bs }, copy: { x: xc, y: by, w: bs, h: bs }, x: { x: xx, y: by, w: bs, h: bs } };
+    var xl2 = Math.max(4, Math.min(xx - bs - gap, vw - bs * 4 - gap * 3 - 4));
+    return { del: { x: xd, y: by, w: bs, h: bs }, copy: { x: xc, y: by, w: bs, h: bs },
+             x: { x: xx, y: by, w: bs, h: bs }, lock: { x: xl2, y: by, w: bs, h: bs } };
   }
-  // مقبضين للتكبير على ركنين (فوق شمال وتحت يمين)
+  // ٨ مقابض على إطار التحديد: الأركان بتحافظ على النسبة، والحدود بتفتل العرض أو الطول
   function selHandles(v) {
     var k = v.s, b = selBox || selUnion() || { x0: 0, y0: 0, x1: 0, y1: 0 };
-    var hs = 24, h = hs / 2;
     var x0 = (b.x0 - v.x) * k - 6, y0 = (b.y0 - v.y) * k - 6;
-    var x1 = (b.x1 - v.x) * k + 6, y1 = (b.y1 - v.y) * k + 6;
-    return { tl: { x: x0 - h, y: y0 - h, w: hs, h: hs }, br: { x: x1 - h, y: y1 - h, w: hs, h: hs } };
+    var w = (b.x1 - b.x0) * k + 12, h = (b.y1 - b.y0) * k + 12;
+    return boxHandleRects(x0, y0, w, h, 26);
   }
   function drawSelGroup(g, v) {
     var k = v.s;
@@ -1453,13 +1932,14 @@
     g.fillStyle = 'rgba(31,122,77,.06)'; g.fillRect(bx, by2, bw, bh);
     g.strokeStyle = 'rgba(31,122,77,.9)'; g.lineWidth = 1.8; g.setLineDash([7, 5]);
     g.strokeRect(bx, by2, bw, bh); g.setLineDash([]);
-    // مقبضا التكبير
+    // ٨ مقابض: الأركان بتحافظ على النسبة (دايرة بيضا)، والحدود بتفتل العرض أو الطول لوحدها (دايرة خضرا)
     var H = selHandles(v);
-    [H.tl, H.br].forEach(function (hb) {
+    HANDLE_IDS.forEach(function (id) {
+      var hb = H[id], corner = (id.length === 2);
       g.beginPath();
-      g.arc(hb.x + hb.w / 2, hb.y + hb.h / 2, hb.w / 2 - 2, 0, Math.PI * 2);
-      g.fillStyle = '#fff'; g.fill();
-      g.strokeStyle = '#1f7a4d'; g.lineWidth = 2.2; g.stroke();
+      g.arc(hb.x + hb.w / 2, hb.y + hb.h / 2, hb.w / 2 - (corner ? 1 : 2.5), 0, Math.PI * 2);
+      g.fillStyle = corner ? '#fff' : '#1f7a4d'; g.fill();
+      g.strokeStyle = corner ? '#1f7a4d' : '#fff'; g.lineWidth = 2.2; g.stroke();
     });
     var B = selBadges(v);
     // نسخ
@@ -1496,6 +1976,12 @@
     var xl = xr * 0.42;
     g.beginPath(); g.moveTo(xcx - xl, xcy - xl); g.lineTo(xcx + xl, xcy + xl);
     g.moveTo(xcx + xl, xcy - xl); g.lineTo(xcx - xl, xcy + xl); g.stroke();
+    // قفل النسبة
+    var lb = B.lock, lcx = lb.x + lb.w / 2, lcy = lb.y + lb.h / 2, lr = lb.w / 2;
+    g.beginPath(); g.arc(lcx, lcy, lr, 0, Math.PI * 2);
+    g.fillStyle = LOCK_AR ? '#1f7a4d' : '#fff'; g.fill();
+    g.strokeStyle = LOCK_AR ? '#fff' : '#1f7a4d'; g.lineWidth = Math.max(1, lr * 0.12); g.stroke();
+    drawLockGlyph(g, lcx, lcy, lr, LOCK_AR ? '#fff' : '#1f7a4d');
     g.restore();
   }
   function deleteSel() {
@@ -1622,12 +2108,23 @@
       return;
     }
     toastFn('بستأذن على المايك…');
+    // الـWebView مش بياخد إذن الميكروفون من أذونات التطبيق لوحده: بنطلب الإذن من الأندرويد
+    // الأول (لو لسه مش متاح)، وبعدها بنفتح المايك
+    try {
+      if (window.RafeeqNative && typeof window.RafeeqNative.askMic === 'function') window.RafeeqNative.askMic();
+    } catch (eMic) {}
     // the browser's own processing (echo cancel, noise suppression, auto gain)
     // is what leaves the recording faint and muffled on a phone: it treats a
     // quiet voice as background noise and gates it. ask for the raw microphone.
     var cons = { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } };
-    navigator.mediaDevices.getUserMedia(cons).catch(function () {
-      return navigator.mediaDevices.getUserMedia({ audio: true });
+    var micTry = function (c) { return navigator.mediaDevices.getUserMedia(c); };
+    micTry(cons).catch(function () {
+      return micTry({ audio: true });
+    }).catch(function (e1) {
+      // لو الإذن لسه بيظهر للمستخدم، المحاولة بتفشل بسرعة: بنستنى لحظة ونجرب تاني
+      return new Promise(function (res, rej) {
+        setTimeout(function () { micTry({ audio: true }).then(res, rej); }, 1200);
+      });
     }).then(function (rawSt) {
       var st = rawSt;
       REC_STREAM = rawSt;
@@ -1702,9 +2199,11 @@
       toastFn('بسجّل… دوسي على مايك تاني عشان توقفي.');
     }).catch(function (err) {
       var nm = String((err && err.name) || '');
+      try { console.log('[wb-mic] ' + nm + ' | ' + String((err && err.message) || '')); } catch (eL) {}
       if (nm === 'NotAllowedError' || nm === 'SecurityError') toastFn('المايك مش مسموح للتطبيق ده. لازم تسمحي للميكروفون من إعدادات الجهاز.');
       else if (nm === 'NotFoundError' || nm === 'DevicesNotFoundError' || nm === 'OverconstrainedError') toastFn('مفيش مايك متاح على الجهاز ده.');
-      else toastFn('مش عارفة أفتح المايك' + (err && err.message ? ': ' + err.message : '.'));
+      else if (nm === 'NotReadableError' || nm === 'TrackStartError' || nm === 'AbortError') toastFn('المايك مشغول — فيه تطبيق تاني بيستخدمه. اقفليه وجرّبي تاني.');
+      else toastFn('مش عارفة أفتح المايك' + (nm ? ' (' + nm + ')' : '') + (err && err.message ? ': ' + err.message : '.'));
     });
   }
   function stopVoice() {
@@ -1829,23 +2328,27 @@
     var x = (n.x - v.x) * k, y = (n.y - v.y) * k, w = n.w * k, h = n.h * k;
     // شريط واحد واضح فوق العنصر: ✕ حذف، ⋯ تحريك، وللصور كمان − و +
     var ds = 30, gap = 4;
-    var ids = isImg ? ['del', 'grab', 'zout', 'zin'] : ['del', 'grab'];
+    // الصورة ليها ٨ مقابض بتطلع ١٥ بكسل فوق الحد، فبنبعد الشريط شوية عشان مايتغطّاش
+    var barGap = isImg ? 20 : 8;
+    var ids = isImg ? ['del', 'grab', 'zout', 'zin', 'lock'] : ['del', 'grab'];
     var total = ids.length * ds + (ids.length - 1) * gap;
     var bx = x + w / 2 - total / 2;
-    var by = y - ds - 8;
-    if (by < 4) by = y + h + 8;              // مفيش مكان فوق: الشريط يروح تحت
+    var by = y - ds - barGap;
+    if (by < 4) by = y + h + barGap;          // مفيش مكان فوق: الشريط يروح تحت
     // لو العنصر طالع فوق الشاشة أو تحت خالص، الشريط يفضل جوه الشاشة عشان يفضل مضغوط
     var vhh = viewH();
-    if (by + ds > vhh - 4) by = Math.max(4, Math.min(y - ds - 8, vhh - ds - 4));
+    if (by + ds > vhh - 4) by = Math.max(4, Math.min(y - ds - barGap, vhh - ds - 4));
     if (by < 4) by = 4;
     if (bx < 4) bx = 4;
     if (bx + total > viewW() - 4) bx = Math.max(4, viewW() - 4 - total);
     var boxes = {};
     for (var i = 0; i < ids.length; i++) boxes[ids[i]] = { x: bx + i * (ds + gap), y: by, w: ds, h: ds };
     var rs = Math.min(22, Math.max(12, Math.min(w, h) * 0.45));
-    var res = { x: x + w - rs / 2, y: y + h - rs / 2, w: rs, h: rs };
+    // الصورة بقى ليها ٨ مقابض (تمديد من الحدود) بدل مقبض واحد
+    var res = isImg ? null : { x: x + w - rs / 2, y: y + h - rs / 2, w: rs, h: rs };
     return { bar: { x: bx, y: by, w: total, h: ds }, ids: ids, del: boxes.del, grab: boxes.grab,
-             zout: boxes.zout, zin: boxes.zin, res: res };
+             zout: boxes.zout, zin: boxes.zin, lock: boxes.lock, res: res,
+             handles: isImg ? boxHandleRects(x, y, w, h, 30) : null };
   }
   function selNow() {
     if (selectedNote && S.notes.indexOf(selectedNote) >= 0) return { o: selectedNote, img: false };
@@ -1896,6 +2399,21 @@
       g.moveTo(pc.cx - pc.r * 0.44, pc.cy); g.lineTo(pc.cx + pc.r * 0.44, pc.cy);
       g.moveTo(pc.cx, pc.cy - pc.r * 0.44); g.lineTo(pc.cx, pc.cy + pc.r * 0.44);
       g.stroke();
+      // قفل النسبة
+      if (H.lock) {
+        var lc = circle(H.lock, LOCK_AR ? 'rgba(24,90,157,.96)' : 'rgba(255,255,255,.98)', 'rgba(24,90,157,.95)');
+        drawLockGlyph(g, lc.cx, lc.cy, lc.r, LOCK_AR ? '#fff' : 'rgba(24,90,157,.95)');
+      }
+      // ٨ مقابض: أركان بيضا (نسبة ثابتة) وحدود زرقا (تمديد)
+      if (H.handles) {
+        HANDLE_IDS.forEach(function (id) {
+          var hb = H.handles[id], corner = (id.length === 2);
+          var hcx = hb.x + hb.w / 2, hcy = hb.y + hb.h / 2, hr = hb.w / 2 - (corner ? 1 : 2.5);
+          g.beginPath(); g.arc(hcx, hcy, hr, 0, Math.PI * 2);
+          g.fillStyle = corner ? '#fff' : 'rgba(24,90,157,.96)'; g.fill();
+          g.strokeStyle = corner ? 'rgba(24,90,157,.95)' : '#fff'; g.lineWidth = 2; g.stroke();
+        });
+      }
     } else {
       var cx = H.res.x + H.res.w / 2, cy = H.res.y + H.res.h / 2, rr = H.res.w / 2;
       g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2);
@@ -2054,9 +2572,19 @@
     return s.bb;
   }
 
-  function strokeW(s) { return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW; }
+  // على ورقة PDF فيها كتابة مطبوعة، نفس المقاس بيبان تخين؛ فبنخفّفه شوية في وضع الـPDF بس
+  var PDF_PEN_SCALE = 0.6;
+  function strokeW(s) {
+    var pk = (S.kind === 'pdf') ? PDF_PEN_SCALE : 1;
+    return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW * pk;
+  }
 
-  function strokeW(s) { return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW; }
+  // على ورقة PDF فيها كتابة مطبوعة، نفس المقاس بيبان تخين؛ فبنخفّفه شوية في وضع الـPDF بس
+  var PDF_PEN_SCALE = 0.6;
+  function strokeW(s) {
+    var pk = (S.kind === 'pdf') ? PDF_PEN_SCALE : 1;
+    return (TOOL_W[s.t] || TOOL_W.pen) * (s.th || 1) * S.refW * pk;
+  }
 
   // a real brush thins out at both ends. the ramp is proportional to the
   // stroke length so a long stroke does not end in a sudden blunt tip
@@ -2140,9 +2668,80 @@
     g.restore();
   }
 
+  // مضلّع الخط (world coords) بيتحسب مرة ويتخزن — بيتغير بس لما نقاط الخط تتغير
+  var PF_CACHE = (typeof WeakMap === 'function') ? new WeakMap() : null;
+  function pfOutline(s) {
+    if (!PF_CACHE) return null;
+    var c = PF_CACHE.get(s);
+    if (c && c.n === s.pts.length) return c.out;
+    var PF = (typeof window !== 'undefined') ? window.PerfectFreehand : null;
+    var out = null;
+    if (PF && PF.getStroke) {
+      var n = s.pts.length / 2, sp = s.sp || [], pts = [];
+      var lo = 1, hi = 0;
+      for (var i = 0; i < n; i++) {
+        var pr = sp[i];
+        if (typeof pr !== 'number' || !(pr > 0)) pr = 0.5;
+        if (pr < lo) lo = pr; if (pr > hi) hi = pr;
+        pts.push([s.pts[i * 2], s.pts[i * 2 + 1], pr]);
+      }
+      // قلم حقيقي بيرسل ضغط متغير؛ لو الضغط ثابت (لمس بإصبع) بنخلي المكتبة تحسب العرض من السرعة
+      // المكتبة بتفترض إن النقاط متقاربة؛ لو الإصبع اتحرك بسرعة النقط بتبقى متباعدة
+      // والخط بيتقطّع لخربشة رفيعة. فبنعيد توزيع النقاط على مسافات ≤ نص العرض قبل الحساب.
+      var wid = Math.max(1, strokeW(s));
+      var stepP = Math.max(0.6, wid * 0.3), dense = [], capN = 8000;
+      for (var q2 = 0; q2 < pts.length && dense.length < capN; q2++) {
+        var pA2 = pts[q2];
+        if (!q2) { dense.push(pA2); continue; }
+        var pB2 = dense[dense.length - 1], pC2 = pA2;
+        var segL = Math.hypot(pC2[0] - pB2[0], pC2[1] - pB2[1]);
+        var k2 = Math.max(1, Math.ceil(segL / stepP));
+        for (var j2 = 1; j2 <= k2 && dense.length < capN; j2++) {
+          var u2 = j2 / k2;
+          dense.push([pB2[0] + (pC2[0] - pB2[0]) * u2, pB2[1] + (pC2[1] - pB2[1]) * u2,
+                      pB2[2] + (pC2[2] - pB2[2]) * u2]);
+        }
+      }
+      var realPressure = (hi - lo) > 0.02;
+      try {
+        out = PF.getStroke(dense, {
+          size: Math.max(1, strokeW(s)), thinning: realPressure ? 0.62 : 0,
+          smoothing: 0.5, streamline: 0.35, simulatePressure: false, last: true
+        });
+      } catch (e) { out = null; }
+    }
+    PF_CACHE.set(s, { n: s.pts.length, out: out, path: null });
+    return out;
+  }
+  function pfPath(s) {
+    if (!PF_CACHE) return null;
+    var c = PF_CACHE.get(s);
+    // الكاش بيتغير مع كل نقطة جديدة أثناء الرسم، فلازم نتأكد إنه مش قديم
+    if (!c || c.n !== s.pts.length) { pfOutline(s); c = PF_CACHE.get(s); }
+    if (!c || !c.out || c.out.length < 3) return null;
+    if (c.path) return c.path;
+    var o = c.out, q = new Path2D();
+    q.moveTo(o[0][0], o[0][1]);
+    for (var i = 1; i < o.length; i++) q.lineTo(o[i][0], o[i][1]);
+    q.closePath();
+    c.path = q;
+    return q;
+  }
+  function drawPF(g, s, v) {
+    var q = pfPath(s);
+    if (!q) { return; }
+    var dd = DPR();
+    g.save();
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    g.fillStyle = s.c;
+    g.setTransform(v.s * dd, 0, 0, v.s * dd, -v.x * v.s * dd, -v.y * v.s * dd);
+    g.fill(q);
+    g.restore();
+  }
   function drawStroke(g, s, v) {
     var k = v.s, ox = v.x, oy = v.y;
     if (SHAPES[s.t]) { drawShapeStroke(g, s, v); return; }
+    if (s.t === 'pf') { drawPF(g, s, v); return; }
     var p = s.pts, n = p.length / 2;
     var w = Math.max(0.6, strokeW(s) * k);
     // only the brush varies its width. the dry pen goes down as one path so it
@@ -2269,6 +2868,105 @@
   }
 
   var hist = [], rhist = [];
+  // ---- تحويل الخط لشكل: مقفول افتراضيًا، وبيشتغل بس لما تمسك إيدك ساكنة في آخر الخط ----
+  function rdp(pts, eps) {
+    var n = pts.length / 2;
+    if (n < 3) return pts.slice();
+    var keep = new Uint8Array(n); keep[0] = 1; keep[n - 1] = 1;
+    var stack = [[0, n - 1]];
+    while (stack.length) {
+      var seg = stack.pop(), i0 = seg[0], i1 = seg[1];
+      if (i1 - i0 < 2) continue;
+      var x0 = pts[i0 * 2], y0 = pts[i0 * 2 + 1], x1 = pts[i1 * 2], y1 = pts[i1 * 2 + 1];
+      var dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1e-6, best = -1, bi = -1;
+      for (var i = i0 + 1; i < i1; i++) {
+        var d = Math.abs((pts[i * 2] - x0) * dy - (pts[i * 2 + 1] - y0) * dx) / L;
+        if (d > best) { best = d; bi = i; }
+      }
+      if (best > eps && bi > 0) { keep[bi] = 1; stack.push([i0, bi], [bi, i1]); }
+    }
+    var out = [];
+    for (var j = 0; j < n; j++) if (keep[j]) out.push(pts[j * 2], pts[j * 2 + 1]);
+    return out;
+  }
+  // بيقول لنا الشكل إيه من النقاط: خط / مستطيل / بيضاوي / مثلث — أو null لو مش واضح
+  function recognizeShape(pts) {
+    var n = pts.length / 2;
+    if (n < 8) return null;
+    var minx = Infinity, miny = Infinity, maxx = -Infinity, maxy = -Infinity;
+    for (var i = 0; i < n; i++) {
+      var x = pts[i * 2], y = pts[i * 2 + 1];
+      if (x < minx) minx = x; if (x > maxx) maxx = x;
+      if (y < miny) miny = y; if (y > maxy) maxy = y;
+    }
+    var bw = maxx - minx, bh = maxy - miny, diag = Math.hypot(bw, bh);
+    if (diag < 24) return null;
+    var x0 = pts[0], y0 = pts[1], x1 = pts[(n - 1) * 2], y1 = pts[(n - 1) * 2 + 1];
+    var len = Math.hypot(x1 - x0, y1 - y0);
+    // خط: أقرب لمستقيم، ومش قافل على نفسه
+    var maxDev = 0;
+    for (i = 0; i < n; i++) {
+      var d = len > 1 ? Math.abs((pts[i * 2] - x0) * (y1 - y0) - (pts[i * 2 + 1] - y0) * (x1 - x0)) / len : 0;
+      if (d > maxDev) maxDev = d;
+    }
+    var closed = len < diag * 0.32;
+    if (!closed) {
+      if (maxDev < Math.max(3, diag * 0.06)) return { kind: 'line', pts: [x0, y0, x1, y1] };
+      return null;
+    }
+    var cx = (minx + maxx) / 2, cy = (miny + maxy) / 2, rx = bw / 2, ry = bh / 2;
+    // بيضاوي: المسافة من المركز ثابتة
+    if (rx > 6 && ry > 6) {
+      var err = 0;
+      for (i = 0; i < n; i++) {
+        var ux = (pts[i * 2] - cx) / rx, uy = (pts[i * 2 + 1] - cy) / ry;
+        var rr = Math.hypot(ux, uy), e = rr - 1;
+        err += e * e;
+      }
+      if (Math.sqrt(err / n) < 0.17) return { kind: 'ellipse', pts: [minx, miny, maxx, maxy] };
+    }
+    // مستطيل: معظم النقاط ماشية على حواف الصندوق
+    var on = 0, tol = Math.max(3, diag * 0.055);
+    for (i = 0; i < n; i++) {
+      var px = pts[i * 2], py = pts[i * 2 + 1];
+      var de = Math.min(Math.abs(px - minx), Math.abs(px - maxx), Math.abs(py - miny), Math.abs(py - maxy));
+      if (de < tol) on++;
+    }
+    if (on / n > 0.82) return { kind: 'rect', pts: [minx, miny, maxx, maxy] };
+    // مثلث: ٣ رؤوس بتبعد عن بعضها، وكل النقاط ماشية على أضلاعهم
+    function segD(px, py, x1, y1, x2, y2) {
+      var dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy;
+      var t = L2 > 0 ? ((px - x1) * dx + (py - y1) * dy) / L2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + dx * t), py - (y1 + dy * t));
+    }
+    var step = Math.max(1, Math.floor(n / 16)), bi = null, bestA = 0;
+    for (var i1 = 0; i1 < n; i1 += step) {
+      for (var i2 = i1 + 1; i2 < n; i2 += step) {
+        for (var i3 = i2 + 1; i3 < n; i3 += step) {
+          var A2 = Math.abs((pts[i2 * 2] - pts[i1 * 2]) * (pts[i3 * 2 + 1] - pts[i1 * 2 + 1]) -
+                            (pts[i3 * 2] - pts[i1 * 2]) * (pts[i2 * 2 + 1] - pts[i1 * 2 + 1])) / 2;
+          if (A2 > bestA) { bestA = A2; bi = [i1, i2, i3]; }
+        }
+      }
+    }
+    if (bi && bestA > bw * bh * 0.10) {
+      var v1 = bi[0], v2 = bi[1], v3 = bi[2], tol2 = Math.max(4, diag * 0.07), onT = 0;
+      for (i = 0; i < n; i++) {
+        var qx = pts[i * 2], qy = pts[i * 2 + 1];
+        var dmin = Math.min(
+          segD(qx, qy, pts[v1 * 2], pts[v1 * 2 + 1], pts[v2 * 2], pts[v2 * 2 + 1]),
+          segD(qx, qy, pts[v2 * 2], pts[v2 * 2 + 1], pts[v3 * 2], pts[v3 * 2 + 1]),
+          segD(qx, qy, pts[v3 * 2], pts[v3 * 2 + 1], pts[v1 * 2], pts[v1 * 2 + 1]));
+        if (dmin < tol2) onT++;
+      }
+      if (onT / n > 0.90) {
+        return { kind: 'tri', pts: [pts[v1 * 2], pts[v1 * 2 + 1], pts[v2 * 2], pts[v2 * 2 + 1],
+                                    pts[v3 * 2], pts[v3 * 2 + 1], pts[v1 * 2], pts[v1 * 2 + 1]] };
+      }
+    }
+    return null;
+  }
   function pushAct(a) { hist.push(a); if (hist.length > 300) hist.shift(); rhist = []; }
   function undo() {
     var a = hist.pop();
@@ -2331,6 +3029,8 @@
       a.items.forEach(function (it) { var arr = arrOf(it.k), ix = arr.indexOf(it.o); if (ix >= 0) arr.splice(ix, 1); });
     } else if (a.type === 'groupgeo') {
       a.items.forEach(function (it) { setGeo(it.k, it.o, it.before); });
+    } else if (a.type === 'shapereplace') {
+      var si0 = S.strokes.indexOf(a.n); if (si0 >= 0) S.strokes.splice(si0, 1, a.o);
     }
     if (PLAY_ID && !S.audios.some(function (x) { return x.id === PLAY_ID; })) stopPlay();
     rhist.push(a); syncBar(); redraw(); scheduleSave();
@@ -2392,20 +3092,22 @@
       a.items.forEach(function (it) { var arr = arrOf(it.k); if (arr.indexOf(it.o) < 0) arr.push(it.o); });
     } else if (a.type === 'groupgeo') {
       a.items.forEach(function (it) { setGeo(it.k, it.o, it.after); });
+    } else if (a.type === 'shapereplace') {
+      var sj0 = S.strokes.indexOf(a.o); if (sj0 >= 0) S.strokes.splice(sj0, 1, a.n);
     }
     hist.push(a); syncBar(); redraw(); scheduleSave();
   }
 
   function clearPage() {
     if (!S.strokes.length) return;
-    if (!confirm('تمسح كل الكتابة على الصفحة دي؟')) return;
+    if (!confirm('هيتشال كل الخطوط اللي على الصفحة دي. الصور والملاحظات والنصوص والتسجيلات هتفضل زي ما هي. تمام؟')) return;
     pushAct({ type: 'clear', items: S.strokes.map(function (s) { return { s: s }; }) });
     S.strokes = []; syncBar(); redraw(); scheduleSave(); toastFn('اتمسحت.');
   }
 
   /* ---------------- pointer drawing ---------------- */
   function bindDraw() {
-    var drawing = null, penSeen = 0, ptrs = {}, pinch = null, rc = null;
+    var drawing = null, penSeen = 0, penDown = false, ptrs = {}, pinch = null, rc = null;
     var holdT = null, holdPt = null;
     // كل حاجة بترسم في فريم واحد: الحركة بتجمع النقط، والـrAF هو اللي بيرسم
     var redrawRaf = 0, inkRaf = 0;
@@ -2447,6 +3149,11 @@
         mkCtx.setTransform(dd, 0, 0, dd, 0, 0);
         drawTail(mkCtx, st, Math.max(0, dn - 1), v, true);
         mkBlit();
+      } else if (st.t === 'pf') {
+        // الخط ده بيتغيّر شكله كله مع كل نقطة، فبنمسح ونعيد رسمه بدل الديل
+        ctxL.setTransform(1, 0, 0, 1, 0, 0);
+        ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
+        drawPF(ctxL, st, v);
       } else {
         ctxL.setTransform(dd, 0, 0, dd, 0, 0);
         drawTail(ctxL, st, Math.max(0, dn - 1), v, false);
@@ -2456,6 +3163,49 @@
     function queueInk() {
       if (inkRaf) return;
       inkRaf = requestAnimationFrame(function () { inkRaf = 0; flushInk(); });
+    }
+    // تحويل الخط لشكل: بيشتغل بس لو هي ماسكة إيدها ساكنة في آخر الخط
+    var shapeT = null;
+    var shapeHoldFires = 0, shapeHoldHits = 0;
+    W.dbgHoldFires = function () { return { fires: shapeHoldFires, hits: shapeHoldHits }; };
+    function disarmShapeHold() { if (shapeT) { clearTimeout(shapeT); shapeT = null; } }
+    function armShapeHold() {
+      if (!shapeRecOn()) return;
+      disarmShapeHold();
+      shapeT = setTimeout(function () {
+        shapeT = null;
+        shapeHoldFires++;
+        if (!drawing || drawing.mode !== 'draw' || !drawing.s) return;
+        if (tryShape(drawing.s)) shapeHoldHits++;
+      }, 460);
+    }
+    function tryShape(st) {
+      if (!st || !st.pts || st.pts.length < 24) return false;
+      var r = recognizeShape(st.pts);
+      if (!r) return false;
+      var idx = S.strokes.indexOf(st);
+      var item;
+      if (r.kind === 'line') item = { t: 'line', c: st.c, th: st.th, pts: r.pts, z: st.z };
+      else if (r.kind === 'rect') item = { t: 'rect', c: st.c, th: st.th, pts: r.pts, z: st.z };
+      else if (r.kind === 'ellipse') item = { t: 'ellipse', c: st.c, th: st.th, pts: r.pts, z: st.z };
+      else {
+        var sp = [];
+        for (var i = 0; i < r.pts.length / 2; i++) sp.push(1);
+        item = { t: 'pen', c: st.c, th: st.th, pts: r.pts, sp: sp, z: st.z };
+      }
+      if (idx < 0) {
+        // لسه بنرسم: الخط ما اتسجلش، فبنحط الشكل مكانه وبنقفل الرسم
+        S.strokes.push(item);
+        pushAct({ type: 'add', s: item });
+      } else {
+        S.strokes.splice(idx, 1, item);
+        pushAct({ type: 'shapereplace', o: st, n: item });
+      }
+      drawing = null; S.drawing = false;
+      if (ctxL) { ctxL.setTransform(1, 0, 0, 1, 0, 0); ctxL.clearRect(0, 0, liveCv.width, liveCv.height); }
+      redraw(); scheduleSave();
+      toastFn('اتحوّل لشكل — سهم التراجع ↶ بيرجّع الخط.');
+      return true;
     }
     // while a finger is on the board the page behind it must never scroll
     var pageY0 = 0, scrollLocked = false;
@@ -2505,11 +3255,16 @@
       if (S.kind === 'pdf' && !S.pdf) return;
       dropRect();
       lockPage();
-      if (e.pointerType === 'pen') penSeen = Date.now();
+      if (e.pointerType === 'pen') { penSeen = Date.now(); penDown = true; }
       lastPT = e.pointerType || 'mouse';
       hideTools();
       ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
 
+      // كف الإيد اللي بيلمس وقت الكتابة بالقلم مايعملش pinch ولا يلغي الخط
+      if (e.pointerType === 'touch' && (Date.now() - penSeen < 2500 || penDown)) {
+        delete ptrs[e.pointerId];
+        return;
+      }
       if (Object.keys(ptrs).length === 2) {
         if (drawing) {
           drawing = null; S.drawing = false;
@@ -2542,13 +3297,15 @@
           if (inBox(sxSel, sySel, BBs.del)) { deleteSel(); dropRect(); return; }
           if (inBox(sxSel, sySel, BBs.copy)) { copySel(); dropRect(); return; }
           if (inBox(sxSel, sySel, BBs.x)) { selClear(); redraw(); dropRect(); return; }
+          if (inBox(sxSel, sySel, BBs.lock)) { LOCK_AR = !LOCK_AR; redraw(); dropRect(); return; }
           var bs0 = selBox || selUnion(), spad = 12 / S.rview.s;
           var HS = selHandles(S.rview);
-          if (inBox(sxSel, sySel, HS.br) || inBox(sxSel, sySel, HS.tl)) {
-            var atTL = inBox(sxSel, sySel, HS.tl);
-            var ax0 = atTL ? bs0.x1 : bs0.x0, ay0 = atTL ? bs0.y1 : bs0.y0;
-            drawing = { mode: 'selscale', snap: selSnap(), moved: false, ax: ax0, ay: ay0,
-                        d0: Math.max(14, Math.hypot(pA[0] - ax0, pA[1] - ay0)), k: 1 };
+          var hid0 = handleAt(HS, sxSel, sySel);
+          if (hid0) {
+            var an0 = scaleAnchor(hid0, bs0);
+            drawing = { mode: 'selscale', snap: selSnap(), moved: false, hid: hid0, a: an0,
+                        bw: Math.max(1, bs0.x1 - bs0.x0), bh: Math.max(1, bs0.y1 - bs0.y0),
+                        d0: Math.max(14, Math.hypot(pA[0] - an0.ax, pA[1] - an0.ay)) };
             S.drawing = true;
             return;
           }
@@ -2598,12 +3355,25 @@
         }
         if (selH.img && HH.zin && inBox(sxh, syh, HH.zin)) { zoomImg(selH.o, 1.25); drawing = null; S.drawing = false; dropRect(); return; }
         if (selH.img && HH.zout && inBox(sxh, syh, HH.zout)) { zoomImg(selH.o, 0.8); drawing = null; S.drawing = false; dropRect(); return; }
+        if (selH.img && HH.lock && inBox(sxh, syh, HH.lock)) { LOCK_AR = !LOCK_AR; redraw(); drawing = null; S.drawing = false; dropRect(); return; }
+        if (selH.img && HH.handles) {
+          var hidI = handleAt(HH.handles, sxh, syh);
+          if (hidI) {
+            var bxI = selH.o.x, byI = selH.o.y;
+            var bwI = Math.max(1, selH.o.w), bhI = Math.max(1, selH.o.h || 400);
+            var anI = scaleAnchor(hidI, { x0: bxI, y0: byI, x1: bxI + bwI, y1: byI + bhI });
+            drawing = { mode: 'imgscale', n: selH.o, g: geoOf('i', selH.o), moved: false, hid: hidI, a: anI,
+                        bw: bwI, bh: bhI, d0: Math.max(14, Math.hypot(toRefPt(e)[0] - anI.ax, toRefPt(e)[1] - anI.ay)) };
+            S.drawing = true;
+            return;
+          }
+        }
         // الأستيكة بتمسح شخبطة بس: مش بتحرك ومش بتكبّر
         if (S.tool === 'eraser') selH = null;
       }
       if (selH) {
-        var rcx = HH.res.x + HH.res.w / 2, rcy = HH.res.y + HH.res.h / 2;
-        if (Math.hypot(sxh - rcx, syh - rcy) <= HH.res.w / 2 + 5) {
+        var rcx = HH.res ? HH.res.x + HH.res.w / 2 : -999, rcy = HH.res ? HH.res.y + HH.res.h / 2 : -999;
+        if (HH.res && Math.hypot(sxh - rcx, syh - rcy) <= HH.res.w / 2 + 5) {
           drawing = { mode: 'noteresize', n: selH.o, img: selH.img, w0: selH.o.w, h0: selH.o.h, x0: selH.o.x, y0: selH.o.y, sx: sxh, sy: syh, moved: false };
           S.drawing = true;
           return;
@@ -2617,8 +3387,9 @@
       }
 
       if (S.tool === 'eraser') {
-        // الأستيكة بتاخد الشخبطة بس. حذف الملاحظة/الصورة بالـ✕ أو باللاسو
-        drawing = { mode: 'erase' }; S.drawing = true; eraseAt(e, false); return;
+        // الشخبطة بتتمسح بالسحب. دوسة واحدة (من غير سحب) بتمسح النص أو الملاحظة اللي تحتها
+        drawing = { mode: 'erase', x0: e.clientX, y0: e.clientY, moved: false };
+        S.drawing = true; eraseAt(e); return;
       }
       var p = toRefPt(e);
       if (hitA0) {
@@ -2652,6 +3423,7 @@
         S.texts.push(tx0);
         pushAct({ type: 'txtadd', n: tx0 });
         syncBar(); redraw(); scheduleSave();
+        if (dropPicked()) redraw();
         openNoteEditor(tx0, true, 'text');
         return;
       }
@@ -2659,7 +3431,10 @@
         var hitI = imgAt(p[0], p[1]);
         if (hitI) {
           // الصورة بتتحدد بس. مش بتتحرك باللمس — التحرير من ⋯
-          selectedImg = hitI; selectedNote = null;
+          // دوسة تانية على نفس الصورة بتشيل الإطار عشان تقدر تشيله من غير ما تلمس حاجة
+          var wasPicked = (selectedImg === hitI);
+          selectedImg = wasPicked ? null : hitI;
+          selectedNote = null;
           drawing = null; S.drawing = false;
           redraw();
           return;
@@ -2675,11 +3450,13 @@
         }
         // a new note is only made when the finger lifts without moving and
         // without a second finger arriving (that one is a pinch)
+        if (dropPicked()) redraw();
         drawing = { mode: 'notetap', wx: p[0], wy: p[1], moved: false };
         S.drawing = true;
         return;
       }
       if (SHAPES[S.tool]) {
+        if (dropPicked()) redraw();
         var s0 = { t: S.tool, c: S.color, th: S.thick, pts: [p[0], p[1], p[0], p[1]], z: zNext() };
         drawing = { mode: 'shape', s: s0 };
         S.drawing = true;
@@ -2688,9 +3465,11 @@
         drawShapeStroke(ctxL, s0, S.rview);
         return;
       }
-      var s = { t: S.tool, c: S.color, th: S.thick, pts: [p[0], p[1]], sp: [1], z: zNext() };
+      if (dropPicked()) redraw();
+      var s = { t: (S.tool === 'pen' && PF_PEN) ? 'pf' : S.tool, c: S.color, th: S.thick, pts: [p[0], p[1]], sp: [1], z: zNext() };
       drawing = { mode: 'draw', s: s, n: 1, drawn: 1 };
       S.drawing = true;
+      armShapeHold();
       liveCv.style.opacity = '1';
       ctxL.setTransform(1, 0, 0, 1, 0, 0);
       ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
@@ -2714,7 +3493,10 @@
       if (holdT && holdPt && Math.hypot(e.clientX - holdPt.x, e.clientY - holdPt.y) > 9) { clearTimeout(holdT); holdT = null; }
       if (!drawing) return;
       if (e.pointerType === 'pen') penSeen = Date.now();
-      if (drawing.mode === 'erase') { eraseAt(e, false); return; }
+      if (drawing.mode === 'erase') {
+        if (Math.hypot(e.clientX - drawing.x0, e.clientY - drawing.y0) > 6) drawing.moved = true;
+        eraseAt(e); return;
+      }
       if (drawing.mode === 'marquee') {
         var pmq = toRefPt(e);
         marq.x1 = pmq[0]; marq.y1 = pmq[1];
@@ -2739,12 +3521,19 @@
       }
       if (drawing.mode === 'selscale') {
         var psc = toRefPt(e);
-        var kk2 = Math.hypot(psc[0] - drawing.ax, psc[1] - drawing.ay) / drawing.d0;
-        kk2 = Math.max(0.15, Math.min(8, kk2));
-        if (Math.abs(kk2 - 1) > 0.02) drawing.moved = true;
-        drawing.k = kk2;
-        selScaleFrom(drawing.snap, kk2, drawing.ax, drawing.ay);
+        var fsc = scaleFactor(drawing.a, psc, drawing.bw, drawing.bh, drawing.d0);
+        if (Math.abs(fsc.kx - 1) > 0.02 || Math.abs(fsc.ky - 1) > 0.02) drawing.moved = true;
+        drawing.kx = fsc.kx; drawing.ky = fsc.ky;
+        selScaleFrom(drawing.snap, fsc.kx, fsc.ky, drawing.a.ax, drawing.a.ay);
         queueRedraw();
+        return;
+      }
+      if (drawing.mode === 'imgscale') {
+        var pim = toRefPt(e);
+        var fim = scaleFactor(drawing.a, pim, drawing.bw, drawing.bh, drawing.d0);
+        if (Math.abs(fim.kx - 1) > 0.02 || Math.abs(fim.ky - 1) > 0.02) drawing.moved = true;
+        scaleGeo('i', drawing.n, drawing.g, fim.kx, fim.ky, drawing.a.ax, drawing.a.ay);
+        redraw();
         return;
       }
       if (drawing.mode === 'notetap') {
@@ -2812,7 +3601,8 @@
       var s = drawing.s, k = S.rview.s;
       var evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || null;
       if (!evs || !evs.length) evs = [e];
-      var r = rect();
+      // مقاس الكانفس مابيتغيّرش وسط الخط: بنقيسه مرة واحدة بدل ما نعمله layout مع كل حركة
+      var r = drawing.rect || (drawing.rect = rect());
       for (var i = 0; i < evs.length; i++) {
         var x = S.rview.x + (evs[i].clientX - r.left) / k;
         var y = S.rview.y + (evs[i].clientY - r.top) / k;
@@ -2833,22 +3623,32 @@
           f = Math.max(0.30, Math.min(1.90, 1.90 * Math.pow(1 + drawing.sv * 4.0, -0.60))) * (0.62 + pr * 0.76);
         }
         else if (s.t === 'ink') f = Math.max(0.94, Math.min(1.06, 1.03 - dd * 0.004)) * (0.98 + pr * 0.05);
+        else if (s.t === 'pf') f = (pr > 0 && pr < 1) ? pr : 0.5;
         s.sp.push(f);
         s.pts.push(x, y);
       }
       drawing.n = s.pts.length / 2;
       queueInk();   // الفريم بيرسم الديل الجديد بس
+      armShapeHold();
     });
 
     function endPointer(e) {
+      disarmShapeHold();
       if (holdT) { clearTimeout(holdT); holdT = null; }
       if (inkRaf) { cancelAnimationFrame(inkRaf); inkRaf = 0; }
       if (redrawRaf) { cancelAnimationFrame(redrawRaf); redrawRaf = 0; }
       unlockPage();
       delete ptrs[e.pointerId];
+      if (e.pointerType === 'pen') penDown = false;
       if (pinch && Object.keys(ptrs).length < 2) { commitPinch(); pinch = null; }
       S.drawing = false;
       if (!drawing) return;
+      if (drawing.mode === 'erase') {
+        drawing = null;
+        // مسحة ساكنة = مسح خط تحتها بس، ومش بتلمس أي عنصر
+        eraseAt(e);
+        return;
+      }
       if (drawing.mode === 'notetap') {
         var tapd = drawing;
         drawing = null; dropRect();
@@ -2871,9 +3671,29 @@
           if ((mx1 - mx0) * S.rview.s > 8 && (my1 - my0) * S.rview.s > 8) {
             SEL = boxPick(mx0, my0, mx1, my1);
             if (SEL.length) selUnion(); else { SEL = []; selSet = []; selBox = null; }
+          } else {
+            // دوسة واحدة من غير سحب: بنحدد العنصر اللي تحت الصباع على طول
+            var cxT = (mx0 + mx1) / 2, cyT = (my0 + my1) / 2, cand = [];
+            var tAt = textAt(cxT, cyT); if (tAt) cand.push({ k: 't', o: tAt, z: tAt.z || 0 });
+            var nAt = noteAt(cxT, cyT); if (nAt) cand.push({ k: 'n', o: nAt, z: nAt.z || 0 });
+            var iAt = imgAt(cxT, cyT); if (iAt) cand.push({ k: 'i', o: iAt, z: iAt.z || 0 });
+            var aAt = audioAt(cxT, cyT); if (aAt) cand.push({ k: 'a', o: aAt, z: aAt.z || 0 });
+            cand.sort(function (a, b) { return (b.z || 0) - (a.z || 0); });
+            SEL = cand.length ? [{ k: cand[0].k, o: cand[0].o }] : [];
+            if (SEL.length) selUnion(); else { SEL = []; selSet = []; selBox = null; }
           }
           redraw();
         }
+        return;
+      }
+      if (drawing.mode === 'imgscale') {
+        var isz = drawing; drawing = null; dropRect();
+        if (isz.moved) {
+          pushAct({ type: 'imgsize', n: isz.n, w0: isz.g.w, h0: isz.g.h, x0: isz.g.x, y0: isz.g.y,
+                    w1: isz.n.w, h1: isz.n.h, x1: isz.n.x, y1: isz.n.y });
+          scheduleSave();
+        }
+        redraw();
         return;
       }
       if (drawing.mode === 'selmove' || drawing.mode === 'selscale') {
@@ -2893,7 +3713,7 @@
           picked.forEach(function (it) { selAdd(it.k, it.o); });
           if (SEL.length) {
             selUnion();
-            toastFn('اتحدد ' + AR(SEL.length) + ' عنصر — اسحبي تنقلّيهم، والمقبضين بيكبّروا.');
+            toastFn('اتحدد ' + AR(SEL.length) + ' عنصر — اسحبي تنقلّيهم، والمقابض بتكبّر، والحدود بتفتل.');
           } else toastFn('مفيش حاجة جوه الخط. جرّبي تحوطيها تاني.');
         }
         syncBar(); redraw();
@@ -2952,9 +3772,37 @@
       }
       if (drawing.mode === 'draw') {
         var s = drawing.s;
-        if (ctxL) ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
-        liveCv.style.opacity = '1';
-        if (s.pts.length >= 2) { S.strokes.push(s); s.bb = null; bboxOf(s); pushAct({ type: 'add', s: s }); syncBar(); drawStroke(ctxI, s, S.rview); scheduleSave(); }
+        if (s.pts.length >= 2) {
+          // نهاية الخط: بنمسح بس المنطقة اللي اتخطّت وبنسقط فيها الخط على كانفس
+          // الحبر مقصوص على نفس المنطقة، بدل ما نمسح ونرسم الكانفس كله من جديد
+          var bbS = bboxOf(s);
+          var dd2 = DPR(), vv2 = S.rview;
+          // منطقة الخط بـCSS بكسل: كانفس الحبر شغال بترانسفورم DPR، فالقص لازم
+          // يكون في نفس الفضاء اللي drawStroke بيرسم بيه، وإلا الخط بيتقص بره الشاشة
+          var cX = (bbS[0] - vv2.x) * vv2.s - 10, cY = (bbS[1] - vv2.y) * vv2.s - 10;
+          var cW = (bbS[2] - bbS[0]) * vv2.s + 20, cH = (bbS[3] - bbS[1]) * vv2.s + 20;
+          if (ctxL) {
+            // الطبقة الحية شغالة بترانسفورم الهوية، فالمسح بيكسل جهاز
+            ctxL.setTransform(1, 0, 0, 1, 0, 0);
+            // خط perfect-freehand بيتعاد رسمه كله على الطبقة الحية، فمسح منطقته
+            // بيسيب بقايا من المضلّع (بتطلع كخطين متوازيين) — فبنمسح الطبقة كلها
+            if (s.t === 'pf') ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
+            else ctxL.clearRect(Math.floor(cX * dd2), Math.floor(cY * dd2), Math.ceil(cW * dd2), Math.ceil(cH * dd2));
+          }
+          liveCv.style.opacity = '1';
+          S.strokes.push(s); s.bb = bbS;
+          pushAct({ type: 'add', s: s }); syncBar();
+          // نفس ترانسفورم redraw بالظبط قبل القص
+          ctxI.setTransform(dd2, 0, 0, dd2, 0, 0);
+          ctxI.save();
+          try { ctxI.beginPath(); ctxI.rect(cX, cY, cW, cH); ctxI.clip(); } catch (e2) {}
+          drawStroke(ctxI, s, S.rview);
+          ctxI.restore();
+          scheduleSave();
+        } else if (ctxL) {
+          ctxL.clearRect(0, 0, liveCv.width, liveCv.height);
+          liveCv.style.opacity = '1';
+        }
       } else { scheduleSave(); }
       drawing = null;
       dropRect();
@@ -3052,7 +3900,7 @@
       if (!pinch.w0 || !pinch.d0) return;
       var ns = pinch.v0.s;
       if (pinch.d0 > 12) ns = pinch.v0.s * (nd / pinch.d0);
-      ns = Math.max(pinch.fs * 0.25, Math.min(pinch.fs * 5, ns));
+      ns = Math.max(pinch.fs * ZOOM_MIN, Math.min(pinch.fs * ZOOM_MAX, ns));
       // نفس النقطة العالمية تفضل تحت نص المسافة بين الصوابع: الزووم والتحريك في خطوة واحدة
       S.view = { x: pinch.w0.x - (mx - pinch.left) / ns, y: pinch.w0.y - (my - pinch.top) / ns, s: ns };
       flushPan();
@@ -3091,10 +3939,10 @@
       e.preventDefault();
       var r = rect(), v = S.view, fs = fitScale();
       var f = e.deltaY < 0 ? 1.12 : 0.9;
-      var ns = Math.max(fs * 0.25, Math.min(fs * 5, v.s * f));
+      var ns = Math.max(fs * ZOOM_MIN, Math.min(fs * ZOOM_MAX, v.s * f));
       var px = e.clientX - r.left, py = e.clientY - r.top;
       var wx = v.x + px / v.s, wy = v.y + py / v.s;
-      setView({ x: wx - px / ns, y: wy - py / ns, s: ns });
+      setView({ x: wx - px / ns, y: wy - py / ns, s: ns }, false);
     }, { passive: false });
   }
 
@@ -3130,7 +3978,9 @@
   // a note under the ink survives, and only goes when the eraser lands on it
   // with no ink on top. Paper and pictures are only removed on the first touch
   // of a gesture, so dragging over them while rubbing out ink is safe.
-  function eraseAt(e, allowItems) {
+  // الأستيكة بتمسح الخطوط بس. مش مسموح لها تلمس صورة ولا ملاحظة ولا نص ولا تسجيل
+  // في أي حالة — حتى لو كانت واقفة فوقهم أو رفعت إيدها فوقهم.
+  function eraseAt(e) {
     var r = drawCv.getBoundingClientRect(), v = S.view;
     var x = v.x + (e.clientX - r.left) / v.s;
     var y = v.y + (e.clientY - r.top) / v.s;
@@ -3146,20 +3996,8 @@
     if (removed.length) {
       pushAct({ type: 'erase', items: removed });
       syncBar(); redraw();
-      return;
     }
-    if (!allowItems) return;
-    var best = null;
-    S.imgs.forEach(function (n, idx) { if (imgHit(n, x, y) && (!best || (n.z || 0) > best.z)) best = { k: 'i', n: n, i: idx, z: n.z || 0 }; });
-    S.notes.forEach(function (n, idx) { if (noteHit(n, x, y) && (!best || (n.z || 0) > best.z)) best = { k: 'n', n: n, i: idx, z: n.z || 0 }; });
-    S.texts.forEach(function (n, idx) { if (textHit(n, x, y) && (!best || (n.z || 0) > best.z)) best = { k: 't', n: n, i: idx, z: n.z || 0 }; });
-    S.audios.forEach(function (n, idx) { if (audioHit(n, x, y) && (!best || (n.z || 0) > best.z)) best = { k: 'a', n: n, i: idx, z: n.z || 0 }; });
-    if (!best) return;
-    if (best.k === 'i') { S.imgs.splice(best.i, 1); pushAct({ type: 'imgdel', items: [{ n: best.n, i: best.i }] }); }
-    else if (best.k === 'n') { S.notes.splice(best.i, 1); pushAct({ type: 'notedel', items: [{ n: best.n, i: best.i }] }); }
-    else if (best.k === 'a') { S.audios.splice(best.i, 1); pushAct({ type: 'audiodel', items: [{ n: best.n, i: best.i }] }); if (PLAY_ID === best.n.id) stopPlay(); if (selectedAudio === best.n) selectedAudio = null; }
-    else { S.texts.splice(best.i, 1); pushAct({ type: 'txtdel', items: [{ n: best.n, i: best.i }] }); }
-    syncBar(); redraw();
+    // مفيش أي مسار تاني هنا: الأستيكة مش بتشيل صور ولا ملاحظات ولا نصوص ولا تسجيلات
   }
 
   /* ---------------- blank board ---------------- */
@@ -3275,7 +4113,11 @@
       if (S.kind === 'pdf' && S.docId) {
         base = get('files', S.docId).then(function (f) {
           if (!f || !f.blob) throw new Error('الملف الأصلي مش متخزن على الجهاز.');
-          return f.blob.arrayBuffer().then(function (b) { return L.PDFDocument.load(b, { ignoreEncryption: true }); });
+          return f.blob.arrayBuffer().then(function (b) {
+            return L.PDFDocument.load(b, { ignoreEncryption: true }).catch(function () {
+              throw new Error('الملف الأصلي متقفل بكلمة سر أو تالف، فمش هينفع يتحفظ كملف جديد.');
+            });
+          });
         });
       } else {
         base = L.PDFDocument.create().then(function (d) {
@@ -3412,6 +4254,16 @@
               }
             }
             function drawStrokePdf(st) {
+              if (st.t === 'pf') {
+                var po = pfOutline(st);
+                if (po && po.length > 2) {
+                  var pd = 'M ' + mx(po[0][0]).toFixed(2) + ' ' + my(po[0][1]).toFixed(2);
+                  for (var pi2 = 1; pi2 < po.length; pi2++) pd += ' L ' + mx(po[pi2][0]).toFixed(2) + ' ' + my(po[pi2][1]).toFixed(2);
+                  pd += ' Z';
+                  page.drawSvgPath(pd, { x: 0, y: ph, color: hexRgb(L, st.c) });
+                  return;
+                }
+              }
               var wRef = (TOOL_W[st.t] || TOOL_W.pen) * (st.th || 1) * S.refW;
               var thick = Math.max(0.4, wRef * sx);
               var col = hexRgb(L, st.c);
@@ -3546,7 +4398,8 @@
       var canPdf = false, canAll = false;
       try { canPdf = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
       try { canAll = !!(audios.length && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file].concat(audios) })); } catch (e) {}
-      openShareSheet({ blob: blob, fname: fname, nm: nm, file: file, audios: audios, canPdf: canPdf, canAll: canAll });
+      openShareSheet({ blob: blob, fname: fname, nm: nm, file: file, audios: audios, canPdf: canPdf, canAll: canAll,
+        b64: function () { return bytesToB64(bytes); } });
     }).catch(function (e) {
       toastFn('مش عارفة أجهز الملف: ' + (e && e.message ? e.message : 'حاولي تاني'));
     });
@@ -3555,6 +4408,11 @@
   // الملف بيتجهز الأول، وبعدها بنعرض شيت فيه زرار مشاركة: المشاركة لازم تتنادى
   // بدوسة جديدة، لأن أندرويد بيرفض navigator.share لو اتأخر بعد الدوسة الأصلية
   function openShareSheet(o) {
+    // «بجهّز الملف…» لازم تختفي أول ما الشيت يفتح، مش تفضل فوقه
+    try {
+      clearTimeout(wbToastT);
+      if (wbToastEl) { wbToastEl.textContent = ''; wbToastEl.style.display = 'none'; }
+    } catch (e) {}
     var old = $('wbShareSheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var sheet = document.createElement('div');
@@ -3570,16 +4428,36 @@
     cap.textContent = o.fname;
     inner.appendChild(head); inner.appendChild(cap);
     function close() { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }
-    function mk(label, ghost, fn) {
+    // أيقونات مرسومة (SVG) بدل الإيموجي: الإيموجي بيتطلع مربع فاضي على أجهزة
+    // مافهاش الخط بتاعه، وده اللي حصل في شيت المشاركة
+    function sheetIcon(k) { return ICON(k); }
+    function mk(label, ghost, fn, icon) {
       var b = document.createElement('button');
       b.className = 'wbBtn' + (ghost ? ' ghost' : '');
       b.style.cssText = 'display:block;width:100%;margin-top:8px';
-      b.textContent = label;
+      b.innerHTML = sheetIcon(icon) + '<span></span>';
+      var sp = b.querySelector('span'); if (sp) sp.textContent = label;
       b.onclick = fn;
       inner.appendChild(b);
     }
-    if (o.canPdf || o.canAll) {
-      mk('📤 مشاركة', false, function () {
+    var bridge = nativeBridge();
+    var canNativeShare = !!(bridge && typeof bridge.sharePdf === 'function');
+    var canNativeSave = !!(bridge && typeof bridge.savePdf === 'function');
+    var canWebShare = !!(o.canPdf || o.canAll);
+
+    if (canNativeShare) {
+      // التطبيق: شيت المشاركة الأصلي بتاع أندرويد (واتساب، درايف، أي قارئ PDF)
+      mk('مشاركة', false, function () {
+        close();
+        try {
+          var r = bridge.sharePdf(o.b64(), o.fname);
+          if (r === false) toastFn('قائمة المشاركة مش راضية تفتح. جرّب «حفظ في التنزيلات».');
+        } catch (e) {
+          toastFn('قائمة المشاركة مش راضية تفتح. جرّب «حفظ في التنزيلات».');
+        }
+      });
+    } else if (canWebShare) {
+      mk('مشاركة', false, function () {
         var files = o.canAll ? [o.file].concat(o.audios) : [o.file];
         var msg = 'السبورة دي من تطبيق رفيق الدرب: ' + APP_URL;
         var p = null;
@@ -3588,23 +4466,61 @@
         p.then(function () { close(); }).catch(function (e) {
           close();
           if (e && e.name === 'AbortError') return;   // قفلت الشيت بنفسها
-          toastFn('قائمة المشاركة مش راضية تفتح — نزّلنا الملف.');
+          toastFn('قائمة المشاركة مش راضية تفتح. نزّلنا الملف بدالها.');
           downloadBlob(o.blob, o.fname);
         });
-      });
+      }, 'share');
     }
-    mk('💾 تنزيل الملف', true, function () {
-      close();
-      downloadBlob(o.blob, o.fname);
-      o.audios.forEach(function (f) { downloadBlob(f, f.name); });
-    });
-    mk('✕ إغلاق', true, close);
+
+    if (canNativeSave) {
+      mk('حفظ في التنزيلات', canNativeShare, function () {
+        close();
+        var path = null;
+        try { path = bridge.savePdf(o.b64(), o.fname); } catch (e) { path = null; }
+        if (path && typeof path === 'string') toastFn('اتحفظ في: ' + path);
+        else toastFn('بيتحفظ في التنزيلات — مجلد رفيق الدرب.');
+      }, 'save');
+    } else {
+      mk('تنزيل الملف', canNativeShare || canWebShare, function () {
+        close();
+        downloadBlob(o.blob, o.fname);
+        o.audios.forEach(function (f) { downloadBlob(f, f.name); });
+      }, 'save');
+      // في المتصفح: نفتح الـPDF في تاب جديد، ومن هناك المشاركة والطباعة والحفظ
+      mk('افتح الملف', true, function () {
+        close();
+        try {
+          var u = URL.createObjectURL(o.blob);
+          var w = window.open(u, '_blank');
+          setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+          if (!w) toastFn('المتصفح منع فتح تاب جديد. جرّب «تنزيل الملف».');
+        } catch (e) { toastFn('مش عارفة أفتح الملف هنا.'); }
+      }, 'open');
+      var hint = document.createElement('p');
+      hint.className = 'wbMuted';
+      hint.style.margin = '8px 0 0';
+      hint.textContent = 'لو نزّلت الملف ومش لاقيه، افتح «التنزيلات» في كروم.';
+      inner.appendChild(hint);
+    }
+    mk('إغلاق', true, close, 'close');
     sheet.appendChild(inner);
     sheet.addEventListener('click', function (e) { if (e.target === sheet) close(); });
     (document.querySelector('main') || document.body).appendChild(sheet);
-    if (!o.canPdf && !o.canAll) toastFn('المشاركة مش متاحة هنا — نزّلي الملف.');
   }
 
+  // جسر التطبيق (أندرويد): لو موجود بنشارك/بنحفظ من خلاله. في المتصفح مفيش جسر.
+  function nativeBridge() {
+    try { return (window.RafeeqShare && typeof window.RafeeqShare === 'object') ? window.RafeeqShare : null; } catch (e) { return null; }
+  }
+  function bytesToB64(bytes) {
+    var CH = 0x8000, out = '';
+    for (var i = 0; i < bytes.length; i += CH) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(bytes.length, i + CH)));
+    }
+    return btoa(out);
+  }
+  // التنزيل في المتصفح بس. في التطبيق (WebView) ده مش بيحفظ حاجة، فمابنوعدش بحاجة
+  // إحنا مش متأكدين إنها حصلت: بنقول «بدأ التنزيل» واسم الملف، وبنسيب الباقي على الله.
   function downloadBlob(blob, fname) {
     try {
       var url = URL.createObjectURL(blob);
@@ -3612,9 +4528,9 @@
       a.href = url; a.download = fname;
       document.body.appendChild(a); a.click();
       setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 6000);
-      toastFn('الملف اتنزّل — هتلاقيه في التنزيلات (Downloads).');
+      toastFn('بدأ تنزيل «' + fname + '». لو مش لاقيه، افتح التنزيلات في كروم.');
     } catch (e) {
-      toastFn('مقدرتش أنزّل الملف على المتصفح ده.');
+      toastFn('مقدرتش أنزّل الملف هنا.');
     }
   }
 
@@ -3676,13 +4592,13 @@
       var boards = others.filter(function (d) { return d.kind === 'blank'; });
       var pdfs = others.filter(function (d) { return d.kind !== 'blank'; });
       var rowOf = function (d) {
-        return '<div class="wbFileRow"><div class="wbFileTxt"><b>' + (d.kind === 'blank' ? '✏️ ' : '📄 ') + esc(d.name || 'بدون اسم') + '</b><small>' + docMeta(d) + '</small></div>'
+        return '<div class="wbFileRow"><div class="wbFileTxt"><b>' + (d.kind === 'blank' ? ICON('pen') : ICON('open')) + esc(d.name || 'بدون اسم') + '</b><small>' + docMeta(d) + '</small></div>'
           + '<button class="wbBtn" data-open="' + d.id + '">افتحي</button>'
           + '<button class="wbTool" data-menu="' + d.id + '">⋯</button></div>';
       };
       var rows = '';
       if (S.docId) {
-        rows += '<div class="wbFileRow cur"><div class="wbFileTxt"><b>✏️ ' + esc(S.docName || 'السبورة الحالية') + '</b>'
+        rows += '<div class="wbFileRow cur"><div class="wbFileTxt"><b>' + ICON('pen') + esc(S.docName || 'السبورة الحالية') + '</b>'
           + '<small>السبورة المفتوحة · بتتحفظ على جهازك لوحدها</small></div>'
           + '<button class="wbBtn ghost" data-rename="1">تغيير الاسم</button></div>';
       }
@@ -3808,6 +4724,8 @@
   function openDoc(id) {
     get('docs', id).then(function (d) {
       if (!d) return;
+      selectedNote = null; selectedImg = null; selectedAudio = null;
+      selClear();
       if (d.kind === 'blank') {
         if (S.pdf && S.pdf.destroy) { try { S.pdf.destroy(); } catch (e) {} S.pdf = null; }
         S.kind = 'blank'; S.pdf = null; S.docId = d.id; S.docName = d.name; S.pageCount = 1; S.pageIndex = 0;
@@ -3898,6 +4816,12 @@
       + '.wbThick.on{background:#f4f2f7}'
       + '.wbThick.on i{background:#17161a}'
 
+      + '.wbQuick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:22px;background:rgba(23,22,26,.94);box-shadow:0 6px 18px rgba(0,0,0,.26);z-index:62}'
+      + '.wbQPen{min-width:50px;height:34px;padding:0 10px;border:0;border-radius:15px;background:rgba(255,255,255,.10);color:#fbfaff;font-size:13px;font-weight:600;font-family:inherit}'
+      + '.wbQPen.on{background:#1f7a4d;color:#fff}'
+      + '.wbQSep{width:1px;height:22px;background:rgba(255,255,255,.18);margin:0 2px}'
+      + '.wbQCol{width:30px;height:30px;border-radius:50%;border:0;background:var(--c);padding:0;box-shadow:0 0 0 1px #ffffff55}'
+      + '.wbQCol.on{box-shadow:0 0 0 1px #ffffff55, 0 0 0 3px #fff inset}'
       + '.wbBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:1px;padding:4px;border-radius:26px;background:rgba(23,22,26,.96);box-shadow:0 8px 26px rgba(0,0,0,.32);z-index:62;max-width:98vw}'
 + '.wbZoomPill{position:absolute;top:8px;left:8px;min-width:52px;height:30px;padding:0 8px;border:0;border-radius:15px;background:rgba(23,22,26,.82);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;z-index:9;display:flex;align-items:center;justify-content:center}'
 + '.wbZoomPill:active{background:rgba(23,22,26,1)}'
@@ -3975,8 +4899,8 @@
       + '.wbTool.on{background:#f4f2f7;color:#17161a}'
       + '.wbSep{width:1px;height:26px;background:rgba(255,255,255,.18);margin:0 3px}'
       + 'body.dark .wbSep{background:#3a3a42}'
-      + '.wbColor{width:27px;height:27px;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.35)}'
-      + '.wbColor.on{box-shadow:0 0 0 2px #fff}'
+      + '.wbColor{width:27px;height:27px;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:0 0 0 1px #ffffff55}'
+      + '.wbColor.on{box-shadow:0 0 0 1px #ffffff55, 0 0 0 3px #fff}'
       + '.wbPgBtn{width:34px;height:34px;border:0;border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font-size:17px;font-family:inherit}'
       + '.wbNav .wbPageWrap{color:#f4f2f7;font-size:12.5px}'
       + '.wbNav .wbPageWrap input{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;width:44px;padding:5px 2px}'
@@ -3985,7 +4909,7 @@
       + '.wbStage{position:relative;background:#fbfaf7;height:calc(100vh - 200px);min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;width:calc(100% + 32px);margin:0 -16px}'
       + '.wbStage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(96,112,146,.30) 1.1px,transparent 1.2px);background-size:16px 16px;pointer-events:none}'
       + 'body.dark .wbStage{background:#15131a}'
-      + '.wbWrap{position:absolute;top:0;left:0;overflow:hidden;will-change:transform;z-index:1}'
+      + '.wbWrap{position:absolute;top:0;left:0;overflow:hidden;z-index:1}'
       + '.wbWrap canvas{position:absolute;top:0;left:0;display:block;touch-action:none}'
       + '#wbDraw{cursor:crosshair}'
       + '.wbEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:6px}'
@@ -4087,7 +5011,95 @@
   W.dbg = function () { return { name: !!nameEl, stage: !!stage, wrap: !!wrap, root: !!root }; };
   W.dbgRect = function () { var r = drawCv.getBoundingClientRect(); return { left: r.left, top: r.top, w: r.width, h: r.height }; };
   W.dbgHandles = function () { var s = selNow(); return s ? noteHandles(s.o, S.rview, s.img) : null; };
-  W.dbgSel = function () { return { n: SEL.length, box: selBox, tool: S.tool, zoom: zoomPct(), strokes: S.strokes.length, marq: marq ? { x0: marq.x0, y0: marq.y0, x1: marq.x1, y1: marq.y1 } : null, lasso: lasso ? lasso.pts.length : 0 }; };
+  W.dbgHit = function (sx, sy) {
+    var r = drawCv.getBoundingClientRect(), v = S.view;
+    var x = v.x + (sx - r.left) / v.s, y = v.y + (sy - r.top) / v.s;
+    var t = textAt(x, y), n = noteAt(x, y), i = imgAt(x, y), a = audioAt(x, y);
+    return { wx: +x.toFixed(1), wy: +y.toFixed(1), s: +v.s.toFixed(3), text: !!t, note: !!n, img: !!i, audio: !!a,
+             texts: S.texts.map(function (o) { return { x: +o.x.toFixed(1), y: +o.y.toFixed(1), w: +o.w.toFixed(1), rows: +textRowsH(o).toFixed(1), txt: (o.text || '').slice(0, 12) }; }) };
+  };
+  W.dbgView = function () { var v = S.view; return { x: v.x, y: v.y, s: v.s, kind: S.kind, tool: S.tool, refW: S.refW }; };
+  W.dbgRedraw = function () { redraw(); };
+  W.dbgSetZoom = function (pct) { setZoom(pct); };
+  W.dbgCenter = function (wx, wy) { var v = S.view, k = v.s; setView({ x: wx - (viewW() / 2) / k, y: wy - (viewH() / 2) / k, s: k }); };
+  W.dbgPick = function () { return { img: !!selectedImg && S.imgs.indexOf(selectedImg) >= 0, note: !!selectedNote, audio: !!selectedAudio, editing: !!editingNote }; };
+  W.dbgExif = exifOrientation; W.dbgEncode = imgEncode;
+  W.dbgImgs = function () {
+    return S.imgs.map(function (n) { return { id: n.id, w: Math.round(n.w), h: Math.round(n.h), ratio: +(n.w / n.h).toFixed(3), src: String(n.src || '').slice(0, 24) }; });
+  };
+  W.dbgAr = {
+    lock: function (v) { if (v === undefined) return LOCK_AR; LOCK_AR = !!v; redraw(); return LOCK_AR; },
+    selHandles: function () { return selHandles(S.rview); },
+    imgHandles: function () { var s = selNow(); return s && s.img ? noteHandles(s.o, S.rview, true).handles : null; },
+    img: function (i) { var o = S.imgs[i || 0]; return o ? { x: o.x, y: o.y, w: o.w, h: o.h, ratio: o.ratio } : null; }
+  };
+  W.dbgBench = function (kind, count, ptsPer, amp, reps) {
+    function mk(t, n, a, seed) {
+      var pts = [], sp = [];
+      for (var i = 0; i < n; i++) {
+        var u = i / (n - 1);
+        pts.push(40 + u * 720, 140 + seed * 5 + Math.sin(u * 14) * a);
+        sp.push(0.45 + 0.45 * Math.abs(Math.sin(u * 7)));
+      }
+      return { t: t, c: '#1d1d1f', th: 1, pts: pts, sp: sp, z: 1 };
+    }
+    function med(a) { a.sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; }
+    var out = {}, a0 = (amp === undefined) ? 30 : amp, R = reps || 5;
+    // ١) حساب المضلّع من الأول (كولد) — خط جديد كل مرة
+    var ol = [];
+    for (var r = 0; r < R; r++) { var one = mk(kind, ptsPer || 200, a0, r); var t0 = performance.now(); pfOutline(one); ol.push(performance.now() - t0); }
+    out.outline_ms = +med(ol).toFixed(2);
+    // ٢) إعادة رسم الصفحة كلها
+    S.strokes = [];
+    for (var i = 0; i < (count || 40); i++) S.strokes.push(mk(kind, ptsPer || 200, a0, i));
+    setView({ x: 0, y: 0, s: Math.min(viewW() / 800, viewH() / ((count || 40) * 5 + 220)) });
+    redraw();
+    var rt = [];
+    for (r = 0; r < R; r++) { var t2 = performance.now(); redraw(); rt.push(performance.now() - t2); }
+    out.redraw_ms = +med(rt).toFixed(2);
+    out.n = S.strokes.length;
+    try {
+      var im = ctxI.getImageData(0, 0, inkCv.width, inkCv.height).data, ink = 0;
+      for (var q = 3; q < im.length; q += 4 * 37) if (im[q] > 20) ink++;
+      out.inkSamples = ink;
+    } catch (e) { out.inkSamples = -1; }
+    return out;
+  };
+  W.dbgAddStroke = function (t, x0, y0, x1, y1, n, amp) {
+    var pts = [], sp = [];
+    n = n || 200; amp = (amp === undefined) ? 26 : amp;
+    for (var i = 0; i < n; i++) {
+      var u = i / (n - 1);
+      pts.push(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + Math.sin(u * 18) * amp);
+      sp.push(0.45 + 0.45 * Math.abs(Math.sin(u * 9)));
+    }
+    var st = { t: t, c: '#1d1d1f', th: 1, pts: pts, sp: sp, z: zNext() };
+    S.strokes.push(st); redraw(); scheduleSave();
+    return S.strokes.length;
+  };
+  W.dbgPF = function (i) {
+    var st = S.strokes[i || 0];
+    if (!st) return null;
+    var o = pfOutline(st);
+    return { t: st.t, pts: st.pts.length / 2, outline: o ? o.length : 0, path: !!(PF_CACHE && PF_CACHE.get(st) && PF_CACHE.get(st).path) };
+  };
+  W.dbgPts = function (i) { var st = S.strokes[i]; return st ? st.pts.slice() : null; };
+  W.dbgColor = function () { return S.color; };
+  W.dbgTypes = function () { return S.strokes.map(function (x) { return x.t + ':' + (x.pts.length / 2); }); };
+  W.dbgRec = function (pts) { return recognizeShape(pts); };
+  W.dbgRdp = function (pts, eps) { return rdp(pts, eps).length / 2; };
+  W.dbgShape = function (v) { if (v === undefined) return shapeRecOn(); try { localStorage.setItem('wbShape.v1', v ? '1' : '0'); } catch (e) {} return shapeRecOn(); };
+  W.dbgHold = function () { if (!drawing || drawing.mode !== 'draw') return false; return tryShape(drawing.s); };
+  W.dbgPickImg = function (i) { var o = S.imgs[i || 0]; if (!o) return false; selectedImg = o; selectedNote = null; selectedAudio = null; redraw(); return true; };
+  // تصدير الـPDF من غير ما نلمس الواجهة — للاختبار بس
+  W.dbgExportPdf = function () {
+    return Promise.resolve(flush()).catch(function () {}).then(function () { return buildExport(); }).then(function (bytes) {
+      var out = '', CH = 0x8000;
+      for (var i = 0; i < bytes.length; i += CH) out += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+      return btoa(out);
+    });
+  };
+  W.dbgSel = function () { return { n: SEL.length, box: selBox, tool: S.tool, zoom: zoomPct(), strokes: S.strokes.length, texts: S.texts.length, notes: S.notes.length, imgs: S.imgs.length, selKinds: SEL.map(function (x) { return x.k; }), pdfScale: (typeof pagePxScale!=='undefined'?pagePxScale:0), pageCvW: (typeof pageCv!=='undefined'?pageCv.width:0), pageCvH: (typeof pageCv!=='undefined'?pageCv.height:0), crop: S.pageCrop || null, dpr: (typeof DPR==='function'?DPR():0), badges: (function () { try { return selBadges(S.rview); } catch (e) { return null; } })(), marq: marq ? { x0: marq.x0, y0: marq.y0, x1: marq.x1, y1: marq.y1 } : null, lasso: lasso ? lasso.pts.length : 0 }; };
 
   function boot() {
     style();
