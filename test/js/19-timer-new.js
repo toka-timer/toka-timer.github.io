@@ -15,8 +15,8 @@
   function paint(){
     var p=document.getElementById('panel'), inner=document.getElementById('tsInner');
     if(!p||!inner) return;
-    var st=(typeof timerStyle!=='undefined'&&(timerStyle==='lofi'||timerStyle==='dar'))?timerStyle:'normal';
-    p.classList.remove('ts-normal','ts-lofi','ts-dar'); p.classList.add('ts'); p.classList.add('ts-'+st);
+    var st=(typeof timerStyle!=='undefined'&&timerStyle==='lofi')?'lofi':'normal';
+    p.classList.remove('ts-normal','ts-lofi'); p.classList.add('ts'); p.classList.add('ts-'+st);
     inner.classList.add('ts-inner');
     if(st==='lofi'){ p.style.backgroundImage='url('+IMG[scene()]+')'; } else { p.style.backgroundImage=''; }
 
@@ -78,11 +78,11 @@
 
 
   // ===== مبدّل الشكل على شاشة التايمر نفسها =====
-  var SW=[{v:'dar',l:'دار ✨'},{v:'normal',l:'عادي'},{v:'lofi',l:'Lofi 🎧'}];
+  var SW=[{v:'normal',l:'عادي'},{v:'lofi',l:'Lofi 🎧'}];
   var swBox=document.getElementById('tsStyleChips');
   function paintSw(){
     if(!swBox) return;
-    var cur=(typeof timerStyle!=='undefined')?timerStyle:'dar';
+    var cur=(typeof timerStyle!=='undefined')?timerStyle:'normal';
     var b=swBox.querySelectorAll('button');
     for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-ts')===cur);
   }
