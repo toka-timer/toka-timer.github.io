@@ -17,6 +17,10 @@
     if(!p||!inner) return;
     var st=(typeof timerStyle!=='undefined'&&timerStyle==='lofi')?'lofi':'normal';
     p.classList.remove('ts-normal','ts-lofi'); p.classList.add('ts'); p.classList.add('ts-'+st);
+    var bgv=(typeof read==='function')?read('timer-bg.v1','navy'):'navy';
+    if(bgv!=='wine'&&bgv!=='sea') bgv='navy';
+    p.classList.remove('bg-navy','bg-wine','bg-sea');
+    if(st==='normal') p.classList.add('bg-'+bgv);
     inner.classList.add('ts-inner');
     if(st==='lofi'){ p.style.backgroundImage='url('+IMG[scene()]+')'; } else { p.style.backgroundImage=''; }
 
@@ -99,6 +103,32 @@
     });
   }
 
-  buildScenes(); paint(); paintSw();
-  setInterval(function(){ try{ paint(); paintSw(); }catch(e){} },400);
+
+  // ===== اختيار خلفية الشكل الافتراضي (جوّه تاب التايمر) =====
+  var BG=[{v:'navy',l:'كحلي ليلي'},{v:'wine',l:'نبيتي'},{v:'sea',l:'أزرق بحري'}];
+  var bgBox=document.getElementById('tsBgChips');
+  function curBg(){var v=(typeof read==='function')?read('timer-bg.v1','navy'):'navy';return (v==='wine'||v==='sea')?v:'navy';}
+  function paintBg(){
+    if(!bgBox) return;
+    var on=(typeof timerStyle!=='undefined'&&timerStyle==='lofi');
+    bgBox.style.display=on?'none':'flex';
+    var cur=curBg(), b=bgBox.querySelectorAll('button');
+    for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-bg')===cur);
+  }
+  if(bgBox){
+    var bh='';
+    for(var k2=0;k2<BG.length;k2++) bh+='<button type="button" data-bg="'+BG[k2].v+'" aria-label="'+BG[k2].l+'" title="'+BG[k2].l+'"></button>';
+    bgBox.innerHTML=bh;
+    bgBox.addEventListener('click',function(e){
+      var btn=e.target&&e.target.closest?e.target.closest('button'):null; if(!btn) return;
+      var v=btn.getAttribute('data-bg');
+      if(v!=='wine'&&v!=='sea') v='navy';
+      try{ store('timer-bg.v1',v); }catch(x){}
+      try{ render(); }catch(x){}
+      paintBg();
+    });
+  }
+
+  buildScenes(); paint(); paintSw(); paintBg();
+  setInterval(function(){ try{ paint(); paintSw(); paintBg(); }catch(e){} },400);
 })();
