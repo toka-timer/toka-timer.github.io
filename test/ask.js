@@ -98,6 +98,17 @@
     if (!d) { d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store(DEV_KEY, d); }
     return d;
   }
+  /* بصمة مبسّطة للجهاز: تفضل زي ما هي لو الطالبة مسحت بيانات الموقع */
+  function fpId() {
+    try {
+      var s = [navigator.userAgent, navigator.language, screen.width + 'x' + screen.height,
+        screen.colorDepth, window.devicePixelRatio || 1, (new Date()).getTimezoneOffset(),
+        navigator.hardwareConcurrency || 0, navigator.platform || ''].join('|');
+      var h = 5381;
+      for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+      return 'p' + (h >>> 0).toString(36);
+    } catch (e) { return ''; }
+  }
   var ALLOWED_LATIN = 'éüöäßñçÉÜÖÄÑÇ';
   var FOREIGN = /[\u0E00-\u0E7F\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F\u0D00-\u0D7F\u0400-\u04FF\u0590-\u05FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\uFF66-\uFF9F]/g;
   /* حروف لاتينية مشدّدة (â، ă، ạ…) علامة إن الرد اتلغبط — ما عدا المسموح في الأسماء الكيميائية */
@@ -609,8 +620,8 @@
     var out = msgs.filter(function (m) { return m && m.text; }).map(function (m) {
       return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
     });
-    var body = { messages: out, system: prompt() };
-    return sse(WORKER + (WORKER.indexOf('?') < 0 ? '?' : '&') + 'd=' + encodeURIComponent(deviceId()), { 'Content-Type': 'application/json' }, body, function (o) {
+    var body = { messages: out, system: prompt(), device: deviceId(), fp: fpId() };
+    return sse(WORKER, { 'Content-Type': 'application/json' }, body, function (o) {
       return (o && o.text) || '';
     }, onDelta, signal);
   }
@@ -1199,7 +1210,6 @@
     var img = S.photo;
     if (!q && !img) return;
     if (!navigator.onLine) { state('net'); return; }
-    if (S.provider === 'rafeeq' && quotaLeft() <= 0) { state('quota'); return; }
     if (S.provider === 'rafeeq') quotaUse();
     var text = q || 'اقرا الصورة دي وقولي إيه المطلوب فيها.';
     S.conv.push({ role: 'user', text: text, image: img || null });
