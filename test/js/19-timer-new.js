@@ -15,8 +15,8 @@
   function paint(){
     var p=document.getElementById('panel'), inner=document.getElementById('tsInner');
     if(!p||!inner) return;
-    var st=(typeof timerStyle!=='undefined'&&timerStyle==='lofi')?'lofi':'normal';
-    p.classList.add('ts'); p.classList.add('ts-'+st);
+    var st=(typeof timerStyle!=='undefined'&&(timerStyle==='lofi'||timerStyle==='dar'))?timerStyle:'normal';
+    p.classList.remove('ts-normal','ts-lofi','ts-dar'); p.classList.add('ts'); p.classList.add('ts-'+st);
     inner.classList.add('ts-inner');
     if(st==='lofi'){ p.style.backgroundImage='url('+IMG[scene()]+')'; } else { p.style.backgroundImage=''; }
 
@@ -76,6 +76,29 @@
   var _r=render;
   render=function(){ _r(); try{ paint(); }catch(e){} };
 
-  buildScenes(); paint();
-  setInterval(function(){ try{ paint(); }catch(e){} },400);
+
+  // ===== مبدّل الشكل على شاشة التايمر نفسها =====
+  var SW=[{v:'dar',l:'دار ✨'},{v:'normal',l:'عادي'},{v:'lofi',l:'Lofi 🎧'}];
+  var swBox=document.getElementById('tsStyleChips');
+  function paintSw(){
+    if(!swBox) return;
+    var cur=(typeof timerStyle!=='undefined')?timerStyle:'dar';
+    var b=swBox.querySelectorAll('button');
+    for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-ts')===cur);
+  }
+  if(swBox){
+    var hh='';
+    for(var k=0;k<SW.length;k++) hh+='<button type="button" data-ts="'+SW[k].v+'">'+SW[k].l+'</button>';
+    swBox.innerHTML=hh;
+    swBox.addEventListener('click',function(e){
+      var btn=e.target&&e.target.closest?e.target.closest('button'):null; if(!btn) return;
+      timerStyle=btn.getAttribute('data-ts');
+      try{ store('timer-style.v1',timerStyle); }catch(x){}
+      try{ render(); }catch(x){}
+      paintSw();
+    });
+  }
+
+  buildScenes(); paint(); paintSw();
+  setInterval(function(){ try{ paint(); paintSw(); }catch(e){} },400);
 })();
