@@ -165,7 +165,7 @@ window.hmRender=function(){
   if(!c.vids.length&&c.pl){h+='<p class="hmsummary">الفرع ده قايمة فيديوهات كاملة ('+ARr(c.nv||0)+' فيديو) — افتحيها من تحت 👇</p><button class="hmact primary" data-ha="pl" data-pl="'+hesc(c.pl)+'" data-t="'+hesc(t.n)+'">▶ فتح بلاي ليست '+hesc(c.n)+'</button><p class="cap" id="hmMsg" style="margin-top:8px"></p>';R.innerHTML=h;return;}
   h+='<div class="hmvids">';
   c.vids.forEach(function(v,i){
-   h+='<div class="hmvid"'+(v[2]?' style="opacity:.55"':'')+'><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+(v[2]?' — مش بيتفتح جوه التطبيق':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+(v[2]?'':'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button>')+'</div>';
+   h+='<div class="hmvid"'+(v[2]?' style="opacity:.55"':'')+'><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+(v[2]?' — مش بيتفتح جوه التطبيق':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+(v[2]?'<a class="hmplay" href="https://youtu.be/'+hesc(String(v[0]).split('&')[0])+'" target="_blank" rel="noopener" title="اتفرج على يوتيوب">↗</a>':'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button>')+'</div>';
   });
   h+='</div>';
  }else{
@@ -180,7 +180,7 @@ window.hmRender=function(){
    }else if(pv2.length){
     h+='<p class="cap">'+ARr(pv2.length)+' فيديو — دوسي على ▶ عشان يفتح جوه التطبيق.</p>';
     h+='<div class="hmvids">';
-    pv2.forEach(function(v,i){h+='<div class="hmvid"'+(v[2]?' style="opacity:.55"':'')+'><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+(v[2]?' — مش بيتفتح جوه التطبيق':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+(v[2]?'':'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button>')+'</div>';});
+    pv2.forEach(function(v,i){h+='<div class="hmvid"'+(v[2]?' style="opacity:.55"':'')+'><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+(v[2]?' — مش بيتفتح جوه التطبيق':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+(v[2]?'<a class="hmplay" href="https://youtu.be/'+hesc(String(v[0]).split('&')[0])+'" target="_blank" rel="noopener" title="اتفرج على يوتيوب">↗</a>':'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button>')+'</div>';});
     h+='</div>';
    }else{
     h+='<p class="hmsummary">قايمة الدروس لسه بتتجهّز — لحد ما تيجي، تقدري تفتحي البلاي ليست كاملة من تحت 👇</p>';
