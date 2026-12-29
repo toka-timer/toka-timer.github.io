@@ -1,4 +1,4 @@
-===== التايمر الجديد: شكل واحد بحالتين — عادي / Lofi ===== */
+/* ===== التايمر الجديد: شكل واحد بحالتين — عادي / Lofi ===== */
 #tabTimer .panel.ts{background-size:cover;background-position:center;background-repeat:no-repeat}
 #tabTimer .panel.ts-normal{background-color:#efece4;background-image:linear-gradient(168deg,#f8f6f0 0%,#eeebe2 48%,#e1ddd1 100%)}
 body.dark #tabTimer .panel.ts-normal{background-color:#1b1d22;background-image:linear-gradient(168deg,#262830 0%,#1c1e24 55%,#141619 100%)}
@@ -127,4 +127,3 @@ body.dark .tsStyleChips button.on{background:rgba(255,255,255,.94);color:#1a2033
 
 #tabTimer .panel.ts .clock{display:none!important}
 #tabTimer .panel.ts .deco{display:none!important}
-/* 
