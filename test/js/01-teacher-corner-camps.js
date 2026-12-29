@@ -103,6 +103,17 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     if(ra!==rb) return ra-rb;
     return 0;
   });
+  // آخر خطوة: توحيد «الفصل X» → «الباب X» في أي مادة فيها الاتنين
+  (function(){
+    var bySub={};
+    TC_ITEMS.forEach(function(x){ if(x.ch) (bySub[x.subject]=bySub[x.subject]||[]).push(String(x.ch)); });
+    Object.keys(bySub).forEach(function(sub){
+      var chs=bySub[sub];
+      var hasBab=false, hasFasl=false;
+      chs.forEach(function(c){ if(/^الباب/.test(c)) hasBab=true; if(/^الفصل/.test(c)) hasFasl=true; });
+      if(hasBab&&hasFasl){ TC_ITEMS.forEach(function(x){ if(x.subject===sub && /^الفصل/.test(String(x.ch||''))) x.ch=String(x.ch).replace(/^الفصل/,'الباب'); }); }
+    });
+  })();
   window.__normCh=normCh;
 })();
 
