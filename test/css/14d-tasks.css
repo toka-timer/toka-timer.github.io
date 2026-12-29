@@ -1,4 +1,4 @@
-شاشة المهام بالأيام (نسخة التجربة) ===== */
+/* ===== شاشة المهام بالأيام (نسخة التجربة) ===== */
 #tkWrap{padding-bottom:6px}
 .tkH{font-size:20px;margin:4px 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .tkProg{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
@@ -50,4 +50,3 @@ body.dark .tkDone,body.dark .tkCancel,body.dark .tkChips button{background:#241f
 body.dark .tkChips button.on{background:#1d2f2b;color:#7fd3c2;border-color:#2f6b5f}
 body.dark .tkLine input,body.dark #tkDate{background:#241f2c;color:#e6e1ec;border-color:#3a3444}
 
-/* ===== 
