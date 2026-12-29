@@ -166,8 +166,9 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"أشرف حسام","ch":"ا
     return {kind:'c'}; }
   function tcEmbed(src,title,raw){
     var o=document.createElement('div'); o.className='hmovl'; o.id='hmOvl';
+    var q=(src.indexOf('?')<0?'?':'&')+'origin='+encodeURIComponent(location.origin)+'&playsinline=1';
     o.innerHTML='<div class="hmbox"><div class="hmph"><b>'+esc(title)+'</b><button class="hmpclose" aria-label="إغلاق">✕</button></div>'+
-      '<div class="hmpwrap"><iframe src="'+src+'" title="مشغّل الفيديو" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'+
+      '<div class="hmpwrap"><iframe src="'+esc(src+q)+'" title="مشغّل الفيديو" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'+
       '<a class="hmpbtn hmpyt" href="'+esc(raw)+'" target="_blank" rel="noopener">افتح على يوتيوب</a></div>';
     document.body.appendChild(o);
     o.addEventListener('click',function(e){ if(e.target===o) o.remove(); });
