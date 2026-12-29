@@ -3,6 +3,12 @@
 var $r=function(i){return document.getElementById(i);};
 var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
 var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
+/* ===== أفاتار العضو في كروت الغرف: صورة صغيرة حسب اختياره (بنت / بنت محجبة / ولد) =====
+   الصورة بتتحط فوق الرسمة القديمة، فلو الصورة مش موجودة أو النت قطع، الرسمة هي اللي تبان. */
+var AV_SRC={f:'avatars/girl.webp',h:'avatars/hijab.webp',m:'avatars/boy.webp'};
+function avKind(){try{return typeof avatarKind==='function'?avatarKind():'n';}catch(e){return 'n';}}
+function avHTML(kind){var k=(kind==='f'||kind==='m'||kind==='h')?kind:'n';var svg=window.RB?RB.avatar(k==='h'?'f':k):'';var src=AV_SRC[k];if(!src)return svg;
+ return svg+'<img class="rbavi" src="'+src+'" alt="" width="52" height="52" decoding="async" onerror="this.remove()">';}
 var roomNames=read('rooms-names.v1',{});if(!roomNames||typeof roomNames!=='object')roomNames={};
 var ROOMS_WS='wss://rafeeq-rooms-chat.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
 if(!Array.isArray(rooms))rooms=[];
@@ -73,7 +79,7 @@ function stRender(){var ov=$r('stOv');if(!ov)return;
 function stOpen(){var ov=$r('stOv');if(!ov)return;var n=new Date();ST.y=n.getFullYear();ST.m=n.getMonth();ST.sel='';ov.style.display='block';document.body.style.overflow='hidden';stRender();}
 (function(){var b=$r('stOpen');if(b)b.onclick=stOpen;})();
 function pushAll(force){var now=Date.now();Object.keys(live).forEach(function(c){var o=live[c];if(!o||!o.st)return;
- var stt=myStatus();var sig=[stt.s,stt.n,stt.st,Math.round((stt.be||0)/60)].join('|');
+ var stt=myStatus();stt.av=avKind();var sig=[stt.s,stt.n,stt.st,Math.round((stt.be||0)/60),stt.av].join('|');
  if(!force&&sig===fsLastSt[c]&&(now-(fsLastStAt[c]||0))<FS_KEEP)return;
  fsLastSt[c]=sig;fsLastStAt[c]=now;try{o.st.set(stt);}catch(e){}});}
 setInterval(function(){pushDays(false);},60000);
@@ -87,10 +93,10 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  o.rx=Date.now();
  function srvNow(){return Date.now()+off;}
  function send(m){try{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true;}}catch(e){}return false;}
- function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n;if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off,g:userGender||''}))lastSent=k;}
+ function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n+'|'+avKind();if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off,g:userGender||'',av:avKind()}))lastSent=k;}
  function sendDays(){send({t:'days',n:myName||'صاحبك',days:roomShare[code]?myDaysPayload(code).days:null});}
  function applyM(m,now){if(!m||!m.d||m.d===DEV)return;var st=Math.min(m.st||now,now);
-  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d,g:(m.g==='f'||m.g==='m'||m.g==='n')?m.g:''},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
+  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d,g:(m.g==='f'||m.g==='m'||m.g==='n'||m.g==='h')?m.g:''},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
  function acceptRoomDays(o,code,member,n,days){if(member===DEV)return;
   if(!o.sharedWeek)o.sharedWeek=Object.create(null);
   if(days&&typeof days==='object'&&days['~w']===1)o.sharedWeek[member]=1;else delete o.sharedWeek[member];
@@ -101,7 +107,7 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  function setSrv(v){Object.keys(o.members).forEach(function(u){o.members[u].srv=v;});}
  function open(){if(closed||live[code]!==o)return;if(!navigator.onLine){sched();return;}
   try{ws=new WebSocket(ROOMS_WS+'/r/'+code);}catch(e){sched();return;}var mine=ws;o.ws=ws;
-  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك',g:userGender||''}));};
+  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك',g:userGender||'',av:avKind()}));};
   mine.onmessage=function(e){if(mine!==ws)return;o.rx=Date.now();var m;try{m=JSON.parse(e.data);}catch(x){return;}
    if(m.t==='hello'){var rtt=Date.now()-hiAt;off=m.now-(Date.now()-rtt/2);tries=0;o.state='ok';var prev=o.members;o.members={};
     (m.members||[]).forEach(function(x){applyM(x,m.now);});
@@ -274,7 +280,7 @@ var rmWeekOpen={};
 function rmWeekPanel(list){var h='<div class="rmwkp"><div class="rmwkph">ساعات الأسبوع (من أول الأسبوع لحد النهارده)</div>';
  list.forEach(function(x){var t=x.t;h+='<div class="rmwkr"><span class="rmwkn">'+esc(x.name)+'</span><b>'+(t?fdur(t.week):'—')+'</b></div>';});
  h+='<div class="rmwkf">«—» يعني صاحبها مش مسموح بساعات الأسبوع. بتظهر بس لما صاحبها يسمح بيها من إعدادات الغرفة.</div></div>';return h;}
-function rmCard(o){var g=(o.g==='f'||o.g==='m')?o.g:'n',mins=null,b=null,wk=null;
+function rmCard(o){var g=(o.g==='f'||o.g==='m'||o.g==='h')?o.g:'n',mins=null,b=null,wk=null;
  if(o.me){var e=(typeof studyDays!=='undefined'&&studyDays[dkey(Date.now())])||null;mins=e?Math.max(0,Math.round(e.m||0)):0;}
  else if(window.RB){mins=RB.minutesToday(o.shared);}
  if(o.totals)wk=o.totals.week||0;
@@ -283,10 +289,10 @@ function rmCard(o){var g=(o.g==='f'||o.g==='m')?o.g:'n',mins=null,b=null,wk=null
  var dotc=o.stale?'#c9c3bd':(live?'#2b6a5f':'#c9a227');
  var tip=o.stale?'مش متصل':(live?'بيذاكر دلوقتي':'استراحة');
  var h='<div class="rmm'+(o.stale?' stale':'')+'" title="'+tip+'">';
- h+='<div class="rmavw">';
+ h+='<div class="rmavw'+(AV_SRC[g]?' rbimg':'')+'">';
  if(b)h+=RB.badge(b.key);
  if(b&&b.cap)h+=RB.cap();
- h+=window.RB?RB.avatar(g):'';
+ h+=avHTML(g);
  h+='<span class="rmdot" style="background:'+dotc+'"></span></div>';
  h+='<div class="rmnm"><span data-gk>'+esc(o.name)+'</span>'+(o.me?' (إنتي)':'')+(o.top?' 🏆':'')+'</div>';
  h+='<div class="rmlb">'+(b?b.label:'–')+'</div>';
@@ -312,7 +318,7 @@ function draw(){var h='',keys=roomWeek(new Date());rooms.forEach(function(r){var
    h+=rmWeekPanel(rows);
  }
  h+='<div class="rmgrid">';
- h+=rmCard({name:myName||'أنا',me:true,g:userGender,v:me,stale:false,shared:null,totals:totals[0],top:winner===0});
+ h+=rmCard({name:myName||'أنا',me:true,g:avKind(),v:me,stale:false,shared:null,totals:totals[0],top:winner===0});
  pl.forEach(function(x,i){h+=rmCard({name:x.m.v.n||'صاحبك',g:x.m.v.g,v:x.m.v,stale:x.stale,shared:o&&o.sharedDays[x.u],totals:totals[i+1],top:winner===i+1});});
  h+='</div>';
  h+='</div>';});
