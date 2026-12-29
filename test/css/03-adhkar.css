@@ -1,4 +1,4 @@
-أذكار الصباح والمساء */
+/* أذكار الصباح والمساء */
   .azrow { display:flex; align-items:center; gap:8px; margin:10px 0; flex-wrap:wrap; }
   .azrow .lbl { margin:0; flex:1; min-width:110px; }
   .aztime { font:inherit; font-size:15px; padding:8px 10px; border-radius:12px; border:1.5px solid var(--teal); background:#fff; color:var(--ink); }
@@ -179,4 +179,3 @@ body.dark .rmshare small{color:#b0a6bd}
   body.g-f .tabbar, body.g-m .tabbar { background:rgba(255,255,255,.94); }
   body.dark.g-f .tabbar, body.dark.g-m .tabbar { background:rgba(26,20,30,.95); }
 
-/* 
