@@ -142,6 +142,26 @@ function fmt(t) { if (t >= 3600) { return String(Math.floor(t/3600)) + ':' + Str
 
 var userName = read('user-name.v1', '');
 var userGender = read('user-gender.v1', '');
+/* ===== الأفاتار في كروت الغرف: بنت / بنت محجبة / ولد (بيتبع اختيار بنت-ولد، والافتراضي مش محجبة) ===== */
+var userAvatar = read('user-avatar.v1', '');
+function avatarKind() {
+  if (userGender === 'm') return 'm';
+  if (userGender === 'f') return userAvatar === 'h' ? 'h' : 'f';
+  return 'n';
+}
+function renderAvatarChips() {
+  var box = $('avatarChips'), lbl = $('avLbl');
+  if (!box || !lbl) return;
+  var girl = userGender === 'f';
+  box.style.display = girl ? '' : 'none';
+  lbl.style.display = girl ? '' : 'none';
+  if (girl) markChips('avatarChips', avatarKind());
+}
+function setAvatar(v) {
+  userAvatar = v === 'h' ? 'h' : 'f';
+  store('user-avatar.v1', userAvatar);
+  renderAvatarChips();
+}
 
 /* ===== g: مخاطبة المستخدم حسب نوعه (بنت = مؤنث، ولد = مذكر، محايد = صيغة محايدة) ===== */
 var G_F2M = {
@@ -369,6 +389,7 @@ function applyGender() {
   if (userGender === 'm' && theme === 'dawn') { theme = 'navy'; store('timer-theme.v1', theme); }
   if (userGender === 'n' && theme === 'dawn') { theme = 'road'; store('timer-theme.v1', theme); }
   $('deco').textContent = userGender === 'f' ? '🎀  🌸  🌙' : (userGender === 'm' ? '⭐  ⚡  🏔️' : (userGender === 'n' ? '🌿  🍃  🏞️' : ''));
+  try { renderAvatarChips(); } catch(e) {}
 }
 
 function render() {
@@ -551,6 +572,7 @@ makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'} ], 
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; storeSave('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
+makeChips('avatarChips', [ {v:'f', l:'مش محجبة'}, {v:'h', l:'محجبة'} ], function(v){ setAvatar(v); });
 
 $('cSet').onclick = function() {
   var h = Math.floor(+$('cH').value || 0), m = Math.floor(+$('cM').value || 0), msg = $('cMsg');
