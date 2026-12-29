@@ -367,4 +367,6 @@ window.addEventListener('pageshow',function(e){if(e.persisted)onReturn(true);});
 window.addEventListener('online',function(){onReturn(true);});
 window.addEventListener('offline',function(){draw();});
 window.addEventListener('pagehide',function(){chk();pushAll();});
+
+try{ window.addEventListener('rafeeq:avatar', function(){ try{ draw(); }catch(e){} try{ sendSt(true); }catch(e){} }); }catch(e){}
 })();
