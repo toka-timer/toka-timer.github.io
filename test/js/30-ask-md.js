@@ -84,6 +84,8 @@
     'h1','h2','h3','h4','h5','h6','hr','table','thead','tbody','tr','th','td','a','span','sup','sub','div'];
 
   function render(txt) {
+  txt = String(txt || '').replace(/[ \t]+(#{2,4})[ \t]+/g, '\n$1 ')
+                    .replace(/([^\n])(#{2,4})[ \t]+(?=[^\n])/g, '$1\n$2 ');
     if (!txt) return '';
     var pre = preMath(String(txt));
     var html;
