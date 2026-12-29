@@ -22,6 +22,9 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     if(m){ var n=order.indexOf(m[2]); return n<0?50:n*2; }
     var r=String(ch||'').match(/^مراجعة\s+(الباب|الفصل|الوحدة)\s*(.+)$/);
     if(r){ var k=order.indexOf(r[2]); return k<0?51:k*2+1; }
+    var u=String(ch||'').match(/^يونت\s*(.+)$/);
+    if(u){ var v=String(u[1]).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}); return 1+ (parseInt(v,10)||0); }
+    if(ch==='القصة') return 20;
     if(ch==='مراجعات') return 90;
     return 60;
   }
@@ -112,6 +115,34 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
       var hasBab=false, hasFasl=false;
       chs.forEach(function(c){ if(/^الباب/.test(c)) hasBab=true; if(/^الفصل/.test(c)) hasFasl=true; });
       if(hasBab&&hasFasl){ TC_ITEMS.forEach(function(x){ if(x.subject===sub && /^الفصل/.test(String(x.ch||''))) x.ch=String(x.ch).replace(/^الفصل/,'الباب'); }); }
+    });
+  })();
+  // إنجليزي: قسم لكل يونت (أرقام عربية) + «القصة» + «مراجعات» للي بيغطي أكتر من يونت
+  (function(){
+    var ARD='٠١٢٣٤٥٦٧٨٩';
+    function toLatin(t){ return String(t).replace(/[٠-٩]/g,function(d){return String(ARD.indexOf(d));}); }
+    function arNum(n){ return String(n).split('').map(function(d){ return ARD[+d]; }).join(''); }
+    TC_ITEMS.forEach(function(x){
+      if(String(x.subject)!=='انجليزي' || !x.ch) return;
+      var hay=toLatin((x.ch||'')+' '+(x.note||''));
+      if(/شابتر|chapter|القصة|قصه|قصة/i.test(hay)){ x.ch='القصة'; return; }
+      var units={}, m;
+      var re=/(?:unit|يونت|يونت)\s*(\d+)(?:\s*(?:\+|و|-|&)\s*(\d+))?/gi;
+      while((m=re.exec(hay))){ units[m[1]]=1; if(m[2]) units[m[2]]=1; }
+      var k=Object.keys(units);
+      if(k.length===1){ x.ch='يونت '+arNum(k[0]); }
+      else { x.ch='مراجعات'; }
+    });
+  })();
+  // ترتيب جوه كل مادة لوحدها (من غير ما نغيّر ترتيب المواد نفسها)
+  (function(){
+    var slots={};
+    TC_ITEMS.forEach(function(x,i){ (slots[x.subject]=slots[x.subject]||[]).push(i); });
+    Object.keys(slots).forEach(function(sub){
+      var idxs=slots[sub];
+      var items=idxs.map(function(i){return TC_ITEMS[i];});
+      items.sort(function(a,b){ return rank(a.ch)-rank(b.ch); });
+      idxs.forEach(function(pos,k){ TC_ITEMS[pos]=items[k]; });
     });
   })();
   window.__normCh=normCh;
