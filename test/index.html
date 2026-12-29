@@ -1827,6 +1827,15 @@ body.dark .mkTrack{background:#3a3444}
 #drawer{top:0!important;bottom:auto!important;height:100vh!important;height:100svh!important;height:100dvh!important;padding-bottom:0!important}
 #drGetApp{position:sticky!important;bottom:0!important;z-index:9;margin:0!important;border-radius:0!important;background:var(--page,#fff);border-top:1px solid var(--hair,#eae9ea);box-shadow:0 -8px 14px rgba(0,0,0,.07);padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
 #drGetApp .drgaS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* final contrast overrides for the dark timer backgrounds (win by source order) */
+#tabTimer .panel.ts-normal .fspill,#tabTimer .panel.ts-normal .expill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);color:#FFFFFF;text-shadow:0 1px 5px rgba(0,0,0,.45)}
+#tabTimer .panel.ts-normal .fspill .ic svg,#tabTimer .panel.ts-normal .expill svg{fill:#FFFFFF;stroke:#FFFFFF;color:#FFFFFF}
+#tabTimer .panel.ts-normal .streakpill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);color:#FFFFFF}
+#tabTimer .panel.ts-normal .streaknum{color:#FFFFFF;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#tabTimer .panel.ts-normal .streakcap{color:#F1F6FF}
+#tabTimer .panel.ts-normal #streakIcon,#tabTimer .panel.ts-normal #streakIcon svg{color:#FFD08A;fill:#FFD08A;stroke:#FFD08A}
+#tabTimer .panel.ts-normal .hint{color:#FFE6AE;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 </style>
 </body>
 </html>
