@@ -610,7 +610,7 @@
       return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
     });
     var body = { messages: out, system: prompt() };
-    return sse(WORKER, { 'Content-Type': 'application/json', 'x-device': deviceId() }, body, function (o) {
+    return sse(WORKER + (WORKER.indexOf('?') < 0 ? '?' : '&') + 'd=' + encodeURIComponent(deviceId()), { 'Content-Type': 'application/json' }, body, function (o) {
       return (o && o.text) || '';
     }, onDelta, signal);
   }
