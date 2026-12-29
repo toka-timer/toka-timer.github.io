@@ -1,4 +1,4 @@
---- Quran reciters picker --- */
+/* --- Quran reciters picker --- */
   .qrecs{display:flex;gap:8px;margin:4px 0 12px}
   .qrec{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:9px 4px 8px;
         display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;
