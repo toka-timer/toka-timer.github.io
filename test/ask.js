@@ -91,7 +91,7 @@
 
   var WORKER = 'https://rafeeq-ask.toka14361.workers.dev/';
   var QUOTA_KEY = 'ask-quota.v1';
-  var DAILY = 6;
+  var DAILY = 9;
   var DEV_KEY = 'ask-device.v1';
   function deviceId() {
     var d = read(DEV_KEY, '');
