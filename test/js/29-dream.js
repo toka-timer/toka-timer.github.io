@@ -96,7 +96,7 @@
   panel.id='tabDream'; panel.style.display='none';
   panel.innerHTML=''
     + '<h1>رحلة الحلم</h1>'
-    + '<p class="cap">كل ساعة مذاكرة = 500 كم على خريطة العالم. الرحلة بتبدأ من محافظتك وتكمل بره مصر، ومفيش ليها آخر.</p>'
+    + '<p class="cap">كل ساعة مذاكرة = 500 كم على الخريطة. الرحلة بتبدأ من محافظتك وتكمل بره مصر، ومفيش ليها آخر.</p>'
     + '<div class="dgov" id="dGovBox">'
     +   '<div class="drow"><b>محافظتك</b></div>'
     +   '<p class="cap" style="margin:0 0 6px">' + G('اختار{|ي}') + ' محافظتك عشان الرحلة تبدأ من عندك.</p>'
@@ -187,7 +187,7 @@
   function journey(start,km){
     var pts=[{name:start[0],cc:'EG',lat:start[1],lon:start[2]}];
     var cum=[0], total=0, i=0, pool=BASE.concat(MORE);
-    while((total<km||pts.length<2) && pts.length<300){
+    while((total<km||pts.length<11) && pts.length<300){
       var s=pool[i%pool.length];
       var prev=pts[pts.length-1];
       var d=Math.round(dist([prev.lat,prev.lon],[s[3],s[4]]));
@@ -259,7 +259,7 @@
     ensureMap(function(){
       var M=window.__DREAM_MAP; if(!M) return;
       var land=panel.querySelector('#dLand'), bor=panel.querySelector('#dBorders');
-      if(!land.getAttribute('d')){ land.setAttribute('d',M.land); bor.setAttribute('d',M.borders); }
+      if(!land.getAttribute('d')){ land.setAttribute('d',M.land); if(M.borders&&bor) bor.setAttribute('d',M.borders); }
       var routeG=panel.querySelector('#dRoute'), dotsG=panel.querySelector('#dDots'), planeG=panel.querySelector('#dPlane');
       routeG.innerHTML=''; dotsG.innerHTML=''; planeG.innerHTML='';
 
