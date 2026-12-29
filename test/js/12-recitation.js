@@ -295,6 +295,7 @@ function rmCard(o){var g=(o.g==='f'||o.g==='m'||o.g==='h')?o.g:'n',mins=null,b=n
  h+=avHTML(g);
  h+='<span class="rmdot" style="background:'+dotc+'"></span></div>';
  h+='<div class="rmnm"><span data-gk>'+esc(o.name)+'</span>'+(o.me?' (إنتي)':'')+(o.top?' 🏆':'')+'</div>';
+ h+='<div class="rmst'+(o.stale?' off':'')+'">'+(o.stale?'مش متصل':(live?'بيذاكر دلوقتي':'استراحة'))+'</div>';
  h+='<div class="rmlb">'+(b?b.label:'–')+'</div>';
  h+='<div class="rmmn">'+(mins===null?'–':fdur(mins))+'</div>';
  h+='</div>';return h;}
