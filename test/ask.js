@@ -20,7 +20,7 @@
     mdLoading = true;
     var s = document.createElement('script');
     s.src = 'js/30-ask-md.js';
-    s.onload = function () { if (cb) cb(); };
+    s.onload = function () { if (cb) cb(); try { if (document.getElementById('akLog')) paintLog(); } catch (eP) {} };
     s.onerror = function () { mdLoading = false; };
     document.head.appendChild(s);
   }
@@ -64,7 +64,28 @@
     '- ما تحطش فاصل أفقي ولا خطوط تحت السطور.'
   ].join('\n');
 
+  var WORKER = 'https://rafeeq-ask.toka14361.workers.dev/';
+  var QUOTA_KEY = 'ask-quota.v1';
+  var DAILY = 15;
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function quotaLeft() {
+    var q = read(QUOTA_KEY, null);
+    if (!q || q.d !== todayKey()) return DAILY;
+    return Math.max(0, DAILY - (q.n || 0));
+  }
+  function quotaUse() {
+    var q = read(QUOTA_KEY, null);
+    if (!q || q.d !== todayKey()) q = { d: todayKey(), n: 0 };
+    q.n = (q.n || 0) + 1;
+    store(QUOTA_KEY, q);
+    return Math.max(0, DAILY - q.n);
+  }
+
   var PROV = {
+    rafeeq: { key: 'rafeeq', name: 'رفيق', badge: 'مجاني', keyUrl: '', hint: '', prefix: '' },
     gemini: {
       key: 'gemini', name: 'Gemini', badge: 'الأسهل',
       keyUrl: 'https://aistudio.google.com/apikey',
@@ -92,7 +113,7 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
   var S = {
-    provider: read(LSP, 'gemini'),
+    provider: read(LSP, 'rafeeq'),
     key: read(LSK, ''),
     model: read(LSM, ''),
     vision: read(LSV, true),
@@ -522,6 +543,16 @@
     }, onDelta, signal);
   }
 
+  function workerChat(key, model, msgs, onDelta, signal) {
+    var out = msgs.filter(function (m) { return m && m.text; }).map(function (m) {
+      return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
+    });
+    var body = { messages: out, system: PROMPT };
+    return sse(WORKER, { 'Content-Type': 'application/json' }, body, function (o) {
+      return (o && o.text) || '';
+    }, onDelta, signal);
+  }
+
   function sse(url, headers, body, pick, onDelta, signal) {
     return fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: signal }).then(function (r) {
       if (!r.ok) {
@@ -608,8 +639,12 @@
   function render() {
     var el = $('tabAsk'); if (!el) return;
     ensureMd();
-    $('akPill').textContent = S.key ? (PROV[S.provider].name + ' · جاهز') : 'محتاج مفتاح';
-    $('akPill').className = 'akpill' + (S.key ? '' : ' bad');
+    if (S.provider === 'rafeeq' && S.view === 'setup') S.view = 'ask';
+    var ready = S.provider === 'rafeeq' ? quotaLeft() : (S.key ? 1 : 0);
+    $('akPill').textContent = S.provider === 'rafeeq'
+      ? (quotaLeft() > 0 ? 'رفيق · باقي ' + quotaLeft() + ' سؤال النهاردة' : 'الحصة خلصت النهاردة')
+      : (S.key ? (PROV[S.provider].name + ' · جاهز') : 'محتاج مفتاح');
+    $('akPill').className = 'akpill' + (ready ? '' : ' bad');
     $('akSetup').style.display = S.view === 'setup' ? 'block' : 'none';
     $('akAsk').style.display = S.view === 'ask' ? 'block' : 'none';
     $('akMine').style.display = S.view === 'mine' ? 'block' : 'none';
@@ -793,7 +828,7 @@
 
   function renderAsk() {
     var box = $('akAsk');
-    if (!S.key) {
+    if (!S.key && S.provider !== 'rafeeq') {
       box.innerHTML = '<div class="akcard"><b>المساعد محتاج مفتاح عشان يشتغل.</b>'
         + '<p class="akwarn">الخطوة بتاخد دقيقتين، والمفتاح مجاني وبيتحفظ على جهازك.</p>'
         + '<button class="akbtn" id="akGoSetup">ظبّط المساعد</button></div>';
@@ -1005,13 +1040,14 @@
     var m = {
       novoice: ['المايك مش مدعوم في المتصفح ده.', 'افتح التطبيق في كروم، أو اكتب سؤالك.'],
       nomicauth: ['محتاج إذن المايك.', 'من إعدادات المتصفح، اسمح للتطبيق بالمايك وجرّب تاني.'],
-      vision: ['الصور مش متاحة على ' + PROV[S.provider].name + '.', 'اكتب سؤالك أو غيّر المزوّد لـ Gemini أو OpenRouter من ⚙️.'],
+      vision: ['الصور مش متاحة على ' + PROV[S.provider].name + ' دلوقتي.', 'اكتب سؤالك بالكلام.'],
       photoerr: ['مقدرتش أقرا الصورة.', 'جرّب صورة تانية أو اكتب السؤال.'],
       key: ['المفتاح مش مقبول.', 'غيّر المفتاح من ⚙️.'],
       ratelimit: ['المزوّد مشغول دلوقتي (عدد طلبات كتير في وقت قصير).', 'استنى دقيقة وجرّب تاني. مش حد النهارده، ده حد الدقيقة بس. أو غيّر المزوّد من الإعدادات (OpenRouter عنده allowance أوسع في الدقيقة).'],
       daily: ['خلص الحد المجاني بتاع النهارده.', 'المزوّد بيرجّع الحد بعد ١٢ بالليل بتوقيت كاليفورنيا، يعني حوالي ١٠ الصبح بتوقيت مصر. تقدر تجرّب مزوّد تاني من ⚙️.'],
       net: ['مفيش إنترنت.', 'المساعد محتاج نت. أسئلتك المحفوظة بتتفتح عادي من «أسئلتي».'],
       server: ['المزوّد مش راد دلوقتي.', 'جرّب تاني بعد شوية أو غيّر المزوّد.'],
+      quota: ['الحصة اليومية خلصت.', '١٥ سؤال في اليوم لكل جهاز، وبترجع بكرة الصبح. أسئلتك المحفوظة في «أسئلتي» بتتفتح عادي.'],
       other: ['حصلت مشكلة.', 'جرّب تاني، ولو حصل تاني غيّر المزوّد من ⚙️.']
     }[kind] || ['حصلت مشكلة.', 'جرّب تاني.'];
     box.innerHTML = '<div class="akerr"><b>' + esc(m[0]) + '</b><br>' + esc(m[1])
@@ -1090,6 +1126,8 @@
     var img = S.photo;
     if (!q && !img) return;
     if (!navigator.onLine) { state('net'); return; }
+    if (S.provider === 'rafeeq' && quotaLeft() <= 0) { state('quota'); return; }
+    if (S.provider === 'rafeeq') quotaUse();
     var text = q || 'اقرا الصورة دي وقولي إيه المطلوب فيها.';
     S.conv.push({ role: 'user', text: text, image: img || null });
     var ai = S.conv.length;
@@ -1123,6 +1161,7 @@
   }
 
   function pickModel() {
+    if (S.provider === 'rafeeq') { S.model = 'rafeeq'; S.vision = false; return Promise.resolve('rafeeq'); }
     var t = S.provider === 'gemini' ? API.geminiTest : S.provider === 'groq' ? API.groqTest : API.orTest;
     return t(S.key).then(function (r) {
       S.model = r.model; S.vision = !!r.vision;
@@ -1141,7 +1180,7 @@
       return;
     }
     var msgs = S.conv.filter(function (m) { return !m.live; }).map(function (m) { return { role: m.role, text: m.text, image: m.image }; });
-    var fn = S.provider === 'gemini' ? API.geminiChat : S.provider === 'groq' ? API.groqChat : API.orChat;
+    var fn = S.provider === 'rafeeq' ? workerChat : S.provider === 'gemini' ? API.geminiChat : S.provider === 'groq' ? API.groqChat : API.orChat;
     var acc = '';
     var last = S.conv[S.conv.length - 1];
     last.text = '';
@@ -1341,4 +1380,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   window.__akBoot = boot;
+  window.__akdbg = { render: render, S: S };
 })();
