@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission.
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'rafeeq-test-v72';
+var CACHE_NAME = 'rafeeq-test-v73';
 var CORE = ['./', './index.html', './js/01-teacher-corner-camps.js','./js/02-error-log.js','./js/03-study-room.js','./js/04-notes-bridge.js','./js/05-visit-counter.js','./js/06-offline-indicator.js','./js/07-adhkar-popup.js','./js/08-reminder-sounds.js','./js/09-adhkar-schedule.js','./js/10-books.js','./js/11-quran.js','./js/12-recitation.js','./js/13-review.js','./js/14-hours-view.js','./js/15-himma-data.js','./js/16-himma-ui.js','./js/17-timer-ui.js','./js/18-prayer-times.js','./js/19-timer-new.js','./js/20-fit.js','./js/21-icons.js','./js/22-tasks.js','./js/23-error-notebook.js','./js/24-settings.js','./js/25-data-transfer.js','./js/26-sidebar-order.js','./js/27-complaints.js','./js/28-devices-counter.js','./js/29-dream.js','./js/29-dream-map.js','./js/30-ask-md.js','./js/31-subjects.js','./js/32-himma-extra.js', './wb.js', './pf.js', './ask.js', './rb.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './dua.m4a', './adhan.m4a', './avatars/girl.webp', './avatars/hijab.webp', './avatars/boy.webp'];
 var EXTRA = ['./sfx/zikr-salawat.m4a', './sfx/zikr-tasbih.m4a', './pdfjs/pdf.min.mjs', './pdfjs/pdf.worker.min.mjs', './bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg'];
 
