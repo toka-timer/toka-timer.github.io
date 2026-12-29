@@ -164,10 +164,11 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"أشرف حسام","ch":"ا
     m=/[?&]v=([\w-]{11})/.exec(u); if(m) return {kind:'v',id:m[1]};
     m=/[?&]list=([\w-]+)/.exec(u); if(m) return {kind:'p',id:m[1]};
     return {kind:'c'}; }
+  function tcSrc(u){ u=String(u||""); if(u.indexOf("youtube")<0) return u; if(u.indexOf("origin=")>-1) return u; return u+(u.indexOf("?")>-1?"&":"?")+"origin="+encodeURIComponent(location.origin); }
   function tcEmbed(src,title,raw){
     var o=document.createElement('div'); o.className='hmovl'; o.id='hmOvl';
     o.innerHTML='<div class="hmbox"><div class="hmph"><b>'+esc(title)+'</b><button class="hmpclose" aria-label="إغلاق">✕</button></div>'+
-      '<div class="hmpwrap"><iframe src="'+src+'" title="مشغّل الفيديو" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'+
+      '<div class="hmpwrap"><iframe src="'+tcSrc(src)+'" title="مشغّل الفيديو" allow="autoplay; encrypted-media; picture-in-picture; gyroscope; clipboard-write; web-share; fullscreen" referrerpolicy="origin-when-cross-origin" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'+
       '<a class="hmpbtn hmpyt" href="'+esc(raw)+'" target="_blank" rel="noopener">افتح على يوتيوب</a></div>';
     document.body.appendChild(o);
     o.addEventListener('click',function(e){ if(e.target===o) o.remove(); });
