@@ -254,13 +254,21 @@ function hmPlay(id,title,mode){
  if(!navigator.onLine)return;
  hmPOk=false;
  var wrap=o.querySelector('.hmpwrap'),load=o.querySelector('.hmpload'),cover=o.querySelector('.hmpcover'),msg=o.querySelector('.hmpmsg');
- var fail=function(){
+ var fail=function(code){
   if(load)load.style.display='none';
   if(hmPOk)return;
   if(!msg)return;
   msg.style.display='block';
-  msg.innerHTML='الفيديو مش متاح على يوتيوب.'
-   +(mode===0?'<br><button class="hmpbtn" data-ha="palt" data-v="'+hesc(id)+'" data-t="'+hesc(title)+'">جرّبي مشغّل بديل</button>':'')
+  var c=Number(code)||0;
+  var head, canAlt=false;
+  if(c===101||c===150){ head='صاحب الفيديو قافل تشغيله جوه تطبيقات تانية. افتحيه على يوتيوب.'; canAlt=true; }
+  else if(c===153){ head='المشغّل مش عارف يشغّل الفيديو ده هنا (إعدادات التضمين). جرّبي المشغّل البديل أو افتحيه على يوتيوب.'; canAlt=true; }
+  else if(c===100){ head='الفيديو ده مش موجود — يمكن اتحذف أو اللينك اتغير.'; }
+  else if(c===2){ head='لينك الفيديو فيه غلط. بلّغينا عنه وهنصلحه.'; }
+  else if(c===5){ head='المشغّل مش قادر يشغّل الفيديو على الجهاز ده. جرّبي تفتحيه على يوتيوب.'; canAlt=true; }
+  else { head='الفيديو مش متاح دلوقتي. جرّبي المشغّل البديل أو افتحيه على يوتيوب.'; canAlt=true; }
+  msg.innerHTML=hesc(head)
+   +((mode===0&&canAlt)?'<br><button class="hmpbtn" data-ha="palt" data-v="'+hesc(id)+'" data-t="'+hesc(title)+'">جرّبي مشغّل بديل</button>':'')
    +'<br><a class="hmpbtn hmpyt" href="'+yt+'" target="_blank" rel="noopener">افتحي على يوتيوب (هتروحي لصفحة يوتيوب)</a>';
  };
  cover.addEventListener('click',function(){cover.style.display='none';try{hmPlayer.playVideo();}catch(e){}});
@@ -273,7 +281,7 @@ function hmPlay(id,title,mode){
     playerVars:isPL?{autoplay:1,rel:0,playsinline:1,iv_load_policy:3,listType:'playlist',list:id,enablejsapi:1,origin:location.origin}:{autoplay:1,rel:0,playsinline:1,iv_load_policy:3,start:pv.t,enablejsapi:1,origin:location.origin},
     events:{
      onReady:function(){hmPOk=true;clearTimeout(hmPTimer);if(load)load.style.display='none';},
-     onError:function(){hmPOk=false;fail();},
+     onError:function(ev){hmPOk=false;fail(ev&&ev.data);},
      onStateChange:function(ev){
       if(ev.data===1){ambDuck('hm',true);}
       else if(ev.data===2||ev.data===0){ambDuck('hm',false);}
@@ -287,7 +295,7 @@ function hmPlay(id,title,mode){
    });
   }catch(x){}
  });
- hmPTimer=setTimeout(fail,12000);
+ hmPTimer=setTimeout(function(){fail(0);},12000);
 }
 document.addEventListener('click',function(e){
  var b=e.target.closest?e.target.closest('[data-ha]'):null;if(!b)return;
