@@ -356,12 +356,16 @@ body.dark .rmm{background:#221d29;border-color:#3a3340}
 .rmm.stale{opacity:.55}
 .rmavw{position:relative;width:52px;height:52px;margin:0 auto 5px}
 .rmavw .rbav{width:52px;height:52px;display:block;border-radius:15px}
+.rmavw.rbimg .rbav{border-radius:50%}
+.rmavw .rbavi{position:absolute;top:0;left:0;width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
 .rmavw .rbbadge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2}
 .rmavw .rbcap{position:absolute;top:-11px;right:-10px;z-index:3}
 .rmdot{position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;border:2px solid #fff;box-sizing:content-box;z-index:4}
 body.dark .rmdot{border-color:#221d29}
 .rmnm{font-size:12px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rmlb{font-size:10.5px;color:#8a7a70;margin-top:1px}
+.rmst{font-size:10px;font-weight:700;color:#2b6a5f;margin-top:1px}
+.rmst.off{color:#a0948b}
 body.dark .rmlb{color:#b0a6bd}
 .rmmn{font-size:12px;font-weight:600;color:var(--ink);margin-top:2px;white-space:nowrap}
 .rmwk{font-size:9.5px;color:#a0948b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -790,6 +794,8 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     <div class="chips" id="tstyles"></div>
     <span class="lbl">شكل سلسلة الأيام</span>
     <div class="chips" id="streakChips"></div>
+    <span class="lbl" id="avLbl" style="display:none">شكلك في كروت الغرف</span>
+    <div class="chips" id="avatarChips" style="display:none"></div>
     <p class="cap">السلسلة بتعد الأيام اللي ورا بعض اللي ذاكرت فيها. اليوم بيتحسب لما تكمل جلسة كاملة للآخر، والإنهاء البدري مش بيحسب اليوم.</p>
     <span class="lbl">الإضاءة</span>
     <button class="outline" id="modeBtn">الوضع الليلي 🌙</button>
@@ -851,7 +857,7 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
 
   <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
   <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
-  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٣٢</p>
+  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٣٣</p>
   <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
 </div>
 
@@ -1065,6 +1071,15 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
       <button id="exPill" class="expill" style="display:none"></button>
       <div class="tsScenes" id="tsScenes"></div>
       <button id="fsPill" class="fspill" type="button" aria-haspopup="dialog"><span class="ic sm" data-ic="sound-on"></span><span id="fsPillTxt">صوت التركيز</span></button>
+    <div id="subjBox" style="margin:8px 0 12px">
+      <span class="lbl">المادة</span>
+      <div class="chips" id="subjChips"></div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <input class="field" id="subjNew" type="text" placeholder="مادة تانية؟ اكتبيها" maxlength="24" style="flex:1">
+        <button class="outline" id="subjAdd" type="button">ضيف</button>
+      </div>
+      <p class="cap" id="subjToday" style="margin:8px 0 0"></p>
+    </div>
       <div class="controls">
         <button class="btn btn-primary" id="startBtn">ابدأ</button>
         <button class="btn btn-secondary" id="earlyBtn" style="display:none">إنهاء بدري</button>
@@ -1085,6 +1100,17 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
       <div id="brkClock" style="font-size:34px;font-weight:700;letter-spacing:1px">0:00</div>
       <button class="outline" id="brkEnd" style="margin-top:6px">إنهاء الاستراحة بدري</button>
     </div>
+  </div>
+  <div class="note" id="brkAsk" style="display:none;margin-top:12px">
+    <b>رجعتِ من الاستراحة ☕</b>
+    <p class="cap" id="brkAskTxt" style="margin:6px 0">كنتي فين وعملتي إيه؟ اكتبيها بسرعة، هتتحفظ مع يومك.</p>
+    <div class="chips" id="brkAskChips"></div>
+    <input class="field" id="brkAskIn" type="text" placeholder="مثال: صليت واتكلمت مع ماما" maxlength="120" style="margin-top:8px">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="gbtn" id="brkAskSave" type="button">احفظ</button>
+      <button class="outline" id="brkAskSkip" type="button">تخطي</button>
+    </div>
+    <p class="cap" id="brkAskList" style="margin:8px 0 0"></p>
   </div>
 </div>
 
@@ -1535,6 +1561,25 @@ function fmt(t) { if (t >= 3600) { return String(Math.floor(t/3600)) + ':' + Str
 
 var userName = read('user-name.v1', '');
 var userGender = read('user-gender.v1', '');
+var userAvatar = read('user-avatar.v1', '');
+function avatarKind() {
+  if (userGender === 'm') return 'm';
+  if (userGender === 'f') return userAvatar === 'h' ? 'h' : 'f';
+  return 'n';
+}
+function renderAvatarChips() {
+  var box = $('avatarChips'), lbl = $('avLbl');
+  if (!box || !lbl) return;
+  var girl = userGender === 'f';
+  box.style.display = girl ? '' : 'none';
+  lbl.style.display = girl ? '' : 'none';
+  if (girl) markChips('avatarChips', avatarKind());
+}
+function setAvatar(v) {
+  userAvatar = v === 'h' ? 'h' : 'f';
+  store('user-avatar.v1', userAvatar);
+  renderAvatarChips();
+}
 
 /* ===== g: مخاطبة المستخدم حسب نوعه (بنت = مؤنث، ولد = مذكر، محايد = صيغة محايدة) ===== */
 var G_F2M = {
@@ -1944,6 +1989,7 @@ makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'} ], 
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; storeSave('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
+makeChips('avatarChips', [ {v:'f', l:'مش محجبة'}, {v:'h', l:'محجبة'} ], function(v){ setAvatar(v); });
 
 $('cSet').onclick = function() {
   var h = Math.floor(+$('cH').value || 0), m = Math.floor(+$('cM').value || 0), msg = $('cMsg');
@@ -2064,13 +2110,17 @@ function renderStreak() {
 
 function notifyUser(title, body) {
   try {
-    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: './icon-192.png', badge: './favicon-32.png', dir: 'rtl', lang: 'ar', tag: 'rafeeq-' + Date.now(), vibrate: [200,100,200] };
-    var plain = function() { try { new Notification(title, opts); } catch(e) {} };
-    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-      navigator.serviceWorker.ready.then(function(reg) {
-        try { reg.showNotification(title, opts); } catch(e) { plain(); }
+    if (typeof Notification === 'undefined') return;
+    if (Notification.permission !== 'granted') { try { askNotifyOnce(); } catch(e) {} return; }
+    var opts = { body: body, icon: './icon-192.png', badge: './favicon-32.png', dir: 'rtl', lang: 'ar', tag: 'rafeeq-end', renotify: true, requireInteraction: true, vibrate: [300,120,300,120,300] };
+    var shown = false;
+    var plain = function() { if (shown) return; try { new Notification(title, opts); shown = true; } catch(e) {} };
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function(reg) {
+        if (!reg || !reg.showNotification) { plain(); return; }
+        try { reg.showNotification(title, opts).then(function(){ shown = true; }).catch(plain); } catch(e) { plain(); }
       }).catch(plain);
+      setTimeout(function(){ if (!shown) plain(); }, 1500);
     } else plain();
   } catch(e) {}
 }
@@ -3304,7 +3354,7 @@ $q('qVol').addEventListener('input', function(){ qvol = Math.max(0, Math.min(1, 
 window.renderQuran = function() { refreshHave().then(function(){ renderPicker(); render(); }); };
 var last = read('quran-last.v1', 0); if (last >= 1 && last <= 114) { cur = last; }
 window.__qa = audio;
-try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٣٢'; } catch(e) {}
+try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٣٣'; } catch(e) {}
 renderPicker(); render(); refreshHave().then(render);
 
 })();
@@ -3372,7 +3422,7 @@ renderPicker(); render(); refreshHave().then(render);
         var w2 = reg.installing || reg.waiting;
         if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
-        say('إنتي على آخر نسخة ✓ (الإصدار ٣٢)');
+        say('إنتي على آخر نسخة ✓ (الإصدار ٣٣)');
       }, 1500);
     }).catch(function(){
       if (done) return;
@@ -3985,6 +4035,7 @@ window.__t={find:find,chk:chk};
 })();
 </script>
 <script src="rb.js"></script>
+<script src="subjects.js"></script>
 <script>
 (function(){
 var $r=function(i){return document.getElementById(i);};
@@ -4074,10 +4125,10 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  o.rx=Date.now();
  function srvNow(){return Date.now()+off;}
  function send(m){try{if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true;}}catch(e){}return false;}
- function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n;if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off,g:userGender||''}))lastSent=k;}
+ function sendSt(force){var me=myStatus();var k=me.s+'|'+me.t+'|'+me.n;if(!force&&k===lastSent)return;if(send({t:'st',n:me.n,s:me.s,st:me.t+off,g:userGender||'',av:avKind()}))lastSent=k;}
  function sendDays(){send({t:'days',n:myName||'صاحبك',days:roomShare[code]?myDaysPayload(code).days:null});}
  function applyM(m,now){if(!m||!m.d||m.d===DEV)return;var st=Math.min(m.st||now,now);
-  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d,g:(m.g==='f'||m.g==='m'||m.g==='n')?m.g:''},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
+  o.members[m.d]={v:{n:m.n||'صاحبك',s:m.s==='s'?'s':'b',a:Math.max(0,Math.round((now-st)/1000)),t:st-off,d:m.d,g:(m.g==='f'||m.g==='m'||m.g==='n'||m.g==='h')?m.g:'',av:(m.av==='f'||m.av==='m'||m.av==='h')?m.av:''},at:Date.now(),self:false,srv:true,off:!m.on,offAt:m.on?0:(m.ls||now)-off};}
  function acceptRoomDays(o,code,member,n,days){if(member===DEV)return;
   if(!o.sharedWeek)o.sharedWeek=Object.create(null);
   if(days&&typeof days==='object'&&days['~w']===1)o.sharedWeek[member]=1;else delete o.sharedWeek[member];
@@ -4088,7 +4139,7 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  function setSrv(v){Object.keys(o.members).forEach(function(u){o.members[u].srv=v;});}
  function open(){if(closed||live[code]!==o)return;if(!navigator.onLine){sched();return;}
   try{ws=new WebSocket(ROOMS_WS+'/r/'+code);}catch(e){sched();return;}var mine=ws;o.ws=ws;
-  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك',g:userGender||''}));};
+  mine.onopen=function(){hiAt=Date.now();lastSent='';mine.send(JSON.stringify({t:'hi',d:DEV,n:myName||'صاحبك',g:userGender||'',av:avKind()}));};
   mine.onmessage=function(e){if(mine!==ws)return;o.rx=Date.now();var m;try{m=JSON.parse(e.data);}catch(x){return;}
    if(m.t==='hello'){var rtt=Date.now()-hiAt;off=m.now-(Date.now()-rtt/2);tries=0;o.state='ok';var prev=o.members;o.members={};
     (m.members||[]).forEach(function(x){applyM(x,m.now);});
@@ -4261,7 +4312,11 @@ var rmWeekOpen={};
 function rmWeekPanel(list){var h='<div class="rmwkp"><div class="rmwkph">ساعات الأسبوع (من أول الأسبوع لحد النهارده)</div>';
  list.forEach(function(x){var t=x.t;h+='<div class="rmwkr"><span class="rmwkn">'+esc(x.name)+'</span><b>'+(t?fdur(t.week):'—')+'</b></div>';});
  h+='<div class="rmwkf">«—» يعني صاحبها مش مسموح بساعات الأسبوع. بتظهر بس لما صاحبها يسمح بيها من إعدادات الغرفة.</div></div>';return h;}
-function rmCard(o){var g=(o.g==='f'||o.g==='m')?o.g:'n',mins=null,b=null,wk=null;
+var AV_SRC={f:'avatars/girl.webp',h:'avatars/hijab.webp',m:'avatars/boy.webp'};
+function avKind(){try{return typeof avatarKind==='function'?avatarKind():'n';}catch(e){return 'n';}}
+function avHTML(kind){var k=(kind==='f'||kind==='m'||kind==='h')?kind:'n';var svg=window.RB?RB.avatar(k==='h'?'f':k):'';var src=AV_SRC[k];if(!src)return svg;
+ return svg+'<img class="rbavi" src="'+src+'" alt="" width="52" height="52" decoding="async" onerror="this.remove()">';}
+function rmCard(o){var g=(o.g==='f'||o.g==='m'||o.g==='h')?o.g:'n',mins=null,b=null,wk=null;
  if(o.me){var e=(typeof studyDays!=='undefined'&&studyDays[dkey(Date.now())])||null;mins=e?Math.max(0,Math.round(e.m||0)):0;}
  else if(window.RB){mins=RB.minutesToday(o.shared);}
  if(o.totals)wk=o.totals.week||0;
@@ -4270,12 +4325,13 @@ function rmCard(o){var g=(o.g==='f'||o.g==='m')?o.g:'n',mins=null,b=null,wk=null
  var dotc=o.stale?'#c9c3bd':(live?'#2b6a5f':'#c9a227');
  var tip=o.stale?'مش متصل':(live?'بيذاكر دلوقتي':'استراحة');
  var h='<div class="rmm'+(o.stale?' stale':'')+'" title="'+tip+'">';
- h+='<div class="rmavw">';
+ h+='<div class="rmavw'+(AV_SRC[g]?' rbimg':'')+'">';
  if(b)h+=RB.badge(b.key);
  if(b&&b.cap)h+=RB.cap();
- h+=window.RB?RB.avatar(g):'';
+ h+=avHTML(g);
  h+='<span class="rmdot" style="background:'+dotc+'"></span></div>';
  h+='<div class="rmnm"><span data-gk>'+esc(o.name)+'</span>'+(o.me?' (إنتي)':'')+(o.top?' 🏆':'')+'</div>';
+ h+='<div class="rmst'+(o.stale?' off':'')+'">'+(o.stale?'مش متصل':(live?'بيذاكر دلوقتي':'استراحة'))+'</div>';
  h+='<div class="rmlb">'+(b?b.label:'–')+'</div>';
  h+='<div class="rmmn">'+(mins===null?'–':fdur(mins))+'</div>';
  h+='</div>';return h;}
@@ -4299,7 +4355,7 @@ function draw(){var h='',keys=roomWeek(new Date());rooms.forEach(function(r){var
    h+=rmWeekPanel(rows);
  }
  h+='<div class="rmgrid">';
- h+=rmCard({name:myName||'أنا',me:true,g:userGender,v:me,stale:false,shared:null,totals:totals[0],top:winner===0});
+ h+=rmCard({name:myName||'أنا',me:true,g:avKind(),v:me,stale:false,shared:null,totals:totals[0],top:winner===0});
  pl.forEach(function(x,i){h+=rmCard({name:x.m.v.n||'صاحبك',g:x.m.v.g,v:x.m.v,stale:x.stale,shared:o&&o.sharedDays[x.u],totals:totals[i+1],top:winner===i+1});});
  h+='</div>';
  h+='</div>';});
