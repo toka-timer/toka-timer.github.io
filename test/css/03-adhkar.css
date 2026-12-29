@@ -167,10 +167,10 @@ body.dark .rmshare small{color:#b0a6bd}
   #rmErr{color:#b0455a;font-size:13px;min-height:18px}
   /* app-wide gender backgrounds (test): image fixed behind, page layer semi-opaque so text stays readable; timer panel keeps its own look */
   body.g-f::before, body.g-m::before { content:''; position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; }
-  body.g-f::before { background-color:#fdf3f5; background-image:url(app-f-l.jpg); }
-  body.g-m::before { background-color:#efe9df; background-image:url(app-m-l.jpg); background-position:center 6%; }
-  body.dark.g-f::before { background-color:#150f22; background-image:url(app-f-d.jpg); background-position:center 40%; }
-  body.dark.g-m::before { background-color:#7a4a3a; background-image:url(app-m-d.jpg); background-position:center 85%; }
+  body.g-f::before { background-color:#fdf3f5; background-image:url(../app-f-l.jpg); }
+  body.g-m::before { background-color:#efe9df; background-image:url(../app-m-l.jpg); background-position:center 6%; }
+  body.dark.g-f::before { background-color:#150f22; background-image:url(../app-f-d.jpg); background-position:center 40%; }
+  body.dark.g-m::before { background-color:#7a4a3a; background-image:url(../app-m-d.jpg); background-position:center 85%; }
   body.g-f, body.g-m { background:transparent; }
   body.g-f main { background:rgba(255,255,255,.66); }
   body.g-m main { background:rgba(255,255,255,.70); }
