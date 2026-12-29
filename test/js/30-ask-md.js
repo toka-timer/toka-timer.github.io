@@ -38,6 +38,8 @@
         '<span class="akfrac"><span class="aknum">$1</span><span class="akden">$2</span></span>');
     }
     s = s.replace(/\\sqrt\s*\{([^{}]*)\}/g, '<span class="aksqrt">√<span class="akovl">$1</span></span>');
+    s = s.replace(/\\(?:x|long)rightarrow\s*\{([^{}]*)\}/g, '→<span class="aklab">$1</span>');
+    s = s.replace(/\\(?:x|long)leftarrow\s*\{([^{}]*)\}/g, '←<span class="aklab">$1</span>');
     /* النص */
     s = s.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname|ce)\s*\{([^{}]*)\}/g, '$1');
     /* الأسس والمؤشرات */
@@ -55,6 +57,8 @@
     });
     s = s.replace(/\\([,;:! ])/g, function (m, c) { return c === ' ' ? ' ' : ' '; });
     s = s.replace(/\\/g, '');
+    s = s.replace(/\^\{?([0-9A-Za-z+\-]+)\}?/g, '<sup>$1</sup>');
+    s = s.replace(/[{}]/g, '');
     s = s.replace(/\s+/g, ' ');
     return s.trim();
   }
@@ -133,6 +137,7 @@
     + '.akmd .aknum{border-bottom:1.2px solid currentColor;padding:0 .18em}'
     + '.akmd .akden{padding:0 .18em}'
     + '.akmd .akovl{border-top:1.2px solid currentColor;padding:0 .1em}'
+    + '.akmd .aklab{font-size:.62em;vertical-align:super;padding:0 .15em;color:#0f7a5f}'
     + '.akmd sup,.akmd sub{font-size:.72em;line-height:0}';
 
   try {
