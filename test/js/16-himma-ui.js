@@ -293,6 +293,14 @@ function hmPlay(id,title,mode){
      }
     }
    });
+   // YT.Player sometimes builds the iframe without origin= (cause of error 153) — add it before playback
+   try{
+    var _fr=hmPlayer&&hmPlayer.getIframe?hmPlayer.getIframe():null;
+    if(_fr&&_fr.src&&_fr.src.indexOf('origin=')<0){
+      _fr.src=_fr.src+'&origin='+encodeURIComponent(location.origin);
+      _fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    }
+   }catch(e){}
   }catch(x){}
  });
  hmPTimer=setTimeout(function(){fail(0);},12000);
