@@ -1,4 +1,4 @@
----- مواقيت الصلاة ---- */
+/* ---- مواقيت الصلاة ---- */
 .ptopts{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .ptopts .field{margin-bottom:0}
 .ptopts .lbl{margin-bottom:-2px}
@@ -20,4 +20,3 @@ body.dark .ptrow.now{background:#24342f}
 .ptrow.now .ptt{color:var(--teal);font-weight:700}
 
 
-/* ===== 
