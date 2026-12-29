@@ -38,12 +38,34 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
       }
     });
   })();
+  // توحيد اسم المدرس: اسم واحد لكل مدرس
+  TC_ITEMS.forEach(function(x){
+    if(String(x.teacher||'').indexOf('Physics Society')>=0) x.teacher='محمود مجدي';
+  });
+  // أحياء: «الفصل الأول» هو نفسه «الدعامة والحركة»
+  TC_ITEMS.forEach(function(x){
+    if(x.subject==='أحياء' && x.ch==='الفصل الأول') x.ch='الدعامة والحركة';
+  });
+  // لو عنوان الفيديو بيقول فصل تاني غير اللي في القسم، نصدّق العنوان
+  TC_ITEMS.forEach(function(x){
+    var ch=String(x.ch||''), note=String(x.note||'').replace(/التاني/g,'الثاني').replace(/التالت/g,'الثالث');
+    if(/^(الفصل|الباب)\s+/.test(ch)){
+      var m=note.match(/(الفصل|الباب)\s+(الأول|الثاني|الثالث|الرابع|الخامس)/);
+      if(m){ var want=m[1]+' '+m[2]; if(want!==ch) x.ch=want; }
+    }
+  });
   var seen={};
   TC_ITEMS=TC_ITEMS.filter(function(x){
     var t=String(x.teacher||'');
     for(var i=0;i<REMOVED.length;i++){ if(t.indexOf(REMOVED[i])>=0) return false; }
     var raw=String(x.ch||'');
     if(x.ch) x.ch=normCh(x.ch);
+    // أحياء: القسم بيتسمى بالمحتوى اللي جواه («الفصل الأول — الدعامة والحركة» → «الدعامة والحركة»)
+    if(x.subject==='أحياء'){
+      var parts=String(raw).split('—');
+      if(parts.length>1 && parts[1].trim().length>2) x.ch=parts[1].trim();
+      if(x.ch==='الفصل الأول') x.ch='الدعامة والحركة';
+    }
     // مجمّع «مراجعات الفصول»: نفكّه لأقسام حسب الفصل المذكور في العنوان
     if(x.ch==='مراجعات' && /الفصول/.test(raw)){
       var hay=raw+' '+(x.note||'')+' '+(x.title||'');
@@ -53,6 +75,27 @@ var TC_ITEMS = [{"subject":"فيزياء","teacher":"محمود النوحي","u
     }
     if(x.url){ var k=(x.subject||'')+'|'+(x.teacher||'')+'|'+x.url; if(seen[k]) return false; seen[k]=1; }
     return true;
+  });
+  // بعد التوحيد: دمج «الفصل X» في «الباب X» لأي مادة عندها الاتنين
+  (function(){
+    var bySub={};
+    TC_ITEMS.forEach(function(x){ if(x.ch) (bySub[x.subject]=bySub[x.subject]||[]).push(String(x.ch)); });
+    Object.keys(bySub).forEach(function(sub){
+      var chs=bySub[sub];
+      if(chs.some(function(c){return /^الباب\s/.test(c);}) && chs.some(function(c){return /^الفصل\s/.test(c);})){
+        TC_ITEMS.forEach(function(x){ if(x.subject===sub && /^الفصل\s/.test(String(x.ch||''))) x.ch=String(x.ch).replace(/^الفصل/,'الباب'); });
+      }
+    });
+  })();
+  // بعد التوحيد: اسم مدرس واحد + دمج «الفصل الأول» في «الدعامة والحركة» + تصحيح فصل الفيديو من عنوانه
+  TC_ITEMS.forEach(function(x){
+    if(String(x.teacher||'').indexOf('Physics Society')>=0) x.teacher='محمود مجدي';
+    if(x.subject==='أحياء' && x.ch==='الفصل الأول') x.ch='الدعامة والحركة';
+    var ch=String(x.ch||''), note=String(x.note||'').replace(/التاني/g,'الثاني').replace(/التالت/g,'الثالث');
+    if(/^(الفصل|الباب)\s+/.test(ch)){
+      var m=note.match(/(الفصل|الباب)\s+(الأول|الثاني|الثالث|الرابع|الخامس)/);
+      if(m && m[1]+' '+m[2]!==ch) x.ch=m[1]+' '+m[2];
+    }
   });
   TC_ITEMS.sort(function(a,b){
     if(a.subject!==b.subject) return 0;
