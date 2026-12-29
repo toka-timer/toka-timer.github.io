@@ -144,7 +144,7 @@ window.hmRender=function(){
   h+='<div class="hmgrid">';
   for(var i=0;i<HIMMA_SUBJECTS.length;i++){var s=HIMMA_SUBJECTS[i],tv=0,v=0,pln=0;
    s.teachers.forEach(function(t){if(!t.disabled)tv++;if(t.pl)pln++;t.chapters.forEach(function(c){v+=c.vids.length;});});
-   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+ARr(tv)+' مدرسين — '+(v?ARr(v)+' محاضرة':ARr(pln)+' بلاي ليست')+'</span></button>';}
+   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+(tv===1?'مدرس واحد':ARr(tv)+' مدرسين')+' — '+(v?ARr(v)+' محاضرة':ARr(pln)+' بلاي ليست')+'</span></button>';}
   h+='<button class="hmcard" data-ha="sh"><b>🧮 خطة مشتركة</b><span>خلّطي كذا مادة في خطة واحدة بحد يومي</span></button>';
  h+='</div>';
  }else if(!HM.t){
@@ -363,7 +363,7 @@ document.addEventListener('click',function(e){
    var s=hSubj(),t=hTeach();if(!t)return;
    var days=hDays();var items=hItems();
    var remCh=[];t.chapters.forEach(function(c,ci){if(!hIsDone(ci))remCh.push(c);});
-   var p='أنا طالبة ثانوية عامة وبذاكر من يوتيوب. المادة: '+s.n+'. المدرس: '+t.n+'. فاضل لي '+remCh.length+' أقسام ('+items.length+' محاضرة): '+remCh.map(function(c){return c.n;}).join('، ')+'. متاح لي '+days.length+' يوم ابتداءً من النهاردة. اعملي لي جدول يومي يوزع المحاضرات الفاضلة بالتساوي مع الحفاظ على ترتيب الأقسام، ومع كل يوم مراجعة سريعة ربع ساعة للي فاته، ويوم واحد أسبوعيًا راحة أو تجميعة. المحاضرات الفاضلة بالترتيب:\n';
+   var p=(typeof userGender!=='undefined'&&userGender==='m'?'أنا طالب':'أنا طالبة')+' ثانوية عامة وبذاكر من يوتيوب. المادة: '+s.n+'. المدرس: '+t.n+'. فاضل لي '+remCh.length+' أقسام ('+items.length+' محاضرة): '+remCh.map(function(c){return c.n;}).join('، ')+'. متاح لي '+days.length+' يوم ابتداءً من النهاردة. اعملي لي جدول يومي يوزع المحاضرات الفاضلة بالتساوي مع الحفاظ على ترتيب الأقسام، ومع كل يوم مراجعة سريعة ربع ساعة للي فاته، ويوم واحد أسبوعيًا راحة أو تجميعة. المحاضرات الفاضلة بالترتيب:\n';
    var lastChap='';
    items.forEach(function(it){if(it.chap!==lastChap){lastChap=it.chap;p+='\n['+it.chap+']\n';}p+='- '+it.v[1]+' — https://www.youtube.com/watch?v='+it.v[0]+'\n';});
    var done=function(){hmMsg('البرومبت اتنسخ ✅ الصقيه في صفحة ChatGPT اللي هتفتح دلوقتي.');window.open('https://chatgpt.com/','_blank');};
