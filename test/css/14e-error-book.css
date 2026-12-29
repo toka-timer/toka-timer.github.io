@@ -1,4 +1,4 @@
-كراسة الأخطاء (نسخة التجربة) ===== */
+/* ===== كراسة الأخطاء (نسخة التجربة) ===== */
 #mkRoot{direction:rtl}
 .mkHead{display:flex;align-items:flex-start;gap:8px;margin:2px 0 14px}
 .mkBack{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);background:#fff;font-size:20px;line-height:1;color:var(--ink);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:inherit}
@@ -63,4 +63,3 @@
 .mkAfterRow .dot{width:9px;height:9px;border-radius:50%;background:#1f7a6d;flex:0 0 auto}
 .mkAfterRow b{font-weight:800}
 .mkAfterRow span{margin-right:auto;color:var(--ink2);font-size:12.5px}
-/* 
