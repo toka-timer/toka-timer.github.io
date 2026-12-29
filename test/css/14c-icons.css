@@ -1,4 +1,4 @@
-أيقونات بشكل الدواير (نمط style-3) ===== */
+/* ===== أيقونات بشكل الدواير (نمط style-3) ===== */
 .ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e9edf2;color:#4b4552;flex:0 0 auto;vertical-align:middle;box-sizing:border-box;line-height:0}
 .ic>svg{width:15.5px;height:15.5px;display:block}
 .ic.md{width:24px;height:24px}
@@ -15,4 +15,3 @@ body.dark .ic.bare{background:none;color:inherit}
 body.dark .ic.on,body.dark .dritem.sel .ic,body.dark .tabbtn.sel .ic{background:#24403b;color:#7fd3c2}
 h1 .ic,h2 .ic,h3 .ic{vertical-align:-5px}
 
-/* ===== 
