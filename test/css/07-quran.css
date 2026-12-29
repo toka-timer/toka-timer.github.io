@@ -1,0 +1,15 @@
+--- Quran reciters picker --- */
+  .qrecs{display:flex;gap:8px;margin:4px 0 12px}
+  .qrec{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:9px 4px 8px;
+        display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;
+        font-weight:700;color:var(--ink);line-height:1.2;text-align:center}
+  .qrec .qri{width:42px;height:42px;border-radius:50%;background:#eef6f3;display:flex;align-items:center;justify-content:center;color:var(--teal);flex:none}
+  .qrec .qri svg{width:23px;height:23px;display:block}
+  .qrec.sel{border-color:var(--teal);background:#eef6f3;box-shadow:inset 0 0 0 1px var(--teal)}
+  .qrec.sel .qri{background:var(--teal);color:#fff}
+  .qrow.qna{opacity:.55}
+  .qrow.qna .qnm small{color:#b0455a}
+  body.dark .qrec{background:#2a2531;color:var(--ink)}
+  body.dark .qrec.sel{background:#2a3b37;border-color:#4d8579}
+  body.dark .qrec .qri{background:#33443f;color:#bfe3d8}
+  body.dark .qrec.sel .qri{background:#4d8579;color:#fff}
