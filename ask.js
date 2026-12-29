@@ -98,17 +98,29 @@
     if (!d) { d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store(DEV_KEY, d); }
     return d;
   }
-  /* بصمة مبسّطة للجهاز: تفضل زي ما هي لو الطالبة مسحت بيانات الموقع */
+  /* بصمة الجهاز: تفضل زي ما هي لو الطالبة مسحت بيانات الموقع أو غيّرت المتصفح */
   function fpId() {
     try {
-      var s = [navigator.userAgent, navigator.language, screen.width + 'x' + screen.height,
-        screen.colorDepth, window.devicePixelRatio || 1, (new Date()).getTimezoneOffset(),
-        navigator.hardwareConcurrency || 0, navigator.platform || ''].join('|');
-      var h = 5381;
-      for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
-      return 'p' + (h >>> 0).toString(36);
+      var s = [navigator.userAgent, navigator.language,
+        screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+        window.devicePixelRatio || 1, (new Date()).getTimezoneOffset(),
+        navigator.hardwareConcurrency || 0, navigator.platform || '',
+        navigator.maxTouchPoints || 0];
+      try {
+        var cv = document.createElement('canvas'); cv.width = 200; cv.height = 40;
+        var x = cv.getContext('2d');
+        x.textBaseline = 'top'; x.font = '14px Arial';
+        x.fillStyle = '#f60'; x.fillRect(0, 0, 200, 40);
+        x.fillStyle = '#069'; x.fillText('رفيق الدرب 1234', 2, 4);
+        x.fillStyle = 'rgba(102,204,0,0.7)'; x.fillText('rafeeq 5678', 4, 20);
+        s.push(cv.toDataURL().slice(-96));
+      } catch (e2) {}
+      var str = s.join('|'), h = 5381, h2 = 52711;
+      for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); h = ((h << 5) + h + c) | 0; h2 = ((h2 << 5) + h2 ^ c) | 0; }
+      return 'p' + (h >>> 0).toString(36) + (h2 >>> 0).toString(36);
     } catch (e) { return ''; }
   }
+
   var ALLOWED_LATIN = 'éüöäßñçÉÜÖÄÑÇ';
   var FOREIGN = /[\u0E00-\u0E7F\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F\u0D00-\u0D7F\u0400-\u04FF\u0590-\u05FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\uFF66-\uFF9F]/g;
   /* حروف لاتينية مشدّدة (â، ă، ạ…) علامة إن الرد اتلغبط — ما عدا المسموح في الأسماء الكيميائية */
