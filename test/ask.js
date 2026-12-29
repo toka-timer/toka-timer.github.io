@@ -110,7 +110,7 @@
     store(QUOTA_KEY, { d: todayKey(), n: n });
     var p = $('akPill');
     if (p && S.provider === 'rafeeq') {
-      p.textContent = n < DAILY ? 'رفيق · باقي ' + (DAILY - n) + ' سؤال النهاردة' : 'الحصة خلصت النهاردة';
+      var rem2 = DAILY - n; p.textContent = n < DAILY ? 'رفيق · باقي ' + rem2 + (rem2 === 1 ? ' سؤال' : ' أسئلة') + ' النهاردة' : 'الحصة خلصت النهاردة';
       p.className = 'akpill' + (n < DAILY ? '' : ' bad');
     }
   }
@@ -689,7 +689,7 @@
     ensureMd();
     var ready = S.provider === 'rafeeq' ? quotaLeft() : (S.key ? 1 : 0);
     $('akPill').textContent = S.provider === 'rafeeq'
-      ? (quotaLeft() > 0 ? 'رفيق · باقي ' + quotaLeft() + ' سؤال النهاردة' : 'الحصة خلصت النهاردة')
+      ? (quotaLeft() > 0 ? 'رفيق · باقي ' + quotaLeft() + (quotaLeft() === 1 ? ' سؤال' : ' أسئلة') + ' النهاردة' : 'الحصة خلصت النهاردة')
       : (S.key ? (PROV[S.provider].name + ' · جاهز') : 'محتاج مفتاح');
     $('akPill').className = 'akpill' + (ready ? '' : ' bad');
     $('akSetup').style.display = S.view === 'setup' ? 'block' : 'none';
