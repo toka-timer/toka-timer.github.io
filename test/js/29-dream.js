@@ -226,8 +226,10 @@
     var i=0;
     while(i<pts.length-2 && j.cum[i+1]<=km) i++;
     var a=pts[i], b=pts[i+1]||pts[i];
-    var legKm=(b.cum?b.cum-a.cum:1)||1;
-    var legDone=Math.max(0,Math.min(legKm,km-a.cum));
+    var aCum=(typeof a.cum==='number'&&isFinite(a.cum))?a.cum:0;
+    var bCum=(typeof b.cum==='number'&&isFinite(b.cum))?b.cum:null;
+    var legKm=(bCum!==null&&bCum>aCum)?(bCum-aCum):1;
+    var legDone=Math.max(0,Math.min(legKm,(isFinite(km)?km:0)-aCum));
     var t=legKm?legDone/legKm:0;
 
     var destName=b.name, fromName=a.name;
