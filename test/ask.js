@@ -97,7 +97,21 @@
     if (!d) { d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store(DEV_KEY, d); }
     return d;
   }
+  var ALLOWED_LATIN = 'éüöäßñçÉÜÖÄÑÇ';
   var FOREIGN = /[\u0E00-\u0E7F\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F\u0D00-\u0D7F\u0400-\u04FF\u0590-\u05FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\uFF66-\uFF9F]/g;
+  /* حروف لاتينية مشدّدة (â، ă، ạ…) علامة إن الرد اتلغبط — ما عدا المسموح في الأسماء الكيميائية */
+  var ACCENTED = /[\u00C0-\u024F\u0300-\u036F]/g;
+  function accentedBad(t) {
+    var m = String(t || '').match(ACCENTED) || [];
+    for (var i = 0; i < m.length; i++) { if (ALLOWED_LATIN.indexOf(m[i]) < 0) return true; }
+    return false;
+  }
+  function scrubAccents(t) {
+    return String(t || '').replace(/[^\s]{0,24}[\u00C0-\u024F][^\s]{0,24}/g, function (w) {
+      for (var i = 0; i < w.length; i++) { if (ACCENTED.test(w[i]) && ALLOWED_LATIN.indexOf(w[i]) < 0) return ''; }
+      return w;
+    }).replace(/\s{2,}/g, ' ');
+  }
   function scrub(t) { return String(t || '').replace(FOREIGN, ''); }
   function foreignRatio(t) {
     var m = String(t || '').match(FOREIGN);
@@ -1256,8 +1270,8 @@
       }
     }, S.ctrl ? S.ctrl.signal : undefined).then(function (full) {
       var txt = full || acc;
-      var dirty = foreignRatio(txt) > 0.01;
-      txt = scrub(txt);
+      var dirty = foreignRatio(txt) > 0.01 || accentedBad(txt);
+      txt = scrubAccents(scrub(txt));
       last.text = txt; last.live = false;
       if (dirty && !S.retriedOnce) {
         /* فيه حروف غريبة كتير: نجرب مرة واحدة كمان */
