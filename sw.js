@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission.
 // مؤقّت المذاكرة التحفيزي - service worker
 // IMPORTANT: bump this version on every app update so users get the new files.
-var CACHE_NAME = 'toka-timer-v33-7';
+var CACHE_NAME = 'toka-timer-v33-8';
 var CORE = ['./', './index.html', './wb.js', './pf.js', './ask.js', './rb.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './dua.m4a', './adhan.m4a', './subjects.js', './himma-extra.js', './js/30-ask-md.js', './avatars/girl.webp', './avatars/hijab.webp', './avatars/boy.webp'];
 var EXTRA = ['./sfx/zikr-salawat.m4a', './sfx/zikr-tasbih.m4a', './pdfjs/pdf.min.mjs', './pdfjs/pdf.worker.min.mjs', './bg-girl.jpg', './bg-boy.jpg', './app-f-l.jpg', './app-f-d.jpg', './app-m-l.jpg', './app-m-d.jpg'];
 
@@ -11,6 +11,12 @@ function timeoutFetch(u, ms){
     fetch(u, { cache: 'reload' }),
     new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout ' + u)); }, ms); })
   ]);
+}
+
+// صفحة HTML ناقصة (اتقطعت في النص) = كود CSS يظهر على الشاشة كنص.
+// عشان كده ما بنخزّن أي صفحة غير لما نتأكد إنها وصلت لآخرها.
+function completeHTML(t){
+  return typeof t === 'string' && /<\/html>\s*$/i.test(t);
 }
 
 self.addEventListener('install', function(e){
@@ -23,6 +29,13 @@ self.addEventListener('install', function(e){
       var core = Promise.all(CORE.map(function(u){
         return timeoutFetch(u, 30000).then(function(r){
           if (!r.ok) throw new Error('core fetch failed: ' + u);
+          if (/\.html?$/.test(u) || /\/$/.test(u)) {
+            var cp = r.clone();
+            return cp.text().then(function(t){
+              if (!completeHTML(t)) throw new Error('truncated html: ' + u);
+              return c.put(u, r);
+            });
+          }
           return c.put(u, r);
         });
       }));
@@ -61,7 +74,14 @@ self.addEventListener('fetch', function(e){
   e.respondWith(
     (e.request.mode === 'navigate'
       ? fetch(e.request).then(function(r){
-          try{ caches.open(CACHE_NAME).then(function(c){ c.put('./index.html', r.clone()); }); }catch(x){}
+          try{
+            if (r && r.ok && r.status === 200) {
+              r.clone().text().then(function(t){
+                if (!completeHTML(t)) return;
+                caches.open(CACHE_NAME).then(function(c){ c.put('./index.html', new Response(t, {headers:{'Content-Type':'text/html; charset=utf-8'}})); });
+              }).catch(function(){});
+            }
+          }catch(x){}
           return r;
         }).catch(function(){
           return caches.match(e.request).then(function(r){ return r || caches.match('./index.html'); });
