@@ -13,6 +13,18 @@
   var LSKEYS = 'xf-ask-keys.v1';
   var LSS = 'ask-seen.v1';
 
+  var mdLoading = false;
+  function ensureMd(cb) {
+    if (window.AK_MD) { if (cb) cb(); return; }
+    if (mdLoading) { if (cb) setTimeout(function () { ensureMd(cb); }, 150); return; }
+    mdLoading = true;
+    var s = document.createElement('script');
+    s.src = 'js/30-ask-md.js';
+    s.onload = function () { if (cb) cb(); };
+    s.onerror = function () { mdLoading = false; };
+    document.head.appendChild(s);
+  }
+
   var PROMPT = [
     'انت معلم خبير في مناهج الثانوية العامة المصرية، وبتشرح لطالب في ثانوي.',
     '',
@@ -595,6 +607,7 @@
   /* ---------- رسم ---------- */
   function render() {
     var el = $('tabAsk'); if (!el) return;
+    ensureMd();
     $('akPill').textContent = S.key ? (PROV[S.provider].name + ' · جاهز') : 'محتاج مفتاح';
     $('akPill').className = 'akpill' + (S.key ? '' : ' bad');
     $('akSetup').style.display = S.view === 'setup' ? 'block' : 'none';
@@ -938,6 +951,9 @@
 
   function renderAnswer(txt) {
     if (!txt) return '<span class="aksp"></span>';
+    if (window.AK_MD && window.AK_MD.render) {
+      try { return '<div class="akmd">' + window.AK_MD.render(txt) + '</div>'; } catch (eMd) {}
+    }
     var lines = cleanMd(txt).split('\n');
     var blocks = [];      /* {t:'p'|'law'|'steps', h:label, body:[], items:[]} */
     var cur = { t: 'p', h: '', body: [], items: [] };
@@ -1130,9 +1146,13 @@
     var last = S.conv[S.conv.length - 1];
     last.text = '';
     S.ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var lastPaint = 0;
     fn(S.key, S.model, msgs, function (d) {
       acc += d;
       last.text = acc;
+      var now = Date.now();
+      if (now - lastPaint < 150) return;
+      lastPaint = now;
       var log = $('akLog');
       if (log && log.lastElementChild && log.lastElementChild.classList.contains('aka')) {
         log.lastElementChild.innerHTML = renderAnswer(acc);
