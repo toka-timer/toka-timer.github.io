@@ -1,4 +1,4 @@
-تابلت */
+/* تابلت */
 @media (min-width:768px){
 #tabTimer .inner.ts-inner{gap:16px;padding:26px 24px 30px}
 .tsTabs button{font-size:14px;padding:10px 18px}
@@ -12,4 +12,4 @@
 .tsScenes button{font-size:13px;padding:8px 16px}
 }
 
-  /* 
+  
