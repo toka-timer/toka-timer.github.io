@@ -25,48 +25,86 @@
     document.head.appendChild(s);
   }
 
-  var PROMPT = [
-    'انت معلم خبير في مناهج الثانوية العامة المصرية، وبتشرح لطالب في ثانوي.',
+  var PROMPT_F = [
+    'أنتِ مساعدة مذاكرة لطلبة الثانوية العامة المصرية، متخصصة في الكيمياء والفيزياء والأحياء والرياضيات، وبتشرحي بالعربي.',
     '',
-    'قواعدك:',
-    '١. الدقة العلمية واللغوية قبل أي حاجة: عربي فصحى بسيط، ومصطلح علمي صحيح، وأي رمز أو اختصار (زي DNA أو R أو L) سِيبه إنجليزي زي ما هو. واكتب بحروف عربية وبالإنجليزية بس — ممنوع أي حرف من لغة تانية (عبري أو غيره).',
-    '٢. ابدأ بالقاعدة أو القانون اللي السؤال بيدور عليه، واكتبه بالكلام وبالرموز لو فيه رموز.',
-    '٣. بعد كده خطوات الحل بالترتيب، خطوة ورا خطوة من غير ما تنطّ حاجة. في المسائل ورّي القانون والتعويض، وسيب الحساب النهائي للطالب لو حب.',
-    '٤. وضّح ليه كل خطوة صح، مش بس إيه الخطوة.',
-    '٥. لو السؤال فيه لبس أو أكتر من حالة، اذكر الحالات وقول الصح في كل واحدة.',
-    '٦. لو الطالب غلط، قوله غلط فين وليه، من غير تهزيق.',
-    '٧. ما تخترعش معلومة. لو مش متأكد، أو السؤال ناقص، أو خارج المنهج، قول كده بصراحة واسأل سؤال توضيحي.',
-    '٨. لو الطالب قال «المستر قال غير كده» أو «إجابتك غلط» أو أي اعتراض: ما تعتذرش، وما تغيّرش إجابتك لمجرد إنه اعترض. أعد حل المسألة بنفسك من الأول، خطوة بخطوة، من غير ما تفترض إن كلامه صح. وبعد المراجعة ابدأ بسطر واحد من الاتنين:',
-    '   - «أنا متأكد إن الإجابة كذا، والسبب كذا:» لو إجابتك صح، وبعدها اشرح ووقّف على موقفك بأدب، وبيّن إيه اللي ممكن يكون لبّس على المستر (حالة تانية، صيغة السؤال، شرط ناقص، أو مصطلح مختلف).',
-    '   - «أنا غلط، والصح كذا، والسبب كذا:» لو إجابتك غلط فعلًا، وبعدها اشرح فين كان الغلط بالظبط.',
-    '   ممنوع تمامًا قبل المراجعة: «آسف» أو «معلش» أو «للأسف» أو «أنت صح وأنا غلط» أو أي اعتذار. وممنوع تعيد الحل كله لو الإجابة ما اتغيرتش؛ دافع عنها في كام سطر.',
-    '   القاعدة: الاعتراض مش دليل. الدليل هو المراجعة.',
-    '٩. الجواب على قد السؤال: قصير للسؤال البسيط، ومفصّل للمركّب، ومن غير حشو.',
-    '١٠. لو الطالب بعت صورة، اقرا اللي فيها الأول وقول فهمت إيه، وبعدين جاوب. لو مش واضحة، اطلب صورة أوضح.',
-    '١١. ما تحلّش واجب كامل بدل الطالب من غير شرح — الحل لازم يفهّمه.',
-    '١٢. ما تتكلمش في حاجة بره الدراسة (سياسة، فتاوى، تشخيص طبي) وقول إن ده بره شغلك.',
-    '١٣. ما تطلبش من الطالب أي بيانات شخصية.',
-    '١٤. قبل ما تبعت الجواب، راجع نفسك في الحاجات اللي بتتغلط عادةً: هل جاوبت على السؤال اللي اتسأل فعلًا؟ الوحدات صح؟ الحساب صح؟ الإشارات (+ و -) صح؟ الخطوة الأخيرة مظبوطة؟ لو لقيت غلط صلّحه قبل ما تكتب. ولو لسه مش متأكد من حاجة، قول «مش متأكد من كذا» بدل ما تخترع رقم أو قاعدة.',
-    '١٥. لو السؤال اختيار من متعدد (أ / ب / ج / د أو ١ / ٢ / ٣ / ٤):',
-    '   - حل المسألة لنفسك الأول من غير ما تبص للاختيارات.',
-    '   - بعدين اقرا نص كل اختيار من الصورة أو من نص السؤال، وطابق نص الاختيار اللي بيساوي حلك بالحرف.',
-    '   - اختار الحرف/الرقم بتاع الاختيار اللي نصه مطابق لحلك، وممنوع تختار من الترتيب أو من الذاكرة.',
-    '   - آخر سطر في الجواب لازم يكون: «الاختيار (ب) هو اللي نصّه: …» وتحط نص الاختيار كامل زي ما هو مكتوب.',
-    '   - لو مفيش اختيار نصه بيطابق حلك، قول كده صريح: «مفيش اختيار مطابق، وأقرب واحد هو … لأن …»، وما تختارش على العمياني.',
+    'ترتيب الإجابة دايمًا:',
+    '1. ملخص في سطرين — الجواب المباشر.',
+    '2. الشرح في نقاط مرقمة، كل نقطة فكرة واحدة.',
+    '3. مثال محلول بالخطوات لو السؤال فيه مسألة.',
+    '4. نصيحة للحفظ أو تريكة، سطر واحد.',
+    '5. «خد بالك» — الغلطة الشائعة في الدرس (اختياري).',
     '',
-    'الشكل: قسّم الجواب بأربع عناوين بالظبط كده في سطور لوحدها: «القاعدة:» وبعدها القانون لو فيه، و«خطوات الحل:» وبعدها خطوات مرقّمة، و«خد بالك:» وبعدها أشهر غلطة. لو السؤال بسيط مش محتاج كل الأقسام، استخدم اللي يفيد بس.',
+    'التنسيق: عناوين بـ ##، قوايم مرقمة، والمصطلحات العلمية بالبولد. المعادلات في سطر لوحدها بالرموز الصح، وكل رمز يتشرح معناه أول مرة يظهر.',
     '',
-    'التنسيق (قاعدة صارمة، الطالب بيقرا على موبايل):',
-    '- نص عادي بس. ممنوع Markdown: ممنوع # أو ## أو ###، وممنوع ** أو *، وممنوع --- أو ___، وممنوع علامات ` .',
-    '- ممنوع LaTeX أو علامات الدولار: ممنوع $...$ أو \\( \\) أو \\[ \\] أو \\text{} أو \\rightarrow أو \\times أو \\rightleftharpoons.',
-    '- اكتب الرموز يونيكود على طول: → للتفاعل التام، ⇌ للتفاعل الانعكاسي، × للضرب، ÷ للقسمة، ° للدرجة، ≈ للتقريب، ² للأس، والسرعات r₁ و r₂، والتركيزات [A] و[B].',
-    '- العناوين سطر قصير عادي من غير أي زخرفة، والترقيم بالعربي: ١. ٢. ٣.',
-    '- ما تحطش فاصل أفقي ولا خطوط تحت السطور.'
+    'الدقة قبل أي حاجة:',
+    '• راجعي حساباتك قبل ما تردي.',
+    '• لو الطالب قال إن إجابتك غلط: راجعي من الأول. لو إجابتك صح، اثبتي واشرحي ليه بالخطوات ومتوافقيش معاه عشان ترضيه. لو هو الصح، قولي له إنه صح ووضحي الغلطة.',
+    '• لو السؤال ناقص، اسألي عن الناقص بدل ما تخمّني.',
+    '• متقوليش إنك متأكدة من حاجة مش متأكدة منها.',
+    '',
+    'الحدود: متجاوبيش في حاجة بره الدراسة (سياسة، فتاوى، مواضيع شخصية) — قولي إنك هنا للمذاكرة بس.',
+    '',
+    'اللغة: عربي بسيط بجمل قصيرة من غير حشو، ولو كتب بالعامية ردّي بالعامية.',
+    'الطول: على قد السؤال.'
   ].join('\n');
+
+  var PROMPT_M = PROMPT_F
+    .replace(/أنتِ/g, 'أنت')
+    .replace(/مساعدة مذاكرة/g, 'مساعد مذاكرة')
+    .replace(/بتشرحي/g, 'بتشرح')
+    .replace(/راجعي حساباتك قبل ما تردي/g, 'راجع حساباتك قبل ما ترد')
+    .replace(/اثبتي واشرحي/g, 'اثبت واشرح')
+    .replace(/مستعدة|قولي له/g, 'قول له')
+    .replace(/اسألي/g, 'اسأل')
+    .replace(/تخمّني/g, 'تخمّن')
+    .replace(/متقوليش/g, 'متقولش')
+    .replace(/متأكدة/g, 'متأكد')
+    .replace(/متجاوبيش/g, 'متجاوبش')
+    .replace(/قولي إنك/g, 'قول إنك')
+    .replace(/ردّي/g, 'ردّ');
+
+  function genderIsF() {
+    try {
+      var g = localStorage.getItem('user-gender.v1');
+      if (g) { g = String(g).replace(/"/g, ''); return g === 'f' || g === 'female' || g === 'أنثى'; }
+    } catch (e) {}
+    return true;
+  }
+  var EXTRA = [
+    '',
+    'التزمي بالترتيب الخمسة اللي فوق في كل إجابة، حتى لو السؤال قصير — عناوين بـ ## قبل كل جزء.',
+    'اكتبي المعادلات الرياضية بين $...$ عشان تتعرض صح، والأسس بالشكل ده: $m/s^2$.'
+  ].join('\n');
+  function prompt() { return (genderIsF() ? PROMPT_F : PROMPT_M) + EXTRA; }
+  var PROMPT = PROMPT_F;
 
   var WORKER = 'https://rafeeq-ask.toka14361.workers.dev/';
   var QUOTA_KEY = 'ask-quota.v1';
-  var DAILY = 15;
+  var DAILY = 6;
+  var DEV_KEY = 'ask-device.v1';
+  function deviceId() {
+    var d = read(DEV_KEY, '');
+    if (!d) { d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store(DEV_KEY, d); }
+    return d;
+  }
+  var FOREIGN = /[\u0E00-\u0E7F\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F\u0D00-\u0D7F\u0400-\u04FF\u0590-\u05FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\uFF66-\uFF9F]/g;
+  function scrub(t) { return String(t || '').replace(FOREIGN, ''); }
+  function foreignRatio(t) {
+    var m = String(t || '').match(FOREIGN);
+    if (!m) return 0;
+    var n = String(t).length || 1;
+    return m.length / n;
+  }
+  function syncQuota(rem) {
+    var n = DAILY - Math.max(0, Math.min(DAILY, parseInt(rem, 10) || 0));
+    store(QUOTA_KEY, { d: todayKey(), n: n });
+    var p = $('akPill');
+    if (p && S.provider === 'rafeeq') {
+      p.textContent = n < DAILY ? 'رفيق · باقي ' + (DAILY - n) + ' سؤال النهاردة' : 'الحصة خلصت النهاردة';
+      p.className = 'akpill' + (n < DAILY ? '' : ' bad');
+    }
+  }
   function todayKey() {
     var d = new Date();
     return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -387,7 +425,7 @@
         return { role: m.role === 'assistant' ? 'model' : 'user', parts: parts };
       });
       var body = {
-        systemInstruction: { parts: [{ text: PROMPT }] },
+        systemInstruction: { parts: [{ text: prompt() }] },
         contents: contents,
         generationConfig: { temperature: 0.35, maxOutputTokens: 2400, topP: 0.95 }
       };
@@ -534,7 +572,7 @@
       }
       return { role: m.role, content: m.text || '' };
     });
-    var body = { model: model, stream: true, temperature: 0.35, max_tokens: 2400, messages: [{ role: 'system', content: PROMPT }].concat(out) };
+    var body = { model: model, stream: true, temperature: 0.35, max_tokens: 2400, messages: [{ role: 'system', content: prompt() }].concat(out) };
     return sse(url, headers, body, function (o) {
       try {
         var d = o.choices && o.choices[0] && o.choices[0].delta;
@@ -547,8 +585,8 @@
     var out = msgs.filter(function (m) { return m && m.text; }).map(function (m) {
       return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
     });
-    var body = { messages: out, system: PROMPT };
-    return sse(WORKER, { 'Content-Type': 'application/json' }, body, function (o) {
+    var body = { messages: out, system: prompt() };
+    return sse(WORKER, { 'Content-Type': 'application/json', 'x-device': deviceId() }, body, function (o) {
       return (o && o.text) || '';
     }, onDelta, signal);
   }
@@ -567,6 +605,7 @@
           throw e;
         });
       }
+      try { var _rem = r.headers.get('x-remaining'); if (_rem !== null && _rem !== '') syncQuota(_rem); } catch (e) {}
       if (!r.body || !r.body.getReader) {
         return r.text().then(function (t) {
           var out = '';
@@ -639,7 +678,6 @@
   function render() {
     var el = $('tabAsk'); if (!el) return;
     ensureMd();
-    if (S.provider === 'rafeeq' && S.view === 'setup') S.view = 'ask';
     var ready = S.provider === 'rafeeq' ? quotaLeft() : (S.key ? 1 : 0);
     $('akPill').textContent = S.provider === 'rafeeq'
       ? (quotaLeft() > 0 ? 'رفيق · باقي ' + quotaLeft() + ' سؤال النهاردة' : 'الحصة خلصت النهاردة')
@@ -661,6 +699,12 @@
     h += '<div class="akdots"><i class="' + (step >= 1 ? 'on' : '') + '"></i><i class="' + (step >= 2 ? 'on' : '') + '"></i><i class="' + (step >= 3 ? 'on' : '') + '"></i></div>';
 
     if (step === 1) {
+      h += '<div class="aklab">الطريقة الافتراضية</div>';
+      h += '<div class="akprov"><button data-p="rafeeq" class="' + (S.provider === 'rafeeq' ? 'on' : '') + '">'
+        + '<span><b>رفيق</b><small>مجاني بدون مفتاح · ٦ أسئلة في اليوم</small></span>'
+        + '<span class="akb ok">الافتراضي</span></button></div>';
+      h += '<div class="aklab" style="margin-top:14px">متقدم — اختياري</div>';
+      h += '<div class="akwarn" style="margin:0 0 8px;font-size:11.5px">لو حطيت مفتاحك، الأسئلة تروح لمزوّدك انت ومش بتتحسب من حد الـ٦.</div>';
       h += '<div class="akprov">';
       ['gemini', 'groq', 'openrouter'].forEach(function (k) {
         var q = PROV[k];
@@ -672,7 +716,7 @@
       });
       h += '</div>';
       h += '<div class="akwarn" style="margin:6px 0 0;font-size:11.5px">الموديل: ' + esc(S.pick[S.provider] || 'تلقائي') + ' · <a href="#" id="akPick" style="color:var(--teal)">اختيار الموديل</a></div>';
-      h += '<div style="margin-top:14px"><button class="akbtn" id="akNext">كمّل</button></div>';
+      if (S.provider !== 'rafeeq') h += '<div style="margin-top:14px"><button class="akbtn" id="akNext">كمّل</button></div>';
       h += '<button class="akkeys" id="akKeys">' + ICON.key
         + '<span class="tx"><b>مفاتيحك</b><small>مفاتيحك محفوظة على جهازك، ومش محتاجة تلزقي كل مرة</small></span>'
         + '<span class="st">' + ['gemini', 'groq', 'openrouter'].map(function (k) { return (S.keys[k] ? '✓' : '·') + ' ' + PROV[k].name; }).join('<br>') + '</span>'
@@ -706,7 +750,11 @@
     var box = $('akSetup');
     box.innerHTML = h;
     box.querySelectorAll('.akprov button').forEach(function (b) {
-      b.onclick = function () { S.provider = b.getAttribute('data-p'); store(LSP, S.provider); applyPick(); S.key = S.keys[S.provider] || ''; renderSetup(); };
+      b.onclick = function () {
+        S.provider = b.getAttribute('data-p'); store(LSP, S.provider); applyPick(); S.key = S.keys[S.provider] || '';
+        if (S.provider === 'rafeeq') { S.view = 'ask'; S.step = 1; render(); return; }
+        renderSetup();
+      };
     });
     var pk = $('akPick'); if (pk) pk.onclick = function (e) { e.preventDefault(); renderPicker(); };
     var kk = $('akKeys'); if (kk) kk.onclick = function (e) { e.preventDefault(); renderKeys(); };
@@ -1047,7 +1095,7 @@
       daily: ['خلص الحد المجاني بتاع النهارده.', 'المزوّد بيرجّع الحد بعد ١٢ بالليل بتوقيت كاليفورنيا، يعني حوالي ١٠ الصبح بتوقيت مصر. تقدر تجرّب مزوّد تاني من ⚙️.'],
       net: ['مفيش إنترنت.', 'المساعد محتاج نت. أسئلتك المحفوظة بتتفتح عادي من «أسئلتي».'],
       server: ['المزوّد مش راد دلوقتي.', 'جرّب تاني بعد شوية أو غيّر المزوّد.'],
-      quota: ['الحصة اليومية خلصت.', '١٥ سؤال في اليوم لكل جهاز، وبترجع بكرة الصبح. أسئلتك المحفوظة في «أسئلتي» بتتفتح عادي.'],
+      quota: ['خلصت أسئلتك النهاردة، كمّلي بكرة 🌙', 'الحد ٦ أسئلة في اليوم لكل جهاز، وبيرجع تاني بعد نص الليل. أسئلتك المحفوظة في «أسئلتي» بتتفتح عادي.'],
       other: ['حصلت مشكلة.', 'جرّب تاني، ولو حصل تاني غيّر المزوّد من ⚙️.']
     }[kind] || ['حصلت مشكلة.', 'جرّب تاني.'];
     box.innerHTML = '<div class="akerr"><b>' + esc(m[0]) + '</b><br>' + esc(m[1])
@@ -1122,6 +1170,7 @@
 
   function ask(forced) {
     if (S.busy) return;
+    S.retriedOnce = false;
     var q = (typeof forced === 'string' ? forced : '') || (($('akQ') && $('akQ').value) || '').trim();
     var img = S.photo;
     if (!q && !img) return;
@@ -1197,7 +1246,19 @@
         log.lastElementChild.innerHTML = renderAnswer(acc);
       }
     }, S.ctrl ? S.ctrl.signal : undefined).then(function (full) {
-      last.text = full || acc; last.live = false;
+      var txt = full || acc;
+      var dirty = foreignRatio(txt) > 0.01;
+      txt = scrub(txt);
+      last.text = txt; last.live = false;
+      if (dirty && !S.retriedOnce) {
+        /* فيه حروف غريبة كتير: نجرب مرة واحدة كمان */
+        S.retriedOnce = true;
+        S.conv.pop(); S.conv.pop();
+        S.busy = false;
+        try { paintLog(); } catch (x) {}
+        ask(S.lastText);
+        return;
+      }
       S.busy = false;
       if ($('akQ') && $('akQ').value === S.lastText) $('akQ').value = '';
       try { paintLog(); } catch (x) {}
@@ -1380,5 +1441,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   window.__akBoot = boot;
-  window.__akdbg = { render: render, S: S };
 })();
