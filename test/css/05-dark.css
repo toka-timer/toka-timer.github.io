@@ -1,0 +1,10 @@
+الوضع الليلي */
+body.dark #tabTimer .panel.ts-normal .expill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#e6e1ea}
+body.dark #tabTimer .panel.ts-normal .hint{color:#ffd79a}
+body.dark #tabTimer .panel.ts-normal .tsBox{background:#2b303b;box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+body.dark #tabTimer .panel.ts .tsTabs{background:rgba(255,255,255,.08)}
+body.dark #tabTimer .panel.ts .tsTabs button.on{background:#eceae6;color:#1b1e24}
+body.dark #tabTimer .panel.ts-normal .tsScenes button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#e6e1ea}
+body.dark #tabTimer .panel.ts-normal .tsScenes button.on{background:#eceae6;color:#1b1e24;border-color:transparent}
+body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
+/* 
