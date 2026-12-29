@@ -64,19 +64,28 @@
     .replace(/قولي إنك/g, 'قول إنك')
     .replace(/ردّي/g, 'ردّ');
 
-  function genderIsF() {
+  function genderOf() {
     try {
       var g = localStorage.getItem('user-gender.v1');
-      if (g) { g = String(g).replace(/"/g, ''); return g === 'f' || g === 'female' || g === 'أنثى'; }
+      if (g) {
+        g = String(g).replace(/"/g, '').trim();
+        if (g === 'f' || g === 'female' || g === 'أنثى') return 'f';
+        if (g === 'n' || g === 'neutral' || g === 'محايد') return 'n';
+        return 'm';
+      }
     } catch (e) {}
-    return true;
+    return 'f';
   }
   var EXTRA = [
     '',
     'التزمي بالترتيب الخمسة اللي فوق في كل إجابة، حتى لو السؤال قصير — عناوين بـ ## قبل كل جزء.',
     'اكتبي المعادلات الرياضية بين $...$ عشان تتعرض صح، والأسس بالشكل ده: $m/s^2$.'
   ].join('\n');
-  function prompt() { return (genderIsF() ? PROMPT_F : PROMPT_M) + EXTRA; }
+  /* النسخة المحايدة: نفس نص المذكر بس من غير أي مخاطبة مباشرة */
+  var PROMPT_N = PROMPT_M
+    .replace(/\bأنت\b/g, 'الطالب')
+    .replace(/ردّ/g, 'يرد');
+  function prompt() { var g = genderOf(); return (g === 'f' ? PROMPT_F : g === 'n' ? PROMPT_N : PROMPT_M) + EXTRA; }
   var PROMPT = PROMPT_F;
 
   var WORKER = 'https://rafeeq-ask.toka14361.workers.dev/';
