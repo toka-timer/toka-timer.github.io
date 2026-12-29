@@ -364,6 +364,8 @@ body.dark .rmm{background:#221d29;border-color:#3a3340}
 body.dark .rmdot{border-color:#221d29}
 .rmnm{font-size:12px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rmlb{font-size:10.5px;color:#8a7a70;margin-top:1px}
+.rmst{font-size:10px;font-weight:700;color:#2b6a5f;margin-top:1px}
+.rmst.off{color:#a0948b}
 body.dark .rmlb{color:#b0a6bd}
 .rmmn{font-size:12px;font-weight:600;color:var(--ink);margin-top:2px;white-space:nowrap}
 .rmwk{font-size:9.5px;color:#a0948b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -937,6 +939,15 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
       <button id="exPill" class="expill" style="display:none"></button>
       <div class="tsScenes" id="tsScenes"></div>
       <button id="fsPill" class="fspill" type="button" aria-haspopup="dialog"><span class="ic sm" data-ic="sound-on"></span><span id="fsPillTxt">صوت التركيز</span></button>
+    <div id="subjBox" style="margin:8px 0 12px">
+      <span class="lbl">المادة</span>
+      <div class="chips" id="subjChips"></div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <input class="field" id="subjNew" type="text" placeholder="مادة تانية؟ اكتبيها" maxlength="24" style="flex:1">
+        <button class="outline" id="subjAdd" type="button">ضيف</button>
+      </div>
+      <p class="cap" id="subjToday" style="margin:8px 0 0"></p>
+    </div>
       <div class="controls">
         <button class="btn btn-primary" id="startBtn">ابدأ</button>
         <button class="btn btn-secondary" id="earlyBtn" style="display:none">إنهاء بدري</button>
@@ -957,6 +968,17 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
       <div id="brkClock" style="font-size:34px;font-weight:700;letter-spacing:1px">0:00</div>
       <button class="outline" id="brkEnd" style="margin-top:6px">إنهاء الاستراحة بدري</button>
     </div>
+  </div>
+  <div class="note" id="brkAsk" style="display:none;margin-top:12px">
+    <b>رجعتِ من الاستراحة ☕</b>
+    <p class="cap" id="brkAskTxt" style="margin:6px 0">كنتي فين وعملتي إيه؟ اكتبيها بسرعة، هتتحفظ مع يومك.</p>
+    <div class="chips" id="brkAskChips"></div>
+    <input class="field" id="brkAskIn" type="text" placeholder="مثال: صليت واتكلمت مع ماما" maxlength="120" style="margin-top:8px">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="gbtn" id="brkAskSave" type="button">احفظ</button>
+      <button class="outline" id="brkAskSkip" type="button">تخطي</button>
+    </div>
+    <p class="cap" id="brkAskList" style="margin:8px 0 0"></p>
   </div>
 </div>
 
@@ -1717,6 +1739,7 @@ body.dark .mkTrack{background:#3a3444}
 
 <script src="js/28-devices-counter.js"></script>
 <script src="js/29-dream.js"></script>
+<script src="js/31-subjects.js"></script>
 
 <style>
 /* «احصل على التطبيق» مثبّت في آخر القائمة الجانبية، بارتفاع الشاشة الظاهر فعلاً */
