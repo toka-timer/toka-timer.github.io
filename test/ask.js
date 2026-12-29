@@ -752,7 +752,7 @@
     box.querySelectorAll('.akprov button').forEach(function (b) {
       b.onclick = function () {
         S.provider = b.getAttribute('data-p'); store(LSP, S.provider); applyPick(); S.key = S.keys[S.provider] || '';
-        if (S.provider === 'rafeeq') { S.view = 'ask'; S.step = 1; render(); return; }
+        if (S.provider === 'rafeeq') { S.setupOpen = false; S.view = 'ask'; S.step = 1; render(); return; }
         renderSetup();
       };
     });
@@ -1101,7 +1101,7 @@
     box.innerHTML = '<div class="akerr"><b>' + esc(m[0]) + '</b><br>' + esc(m[1])
       + (kind === 'ratelimit' ? ' <button class="akico" id="akRetry" style="margin-top:6px">جرّب تاني دلوقتي</button>' : '')
       + ' <button class="akico" id="akFix" style="margin-top:6px">الإعداد ⚙️</button></div>';
-    var f = $('akFix'); if (f) f.onclick = function () { S.view = 'setup'; render(); };
+    var f = $('akFix'); if (f) f.onclick = function () { S.setupOpen = true; S.view = 'setup'; render(); };
     var rt = $('akRetry');
     if (rt) rt.onclick = function () {
       box.innerHTML = '';
@@ -1431,11 +1431,11 @@
   function boot() {
     if ($('tabAsk')) return;
     inject();
-    $('akGear').onclick = function () { S.view = 'setup'; S.step = 1; render(); };
+    $('akGear').onclick = function () { S.setupOpen = true; S.view = 'setup'; S.step = 1; render(); };
     $('akMineBtn').onclick = function () { S.view = S.view === 'mine' ? 'ask' : 'mine'; render(); };
     migrateKeys();
     applyPick();
-    S.view = S.key ? 'ask' : 'setup';
+    S.view = (S.provider === 'rafeeq' || S.key) ? 'ask' : 'setup';
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
