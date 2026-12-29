@@ -67,16 +67,16 @@
     function keep(html) { store.push(html); return '@@AKM' + (store.length - 1) + '@@'; }
     var t = txt;
     t = t.replace(/\$\$([\s\S]+?)\$\$/g, function (m, x) {
-      return keep('<div class="akmath akmathb">' + tex(x) + '</div>');
+      return keep('<div class="akmath akmathb" dir="ltr" style="direction:ltr;unicode-bidi:isolate">' + tex(x) + '</div>');
     });
     t = t.replace(/\\\[([\s\S]+?)\\\]/g, function (m, x) {
-      return keep('<div class="akmath akmathb">' + tex(x) + '</div>');
+      return keep('<div class="akmath akmathb" dir="ltr" style="direction:ltr;unicode-bidi:isolate">' + tex(x) + '</div>');
     });
     t = t.replace(/\\\(([\s\S]+?)\\\)/g, function (m, x) {
-      return keep('<span class="akmath">' + tex(x) + '</span>');
+      return keep('<span class="akmath" dir="ltr" style="direction:ltr;unicode-bidi:isolate">' + tex(x) + '</span>');
     });
     t = t.replace(/(^|[^\\$])\$([^$\n]+?)\$/g, function (m, p, x) {
-      return p + keep('<span class="akmath">' + tex(x) + '</span>');
+      return p + keep('<span class="akmath" dir="ltr" style="direction:ltr;unicode-bidi:isolate">' + tex(x) + '</span>');
     });
     return { text: t, store: store };
   }
