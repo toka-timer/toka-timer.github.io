@@ -1525,6 +1525,8 @@ $('editWho').onclick = function() { openOnboarding(1); };
 
 var timerStyle = read('timer-style.v1', 'dar');
 if (timerStyle !== 'normal' && timerStyle !== 'lofi' && timerStyle !== 'dar') { timerStyle = 'dar'; store('timer-style.v1', timerStyle); }
+// دار هي الشكل الافتراضي: مرة واحدة بس، وبعدها اختيارها من المبدّل هو اللي يمشي
+if (!read('dar-seen.v1', false)) { timerStyle = 'dar'; store('timer-style.v1', timerStyle); store('dar-seen.v1', true); }
 var darkMode = read('ui-dark.v1', false);
 function applyMode() {
   document.body.classList.toggle('dark', darkMode);
