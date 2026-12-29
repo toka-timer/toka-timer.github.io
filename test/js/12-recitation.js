@@ -10,7 +10,7 @@ function avKind(){try{return typeof avatarKind==='function'?avatarKind():'n';}ca
 function avHTML(kind){var k=(kind==='f'||kind==='m'||kind==='h')?kind:'n';var svg=window.RB?RB.avatar(k==='h'?'f':k):'';var src=AV_SRC[k];if(!src)return svg;
  return svg+'<img class="rbavi" src="'+src+'" alt="" width="52" height="52" decoding="async" onerror="this.remove()">';}
 var roomNames=read('rooms-names.v1',{});if(!roomNames||typeof roomNames!=='object')roomNames={};
-var ROOMS_WS='wss://rafeeq-rooms-chat.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
+var ROOMS_WS='wss://rafeeq-rooms-pub-test.toka14361.workers.dev',ROOMS_HTTP='https://rafeeq-rooms-pub-test.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
 if(!Array.isArray(rooms))rooms=[];
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=ALPHA[a[i]%ALPHA.length];return s;}
@@ -35,6 +35,7 @@ function chk(){var r=!!window.running,now=Date.now(),be=r?0:roomBreakEnd(now),ch
 setInterval(chk,1000);
 /* ===== stats: calendar + partner history (local, numbers only) ===== */
 var roomShare=read('rooms-share.v1',{});if(!roomShare||typeof roomShare!=='object')roomShare={};
+var pubReq={};
 // إذن تاني منفصل لساعات الأسبوع — مقفول في الأول، ومالوش معنى غير لو المشاركة الأساسية شغالة
 var roomWeekShare=read('rooms-week.v1',{});if(!roomWeekShare||typeof roomWeekShare!=='object')roomWeekShare={};
 var partnerDays=read('partner-days.v1',{});if(!partnerDays||typeof partnerDays!=='object')partnerDays={};
@@ -113,7 +114,7 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
     (m.members||[]).forEach(function(x){applyM(x,m.now);});
     Object.keys(prev).forEach(function(u){if(!o.members[u]&&prev[u]&&!prev[u].self){/* member left while we were away */}});
     Object.keys(m.days||{}).forEach(function(k){acceptRoomDays(o,code,k,m.days[k].n,m.days[k].days);});
-    roomNames[code]=m.nm||'';store('rooms-names.v1',roomNames);o.isOwn=!!m.own;chat.onHello(code,m);sendSt(true);sendDays();draw();}
+    roomNames[code]=m.nm||'';store('rooms-names.v1',roomNames);o.isOwn=!!m.own;o.pub=!!m.pub;o.sub=m.sub||'';o.reqs=Array.isArray(m.reqs)?m.reqs:[];chat.onHello(code,m);sendSt(true);sendDays();draw();}
    else if(m.t==='m'){applyM(m,m.now);draw();}
    else if(m.t==='days'){acceptRoomDays(o,code,m.d,m.n,m.days);}
    else if(m.t==='bye'){delete o.members[m.d];forgetPeer(code,m.d);draw();}
@@ -124,8 +125,12 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
    else if(m.t==='own'){o.isOwn=(m.owner===DEV);chat.onOwn(code,m.owner);draw();}
    else if(m.t==='nm'){roomNames[code]=m.nm||'';store('rooms-names.v1',roomNames);draw();}
    else if(m.t==='err'){if(m.e==='locked')err('الشات مقفول دلوقتي — صاحب الغرفة قافله.');}
+   else if(m.t==='need'){closed=true;o.state='need';askJoin(code);draw();}
+   else if(m.t==='pub'){o.pub=!!m.on;o.sub=m.sub||'';if(typeof m.nm==='string'){roomNames[code]=m.nm;store('rooms-names.v1',roomNames);}draw();}
+   else if(m.t==='req'){o.reqs=Array.isArray(m.list)?m.list:[];draw();}
+   else if(m.t==='appr'){pubReq[code]={state:m.ok?'ok':'no',at:Date.now()};draw();}
    else if(m.t==='pong'){off=m.now-Date.now();}};
-  mine.onclose=function(){if(mine!==ws||closed)return;o.state='retry';setSrv(false);draw();sched();};
+  mine.onclose=function(e){if(mine!==ws||closed)return;if(e&&e.code===4003){closed=true;o.state='need';askJoin(code);draw();return;}o.state='retry';setSrv(false);draw();sched();};
   mine.onerror=function(){};}
  function sched(){if(closed||live[code]!==o)return;clearTimeout(rt);var w=[500,1500,3000,6000,10000][Math.min(tries,4)];tries++;rt=setTimeout(open,w);}
  o.st={set:function(){sendSt(false);}};
@@ -135,6 +140,88 @@ function join(code,mine){code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,''
  o.raw={send:function(m){return send(m);}};
  open();draw();}
 function drop(code,forget){var o=live[code];try{o&&o.room&&o.room.leave(!!forget);}catch(e){}delete live[code];if(forget){rooms=rooms.filter(function(r){return r.c!==code;});store('study-rooms.v1',rooms);if(roomShare[code]){delete roomShare[code];store('rooms-share.v1',roomShare);}if(roomWeekShare[code]){delete roomWeekShare[code];store('rooms-week.v1',roomWeekShare);}if(partnerDays[code]){delete partnerDays[code];store('partner-days.v1',partnerDays);}}draw();}
+/* ===== الغرف العامة: بحث بالاسم أو المادة + طلب انضمام بموافقة صاحب الغرفة ===== */
+function pubSubjects(){var l=read('subjects.v1',null);return (Array.isArray(l)&&l.length)?l:['كيميا','فيزياء','أحياء','عربي','إنجليزي','رياضة','تاريخ','جغرافيا','فلسفة','علم نفس'];}
+function pubMsg(t){var e=$r('pubMsg');if(e)e.textContent=t||'';}
+function askJoin(code){
+ var q=pubReq[code];
+ if(q&&q.state==='sent'&&Date.now()-(q.at||0)<20000)return;
+ pubReq[code]={state:'sent',at:Date.now()};
+ fetch(ROOMS_HTTP+'/joinreq',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,d:DEV,n:myName||'صاحبك'})})
+  .then(function(r){return r.json();}).then(function(j){
+    if(j&&j.appr){pubReq[code]={state:'ok',at:Date.now()};rejoin(code);return;}
+    if(j&&j.e==='full'){pubReq[code]={state:'full',at:Date.now()};pubMsg('الغرفة دي مليانة (٨ أشخاص).');draw();return;}
+    if(j&&j.e==='busy'){pubReq[code]={state:'busy',at:Date.now()};pubMsg('الغرفة فيها طلبات كتير دلوقتي — جرّبي بعد شوية.');draw();return;}
+    pubMsg('طلبك اتبعت — مستني موافقة صاحب الغرفة.');draw();pollReq(code);
+  }).catch(function(){pubReq[code]={state:'',at:0};pubMsg('مش قادرة أبعت الطلب — اتأكدي من النت.');draw();});
+}
+function pollReq(code){
+ clearTimeout(pollReq['t'+code]);var n=0;
+ function tick(){
+  var q=pubReq[code];if(!q||q.state!=='sent')return;
+  if(n++>60){pubReq[code]={state:'slow',at:Date.now()};pubMsg('لسه مفيش رد من صاحب الغرفة.');draw();return;}
+  fetch(ROOMS_HTTP+'/reqstat?code='+code+'&d='+encodeURIComponent(DEV)).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.appr){pubReq[code]={state:'ok',at:Date.now()};rejoin(code);return;}
+    if(j&&!j.pending){pubReq[code]={state:'none',at:Date.now()};pubMsg('صاحب الغرفة رفض الطلب.');draw();return;}
+    pollReq['t'+code]=setTimeout(tick,5000);
+  }).catch(function(){pollReq['t'+code]=setTimeout(tick,8000);});
+ }
+ pollReq['t'+code]=setTimeout(tick,4000);
+}
+function rejoin(code){
+ try{live[code]&&live[code].room&&live[code].room.leave(false);}catch(e){}
+ delete live[code];pubMsg('اتقبلت ✓ بندخل الغرفة…');join(code,false);
+}
+function pubModal(code){
+ var o=live[code];if(!o||!o.isOwn){err('صاحب الغرفة بس يقدر يغيّر ده.');return;}
+ if($r('rmpubOv')){try{$r('rmpubOv').remove();}catch(e){}}
+ var subs=pubSubjects(),cur=o.sub||'',opts='';
+ subs.forEach(function(s2){opts+='<option value="'+esc(s2)+'"'+(s2===cur?' selected':'')+'>'+esc(s2)+'</option>';});
+ if(cur&&subs.indexOf(cur)<0)opts='<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>'+opts;
+ var ov=document.createElement('div');ov.id='rmpubOv';ov.className='rmnmov';
+ ov.innerHTML='<div class="rmnmcard"><h3>الغرفة العامة</h3>'
+  +'<p class="cap">لو خليتيها عامة، أي حد يقدر يلاقيها في البحث ويبعتلك طلب انضمام — وإنتي اللي بتقبلي أو ترفضي.</p>'
+  +'<label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" id="rmpubOn"'+(o.pub?' checked':'')+'> الغرفة عامة</label>'
+  +'<input id="rmpubNm" maxlength="30" placeholder="اسم الغرفة اللي هيظهر في البحث" value="'+esc(roomNames[code]||'')+'" style="width:100%;margin:6px 0">'
+  +'<select id="rmpubSub" style="width:100%;margin:6px 0"><option value="">من غير مادة</option>'+opts+'</select>'
+  +'<div class="rmnmbtns"><button type="button" id="rmpubSave">حفظ</button><button type="button" id="rmpubCancel">إلغاء</button></div></div>';
+ document.body.appendChild(ov);
+ ov.onclick=function(e){if(e.target===ov)ov.remove();};
+ $r('rmpubCancel').onclick=function(){ov.remove();};
+ $r('rmpubSave').onclick=function(){
+  var on=!!$r('rmpubOn').checked;
+  var nm=String($r('rmpubNm').value||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,30);
+  var sub=$r('rmpubSub').value||'';
+  if(on&&!nm){err('اكتبي اسم للغرفة قبل ما تخليها عامة.');return;}
+  var oo=live[code];if(!oo||!oo.raw){err('الغرفة مش متصلة.');return;}
+  oo.raw.send({t:'pub',on:on,nm:nm,sub:sub});
+  roomNames[code]=nm;store('rooms-names.v1',roomNames);
+  oo.pub=on?1:0;oo.sub=sub;ov.remove();err('');pubMsg(on?'الغرفة بقت عامة ✓':'الغرفة رجعت خاصة ✓');draw();
+ };
+}
+function pubRender(){
+ var box=$r('pubList');if(!box)return;
+ var q=($r('pubQ')&&$r('pubQ').value||'').trim();
+ box.innerHTML='<p class="cap">بندوّر…</p>';
+ fetch(ROOMS_HTTP+'/pub?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){
+  var rs=(j&&j.rooms)||[];rs=rs.filter(function(x){return !live[x.code];});
+  if(!rs.length){box.innerHTML='<p class="cap">مفيش غرف عامة'+(q?' بالاسم أو المادة دي':'')+' دلوقتي.</p>';return;}
+  var h='';
+  rs.forEach(function(x){
+   var qq=pubReq[x.code],pend=qq&&(qq.state==='sent');
+   h+='<div class="rmcard" style="margin-top:8px"><div><b>'+esc(x.nm||'غرفة')+'</b>'+(x.sub?' <small>· '+esc(x.sub)+'</small>':'')+'</div>'
+    +'<small>'+(x.stud>0?AR(x.stud)+' بيذاكر دلوقتي':'محدش بيذاكر دلوقتي')+' · '+AR(x.mem||0)+'/'+AR(8)+' أعضاء</small>'
+    +'<div class="rmbtns">'+(pend?'<button type="button" disabled>طلبك مستني الموافقة</button>':'<button type="button" data-pj="'+x.code+'">اطلب انضمام</button>')+'</div></div>';
+  });
+  box.innerHTML=h;
+ }).catch(function(){box.innerHTML='<p class="cap">مش قادرة أجيب الغرف دلوقتي — اتأكدي من النت.</p>';});
+}
+(function(){
+ var g=$r('pubGo'),qi=$r('pubQ'),pl=$r('pubList');
+ if(g)g.onclick=function(){pubRender();};
+ if(qi){qi.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();pubRender();}};}
+ if(pl)pl.onclick=function(e){var b=e.target.closest('button[data-pj]');if(!b)return;pubMsg('بنبعت طلب الانضمام…');askJoin(b.getAttribute('data-pj'));};
+})();
 function link(c){return location.origin+location.pathname+'#room='+c;}
 function nameModal(code){
  var cur=roomNames[code]||'';
@@ -299,9 +386,10 @@ function rmCard(o){var g=(o.g==='f'||o.g==='m'||o.g==='h')?o.g:'n',mins=null,b=n
  h+='<div class="rmlb">'+(b?b.label:'–')+'</div>';
  h+='<div class="rmmn">'+(mins===null?'–':fdur(mins))+'</div>';
  h+='</div>';return h;}
-function draw(){var h='',keys=roomWeek(new Date());rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':'بيحاول يرجع...')));
+function draw(){var h='',keys=roomWeek(new Date());rooms.forEach(function(r){var o=live[r.c],stt=!o?'مش متصلة':(!navigator.onLine?'الاتصال مقطوع':(o.state==='ok'?'متصلة':(o.state==='full'?'مليانة':(o.state==='need'?'مستنية موافقة صاحب الغرفة':'بيحاول يرجع...'))));
  var pl=peers(o);var cnt=1+pl.filter(function(x){return !x.stale;}).length;
- var rnm=roomNames[r.c]||'';h+='<div class="rmcard"><div><b>'+(rnm?esc(rnm):'غرفة')+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٨':'')+'</small></div><div class="rmcode">'+r.c+'</div>' + '' + '<div class="rmbtns">'+(o&&o.isOwn?'<button data-a="nm" data-c="'+r.c+'">✏️ اسم الغرفة</button>':'')+'<button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
+ var rnm=roomNames[r.c]||'';h+='<div class="rmcard"><div><b>'+(rnm?esc(rnm):'غرفة')+(r.mine?' (اتعملت منك)':'')+'</b> <small>'+stt+(o&&o.state==='ok'?' · '+AR(cnt)+'/٨':'')+'</small>'+((o&&o.pub)?' <small style="color:#0a7">🌐 عامة'+(o.sub?' · '+esc(o.sub):'')+'</small>':'')+'</div><div class="rmcode">'+r.c+'</div>' + '' + '<div class="rmbtns">'+(o&&o.isOwn?'<button data-a="nm" data-c="'+r.c+'">✏️ اسم الغرفة</button><button data-a="pub" data-c="'+r.c+'">🌐 '+(o.pub?'عامة':'خاصة')+'</button>':'')+'<button data-a="copy" data-c="'+r.c+'">📋 انسخي اللينك</button><button data-a="share" data-c="'+r.c+'">📤 شاركي</button>'+(o?'':'<button data-a="conn" data-c="'+r.c+'">🔌 اتصلي</button>')+'<button data-a="leave" data-c="'+r.c+'">🚪 اخرجي</button></div>';
+ if(o&&o.isOwn&&o.reqs&&o.reqs.length){h+='<div class="rmreqs"><b>طلبات انضمام ('+AR(o.reqs.length)+')</b>';o.reqs.forEach(function(q){h+='<div class="rmreq"><span>'+esc(q.n||'صاحبك')+'</span><button data-ap="1" data-dd="'+q.d+'" data-c="'+r.c+'">قبول</button><button data-ap="0" data-dd="'+q.d+'" data-c="'+r.c+'">رفض</button></div>';});h+='</div>';}
  h+='<div class="rmshare"><label><input type="checkbox" data-shr="'+r.c+'"'+(roomShare[r.c]?' checked':'')+'> 📊 شاركي ساعات مذاكرتي مع الغرفة دي بس</label><small>'+(roomShare[r.c]?'شغالة — أعضاء الغرفة دي بس اللي شايفين ساعاتك (مذاكرة وراحة، أرقام بس). شيليها في أي وقت وهيتمسحت من عندهم أول ما يتصلوا.':'مقفولة — محدش في الغرفة شايف ساعاتك.')+'</small>'
  +'<label class="rmwklab'+(roomShare[r.c]?'':' off')+'"><input type="checkbox" data-wkshr="'+r.c+'"'+(roomWeekShare[r.c]?' checked':'')+(roomShare[r.c]?'':' disabled')+'> واسمحي كمان بساعات الأسبوع</label>'
  +'<small>'+(roomWeekShare[r.c]&&roomShare[r.c]?'مسموح — اللي في الغرفة يشوفوا مجموع ساعات الأسبوع كمان.':'مش مسموح — اللي في الغرفة يشوفوا ساعات النهارده بس.')+'</small></div>';
@@ -341,6 +429,8 @@ $r('rmList').onclick=function(e){var b=e.target.closest('button');if(!b)return;
  if(b.getAttribute('data-wk')){var wc=b.getAttribute('data-wk');if(rmWeekOpen[wc])delete rmWeekOpen[wc];else rmWeekOpen[wc]=true;draw();return;}
  var c=b.getAttribute('data-c'),a=b.getAttribute('data-a');
  if(a==='nm'){nameModal(c);}
+ else if(a==='pub'){pubModal(c);}
+ else if(b.getAttribute('data-ap')){var ap=b.getAttribute('data-ap'),dd=b.getAttribute('data-dd'),oo2=live[c];if(oo2&&oo2.raw)oo2.raw.send({t:'appr',d:dd,ok:ap==='1'});}
  else if(a==='copy'){try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}
  else if(a==='share'){if(navigator.share)navigator.share({title:'ذاكر معايا',text:'ادخلي غرفة المذاكرة في رفيق الدرب',url:link(c)}).catch(function(){});else{try{navigator.clipboard.writeText(link(c));err('اتنسخ اللينك ✓');}catch(x){err(link(c));}}}
  else if(a==='leave'){if(confirm('تخرجي من الغرفة دي؟'))drop(c,true);}
