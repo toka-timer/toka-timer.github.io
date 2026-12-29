@@ -693,13 +693,18 @@ function renderStreak() {
 
 function notifyUser(title, body) {
   try {
-    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: './icon-192.png', badge: './favicon-32.png', dir: 'rtl', lang: 'ar', tag: 'rafeeq-' + Date.now(), vibrate: [200,100,200] };
-    var plain = function() { try { new Notification(title, opts); } catch(e) {} };
-    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-      navigator.serviceWorker.ready.then(function(reg) {
-        try { reg.showNotification(title, opts); } catch(e) { plain(); }
+    if (typeof Notification === 'undefined') return;
+    if (Notification.permission !== 'granted') { try { askNotifyOnce(); } catch(e) {} return; }
+    var opts = { body: body, icon: './icon-192.png', badge: './favicon-32.png', dir: 'rtl', lang: 'ar', tag: 'rafeeq-end', renotify: true, requireInteraction: true, vibrate: [300,120,300,120,300] };
+    var shown = false;
+    var plain = function() { if (shown) return; try { new Notification(title, opts); shown = true; } catch(e) {} };
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      // getRegistration بدل ready: ready ممكن يعلّق للأبد لو مفيش service worker شغّال، والإشعار يضيع
+      navigator.serviceWorker.getRegistration().then(function(reg) {
+        if (!reg || !reg.showNotification) { plain(); return; }
+        try { reg.showNotification(title, opts).then(function(){ shown = true; }).catch(plain); } catch(e) { plain(); }
       }).catch(plain);
+      setTimeout(function(){ if (!shown) plain(); }, 1500);
     } else plain();
   } catch(e) {}
 }
