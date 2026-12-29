@@ -356,6 +356,8 @@ body.dark .rmm{background:#221d29;border-color:#3a3340}
 .rmm.stale{opacity:.55}
 .rmavw{position:relative;width:52px;height:52px;margin:0 auto 5px}
 .rmavw .rbav{width:52px;height:52px;display:block;border-radius:15px}
+.rmavw.rbimg .rbav{border-radius:50%}
+.rmavw .rbavi{position:absolute;top:0;left:0;width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
 .rmavw .rbbadge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2}
 .rmavw .rbcap{position:absolute;top:-11px;right:-10px;z-index:3}
 .rmdot{position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;border:2px solid #fff;box-sizing:content-box;z-index:4}
@@ -659,6 +661,8 @@ body.dark #tabTimer .panel.ts .tsBar{background:rgba(255,255,255,.14)}
     <span class="lbl">شكل سلسلة الأيام</span>
     <div class="chips" id="streakChips"></div>
     <p class="cap">السلسلة بتعد الأيام اللي ورا بعض اللي ذاكرت فيها. اليوم بيتحسب لما تكمل جلسة كاملة للآخر، والإنهاء البدري مش بيحسب اليوم.</p>
+    <span class="lbl" id="avLbl" style="display:none">شكلك في كروت الغرف</span>
+    <div class="chips" id="avatarChips" style="display:none"></div>
     <span class="lbl">الإضاءة</span>
     <button class="outline" id="modeBtn">الوضع الليلي 🌙</button>
   </section>
