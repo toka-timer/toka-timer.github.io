@@ -161,6 +161,7 @@ function setAvatar(v) {
   userAvatar = v === 'h' ? 'h' : 'f';
   store('user-avatar.v1', userAvatar);
   renderAvatarChips();
+  try { window.dispatchEvent(new CustomEvent('rafeeq:avatar', { detail: userAvatar })); } catch (e) {}
 }
 
 /* ===== g: مخاطبة المستخدم حسب نوعه (بنت = مؤنث، ولد = مذكر، محايد = صيغة محايدة) ===== */
@@ -1665,6 +1666,7 @@ function showTab(t) {
   if (t === 'hudoo') { try { renderHudoo(); } catch (e) {} window.scrollTo(0, 0); }
   if (t === 'deen') { try { var off = document.getElementById('deenOff'); if (off) off.textContent = navigator.onLine ? '' : 'مفيش نت دلوقتي. التشغيل محتاج نت.'; } catch (e) {} window.scrollTo(0, 0); }
   if (t === 'cal') { calSel = ''; calY = 0; try { renderCalendar(); } catch (e) {} window.scrollTo(0, 0); }
+  if (t === 'setup') { try { renderAvatarChips(); } catch (e) {} }
 }
 $('tabBtnSetup').onclick = function() { showTab('setup'); };
 $('tabBtnTimer').onclick = function() { showTab('timer'); };
