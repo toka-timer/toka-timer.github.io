@@ -569,7 +569,7 @@ function makeChips(id, items, cb) {
 makeChips('presets', PRESETS.map(function(m){ return { v:String(m), l:String(m) }; }), function(v){ minutes = +v; remaining = minutes*60; running = false; finished = false; stopTick(); store('timer-minutes.v1', minutes); render(); });
 makeChips('themes', THEMES, function(v){ theme = v; store('timer-theme.v1', theme); render(); });
 makeChips('fonts', FONTS, function(v){ font = v; store('timer-font.v1', font); render(); });
-makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'}, {v:'dar', l:'دار ✨'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
+makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; storeSave('study-days.v1', studyDays); render(); });
 makeChips('rangeSeg', [ {v:'7', l:'٧ أيام'}, {v:'30', l:'٣٠ يوم'} ], function(v){ reviewRange = +v; renderReview(); });
 makeChips('streakChips', [ {v:'flame', l:'نار 🔥'}, {v:'bow', l:'فيونكة 🎀'}, {v:'rocket', l:'صاروخ 🚀'} ], function(v){ streakStyle = v; store('streak-style.v1', streakStyle); render(); });
@@ -1523,10 +1523,8 @@ $('oNeut').onclick = function() { pickGender('n'); };
 $('oInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') $('oBtn').click(); });
 $('editWho').onclick = function() { openOnboarding(1); };
 
-var timerStyle = read('timer-style.v1', 'dar');
-if (timerStyle !== 'normal' && timerStyle !== 'lofi' && timerStyle !== 'dar') { timerStyle = 'dar'; store('timer-style.v1', timerStyle); }
-// دار هي الشكل الافتراضي: مرة واحدة بس، وبعدها اختيارها من المبدّل هو اللي يمشي
-if (!read('dar-seen.v1', false)) { timerStyle = 'dar'; store('timer-style.v1', timerStyle); store('dar-seen.v1', true); }
+var timerStyle = read('timer-style.v1', 'normal');
+if (timerStyle !== 'normal' && timerStyle !== 'lofi') { timerStyle = 'normal'; store('timer-style.v1', timerStyle); }
 var darkMode = read('ui-dark.v1', false);
 function applyMode() {
   document.body.classList.toggle('dark', darkMode);
