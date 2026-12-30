@@ -23,77 +23,63 @@ html[data-rtheme="warm-dark"]{
   --rt-hair:#3B3049; --rt-primary:#C79E72; --rt-primary-ink:#1E1528; --rt-accent:#C79E72;
 }
 
-/* الخلفيات */
-html[data-rtheme] body{ background:var(--rt-page) !important; color:var(--rt-ink) !important; }
+/* الخلفيات — مقيّدة بالمحتوى الرئيسي والقائمة، عشان الطبقات المنبثقة (الجولة، الشيتات) تفضل زي ما هي */
+html[data-rtheme] body{ background:var(--rt-page) !important; }
 html[data-rtheme] main{ background:var(--rt-main) !important; color:var(--rt-ink) !important; }
-html[data-rtheme] #tabTimer, html[data-rtheme] #tabCamps, html[data-rtheme] #tabHimma{ color:var(--rt-ink) !important; }
 
-/* الكروت والبانلات */
-html[data-rtheme] .panel,
-html[data-rtheme] .dcard,
-html[data-rtheme] .tsBox,
-html[data-rtheme] .hmcard,
-html[data-rtheme] .tccard,
-html[data-rtheme] .tcteach,
-html[data-rtheme] .tcrow,
-html[data-rtheme] .dritem,
-html[data-rtheme] .field,
-html[data-rtheme] .note,
-html[data-rtheme] section{
+/* كروت المحتوى جوه main بس */
+html[data-rtheme] main .panel,
+html[data-rtheme] main .dcard,
+html[data-rtheme] main .tsBox,
+html[data-rtheme] main .hmcard,
+html[data-rtheme] main .tccard,
+html[data-rtheme] main .tcteach,
+html[data-rtheme] main .tcrow,
+html[data-rtheme] main .field{
   background:var(--rt-card) !important;
   color:var(--rt-ink) !important;
   border-color:var(--rt-hair) !important;
 }
 
-/* النصوص */
-html[data-rtheme] h1, html[data-rtheme] h2, html[data-rtheme] h3, html[data-rtheme] b,
-html[data-rtheme] strong, html[data-rtheme] label, html[data-rtheme] .lbl{
-  color:var(--rt-ink) !important;
-}
-html[data-rtheme] p, html[data-rtheme] small, html[data-rtheme] span, html[data-rtheme] .cap, html[data-rtheme] .intro{
-  color:var(--rt-ink2) !important;
-}
-html[data-rtheme] h1, html[data-rtheme] h2, html[data-rtheme] .fact{ color:var(--rt-primary) !important; }
+/* النصوص جوه main */
+html[data-rtheme] main h1, html[data-rtheme] main h2, html[data-rtheme] main h3,
+html[data-rtheme] main b, html[data-rtheme] main strong, html[data-rtheme] main .lbl{ color:var(--rt-ink) !important; }
+html[data-rtheme] main p, html[data-rtheme] main small, html[data-rtheme] main .cap, html[data-rtheme] main .intro{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main h1, html[data-rtheme] main h2, html[data-rtheme] main .fact{ color:var(--rt-primary) !important; }
 
-/* الأزرار */
-html[data-rtheme] .btn, html[data-rtheme] .gbtn, html[data-rtheme] .obtn,
-html[data-rtheme] .tctbtn, html[data-rtheme] .tcplay{
-  background:var(--rt-primary) !important;
-  color:var(--rt-primary-ink) !important;
-  border-color:var(--rt-primary) !important;
+/* الأزرار الأساسية */
+html[data-rtheme] main .btn, html[data-rtheme] main .gbtn, html[data-rtheme] main .obtn,
+html[data-rtheme] main .tctbtn, html[data-rtheme] main .tcplay{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:var(--rt-primary) !important;
 }
-html[data-rtheme] .chips .chip, html[data-rtheme] .chips button{
+html[data-rtheme] main .chips .chip, html[data-rtheme] main .chips button{
   background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
 }
-html[data-rtheme] .chips .chip.on, html[data-rtheme] .chips button.on{
+html[data-rtheme] main .chips .chip.on, html[data-rtheme] main .chips button.on{
   background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:var(--rt-primary) !important;
 }
 
 /* التايمر */
-html[data-rtheme] #tabTimer .panel.ts-normal .tsBox{
-  background:var(--rt-card) !important; color:var(--rt-ink) !important; box-shadow:none !important;
-}
-html[data-rtheme] #tabTimer .panel.ts-normal .expill,
-html[data-rtheme] #tabTimer .panel.ts-normal .tsScenes button,
-html[data-rtheme] #tabTimer .panel.ts .tsTabs{
+html[data-rtheme] main #tabTimer .panel.ts-normal .tsBox{ background:var(--rt-card) !important; color:var(--rt-ink) !important; box-shadow:none !important; }
+html[data-rtheme] main #tabTimer .panel.ts-normal .expill,
+html[data-rtheme] main #tabTimer .panel.ts-normal .tsScenes button,
+html[data-rtheme] main #tabTimer .panel.ts .tsTabs{
   background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
 }
-html[data-rtheme] #tabTimer .panel.ts .tsTabs button.on,
-html[data-rtheme] #tabTimer .panel.ts-normal .tsScenes button.on{
+html[data-rtheme] main #tabTimer .panel.ts .tsTabs button.on,
+html[data-rtheme] main #tabTimer .panel.ts-normal .tsScenes button.on{
   background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:transparent !important;
 }
 
-/* القائمة الجانبية */
-html[data-rtheme] .drawer, html[data-rtheme] #drawer, html[data-rtheme] .dr{
-  background:var(--rt-card) !important; color:var(--rt-ink) !important;
-}
-html[data-rtheme] .dri, html[data-rtheme] .dri *{ color:var(--rt-ink) !important; }
+/* القائمة الجانبية — الخلفية والنص بس، من غير لمس الأيقونات */
+html[data-rtheme] .drawer, html[data-rtheme] #drawer{ background:var(--rt-card) !important; }
+html[data-rtheme] .drawer .dri, html[data-rtheme] #drawer .dri,
+html[data-rtheme] .drawer .dri b, html[data-rtheme] #drawer .dri b,
+html[data-rtheme] .drawer .dri span, html[data-rtheme] #drawer .dri span{ color:var(--rt-ink) !important; }
 
-/* كارت الثيم نفسه */
+/* كارت اختيار الثيم */
 .rt-pick{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 10px; }
 .rt-chip{ display:flex; align-items:center; gap:7px; padding:8px 11px; border-radius:14px;
   border:1px solid #dcd6d0; background:#fff; color:#251f21; font:inherit; font-size:13px; cursor:pointer; }
 .rt-chip .rt-sw{ width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.15); display:inline-block; }
 .rt-chip.on{ outline:2px solid #251f21; outline-offset:1px; font-weight:700; }
-html[data-rtheme] .rt-chip{ background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important; }
-html[data-rtheme] .rt-chip.on{ outline-color:var(--rt-primary); }
