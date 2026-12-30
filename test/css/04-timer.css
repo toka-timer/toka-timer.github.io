@@ -126,4 +126,6 @@ body.dark .tsStyleChips button.on{background:rgba(255,255,255,.94);color:#1a2033
 
 
 #tabTimer .panel.ts .clock{display:none!important}
+/* v201: التايمر القديم (الرقم الكبير #clock) بيتشال دايمًا — التايمر الظاهر هو تلات البلوكات #tsBoxes */
+#tabTimer .panel #clock{display:none!important}
 #tabTimer .panel.ts .deco{display:none!important}
