@@ -82,6 +82,8 @@ function hItemHtml(it){
 }
 window.hmRender=function(){
  var R=document.getElementById('hmRoot');if(!R)return;
+ /* لو الحالة المحفوظة بتشاور على مادة/مدرس اتشالوا (زي دمج المدرسين) نرجّع لقايمة المواد بدل ما الصفحة تقع */
+ try{ if(HM.t&&!hTeach())HM.t=null; if(HM.s&&!hSubj()){HM.s=null;HM.t=null;HM.c=null;} if(HM.t&&HM.c!=null&&!hChap())HM.c=null; }catch(e){}
  var h='';
  if(HM.sh){
   h+='<button class="hmback" data-ha="bsh">‹ خلّص بدري</button><h2 class="hmt">🧮 خطة مشتركة</h2>';
