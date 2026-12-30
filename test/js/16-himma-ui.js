@@ -153,9 +153,9 @@ window.hmRender=function(){
   s.teachers.forEach(function(t){
    if(t.disabled){h+='<div class="hmcard hmdis"><b>⏳ '+hesc(t.n)+'</b></div>';return;}
    if(t.pl===''&&t.cu){h+='<button class="hmcard" data-ha="chn" data-u="'+hesc(t.cu)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>▶ القناة على يوتيوب</span></button>';return;}
-   if(t.pl){h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'" data-pl="'+hesc(t.pl)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+(t.pl?'▶ بلاي ليست':'▶ قناة')+(t.nv?' — '+ARr(t.nv)+' فيديو':'')+'</span></button>';return;}
+   if(t.pl && !(t.chapters||[]).some(function(c){return (c.vids||[]).length;})){h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'" data-pl="'+hesc(t.pl)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+(t.pl?'▶ بلاي ليست':'▶ قناة')+(t.nv?' — '+ARr(t.nv)+' فيديو':'')+'</span></button>';return;}
    var v=0;t.chapters.forEach(function(c){v+=c.vids.length;});
-   var lbl=t.branches?(ARr(t.branches.length)+' فروع'):(ARr(t.chapters.length)+' أقسام — '+ARr(v)+' محاضرة');
+   var lbl=t.branches?(ARr(t.branches.length)+' فروع'):(ARr(t.chapters.length)+' أقسام — '+ARr(v)+' محاضرة');if(t.pl)lbl+=' · ▶ بلاي ليست';
    h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+lbl+'</span></button>';
   });
  }else if(HM.c!=null){
