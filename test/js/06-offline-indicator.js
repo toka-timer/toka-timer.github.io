@@ -1,7 +1,7 @@
 /* 06-offline-indicator — مستخرج من index_v372.html سطر 3417. وظايف: check, say */
 /* offline-ready indicator: true only if the service worker controls the page and every core + media file is in the app cache */
 (function(){
-  var FILES = ['./','./index.html','./rb.js','./manifest.webmanifest','./icon-192.png','./ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5','./ypt2.p0','./ypt2.p1','./rain.p0','./rain.p1','./rain.p2'];
+  var FILES = ['./','./index.html','./rb.js','./manifest.webmanifest','./icon-192.png','./ypt1.p0','./ypt1.p1','./ypt1.p2','./ypt1.p3','./ypt1.p4','./ypt1.p5','./ypt2.p0','./ypt2.p1'];
   var el = document.getElementById('offState');
   function say(t, ok){ if (!el) return; el.textContent = t; el.style.color = ok ? '#1d5a4e' : '#8f2d42'; el.style.background = ok ? '#e0f2ec' : '#fbe4e8'; el.style.borderColor = ok ? '#8fc9b9' : '#e3a4b2'; }
   function check(){

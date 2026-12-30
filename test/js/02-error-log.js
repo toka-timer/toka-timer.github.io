@@ -898,13 +898,8 @@ function startAmbient() {
       else rainSay('صوت المطر جاهز ✓ هيشتغل لوحده أول ما تبدأ الجلسة');
     };
     if (rainUrl) { go(rainUrl); return; }
-    var fetches = [];
-    for (var i = 0; i < 3; i++) fetches.push(fetch(rfPre + i).then(function(r){ if (!r.ok) throw new Error('net ' + r.status); return r.text(); }));
-    Promise.all(fetches).then(function(txts) {
-      var bin = atob(txts.join('').replace(/\s+/g, ''));
-      var bytes = new Uint8Array(bin.length);
-      for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
-      rainUrl = URL.createObjectURL(new Blob([bytes], { type: rfType }));
+    fetch('sfx/rain.m4a', { cache: 'force-cache' }).then(function(r){ if (!r.ok) throw new Error('net ' + r.status); return r.blob(); }).then(function(blob) {
+      rainUrl = URL.createObjectURL(blob);
       rainRetries = 0;
       go(rainUrl);
     }).catch(function(err) {
