@@ -54,6 +54,60 @@
     return true;
   }
   apply(get());
+
+  /* v180: شاشة اختيار السمات أول ما التطبيق يفتح + فتحها من قسم «السمات» */
+  function hasChoice(){ try{ return !!localStorage.getItem(KEY); }catch(e){ return true; } }
+  function injectCss(){
+    if(document.getElementById('rtModalCss')) return;
+    var st=document.createElement('style'); st.id='rtModalCss';
+    st.textContent=
+      '.rt-ovl{position:fixed;inset:0;z-index:200;background:rgba(15,18,25,.72);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl}'+
+      '.rt-card{background:var(--rt-card,#fff);color:var(--rt-ink,#111);border-radius:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}'+
+      '.rt-card h2{font-size:26px;font-weight:900;margin:0 0 6px;line-height:1.35}'+
+      '.rt-card p{font-size:17px;line-height:1.7;margin:0 0 16px;opacity:.85}'+
+      '.rt-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:transparent;border:2px solid rgba(0,0,0,.12);border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:21px;font-weight:800;cursor:pointer;color:inherit;font-family:inherit}'+
+      '.rt-opt.on{border-color:var(--rt-primary,#800F2F);box-shadow:0 0 0 3px rgba(128,15,47,.12)}'+
+      '.rt-dot{width:38px;height:38px;border-radius:12px;flex:0 0 auto;border:2px solid rgba(0,0,0,.18)}'+
+      '.rt-x{margin-top:6px;width:100%;background:transparent;border:0;font-size:17px;font-weight:700;padding:12px;cursor:pointer;color:inherit;opacity:.8;font-family:inherit}';
+    document.head.appendChild(st);
+  }
+  function openPicker(){
+    injectCss();
+    if(document.getElementById('rtOvl')) return;
+    var ovl=document.createElement('div'); ovl.className='rt-ovl'; ovl.id='rtOvl';
+    var card=document.createElement('div'); card.className='rt-card';
+    var h=document.createElement('h2'); h.textContent='اختاري شكل التطبيق';
+    var p=document.createElement('p'); p.textContent='الشكل بيتحفظ على جهازك. تقدري تغيّريه في أي وقت من «السمات» في الإعدادات.';
+    card.appendChild(h); card.appendChild(p);
+    var cur=get();
+    LIST.forEach(function(t){
+      var b=document.createElement('button'); b.type='button'; b.className='rt-opt'+(t.id===cur?' on':'');
+      var d=document.createElement('span'); d.className='rt-dot'; d.style.background=t.bg; d.style.borderColor=t.pri;
+      var s=document.createElement('span'); s.textContent=t.n;
+      b.appendChild(d); b.appendChild(s);
+      b.onclick=function(){ set(t.id); close(); };
+      card.appendChild(b);
+    });
+    var x=document.createElement('button'); x.type='button'; x.className='rt-x'; x.textContent='بعدين — خلّيني على الافتراضي';
+    x.onclick=function(){ try{ localStorage.setItem(KEY,get()); }catch(e){} close(); };
+    card.appendChild(x);
+    ovl.appendChild(card); document.body.appendChild(ovl);
+    function close(){ var o=document.getElementById('rtOvl'); if(o) o.remove(); }
+  }
+  window.RT_OPEN=openPicker;
+  /* v182: ما نعرضش الاختيار فوق جولة الترحيب — نستنى الجولة تقفل الأول */
+  function tourOpen(){
+    var sk=document.getElementById('tourSkip'), nx=document.getElementById('tourNext');
+    var el=sk||nx; if(!el) return false;
+    return !!(el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+  }
+  function waitTourThenPick(t){
+    t=t||0;
+    if(hasChoice()) return;
+    if(tourOpen()){ if(t<900) setTimeout(function(){waitTourThenPick(t+1);},400); return; }
+    setTimeout(openPicker,350);
+  }
+  if(!hasChoice()){ setTimeout(function(){waitTourThenPick(0);},900); }
   var tries=0;
   (function loop(){
     if(build() || ++tries>40) return;
