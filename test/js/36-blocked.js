@@ -23,6 +23,7 @@
     return m?m[1]:null;
   }
   function decorate(){
+    try{
     injectCss();
     var els=document.querySelectorAll('[data-v], [data-u*="youtu"], [onclick*="youtu"]');
     for(var i=0;i<els.length;i++){
@@ -33,8 +34,9 @@
       host.setAttribute('data-rtblk','1'); host.classList.add('rt-blk');
       var b=document.createElement('span'); b.className='rt-blk-badge'; b.textContent='بتتفتح على يوتيوب ↗';
       var anchor=el.parentNode||host;
-      try{ anchor.appendChild(b); }catch(e){ host.appendChild(b); }
+      try{ anchor.appendChild(b); }catch(e){ try{ host.appendChild(b); }catch(e2){} }
     }
+    }catch(e){ if(window.console&&console.warn) console.warn('rt-blocked',e); }
   }
   document.addEventListener('click',function(ev){
     var el=ev.target.closest&&ev.target.closest('[data-v], [data-u*="youtu"], [onclick*="youtu"]');
@@ -43,7 +45,8 @@
     ev.preventDefault(); ev.stopPropagation();
     window.open(ytUrl(id),'_blank','noopener');
   },true);
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',decorate); else decorate();
   try{ new MutationObserver(function(){ decorate(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',decorate); else decorate();
+  setInterval(decorate,1500);
   window.RT_BLOCKED=B;
 })();
