@@ -141,3 +141,18 @@ html[data-rtheme] main #tabTimer .tsScenes button.on{
   background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important;
 }
 html[data-rtheme] main #tabTimer .tsScenes button.on span{ color:var(--rt-primary-ink) !important; }
+/* أزرار نغمات التايمر */
+html[data-rtheme] main #tabTimer .tsStyleChips button,
+html[data-rtheme] main #tabTimer .tsStyleChips button span,
+html[data-rtheme] main #tabTimer .ts-inner button,
+html[data-rtheme] main #tabTimer .ts-inner button span{
+  color:var(--rt-ink2) !important; opacity:1 !important;
+}
+html[data-rtheme] main #tabTimer .tsStyleChips button.on{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important;
+}
+/* شريط المهمة المفتوحة فوق التايمر */
+html[data-rtheme] main #tabTimer > div:first-child b,
+html[data-rtheme] main #tabTimer > div:first-child small{
+  color:var(--rt-ink) !important;
+}
