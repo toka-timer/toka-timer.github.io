@@ -19,7 +19,7 @@ html[data-rtheme="dark-burgundy"]{
   --rt-hair:#4A2130; --rt-primary:#CEA17A; --rt-primary-ink:#1E080B; --rt-accent:#CEA17A;
 }
 html[data-rtheme="warm-dark"]{
-  --rt-page:#1E1528; --rt-main:#1E1528; --rt-card:#292035; --rt-ink:#FFF8F2; --rt-ink2:#CBBEDB;
+  --rt-page:#1E1528; --rt-main:#1E1528; --rt-card:#292035; --rt-ink:#FFF8F2; --rt-ink2:#D8CDE6;
   --rt-hair:#3B3049; --rt-primary:#C79E72; --rt-primary-ink:#1E1528; --rt-accent:#C79E72;
 }
 
@@ -106,3 +106,18 @@ html[data-rtheme] main .cap, html[data-rtheme] main .expill{
   color:var(--rt-ink2) !important;
 }
 html[data-rtheme] main .tccard b, html[data-rtheme] main .hmcard b{ color:var(--rt-ink) !important; }
+
+/* النصوص الثانوية جوه كروت الركنين — بترفع الأولوية عشان تغلب الألوان المثبتة في الستايل الأصلي */
+html[data-rtheme] main #hmRoot .hmcard span, html[data-rtheme] main #hmRoot .hmcard small,
+html[data-rtheme] main #hmRoot .tccard span, html[data-rtheme] main #hmRoot .tccard small,
+html[data-rtheme] main #cpRoot .tccard span, html[data-rtheme] main #cpRoot .tccard small,
+html[data-rtheme] main #tcRoot .tccard span, html[data-rtheme] main #tcRoot .tccard small,
+html[data-rtheme] main .hmgrid .hmcard span, html[data-rtheme] main .hmgrid .hmcard small,
+html[data-rtheme] main .tcsgrid .tccard span, html[data-rtheme] main .tcsgrid .tccard small{
+  color:var(--rt-ink2) !important;
+}
+html[data-rtheme] main #tabTimer .tsStatus, html[data-rtheme] main #tabTimer .tsUnit,
+html[data-rtheme] main #tabTimer .hint, html[data-rtheme] main #tabTimer .expill,
+html[data-rtheme] main #tabTimer .tsScenes button span{
+  color:var(--rt-ink2) !important;
+}
