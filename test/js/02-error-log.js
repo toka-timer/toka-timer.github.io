@@ -719,6 +719,24 @@ function askNotifyOnce() {
     }).catch(function() {});
   } catch(e) {}
 }
+function catchUp(){
+  // التطبيق ممكن يتوقف (شاشة مقفولة / التاب في الخلفية) و setInterval يقف.
+  // لما ترجع، لو الوقت خلص وهو بعيد، نعرض حالة الانتهاء ونشغّل صوت النهاية مرة واحدة.
+  try{
+    if(running && endAt && endAt <= Date.now()){
+      var ago = Math.round((Date.now()-endAt)/1000);
+      tick();
+      if(ago > 60 && typeof endMsg === 'string'){
+        endMsg = 'خلصت! أحسنت 🤍 (الوقت كان خلص قبل كده بحوالي ' + Math.round(ago/60) + ' دقيقة)';
+        try{ render(); }catch(e){}
+      }
+    }
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) catchUp(); });
+window.addEventListener('pageshow', function(){ catchUp(); });
+window.addEventListener('focus', function(){ catchUp(); });
+
 function tick() {
   var left = Math.max(0, Math.round((endAt - Date.now()) / 1000));
   remaining = left;

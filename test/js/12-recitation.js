@@ -456,7 +456,17 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){hidd
 window.addEventListener('pageshow',function(e){if(e.persisted)onReturn(true);});
 window.addEventListener('online',function(){onReturn(true);});
 window.addEventListener('offline',function(){draw();});
-window.addEventListener('pagehide',function(){chk();pushAll();});
+function beaconState(){
+  // WS بيتقطع لما التطبيق يتقفل؛ sendBeacon بيتبعت حتى لو الصفحة اتشالت.
+  try{
+    var body=JSON.stringify({t:'st',d:DEV,n:myName||'',s:(myStatus().s||''),st:(myStatus().t||0)+off,g:userGender||'',av:avKind()});
+    Object.keys(live).forEach(function(c){
+      try{ if(navigator.sendBeacon) navigator.sendBeacon(ROOMS_HTTP+'/st?code='+encodeURIComponent(c), new Blob([body],{type:'application/json'})); }catch(e){}
+    });
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',function(){ if(document.hidden) beaconState(); });
+window.addEventListener('pagehide',function(){chk();pushAll();beaconState();});
 
 try{ window.addEventListener('rafeeq:avatar', function(){ try{ draw(); }catch(e){} try{ sendSt(true); }catch(e){} }); }catch(e){}
 })();
