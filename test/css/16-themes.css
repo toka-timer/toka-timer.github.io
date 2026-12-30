@@ -90,7 +90,7 @@ html[data-rtheme] main .rt-skip .mnav button{ background:#2f6b4f !important; col
 /* القائمة: النص لازم يفضل مقروء مهما كانت الطبقة اللي فوقها */
 html[data-rtheme] #drawer .dri, html[data-rtheme] #drawer .dri *,
 html[data-rtheme] .drawer .dri, html[data-rtheme] .drawer .dri *,
-html[data-rtheme] .rt-skip .dri, html[data-rtheme] .rt-skip .dri *{
+html[data-rtheme] .rt-skip .dri, html[data-rtheme] .rt-skip .dri *, html[data-rtheme] .rt-skip .dritem, html[data-rtheme] .rt-skip .dritem *, html[data-rtheme] #drawer .dritem, html[data-rtheme] #drawer .dritem *{
   color:var(--rt-ink) !important;
   background-color:transparent !important;
 }

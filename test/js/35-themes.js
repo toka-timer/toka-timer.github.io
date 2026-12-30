@@ -20,7 +20,7 @@
     // الجولة الترحيبية والشيتات بتفضل بشكلها الأصلي (خلفية بيضا ونص غامق) في كل الثيمات
     try{
       document.querySelectorAll('main section').forEach(function(s){
-        if(s.querySelector('.mnav') || s.id==='tabSetup'){ s.classList.add('rt-skip'); }
+        if(s.querySelector('.mnav') && !s.querySelector('#drawer,.drawer,.dritem')){ s.classList.add('rt-skip'); }
       });
     }catch(e){}
   }
