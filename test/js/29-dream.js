@@ -33,7 +33,16 @@
     ['أثينا','اليونان','GR',37.984,23.728],['مدريد','إسبانيا','ES',40.417,-3.704],
     ['الدار البيضاء','المغرب','MA',33.573,-7.590],['ساو باولو','البرازيل','BR',-23.550,-46.633],
     ['بوينس آيرس','الأرجنتين','AR',-34.604,-58.382],['مكسيكو سيتي','المكسيك','MX',19.433,-99.133],
-    ['فانكوفر','كندا','CA',49.283,-123.121],['أوسلو','النرويج','NO',59.914,10.752]
+    ['فانكوفر','كندا','CA',49.283,-123.121],
+    ['برلين','ألمانيا','DE',52.520,13.405],['فيينا','النمسا','AT',48.208,16.373],
+    ['أمستردام','هولندا','NL',52.370,4.895],['ستوكهولم','السويد','SE',59.329,18.069],
+    ['موسكو','روسيا','RU',55.756,37.617],['بكين','الصين','CN',39.904,116.407],
+    ['سيول','كوريا الجنوبية','KR',37.567,126.978],['بانكوك','تايلاند','TH',13.756,100.502],
+    ['مومباي','الهند','IN',19.076,72.878],['نيروبي','كينيا','KE',-1.292,36.822],
+    ['كيب تاون','جنوب أفريقيا','ZA',-33.925,18.424],['لشبونة','البرتغال','PT',38.722,-9.139],
+    ['دبلن','أيرلندا','IE',53.350,-6.260],['هلسنكي','فنلندا','FI',60.169,24.938],
+    ['بيروت','لبنان','LB',33.893,35.502],['عمّان','الأردن','JO',31.956,35.945],
+    ['جاكرتا','إندونيسيا','ID',-6.208,106.846],['سانتياغو','تشيلي','CL',-33.449,-70.669],['أوسلو','النرويج','NO',59.914,10.752]
   ];
 
   function rd(k,d){ try{ if(typeof read==='function') return read(k,d); var v=localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } }
@@ -257,6 +266,25 @@
     drawMap(pts,a,b,t);
   }
 
+  function startPlane(){
+    var seg=panel.__seg, gp=panel.__gp;
+    if(!seg||!gp) return;
+    if(panel.__raf){ try{cancelAnimationFrame(panel.__raf);}catch(e){} panel.__raf=null; }
+    if(panel.style.display==='none') return;
+    var t0=seg.t, A=Math.max(0,t0-0.02), B=Math.min(1,t0+0.10), DUR=7000, start=null;
+    function ease(u){ return 0.5-0.5*Math.cos(Math.PI*u); }
+    function frame(ts){
+      if(!start) start=ts;
+      var u=((ts-start)%DUR)/DUR;
+      var ph=u<0.5 ? ease(u*2) : ease((1-u)*2);
+      var t=A+(B-A)*ph;
+      var x=seg.p0[0]+(seg.p1[0]-seg.p0[0])*t;
+      var y=seg.p0[1]+(seg.p1[1]-seg.p0[1])*t+Math.sin(u*Math.PI*4)*0.9;
+      try{ gp.setAttribute('transform','translate('+x.toFixed(2)+','+y.toFixed(2)+')'); }catch(e){}
+      panel.__raf=requestAnimationFrame(frame);
+    }
+    panel.__raf=requestAnimationFrame(frame);
+  }
   function drawMap(pts,a,b,t){
     ensureMap(function(){
       var M=window.__DREAM_MAP; if(!M) return;
@@ -321,10 +349,12 @@
         }
       }
 
-      var gp=el('g',{transform:'translate('+pxy[0].toFixed(2)+','+pxy[1].toFixed(2)+')'},planeG);
+      panel.__seg={p0:p0,p1:p1,ang:ang,t:t};
+    var gp=el('g',{transform:'translate('+pxy[0].toFixed(2)+','+pxy[1].toFixed(2)+')'},planeG);
       var scl=(40*k)/576;
       var pl=el('g',{transform:'rotate('+ang.toFixed(1)+') scale('+scl.toFixed(5)+') translate(-288,-256)','filter':'url(#dShadow)'},gp);
       el('path',{d:'M482.3 192c34.2 0 93.7 29 93.7 64 0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14 0-1 0-1.9 .1-2.9L32 256 .1 126.9c0-1-.1-1.9-.1-2.9 0-7.7 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z',fill:'#0f9d76',stroke:'#ffffff','stroke-width':26,'stroke-linejoin':'round'},pl);
+    panel.__gp=gp; try{startPlane();}catch(e){}
     });
   }
 
