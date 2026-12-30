@@ -1,0 +1,20 @@
+
+  #xfSec .cap{font-size:14px;color:var(--ink2);line-height:1.8}
+  #xfLayer{position:fixed;inset:0;z-index:9800;display:none;align-items:center;justify-content:center;padding:18px 14px;background:rgba(37,31,33,.45);direction:rtl}
+  #xfLayer.on{display:flex}
+  #xfCard{background:#fff;color:var(--ink);border-radius:18px;padding:18px 16px 14px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:88vh;overflow:auto}
+  #xfCard h3{margin:0 0 12px;font-size:19px;font-weight:800}
+  #xfCard p{font-size:16px;line-height:1.95;color:var(--ink2);margin:0 0 10px}
+  #xfCard p b{color:var(--ink)}
+  #xfCard .xfbtn{display:block;width:100%;margin-top:9px;border:1px solid var(--hair);background:#fff;color:var(--ink);border-radius:12px;padding:13px;font-size:16px;font-weight:700}
+  #xfCard .xfbtn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+  #xfCard .xfbtn.danger{background:#b0455a;border-color:#b0455a;color:#fff}
+  #xfCode{direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:25px;font-weight:800;letter-spacing:2px;background:#eef4f2;border:1px dashed #8fbdb2;border-radius:12px;padding:15px 6px;margin:12px 0 6px;color:#1d4f47;user-select:all}
+  #xfIn,#xfCodeBox{width:100%;box-sizing:border-box;border:1px solid var(--hair);border-radius:12px;padding:10px;font-size:13px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left;word-break:break-all;margin:6px 0 4px;background:#f7f9f8;color:#1d4f47;resize:none}
+  #xfCard label.xfbtn{text-align:center;box-sizing:border-box}
+  #xfSize{font-size:14px;color:var(--ink2);text-align:center;margin-bottom:6px}
+  body.dark #xfCard{background:#2a2531}
+  body.dark #xfCard .xfbtn{background:#332c3c;border-color:var(--hair);color:var(--ink)}
+  body.dark #xfCard .xfbtn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+  body.dark #xfCode{background:#1b1722;border-color:#3a3540;color:#9fd8c9}
+  body.dark #xfIn,body.dark #xfCodeBox{background:#1b1722;color:#9fd8c9}

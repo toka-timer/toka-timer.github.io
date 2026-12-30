@@ -1,0 +1,17 @@
+/* ===== أيقونات بشكل الدواير (نمط style-3) ===== */
+.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e9edf2;color:#4b4552;flex:0 0 auto;vertical-align:middle;box-sizing:border-box;line-height:0}
+.ic>svg{width:15.5px;height:15.5px;display:block}
+.ic.md{width:24px;height:24px}
+.ic.md>svg{width:14.5px;height:14.5px}
+.ic.sm{width:20px;height:20px}
+.ic.sm>svg{width:12.5px;height:12.5px}
+.ic.bare{background:none;width:auto;height:auto;color:inherit}
+.ic.bare>svg{width:20px;height:20px}
+.ic.on,.dritem.sel .ic,.tabbtn.sel .ic{background:#cfe6e0;color:#1f7a6d}
+.dritem .dri{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.tabbtn .ic{margin-bottom:1px}
+body.dark .ic{background:#3a3444;color:#dcd6e4}
+body.dark .ic.bare{background:none;color:inherit}
+body.dark .ic.on,body.dark .dritem.sel .ic,body.dark .tabbtn.sel .ic{background:#24403b;color:#7fd3c2}
+h1 .ic,h2 .ic,h3 .ic{vertical-align:-5px}
+

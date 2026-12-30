@@ -1,0 +1,25 @@
+
+/* ---- عدّاد الجولات (نقطة لكل جولة) ---- */
+.hmdots{display:flex;gap:9px;justify-content:center;align-items:center;margin-top:-4px;min-height:10px}
+.hmdots .hmdot{width:9px;height:9px;border-radius:50%;border:1.6px solid rgba(255,255,255,.55);background:transparent;transition:background .25s ease,transform .25s ease,border-color .25s ease}
+.hmdots .hmdot.on{background:#f2d08a;border-color:#f7e3b4;box-shadow:0 0 7px rgba(242,208,138,.7);transform:scale(1.06)}
+.hmdotscap{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.94);text-align:center;margin-top:-8px;text-shadow:0 1px 6px rgba(0,0,0,.45);min-height:0}
+.hmdotscap:empty{display:none}
+.panel.ph-f .hmdots .hmdot{border-color:rgba(58,31,44,.4)}
+.panel.ph-f .hmdots .hmdot.on{background:#c2708e;border-color:#c2708e;box-shadow:none}
+.panel.ph-f .hmdotscap{color:#3a1f2c;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+/* ---- شريط العدّاد الصغير في التايمر ---- */
+.expill{margin-top:-8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;line-height:1.5;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.panel.ph-f .expill{background:rgba(255,255,255,.62);border-color:rgba(58,31,44,.22);color:#3a1f2c;text-shadow:none}
+/* ---- تبويب عدّاد الامتحان ---- */
+.excard{margin-top:14px;background:#f4efec;border-radius:16px;padding:14px 12px;text-align:center}
+body.dark .excard{background:#2a2531}
+.exgrid{display:flex;gap:10px;justify-content:center}
+.exgrid>div{flex:1;background:#fff;border:1px solid var(--hair,#e5e0ea);border-radius:14px;padding:12px 6px}
+body.dark .exgrid>div{background:#241f2b;border-color:#3a3540}
+.exbig{font-size:32px;font-weight:800;line-height:1.15;color:var(--ink,#2b2434)}
+.exlbl{font-size:14px;color:var(--ink2,#8a8496);margin-top:3px}
+.exsub{font-size:15px;line-height:1.9;color:var(--ink,#2b2434);margin-top:12px}
+.exwarn{font-size:12.5px;line-height:1.8;color:#8a6d1a;background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:8px 10px;margin-top:10px;text-align:right}
+body.dark .exwarn{background:#3a3320;border-color:#5c4f2a;color:#e8d9a8}
+#exPillTop{font-size:14px;color:var(--teal,#1f7a6d);font-weight:700;margin-bottom:6px}

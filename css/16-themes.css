@@ -1,0 +1,226 @@
+/* ===== ثيمات تقى الخمسة — طبقة تجميل فوق الشكل الحالي =====
+   كل ثيم بيغيّر: الخلفية، الكارت، النص، ولون الزرار الأساسي.
+   الألوان مأخوذة بالعين من شيتات الألوان اللي اختارتها (سحب بيكسل من السواتش). */
+
+html[data-rtheme="cream-navy"]{
+  --rt-page:#FAF8F5; --rt-main:#FAF8F5; --rt-card:#FFFFFF; --rt-ink:#1B263B; --rt-ink2:#41506B;
+  --rt-hair:#E4DED6; --rt-primary:#800F2F; --rt-primary-ink:#FFFFFF; --rt-accent:#1B263B;
+}
+html[data-rtheme="soft-cream"]{
+  --rt-page:#FFFDF7; --rt-main:#FFFDF7; --rt-card:#F1F5F9; --rt-ink:#0F172A; --rt-ink2:#3B4A63;
+  --rt-hair:#DCE3EC; --rt-primary:#1D3557; --rt-primary-ink:#FFFFFF; --rt-accent:#0F172A;
+}
+html[data-rtheme="light-burgundy"]{
+  --rt-page:#FFF6F1; --rt-main:#FFF6F1; --rt-card:#FFFFFF; --rt-ink:#3D1024; --rt-ink2:#6B3A4C;
+  --rt-hair:#F0DDD5; --rt-primary:#742747; --rt-primary-ink:#FFFFFF; --rt-accent:#3D1024;
+}
+html[data-rtheme="dark-burgundy"]{
+  --rt-page:#1E080B; --rt-main:#1E080B; --rt-card:#381420; --rt-ink:#FEF3ED; --rt-ink2:#D8BEB2;
+  --rt-hair:#4A2130; --rt-primary:#CEA17A; --rt-primary-ink:#1E080B; --rt-accent:#CEA17A;
+}
+html[data-rtheme="warm-dark"]{
+  --rt-page:#1E1528; --rt-main:#1E1528; --rt-card:#292035; --rt-ink:#FFF8F2; --rt-ink2:#D8CDE6;
+  --rt-hair:#3B3049; --rt-primary:#C79E72; --rt-primary-ink:#1E1528; --rt-accent:#C79E72;
+}
+
+/* الخلفيات — مقيّدة بالمحتوى الرئيسي والقائمة، عشان الطبقات المنبثقة (الجولة، الشيتات) تفضل زي ما هي */
+html[data-rtheme] body{ background:var(--rt-page) !important; }
+html[data-rtheme] main{ background:var(--rt-main) !important; color:var(--rt-ink) !important; }
+
+/* كروت المحتوى جوه main بس */
+html[data-rtheme] main .panel,
+html[data-rtheme] main .dcard,
+html[data-rtheme] main .tsBox,
+html[data-rtheme] main .hmcard,
+html[data-rtheme] main .tccard,
+html[data-rtheme] main .tcteach,
+html[data-rtheme] main .tcrow,
+html[data-rtheme] main .field{
+  background:var(--rt-card) !important;
+  color:var(--rt-ink) !important;
+  border-color:var(--rt-hair) !important;
+}
+
+/* النصوص جوه main */
+html[data-rtheme] main h1, html[data-rtheme] main h2, html[data-rtheme] main h3,
+html[data-rtheme] main b, html[data-rtheme] main strong, html[data-rtheme] main .lbl{ color:var(--rt-ink) !important; }
+html[data-rtheme] main p, html[data-rtheme] main small, html[data-rtheme] main .cap, html[data-rtheme] main .intro{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main h1, html[data-rtheme] main h2, html[data-rtheme] main .fact{ color:var(--rt-primary) !important; }
+
+/* الأزرار الأساسية */
+html[data-rtheme] main .btn, html[data-rtheme] main .gbtn, html[data-rtheme] main .obtn,
+html[data-rtheme] main .tctbtn, html[data-rtheme] main .tcplay{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:var(--rt-primary) !important;
+}
+html[data-rtheme] main .chips .chip, html[data-rtheme] main .chips button{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
+html[data-rtheme] main .chips .chip.on, html[data-rtheme] main .chips button.on{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:var(--rt-primary) !important;
+}
+
+/* التايمر */
+html[data-rtheme] main #tabTimer .panel.ts-normal .tsBox{ background:var(--rt-card) !important; color:var(--rt-ink) !important; box-shadow:none !important; }
+html[data-rtheme] main #tabTimer .panel.ts-normal .expill,
+html[data-rtheme] main #tabTimer .panel.ts-normal .tsScenes button,
+html[data-rtheme] main #tabTimer .panel.ts .tsTabs{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
+html[data-rtheme] main #tabTimer .panel.ts .tsTabs button.on,
+html[data-rtheme] main #tabTimer .panel.ts-normal .tsScenes button.on{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:transparent !important;
+}
+
+/* القائمة الجانبية — الخلفية والنص بس، من غير لمس الأيقونات */
+html[data-rtheme] .drawer, html[data-rtheme] #drawer{ background:var(--rt-card) !important; }
+html[data-rtheme] .drawer .dri, html[data-rtheme] #drawer .dri,
+html[data-rtheme] .drawer .dri b, html[data-rtheme] #drawer .dri b,
+html[data-rtheme] .drawer .dri span, html[data-rtheme] #drawer .dri span{ color:var(--rt-ink) !important; }
+
+/* كارت اختيار الثيم */
+.rt-pick{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 10px; }
+.rt-chip{ display:flex; align-items:center; gap:7px; padding:8px 11px; border-radius:14px;
+  border:1px solid #dcd6d0; background:#fff; color:#251f21; font:inherit; font-size:15px; cursor:pointer; }
+.rt-chip .rt-sw{ width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.15); display:inline-block; }
+.rt-chip.on{ outline:2px solid #251f21; outline-offset:1px; font-weight:700; }
+
+/* الجولة الترحيبية: شكلها الأصلي زي ما هو في كل الثيمات */
+html[data-rtheme] main .rt-skip, html[data-rtheme] main .rt-skip *{ background:#ffffff !important; color:#251f21 !important; border-color:#eae9ea !important; }
+html[data-rtheme] main .rt-skip .mnav button{ background:#2f6b4f !important; color:#ffffff !important; }
+/* القائمة الجانبية: النص بلون الثيم مهما كانت الحاوية */
+html[data-rtheme] .dritem, html[data-rtheme] .dritem *,
+html[data-rtheme] .dri, html[data-rtheme] .dri *{
+  color:var(--rt-ink) !important;
+  background-color:transparent !important;
+  border-color:var(--rt-hair) !important;
+}
+html[data-rtheme] .dritem .ic{ background-color:var(--rt-hair) !important; }
+/* النصوص الثانوية: كل اللي كان رمادي فاتح في الشكل الأصلي بياخد لون الثيم الثانوي،
+   عشان يفضل مقروء (AA للنص الصغير) في الثيمات الفاتحة والغامقة */
+html[data-rtheme] main .tccard span, html[data-rtheme] main .tccard small,
+html[data-rtheme] main .hmcard span, html[data-rtheme] main .hmcard small,
+html[data-rtheme] main button span, html[data-rtheme] main button small,
+html[data-rtheme] main .tsStatus, html[data-rtheme] main .tsUnit,
+html[data-rtheme] main .tsHint, html[data-rtheme] main .hint,
+html[data-rtheme] main .cap, html[data-rtheme] main .expill{
+  color:var(--rt-ink2) !important;
+}
+html[data-rtheme] main .tccard b, html[data-rtheme] main .hmcard b{ color:var(--rt-ink) !important; }
+
+/* النصوص الثانوية جوه كروت الركنين — بترفع الأولوية عشان تغلب الألوان المثبتة في الستايل الأصلي */
+html[data-rtheme] main #hmRoot .hmcard span, html[data-rtheme] main #hmRoot .hmcard small,
+html[data-rtheme] main #hmRoot .tccard span, html[data-rtheme] main #hmRoot .tccard small,
+html[data-rtheme] main #cpRoot .tccard span, html[data-rtheme] main #cpRoot .tccard small,
+html[data-rtheme] main #tcRoot .tccard span, html[data-rtheme] main #tcRoot .tccard small,
+html[data-rtheme] main .hmgrid .hmcard span, html[data-rtheme] main .hmgrid .hmcard small,
+html[data-rtheme] main .tcsgrid .tccard span, html[data-rtheme] main .tcsgrid .tccard small{
+  color:var(--rt-ink2) !important;
+}
+html[data-rtheme] main #tabTimer .tsStatus, html[data-rtheme] main #tabTimer .tsUnit,
+html[data-rtheme] main #tabTimer .hint, html[data-rtheme] main #tabTimer .expill,
+html[data-rtheme] main #tabTimer .tsScenes button span{
+  color:var(--rt-ink2) !important;
+}
+/* التايمر: الأزرار والوحدات الصغيرة كانت بألوان فاتحة مخصوصة للخلفية الغامقة،
+   فبتختفي في الثيمات الفاتحة — بتاخد لون الثيم الثانوي ووضوح كامل */
+html[data-rtheme] main #tabTimer .tsScenes button,
+html[data-rtheme] main #tabTimer .tsScenes button span,
+html[data-rtheme] main #tabTimer .tsScenes button b,
+html[data-rtheme] main #tabTimer .expill,
+html[data-rtheme] main #tabTimer .expill span,
+html[data-rtheme] main #tabTimer .tsCap,
+html[data-rtheme] main #tabTimer .streakcap,
+html[data-rtheme] main #tabTimer .tsStatus,
+html[data-rtheme] main #tabTimer i,
+html[data-rtheme] main #tabTimer .tsBox i,
+html[data-rtheme] main #tabTimer .tsUnit{
+  color:var(--rt-ink2) !important;
+  opacity:1 !important;
+}
+html[data-rtheme] main #tabTimer .tsScenes button.on{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important;
+}
+html[data-rtheme] main #tabTimer .tsScenes button.on span{ color:var(--rt-primary-ink) !important; }
+/* أزرار نغمات التايمر */
+html[data-rtheme] main #tabTimer .tsStyleChips button,
+html[data-rtheme] main #tabTimer .tsStyleChips button span,
+html[data-rtheme] main #tabTimer .ts-inner button,
+html[data-rtheme] main #tabTimer .ts-inner button span{
+  color:var(--rt-ink2) !important; opacity:1 !important;
+}
+html[data-rtheme] main #tabTimer .tsStyleChips button.on{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important;
+}
+/* شريط المهمة المفتوحة فوق التايمر */
+html[data-rtheme] main #tabTimer > div:first-child b,
+html[data-rtheme] main #tabTimer > div:first-child small{
+  color:var(--rt-ink) !important;
+}
+/* شريط التنقل السفلي: العناوين كانت وردي فاتح على أبيض */
+html[data-rtheme] .tabbar .tabbtn, html[data-rtheme] .tabbar .tabbtn .tbl{ color:var(--rt-ink2) !important; }
+html[data-rtheme] .tabbar .tabbtn.sel, html[data-rtheme] .tabbar .tabbtn.sel .tbl{ color:var(--rt-primary) !important; }
+/* كروت البانل: حد رفيع عشان تبان على الخلفية الفاتحة */
+html[data-rtheme] main .panel{ box-shadow:0 0 0 1px var(--rt-hair) !important; }
+html[data-rtheme] main .panel > div, html[data-rtheme] main .panel div[style*="background:#fff"]{
+  border-color:var(--rt-hair) !important;
+}
+/* v159: الأزرار والشريط والنجمة جوه كارت التايمر كانت بتاخد لون الثيم الثانوي فوق خلفية غامقة */
+html[data-rtheme] main #tabTimer .ts-inner .btn{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:var(--rt-primary) !important;
+}
+html[data-rtheme] main #tabTimer .ts-inner .outline{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
+html[data-rtheme] main #tabTimer .ts-inner .outline span{ color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer .streak .streakpill,
+html[data-rtheme] main #tabTimer .streak .streaknum{ background:transparent !important; color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer .streak svg{ color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer .streak svg path,
+html[data-rtheme] main #tabTimer .streak svg use,
+html[data-rtheme] main #tabTimer .streak svg circle{ fill:currentColor !important; stroke:currentColor !important; }
+/* شريط المهمة المفتوحة فوق التايمر: كان أبيض صريح في الثيمات الغامقة */
+html[data-rtheme] main #tabTimer > div:first-child{
+  background:var(--rt-card) !important; box-shadow:0 0 0 1px var(--rt-hair) !important; border-radius:14px;
+}
+html[data-rtheme] main #tabTimer > div:first-child small{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main #tabTimer > div:first-child b{ color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer > div:first-child button{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
+/* v161: شاشة الإعدادات — العناوين والملاحظات والكابشن كانت نص غامق على كارت غامق في الثيمين الغامقين */
+html[data-rtheme] main .note b, html[data-rtheme] main .note b *{ color:var(--rt-ink) !important; }
+html[data-rtheme] main .note small, html[data-rtheme] main .note span, html[data-rtheme] main .note p{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main .ghost{ color:var(--rt-primary) !important; border-color:var(--rt-hair) !important; background:transparent !important; }
+html[data-rtheme] main .cap, html[data-rtheme] main .cap a, html[data-rtheme] main .cap b{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main footer, html[data-rtheme] main footer *{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main .goTimer{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
+html[data-rtheme] main .goTimer *{ color:var(--rt-primary-ink) !important; }
+html[data-rtheme] main section, html[data-rtheme] main .note{
+  background:var(--rt-card) !important; border-color:var(--rt-hair) !important; color:var(--rt-ink) !important;
+}
+html[data-rtheme] main section b, html[data-rtheme] main .note b{ color:var(--rt-ink) !important; }
+html[data-rtheme] main section .cap, html[data-rtheme] main .note .cap, html[data-rtheme] main section small{ color:var(--rt-ink2) !important; }
+/* الكابشن اللي جواه ستايل إنلاين بخلفية وردي فاتح */
+html[data-rtheme] main .cap[style*="background"]{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
+/* v162: شريط التنقل السفلي كان أبيض ثابت، فالعناوين بقت فاتحة على أبيض في الثيمين الغامقين */
+html[data-rtheme] .tabbar{ background:var(--rt-card) !important; box-shadow:0 -1px 0 var(--rt-hair) !important; }
+html[data-rtheme] .tabbar .tabbtn, html[data-rtheme] .tabbar .tabbtn .tbl{ color:var(--rt-ink2) !important; }
+html[data-rtheme] .tabbar .tabbtn.sel, html[data-rtheme] .tabbar .tabbtn.sel .tbl{ color:var(--rt-primary) !important; }
+/* v165: كروت المهام وسجل المذاكرة والشيبس كانت بيضاء ثابتة */
+html[data-rtheme] main .tkItem, html[data-rtheme] main .tkRow, html[data-rtheme] main .tkBar,
+html[data-rtheme] main .tkProg, html[data-rtheme] main .tkForm, html[data-rtheme] main .tkDiv,
+html[data-rtheme] main .tkLine{ background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important; }
+html[data-rtheme] main .tkTxt, html[data-rtheme] main .tkH{ color:var(--rt-ink) !important; }
+html[data-rtheme] main .tkSub, html[data-rtheme] main .tkMini, html[data-rtheme] main .tkLbl{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main .tkAdd, html[data-rtheme] main .tkSave, html[data-rtheme] main .tkGo{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
+html[data-rtheme] main .chartlbl, html[data-rtheme] main .chartlbl span, html[data-rtheme] main .barval{ color:var(--rt-ink2) !important; }
+/* v169: مؤشر تحميل الأركان */
+.rtLoad{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:46px 16px; text-align:center; color:var(--rt-ink2,#41506B); }
+.rtLoad b{ font-size:16px; color:var(--rt-ink,#1B263B); }
+.rtLoad small{ font-size:14px; opacity:.85; }
+.rtSpin{ width:26px; height:26px; border-radius:50%; border:3px solid var(--rt-hair,#E4DED6); border-top-color:var(--rt-primary,#800F2F); animation:rtspin .9s linear infinite; display:inline-block; }
+@keyframes rtspin{ to{ transform:rotate(360deg); } }
+
+/* v199: عناوين مجموعات الثيمات (نهاري / مظلم) */
+.rt-grp{ flex-basis:100%; font-size:14px; font-weight:700; opacity:.7; margin:6px 2px 0; }
+.rt-grph{ font-size:17px; font-weight:800; margin:14px 0 8px; opacity:.8; }
