@@ -214,3 +214,9 @@ html[data-rtheme] main .tkTxt, html[data-rtheme] main .tkH{ color:var(--rt-ink) 
 html[data-rtheme] main .tkSub, html[data-rtheme] main .tkMini, html[data-rtheme] main .tkLbl{ color:var(--rt-ink2) !important; }
 html[data-rtheme] main .tkAdd, html[data-rtheme] main .tkSave, html[data-rtheme] main .tkGo{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
 html[data-rtheme] main .chartlbl, html[data-rtheme] main .chartlbl span, html[data-rtheme] main .barval{ color:var(--rt-ink2) !important; }
+/* v169: مؤشر تحميل الأركان */
+.rtLoad{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:46px 16px; text-align:center; color:var(--rt-ink2,#41506B); }
+.rtLoad b{ font-size:15px; color:var(--rt-ink,#1B263B); }
+.rtLoad small{ font-size:12px; opacity:.85; }
+.rtSpin{ width:26px; height:26px; border-radius:50%; border:3px solid var(--rt-hair,#E4DED6); border-top-color:var(--rt-primary,#800F2F); animation:rtspin .9s linear infinite; display:inline-block; }
+@keyframes rtspin{ to{ transform:rotate(360deg); } }
