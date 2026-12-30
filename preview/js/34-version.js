@@ -1,7 +1,7 @@
 /* 34-version — رقم نسخة /test/ + فرض التحديث */
 (function(){
  window.__t0=Date.now();
- var V='preview-1';
+ var V='preview-2';
  function badge(){
    if(document.getElementById('verBadge'))return;
    var d=document.createElement('div');
