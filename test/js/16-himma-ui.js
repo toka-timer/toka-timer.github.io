@@ -409,5 +409,7 @@ window.hmPlay=hmPlay;window.hmPClose=hmPClose;
 })();
 
 /* v114: ارسم الركن لو التاب مفتوح أصلاً وقت التحميل (كان بيطلع فاضي بعد reload) */
-(function(){function hmBoot(){try{var p=document.getElementById('tabHimma');if(p&&p.style.display!=='none'&&document.getElementById('hmRoot'))hmRender();}catch(e){}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hmBoot);else hmBoot();})();
+(function(){function hmBoot(){try{var p=document.getElementById('tabHimma'),r=document.getElementById('hmRoot');
+ if(!p||p.style.display==='none'||!r)return; if(r.innerHTML.trim())return; hmRender();}catch(e){}}
+hmBoot();[200,800,2000,4000].forEach(function(ms){setTimeout(hmBoot,ms);});
+document.addEventListener('DOMContentLoaded',hmBoot);window.addEventListener('load',hmBoot);})();
