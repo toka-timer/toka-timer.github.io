@@ -185,3 +185,20 @@ html[data-rtheme] main #tabTimer > div:first-child{
 html[data-rtheme] main #tabTimer > div:first-child small{ color:var(--rt-ink2) !important; }
 html[data-rtheme] main #tabTimer > div:first-child b{ color:var(--rt-ink) !important; }
 html[data-rtheme] main #tabTimer > div:first-child button{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
+/* v161: شاشة الإعدادات — العناوين والملاحظات والكابشن كانت نص غامق على كارت غامق في الثيمين الغامقين */
+html[data-rtheme] main .note b, html[data-rtheme] main .note b *{ color:var(--rt-ink) !important; }
+html[data-rtheme] main .note small, html[data-rtheme] main .note span, html[data-rtheme] main .note p{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main .ghost{ color:var(--rt-primary) !important; border-color:var(--rt-hair) !important; background:transparent !important; }
+html[data-rtheme] main .cap, html[data-rtheme] main .cap a, html[data-rtheme] main .cap b{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main footer, html[data-rtheme] main footer *{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main .goTimer{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
+html[data-rtheme] main .goTimer *{ color:var(--rt-primary-ink) !important; }
+html[data-rtheme] main section, html[data-rtheme] main .note{
+  background:var(--rt-card) !important; border-color:var(--rt-hair) !important; color:var(--rt-ink) !important;
+}
+html[data-rtheme] main section b, html[data-rtheme] main .note b{ color:var(--rt-ink) !important; }
+html[data-rtheme] main section .cap, html[data-rtheme] main .note .cap, html[data-rtheme] main section small{ color:var(--rt-ink2) !important; }
+/* الكابشن اللي جواه ستايل إنلاين بخلفية وردي فاتح */
+html[data-rtheme] main .cap[style*="background"]{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
