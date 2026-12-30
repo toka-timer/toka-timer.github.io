@@ -189,9 +189,11 @@
   function liveRunMinutes(){
     try{
       var run=JSON.parse(localStorage.getItem('timer-run.v1')||'null');
-      if(!run||!run.endAt||!run.minutes) return 0;
-      var left=Math.max(0,(run.endAt-Date.now())/1000);
-      var elapsed=(run.minutes*60)-left;
+      if(!run||!run.minutes) return 0;
+      var elapsed;
+      if(run.endAt){ var left=Math.max(0,(run.endAt-Date.now())/1000); elapsed=(run.minutes*60)-left; }
+      else if(typeof run.remaining==='number'){ elapsed=(run.minutes*60)-run.remaining; }
+      else return 0;
       return elapsed>0 ? elapsed/60 : 0;
     }catch(e){ return 0; }
   }
