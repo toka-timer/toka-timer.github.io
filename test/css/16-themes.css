@@ -206,3 +206,9 @@ html[data-rtheme] main .cap[style*="background"]{
 html[data-rtheme] .tabbar{ background:var(--rt-card) !important; box-shadow:0 -1px 0 var(--rt-hair) !important; }
 html[data-rtheme] .tabbar .tabbtn, html[data-rtheme] .tabbar .tabbtn .tbl{ color:var(--rt-ink2) !important; }
 html[data-rtheme] .tabbar .tabbtn.sel, html[data-rtheme] .tabbar .tabbtn.sel .tbl{ color:var(--rt-primary) !important; }
+/* v163: خانات الأرقام والأزرار ذات الإطار كانت بيضاء ثابتة في الثيمات الغامقة */
+html[data-rtheme] main input[type="number"], html[data-rtheme] main input[type="text"],
+html[data-rtheme] main input[type="time"], html[data-rtheme] main select, html[data-rtheme] main textarea{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
+html[data-rtheme] main .outline{ background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important; }
