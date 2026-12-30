@@ -1,0 +1,50 @@
+
+/* ===== صوت التركيز ===== */
+.fspill{margin-top:-6px;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:999px;padding:7px 15px;font:inherit;font-size:12.5px;line-height:1.5;text-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
+.fspill .ic{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center}
+.fspill .ic svg{width:17px;height:17px;display:block}
+#tabTimer .panel.ts-normal .fspill{background:rgba(20,18,28,.06);border-color:rgba(20,18,28,.16);color:#37313c;text-shadow:none}
+#tabTimer .panel.ts-lofi .fspill{background:rgba(10,12,18,.34);border-color:rgba(255,255,255,.42);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+body.dark #tabTimer .panel.ts-normal .fspill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#e6e1ea}
+.fsovl{position:fixed;inset:0;background:rgba(20,15,25,.6);z-index:9998;display:none;align-items:flex-end;justify-content:center}
+.fsovl.on{display:flex}
+.fsbox{background:var(--page,#fff);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));color:var(--ink,#251f21);max-height:84vh;max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;direction:rtl}
+body.dark .fsbox{background:#262030;color:#eee}
+.fsph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.fsph b{font-size:16px}
+.fsclose{background:#eef1f0;border:0;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;color:inherit;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.fsclose .ic svg{width:15px;height:15px;display:block}
+body.dark .fsclose{background:#3a3444}
+.fscap{font-size:12.5px;line-height:1.85;color:var(--ink2,#585254);margin:0 2px 12px;text-align:right}
+body.dark .fscap{color:#b8b2c4}
+.fsrow{display:flex;align-items:center;gap:11px;width:100%;border:1.5px solid var(--hair,#eae9ea);background:transparent;border-radius:14px;padding:10px 12px;margin-bottom:8px;font:inherit;font-size:14.5px;color:inherit;text-align:right}
+body.dark .fsrow{border-color:#3a3540}
+.fsic{width:36px;height:36px;border:0;border-radius:50%;background:#e9edf2;color:#4b4552;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;padding:0}
+.fsic svg{width:18px;height:18px;display:block}
+.fsic.live{background:#1f7a6d;color:#fff}
+.fsnm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.fsnm b{font-weight:700}
+.fsst{font-size:11.5px;color:var(--ink2,#585254)}
+body.dark .fsst{color:#b8b2c4}
+.fsrow.on{border-color:#1f7a6d;background:#eef7f4}
+body.dark .fsrow.on{background:#22322e;border-color:#3d8a7a}
+.fsrow.on .fsic{background:#cfe6e0;color:#1f7a6d}
+.fsrow.on .fsic.live{background:#1f7a6d;color:#fff}
+.fsdl{font-size:11.5px;color:#1f7a6d;font-weight:700;white-space:nowrap}
+.fsvolrow{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-size:13px}
+.fsvolrow input{flex:1}
+.fsdone{width:100%;border:0;border-radius:12px;background:#251f21;color:#fff;padding:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:2px}
+body.dark .fsdone{background:#d9d3e3;color:#1c1a22}
+/* شاشات واسعة (تابلت): الأصوات في عمودين عشان الشيت ما يطولش */
+@media (min-width:700px){
+  .fsbox{max-width:720px}
+  #fsList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fsrow{margin-bottom:0;padding:10px 12px}
+  .fsnm b{font-size:14px}
+  .fsst{font-size:11px}
+}
+@media (max-height:760px){
+  .fsrow{padding:9px 11px;margin-bottom:6px}
+  .fscap{font-size:12px;line-height:1.7;margin-bottom:8px}
+  .fsvolrow{margin:6px 0 10px}
+}

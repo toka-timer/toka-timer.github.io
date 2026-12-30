@@ -1,0 +1,16 @@
+
+/* ===== كارت إنجاز النهارده ===== */
+.achovl{position:fixed;inset:0;background:rgba(20,15,25,.72);z-index:9997;display:none;align-items:center;justify-content:center;padding:14px}
+.achovl.on{display:flex}
+.achbox{background:var(--page,#fff);width:100%;max-width:420px;max-height:94vh;overflow:auto;border-radius:20px;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));color:var(--ink,#251f21);direction:rtl}
+body.dark .achbox{background:#262030;color:#eee}
+.achph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.achph b{font-size:16px}
+.achcv{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);background:#0f3b34}
+.achbtns{display:flex;gap:8px;margin-top:12px}
+.achbtns button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#achShare{background:#1f7a6d;color:#fff}
+#achSave{background:#eef1f0;color:#251f21;border:1.5px solid #cfd8d5}
+body.dark #achSave{background:#3a3444;color:#eee;border-color:#4a4458}
+.achcap{font-size:12px;line-height:1.8;color:var(--ink2,#585254);margin:8px 2px 0;text-align:center}
+body.dark .achcap{color:#b8b2c4}
