@@ -14,7 +14,7 @@ var HM=(function(){var d={s:null,t:null,c:null,mode:'days',days:7,until:'',added
  if(!v.done||typeof v.done!=='object')v.done={};
  if(v.c!=null&&typeof v.c!=='number')v.c=null;
  return v;})();
-var SH=read('himma-shared.v1',{sel:{},days:14,capType:'min',cap:120,plan:null,added:{}});
+var SH=read('himma-shared.v1',{sel:{},days:14,capType:'min',cap:120,plan:null,added:{},exp:{},excl:{}});
 if(!SH.sel)SH.sel={};if(!SH.added)SH.added={};if(!SH.excl)SH.excl={};if(!SH.exp)SH.exp={};
 function shsave(){store('himma-shared.v1',SH);}
 function shDur(id){var s=HIMMA_DUR[String(id||'').split('&')[0]];return s?Math.max(1,Math.round(s/60)):35;}
@@ -107,7 +107,7 @@ function hmRenderBody(){
     if(t.disabled)return;
     var k=s.id+'.'+t.id;var items=shRemItems(s,t);var rem=items.length;
     var mins=0;items.forEach(function(it){mins+=it.dur;});
-    var on=!!SH.sel[k];var exp=!!SH.exp[k];
+    var on=!!SH.sel[k];var exp=!!(SH.exp&&SH.exp[k]);
     rows+='<div class="hmrow"><button class="hmchk'+(on?' on':'')+'" data-ha="shsel" data-id="'+k+'">'+(on?'✓':'')+'</button><button class="hmrown" data-ha="shexp" data-id="'+k+'"><b>'+hesc(t.n)+'</b><span class="hmcnt">'+hesc(s.n)+' — '+ARp(rem,'محاضرة واحدة باقية','محاضرتين باقية','محاضرات باقية','محاضرة باقية')+' — ~'+ARr(mins)+' دقيقة '+(exp?'▴':'▾')+'</span></button></div>';
     if(exp){
      var exl=(SH.excl&&SH.excl[k])||[];
@@ -191,7 +191,7 @@ function hmRenderBody(){
    h+='<button class="hmback" data-ha="bt">‹ '+hesc(s.n)+'</button><h2 class="hmt">'+hesc(t.n)+'</h2>';
    if(t.note)h+='<p class="cap">'+hesc(t.note)+'</p>';
    if(pv2.length&&t.chapters&&t.chapters.length>1){
-    h+='<p class="cap">'+ARr(pv2.length)+' فيديو في '+ARr(t.chapters.length)+' أقسام — دوسي على القسم تشوفي فيديوهاته.</p>';
+    h+='<p class="cap">'+ARr(pv2.length)+' فيديو في '+ARp(t.chapters.length,'قسم واحد','قسمين','أقسام','قسمًا')+' — دوسي على القسم تشوفي فيديوهاته.</p>';
     t.chapters.forEach(function(c,ci){h+='<div class="hmrow"><button class="hmrown" data-ha="c" data-id="'+ci+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+ARr(c.vids.length)+' فيديو</span></button></div>';});
    }else if(pv2.length){
     h+='<p class="cap">'+ARr(pv2.length)+' فيديو — دوسي على ▶ عشان يفتح جوه التطبيق.</p>';
@@ -213,7 +213,7 @@ function hmRenderBody(){
    var done=hIsDone(i);
    h+='<div class="hmrow'+(done?' hmdone':'')+'"><button class="hmchk'+(done?' on':'')+'" data-ha="cd" data-id="'+i+'" title="خلصته">'+(done?'✓':'')+'</button><button class="hmrown" data-ha="c" data-id="'+i+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+(c.vids.length?ARp(c.vids.length,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'):(c.nv?ARr(c.nv)+' فيديو':'لسه'))+'</span></button></div>';
   });
-  h+='<p class="hmsummary">خلصتي '+ARr(tot-remCh)+' من '+ARr(tot)+' أقسام — الباقي '+ARr(rem)+' محاضرة في '+ARr(remCh)+' أقسام</p>';
+  h+='<p class="hmsummary">خلصتي '+ARr(tot-remCh)+' من '+ARp(tot,'قسم واحد','قسمين','أقسام','قسمًا')+' — الباقي '+ARp(rem,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة')+' في '+ARp(remCh,'قسم واحد','قسمين','أقسام','قسمًا')+'</p>';
   h+='<div class="hmplan"><b>📅 وزّعي الباقي على أيامك</b>';
   h+='<div class="hmmode"><button data-ha="md" data-id="days" class="'+(HM.mode==='days'?'on':'')+'">بعدد الأيام</button><button data-ha="md" data-id="date" class="'+(HM.mode==='date'?'on':'')+'">بتاريخ الخلاص</button></div>';
   if(HM.mode==='days')h+='<div class="hmprow"><span>متاح لي</span><input class="hminp" id="hmDays" type="number" min="1" max="90" value="'+(HM.days||7)+'" style="width:70px"><span>يوم</span></div>';
