@@ -290,6 +290,8 @@ var TC_ITEMS = [{"subject":"أحياء","teacher":"Ahmed Mokhtar - د.أحمد �
         try{ document.querySelector('main').classList.toggle('himmain', t==='himma'||t==='camps'); }catch(e){}
         if(t==='camps'){ try{ closeDrawer(); }catch(e){} window.scrollTo(0,0); }
       };
+      // لو التطبيق فتح على تاب المعسكرات، أعيديه بعد ما الwrapper اتركب (02 بينادي showTab قبل ما الملف ده يشتغل)
+      try{ var _saved=read('active-tab.v1',''); if(_saved==='camps') window.showTab('camps'); }catch(e){}
     }
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
