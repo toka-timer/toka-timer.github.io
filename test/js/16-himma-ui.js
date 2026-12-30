@@ -3,7 +3,8 @@
 var HMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var HWD=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 function hesc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function ARr(n){try{return ar(n);}catch(e){return String(n);}}
+function ARr(n){try{return ar(n);}
+function ARp(n,one,two,few,many){n=+n||0;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return ARr(n)+' '+few;return ARr(n)+' '+many;}catch(e){return String(n);}}
 function huid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 var HM=read('himma-plan.v1',{s:null,t:null,c:null,mode:'days',days:7,until:'',added:{},done:{}});
 if(!HM.added)HM.added={};
@@ -92,7 +93,7 @@ window.hmRender=function(){
     var k=s.id+'.'+t.id;var items=shRemItems(s,t);var rem=items.length;
     var mins=0;items.forEach(function(it){mins+=it.dur;});
     var on=!!SH.sel[k];var exp=!!SH.exp[k];
-    rows+='<div class="hmrow"><button class="hmchk'+(on?' on':'')+'" data-ha="shsel" data-id="'+k+'">'+(on?'✓':'')+'</button><button class="hmrown" data-ha="shexp" data-id="'+k+'"><b>'+hesc(t.n)+'</b><span class="hmcnt">'+hesc(s.n)+' — '+ARr(rem)+' محاضرة باقية — ~'+ARr(mins)+' دقيقة '+(exp?'▴':'▾')+'</span></button></div>';
+    rows+='<div class="hmrow"><button class="hmchk'+(on?' on':'')+'" data-ha="shsel" data-id="'+k+'">'+(on?'✓':'')+'</button><button class="hmrown" data-ha="shexp" data-id="'+k+'"><b>'+hesc(t.n)+'</b><span class="hmcnt">'+hesc(s.n)+' — '+ARp(rem,'محاضرة واحدة باقية','محاضرتين باقية','محاضرات باقية','محاضرة باقية') — ~'+ARr(mins)+' دقيقة '+(exp?'▴':'▾')+'</span></button></div>';
     if(exp){
      var exl=(SH.excl&&SH.excl[k])||[];
      var dm2=(HM.done&&HM.done[k])||{};
@@ -144,7 +145,7 @@ window.hmRender=function(){
   h+='<div class="hmgrid">';
   for(var i=0;i<HIMMA_SUBJECTS.length;i++){var s=HIMMA_SUBJECTS[i],tv=0,v=0,pln=0;
    s.teachers.forEach(function(t){if(!t.disabled)tv++;if(t.pl)pln++;t.chapters.forEach(function(c){v+=c.vids.length;});});
-   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+(tv===1?'مدرس واحد':ARr(tv)+' مدرسين')+' — '+(v?ARr(v)+' محاضرة':ARr(pln)+' بلاي ليست')+'</span></button>';}
+   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+ARp(tv,'مدرس واحد','مدرسين','مدرسين','مدرس')+' — '+(v?ARp(v,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'):ARr(pln)+' بلاي ليست')+'</span></button>';}
   h+='<button class="hmcard" data-ha="sh"><b>🧮 خطة مشتركة</b><span>خلّطي كذا مادة في خطة واحدة بحد يومي</span></button>';
  h+='</div>';
  }else if(!HM.t){
@@ -155,7 +156,7 @@ window.hmRender=function(){
    if(t.pl===''&&t.cu){h+='<button class="hmcard" data-ha="chn" data-u="'+hesc(t.cu)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>▶ القناة على يوتيوب</span></button>';return;}
    if(t.pl && !(t.chapters||[]).some(function(c){return (c.vids||[]).length;})){h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'" data-pl="'+hesc(t.pl)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+(t.pl?'▶ بلاي ليست':'▶ قناة')+(t.nv?' — '+ARr(t.nv)+' فيديو':'')+'</span></button>';return;}
    var v=0;t.chapters.forEach(function(c){v+=c.vids.length;});
-   var lbl=t.branches?(ARr(t.branches.length)+' فروع'):(ARr(t.chapters.length)+' أقسام — '+ARr(v)+' محاضرة');if(t.pl)lbl+=' · ▶ بلاي ليست';
+   var lbl=t.branches?(ARr(t.branches.length)+' فروع'):(ARp(t.chapters.length,'قسم واحد','قسمين','أقسام','قسم')+' — '+ARp(v,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'));if(t.pl)lbl+=' · ▶ بلاي ليست';
    h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+lbl+'</span></button>';
   });
  }else if(HM.c!=null){
@@ -195,7 +196,7 @@ window.hmRender=function(){
   h+='<p class="cap">علّمي ✓ على الأقسام اللي خلصتيها — والباقي هنوزّعه على أيامك. دوّسي على اسم القسم عشان تشوفي محاضراته.</p>';
   t.chapters.forEach(function(c,i){
    var done=hIsDone(i);
-   h+='<div class="hmrow'+(done?' hmdone':'')+'"><button class="hmchk'+(done?' on':'')+'" data-ha="cd" data-id="'+i+'" title="خلصته">'+(done?'✓':'')+'</button><button class="hmrown" data-ha="c" data-id="'+i+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+(c.vids.length?ARr(c.vids.length)+' محاضرة':(c.nv?ARr(c.nv)+' فيديو':'لسه'))+'</span></button></div>';
+   h+='<div class="hmrow'+(done?' hmdone':'')+'"><button class="hmchk'+(done?' on':'')+'" data-ha="cd" data-id="'+i+'" title="خلصته">'+(done?'✓':'')+'</button><button class="hmrown" data-ha="c" data-id="'+i+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+(c.vids.length?ARp(c.vids.length,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'):(c.nv?ARr(c.nv)+' فيديو':'لسه'))+'</span></button></div>';
   });
   h+='<p class="hmsummary">خلصتي '+ARr(tot-remCh)+' من '+ARr(tot)+' أقسام — الباقي '+ARr(rem)+' محاضرة في '+ARr(remCh)+' أقسام</p>';
   h+='<div class="hmplan"><b>📅 وزّعي الباقي على أيامك</b>';
