@@ -121,3 +121,23 @@ html[data-rtheme] main #tabTimer .hint, html[data-rtheme] main #tabTimer .expill
 html[data-rtheme] main #tabTimer .tsScenes button span{
   color:var(--rt-ink2) !important;
 }
+/* التايمر: الأزرار والوحدات الصغيرة كانت بألوان فاتحة مخصوصة للخلفية الغامقة،
+   فبتختفي في الثيمات الفاتحة — بتاخد لون الثيم الثانوي ووضوح كامل */
+html[data-rtheme] main #tabTimer .tsScenes button,
+html[data-rtheme] main #tabTimer .tsScenes button span,
+html[data-rtheme] main #tabTimer .tsScenes button b,
+html[data-rtheme] main #tabTimer .expill,
+html[data-rtheme] main #tabTimer .expill span,
+html[data-rtheme] main #tabTimer .tsCap,
+html[data-rtheme] main #tabTimer .streakcap,
+html[data-rtheme] main #tabTimer .tsStatus,
+html[data-rtheme] main #tabTimer i,
+html[data-rtheme] main #tabTimer .tsBox i,
+html[data-rtheme] main #tabTimer .tsUnit{
+  color:var(--rt-ink2) !important;
+  opacity:1 !important;
+}
+html[data-rtheme] main #tabTimer .tsScenes button.on{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important;
+}
+html[data-rtheme] main #tabTimer .tsScenes button.on span{ color:var(--rt-primary-ink) !important; }
