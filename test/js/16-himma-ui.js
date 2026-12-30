@@ -202,7 +202,8 @@ function hmRenderBody(){
     h+='<p class="hmsummary">قايمة الدروس لسه بتتجهّز — لحد ما تيجي، تقدري تفتحي البلاي ليست كاملة من تحت 👇</p>';
    }
    h+='<button class="hmact primary" data-ha="pl" data-pl="'+hesc(t.pl)+'" data-t="'+hesc(t.n)+'">▶ فتح البلاي ليست كاملة</button>';
-   h+='<p class="cap" id="hmMsg" style="margin-top:8px"></p>';
+   var rc=0;(t.chapters||[]).forEach(function(c,ci){if(!hIsDone(ci))rc++;});
+   h+=hmPlanHtml(rc);
    R.innerHTML=h;return;
   }
   var tot=0,dn=0,rem=0,remCh=0;
@@ -214,6 +215,11 @@ function hmRenderBody(){
    h+='<div class="hmrow'+(done?' hmdone':'')+'"><button class="hmchk'+(done?' on':'')+'" data-ha="cd" data-id="'+i+'" title="خلصته">'+(done?'✓':'')+'</button><button class="hmrown" data-ha="c" data-id="'+i+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+(c.vids.length?ARp(c.vids.length,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'):(c.nv?ARr(c.nv)+' فيديو':'لسه'))+'</span></button></div>';
   });
   h+='<p class="hmsummary">خلصتي '+ARr(tot-remCh)+' من '+ARp(tot,'قسم واحد','قسمين','أقسام','قسمًا')+' — الباقي '+ARp(rem,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة')+' في '+ARp(remCh,'قسم واحد','قسمين','أقسام','قسمًا')+'</p>';
+  h+=hmPlanHtml(remCh);
+ }
+ R.innerHTML=h;
+};
+function hmPlanHtml(remCh){var h='';
   h+='<div class="hmplan"><b>📅 وزّعي الباقي على أيامك</b>';
   h+='<div class="hmmode"><button data-ha="md" data-id="days" class="'+(HM.mode==='days'?'on':'')+'">بعدد الأيام</button><button data-ha="md" data-id="date" class="'+(HM.mode==='date'?'on':'')+'">بتاريخ الخلاص</button></div>';
   if(HM.mode==='days')h+='<div class="hmprow"><span>متاح لي</span><input class="hminp" id="hmDays" type="number" min="1" max="90" value="'+(HM.days||7)+'" style="width:70px"><span>يوم</span></div>';
@@ -237,9 +243,7 @@ function hmRenderBody(){
    h+='<p class="hmsummary" style="margin-top:10px">🎉 خلصتي كل الأقسام — برافو عليكي!</p>';
   }
   h+='<p class="cap" id="hmMsg" style="margin-top:8px"></p></div>';
- }
- R.innerHTML=h;
-};
+return h;}
 function hmMsg(t){var m=document.getElementById('hmMsg');if(m)m.textContent=t;}
 function hmToday(){try{return todayKey();}catch(e){return hISO(new Date());}}
 function hFbCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(e){}}
