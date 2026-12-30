@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Dr. Khadija (دكتورة خديجة), owner of "رفيق الدرب". All rights reserved. Owner: https://t.me/+F166KQqr9IU1YjVk . No copying, redistribution or claiming as your own without written permission. -->
+<html lang="ar" dir="rtl">
+<head>
+<base href="/test/">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4f47">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4f47">
+<title>رفيق الدرب</title>
+<link rel="stylesheet" href="css/01-app-base.css">
+<link rel="stylesheet" href="css/02-reminder-sounds.css">
+<link rel="stylesheet" href="css/03-adhkar.css">
+<link rel="stylesheet" href="css/04-timer.css">
+<link rel="stylesheet" href="css/05-dark.css">
+<link rel="stylesheet" href="css/06-tablet.css">
+<link rel="stylesheet" href="css/07-quran.css">
+<link rel="stylesheet" href="css/08-data-transfer.css">
+<link rel="stylesheet" href="css/09-teacher-camps.css">
+<link rel="stylesheet" href="css/10-focus-pill.css">
+<link rel="stylesheet" href="css/11-achievement.css">
+<link rel="stylesheet" href="css/12-himma.css">
+<link rel="stylesheet" href="css/13-counters.css">
+<link rel="stylesheet" href="css/14a-adhan.css">
+<link rel="stylesheet" href="css/14b-prayer.css">
+<link rel="stylesheet" href="css/14c-icons.css">
+<link rel="stylesheet" href="css/14d-tasks.css">
+<link rel="stylesheet" href="css/14e-error-book.css">
+<link rel="stylesheet" href="css/14f-sheet.css">
+<link rel="stylesheet" href="css/15-drawer.css">
+
+
+
+<script src="js/01-teacher-corner-camps.js"></script>
+</head>
+<body>
+<div id="rainDbg" style="display:none;position:fixed;bottom:72px;right:12px;left:12px;z-index:95;background:#20242a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
+<div id="splash">
+  <img class="slogo" src="icon-maskable-512.png" alt="">
+  <div class="sname">رفيق الدرب</div>
+  <div class="stag">مساعدتك للوصول للحلم</div>
+</div>
+<div id="ownerNote" style="display:none;margin:8px 12px 0;padding:10px 74px 10px 40px;background:#fff6dd;color:#4a3b10;border:1px solid #ecd9a0;border-radius:12px;font-size:14px;line-height:1.7;position:relative"><span>📢 الدكتورة خديجة (الأونر) مش هتبقى موجودة يوم الأحد ويوم الاتنين بسبب الإنترنت، وهتكون موجودة يوم التلات إن شاء الله.</span><button id="ownerNoteX" aria-label="إخفاء" style="position:absolute;top:6px;left:6px;border:none;background:transparent;font-size:20px;line-height:1;color:#4a3b10;padding:4px 8px">×</button></div>
+<main>
+<div id="tabSetup">
+  <h1>رفيق الدرب</h1>
+  <p class="fact">مساعدتك للوصول للحلم</p>
+  <p class="intro">تايمر بسيط للمذاكرة: بتختار الوقت والخلفية والخط، بيشجعك باقتباسات، بيسجّل دقايق مذاكرتك، وبتقيّم يومك في الآخر. بيشتغل من غير نت بعد أول تحميل.</p>
+
+  <section id="whoSection" style="display:none">
+    <p class="total" id="greeting"></p>
+    <button class="ghost" id="editWho">تغيير الاسم والحلم والنمط</button>
+  </section>
+
+  <section>
+    <h2>التعليمات</h2>
+    <div class="note"><b>إزاي بيشتغل التايمر</b>التايمر بيعدّ بالساعة الحقيقية، فلو خرجت من التطبيق أو قفلته ورجعت، هتلاقيه مكمّل عدّ صح. لو الوقت خلص وانت برّه، الجلسة بتتسجّل أول ما ترجع. تنبيه النهاية بيشتغل أضمن والتطبيق مفتوح. الوقف المؤقت مجاني ومش بيخصم حاجة، ولو أنهيت بدري من زرار "إنهاء بدري" بيتحسبلك ربع الوقت اللي ذاكرته بس. لما الوقت يخلص للآخر، الجلسة كاملة بتتسجّل.</div>
+  </section>
+
+  <section>
+    <h2>مهام الجلسة</h2>
+    <div class="taskadd">
+      <input class="field" id="taskInput" type="text" placeholder="اكتب المهمة، مثل: مراجعة الباب التاني" maxlength="80">
+      <button id="taskAddBtn">ضيف</button>
+    </div>
+    <div id="taskList"></div>
+    <p class="cap">لازم ضيف مهمة واحدة على الأقل قبل ما تبدأ التايمر.</p>
+  </section>
+
+  <section>
+    <h2>الوقت</h2>
+    <span class="lbl">اختيارات سريعة بالدقايق</span>
+    <div class="chips" id="presets"></div>
+    <span class="lbl">أو حدّد بالدقيقة: <bdi id="minVal">25</bdi> دقيقة</span>
+    <input type="range" id="slider" min="1" max="120" value="25">
+    <p class="cap">السلايدر من دقيقة لحد ساعتين. لو عايز أكتر:</p>
+    <span class="lbl"><b>ادخل ساعاتك بنفسك</b> (لحد ١٢ ساعة)</span>
+    <div class="cdur" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;direction:rtl">
+      <label>ساعات <input type="number" id="cH" inputmode="numeric" min="0" max="12" step="1" style="width:74px;padding:8px;font-size:16px;border:1px solid var(--hair);border-radius:10px"></label>
+      <label>دقايق <input type="number" id="cM" inputmode="numeric" min="0" max="59" step="1" style="width:74px;padding:8px;font-size:16px;border:1px solid var(--hair);border-radius:10px"></label>
+      <button class="outline" id="cSet" type="button">تمام</button>
+    </div>
+    <p class="cap" id="cMsg" style="color:#b0455a"></p>
+  </section>
+
+  <section>
+    <h2>الشكل</h2>
+    <span class="lbl">الخلفية</span>
+    <div class="chips" id="themes"></div>
+    <span class="lbl">الخط</span>
+    <div class="chips" id="fonts"></div>
+    <span class="lbl">شكل التايمر</span>
+    <div class="chips" id="tstyles"></div>
+    <span class="lbl">شكل سلسلة الأيام</span>
+    <div class="chips" id="streakChips"></div>
+    <p class="cap">السلسلة بتعد الأيام اللي ورا بعض اللي ذاكرت فيها. اليوم بيتحسب لما تكمل جلسة كاملة للآخر، والإنهاء البدري مش بيحسب اليوم.</p>
+    <span class="lbl" id="avLbl" style="display:none">شكلك في كروت الغرف</span>
+    <div class="chips" id="avatarChips" style="display:none"></div>
+    <span class="lbl">الإضاءة</span>
+    <button class="outline" id="modeBtn">الوضع الليلي 🌙</button>
+  </section>
+
+
+
+  <section>
+    <h2>الإشعارات</h2>
+    <button class="outline" id="notifBtn">فعّل إشعار نهاية الوقت</button>
+    <p class="cap" id="notifMsg"></p>
+    <span class="lbl">الصوت</span>
+    <button class="outline" id="sndBtn">صوت الاحتفال: شغال 🎈</button>
+    <span class="lbl" style="margin-top:10px">صوت خلفية وقت المذاكرة</span>
+    <div class="chips" id="ambChips"></div>
+    <input type="range" id="ambVol" min="5" max="100" value="30" style="width:100%;margin-top:8px">
+    <p class="cap" id="ambMsg"></p>
+    <span class="lbl" style="margin-top:10px">الشاشة</span>
+    <button class="outline" id="wakeBtn">الشاشة صاحية وقت الجلسة: شغال ☀️</button>
+    <p class="cap" id="wakeMsg"></p>
+    <span class="lbl" style="margin-top:10px">الشغل بدون نت</span>
+    <p class="cap" id="offState" style="font-weight:700;font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid #cfd8d5;background:#f1f4f3;margin:6px 0">بنتأكد...</p>
+    <span class="lbl" style="margin-top:10px">التحديثات</span>
+    <button class="outline" id="updBtn">دوّر على تحديث</button>
+    <p class="cap" id="updMsg"></p>
+    <a class="outline" id="updDetails" href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">تفاصيل التحديثات</a>
+    <p class="cap">جروب تيليجرام فيه تفاصيل كل تحديث أول بأول. فتحه محتاج نت.</p>
+  </section>
+
+  <section>
+    <h2>سجل المذاكرة</h2>
+    <p class="total">مجموع النهارده: <bdi id="todayTotal">0</bdi> دقيقة</p>
+    <p class="cap">القايمة دي بتعرض آخر جلسات بس. كل أيامك القديمة محفوظة في التقويم في تبويب المراجعة 📈.</p>
+    <p class="cap">لو أنهيت الجلسة بدري، بيتحسبلك ربع اللي ذاكرته بس. الوقف المؤقت عادي ومش بيخصم حاجة.</p>
+    <div id="logWrap"><p class="cap" id="emptyLog">لسه مفيش جلسات متسجّلة. أول مرة يخلص فيها التايمر، هتتسجّل هنا.</p><div class="log" id="log" style="display:none"></div></div>
+    <button class="ghost" id="clearLog" style="display:none">امسح الجلسات الأخيرة من القايمة</button>
+</section>
+
+  <section>
+    <h2>قيّم يومك</h2>
+    <span class="lbl">إزاي كان يومك النهارده؟</span>
+    <div class="chips" id="ratings"></div>
+    <p class="cap" id="ratingMsg"></p>
+  </section>
+
+  <section>
+    <h2>ذاكر معانا 🏁</h2>
+    <div class="note"><b>مذاكرة على YPT (من غير دردشة)</b>لو حاب تذاكر وانت شايف ناس بتذاكر معاك، استخدم تطبيق YPT. اكتب مهامك هنا في رفيق الدرب، شغّل التايمر، وخلّي جلسة YPT جنبه. مفيش دردشة خالص، وباقي التطبيق بيشتغل من غير نت عادي.</div>
+    <span class="lbl" style="margin-top:14px">إزاي تستخدم YPT؟ (الفيديوهات بتشتغل من غير نت)</span>
+    <p class="cap">١) الأساسيات: سجّل موادك ومهامك وابدأ أول جلسة (٥ دقايق ونص)</p>
+    <button class="outline yptload" id="yptb1" data-v="1">شغّل الفيديو ▶</button>
+    <video class="ytpv" id="yptv1" controls playsinline preload="none" style="display:none"></video>
+    <p class="cap">٢) ظبط التطبيقات المسموحة وقت المذاكرة (دقيقة)</p>
+    <button class="outline yptload" id="yptb2" data-v="2">شغّل الفيديو ▶</button>
+    <video class="ytpv" id="yptv2" controls playsinline preload="none" style="display:none"></video>
+  </section>
+
+  <div class="note"><b>خصوصيتك</b>كل حاجة بتتسجّل على جهازك بس: الاسم، الحلم، الوقت، الشكل، المهام، السجل وتقييم اليوم. مفيش حساب، ولو مسحت بيانات المتصفح بتتمسح.<br><b>عدّاد الاستخدام 📊</b> بنعدّ كل جهاز مرة واحدة بس (كام جهاز فتح التطبيق)، من غير أي اسم ولا بيانات ولا كوكيز، ومش بنعرف مين فتح. شغّال بس لما يكون فيه نت.</div>
+
+  <footer style="margin-top:20px">الملف ده بيشتغل من غير نت بعد أول تحميل، ومن غير حساب ولا تسجيل. ابعته لأي حد زي ما هو.</footer>
+  <button class="goTimer" id="goTimer">جاهز؟ يلا للتايمر ⏱️</button>
+  <p class="cap" style="text-align:center">رفيق الدرب — الإصدار ٣٢</p>
+  <p class="cap" style="text-align:center;margin-top:6px">ملك وتطوير <a href="https://t.me/+F166KQqr9IU1YjVk" target="_blank" rel="noopener noreferrer">دكتورة خديجة (الأونر)</a></p>
+</div>
+
+<div id="tabExam" style="display:none">
+  <section>
+    <h2>عدّاد الامتحان ⏳</h2>
+    <p class="cap">اكتبي تاريخ الامتحان وعدد ساعات المحاضرات اللي لسه محتاجة تخلصيها، وأحسبلك كام ساعة في اليوم عشان تلحقي.</p>
+    <div class="taskadd">
+      <input type="date" class="field" id="exDate" style="max-width:170px">
+      <input type="number" class="field" id="exHours" inputmode="decimal" min="0" max="3000" step="0.5" placeholder="الساعات" style="max-width:110px">
+      <button id="exSave">احسب</button>
+    </div>
+    <div id="exOut"></div>
+    <p class="cap" id="exNote"></p>
+    <button class="outline" id="exClear" style="width:100%;margin-top:6px;display:none">امسح العدّاد</button>
+  </section>
+</div>
+
+<div id="tabPrayer" style="display:none">
+  <section>
+    <h2>مواقيت الصلاة 🕌</h2>
+    <p class="cap">بتتحسب على جهازك من إحداثيات المحافظة، من غير نت ولا باقة.</p>
+    <div class="ptopts">
+      <span class="lbl">المحافظة</span>
+      <select class="field" id="ptGov" aria-label="المحافظة"></select>
+      <span class="lbl">طريقة الحساب</span>
+      <select class="field" id="ptMethod" aria-label="طريقة الحساب"></select>
+    </div>
+    <div class="chips" id="ptAsr"><button class="chip" data-a="shafi">العصر: الجمهور</button><button class="chip" data-a="hanafi">العصر: الحنفي</button></div>
+    <div class="ptnow" id="ptNow"></div>
+    <div class="ptlist" id="ptList"></div>
+    <div class="adcard">
+      <div class="adrow">
+        <span class="adlab">الأذان عند دخول الوقت</span>
+        <label class="adsw"><input type="checkbox" id="adOn" aria-label="الأذان"><span class="tr"></span><span class="kn"></span></label>
+      </div>
+      <button class="adbtn" id="adPrev" type="button">اسمع الأذان</button>
+      <p class="adcap" id="adNote">بيشتغل والتطبيق مفتوح بس، والصوت بيتبع صوت الموبايل. وبعد ما يخلص بيشتغل دعاء «اللهم رب هذه الدعوة التامة» بصوت الشيخ الشعراوي. المصدر: إذاعة القرآن الكريم — تسجيل متداول للشيخ الشعراوي.</p>
+    </div>
+    <p class="cap" id="ptNote">الشروق مش صلاة، بس نهاية وقت الفجر. المواقيت بتفرق دقيقة أو دقيقتين عن المسجد، وده طبيعي.</p>
+  </section>
+</div>
+
+<div id="tabTimer" style="display:none">
+  <div class="panel" id="panel">
+    <div class="inner" id="tsInner">
+      <div class="tsTabs" id="tsTabs"><button type="button" data-tm="pomodoro" class="on">بومودورو</button><button type="button" data-tm="short">استراحة قصيرة</button><button type="button" data-tm="long">استراحة طويلة</button></div>
+      <div class="deco" id="deco"></div>
+      <div class="clock" id="clock">25:00</div>
+      <div class="tsStyleChips" id="tsStyleChips"></div>
+      <div class="tsBgChips" id="tsBgChips"></div>
+      <div class="tsStatus" id="tsStatus">وقت التركيز · ٢٥ دقيقة</div>
+      <div class="tsBoxes" id="tsBoxes">
+        <div class="tsBox"><b id="tsH">00</b><i>ساعة</i></div>
+        <div class="tsBox"><b id="tsM">25</b><i>دقيقة</i></div>
+        <div class="tsBox"><b id="tsS">00</b><i>ثانية</i></div>
+      </div>
+      <div class="tsBar"><i id="tsBarFill"></i></div>
+      <div class="tsCap">اهدى، ركّز، وسيب الإنجاز يتراكم</div>
+      <div id="hmDots" class="hmdots"></div>
+      <p id="hmDotsCap" class="hmdotscap"></p>
+      <div id="roadScene3" style="display:none">
+        <svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="r3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9fe0"/><stop offset="1" stop-color="#fde6c4"/></linearGradient>
+            <linearGradient id="r3road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8e97"/><stop offset=".5" stop-color="#555862"/><stop offset="1" stop-color="#34363e"/></linearGradient>
+            <linearGradient id="r3grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5cf9b"/><stop offset="1" stop-color="#3a7345"/></linearGradient>
+          </defs>
+          <rect width="400" height="98" fill="url(#r3sky)"/>
+          <circle cx="310" cy="46" r="15" fill="#fff6cf" opacity=".95"/>
+          <ellipse cx="90" cy="38" rx="30" ry="8" fill="#fff" opacity=".75"/><ellipse cx="120" cy="32" rx="20" ry="7" fill="#fff" opacity=".75"/><ellipse cx="250" cy="24" rx="26" ry="6" fill="#fff" opacity=".6"/>
+          <path d="M0,98 L50,66 L100,90 L145,72 L200,98 L255,64 L310,88 L360,68 L400,98 Z" fill="#a7bdd2"/>
+          <path d="M0,98 L70,80 L130,96 L200,98 L280,82 L340,96 L400,84 L400,98 Z" fill="#8aa7a0"/>
+          <rect y="98" width="400" height="192" fill="url(#r3grass)"/>
+          <polygon points="196,98 204,98 440,290 -40,290" fill="#b9a98a"/>
+          <polygon points="196,98 204,98 396,290 4,290" fill="url(#r3road)"/>
+          <polygon points="196,98 197.5,98 30,290 8,290" fill="#e6c34a"/>
+          <polygon points="204,98 202.5,98 370,290 392,290" fill="#e6c34a"/>
+          <polygon points="197,98 203,98 215,150 185,150" fill="#fff" opacity=".12"/>
+          <g transform="translate(150,100) scale(0.45)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#3f7d45"/><circle cx="-6" cy="-20" r="9" fill="#4d8f52"/><circle cx="7" cy="-21" r="9" fill="#4d8f52"/></g><g transform="translate(250,100) scale(0.45)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#3f7d45"/><circle cx="-6" cy="-20" r="9" fill="#4d8f52"/><circle cx="7" cy="-21" r="9" fill="#4d8f52"/></g><g transform="translate(110,112) scale(0.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#38753f"/><circle cx="-6" cy="-20" r="9" fill="#47874c"/><circle cx="7" cy="-21" r="9" fill="#47874c"/></g><g transform="translate(292,112) scale(0.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#38753f"/><circle cx="-6" cy="-20" r="9" fill="#47874c"/><circle cx="7" cy="-21" r="9" fill="#47874c"/></g><g transform="translate(52,140) scale(1.1)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2f6a38"/><circle cx="-6" cy="-20" r="9" fill="#3e7c46"/><circle cx="7" cy="-21" r="9" fill="#3e7c46"/></g><g transform="translate(352,140) scale(1.1)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2f6a38"/><circle cx="-6" cy="-20" r="9" fill="#3e7c46"/><circle cx="7" cy="-21" r="9" fill="#3e7c46"/></g><g transform="translate(12,190) scale(1.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2a6032"/><circle cx="-6" cy="-20" r="9" fill="#386f40"/><circle cx="7" cy="-21" r="9" fill="#386f40"/></g><g transform="translate(392,190) scale(1.7)"><rect x="-2" y="-14" width="4" height="14" fill="#5b4330"/><circle cx="0" cy="-26" r="13" fill="#2a6032"/><circle cx="-6" cy="-20" r="9" fill="#386f40"/><circle cx="7" cy="-21" r="9" fill="#386f40"/></g>
+          <g>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+            <polygon class="r3stripe" points="198.5,98 201.5,98 204,170 196,170" fill="#f5f5f5"/>
+          </g>
+          <g id="r3goal">
+            <line x1="200" y1="98" x2="200" y2="54" stroke="#fff" stroke-width="3"/>
+            <path d="M200,54 L226,61 L200,69 Z" fill="#e9c46a"/>
+            <text x="200" y="49" font-size="14" text-anchor="middle">⭐</text>
+            <text id="dreamLabel3" x="200" y="114" font-size="12" fill="#fff" text-anchor="middle" style="text-shadow:0 1px 5px rgba(0,0,0,.8)"></text>
+          </g>
+          <g transform="translate(200,262)"><g class="fig3" id="figGirl3">
+              <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".28"/>
+              <path d="M-15,-64 L-1,-64 L-2,-8 L-16,-8 Z" fill="#3f5a8a"/>
+              <path d="M1,-64 L15,-64 L17,-8 L3,-8 Z" fill="#3f5a8a"/>
+              <path d="M-1,-64 L1,-64 L1.5,-30 L-1.5,-30 Z" fill="#000" opacity=".25"/>
+              <path d="M-18,-8 h16 l1,8 h-20 z" fill="#f4f4f4"/>
+              <path d="M3,-8 h16 l2,8 h-19 z" fill="#f4f4f4"/>
+              <path d="M-20,-124 Q0,-132 20,-124 L17,-60 Q0,-55 -17,-60 Z" fill="#d8789a"/>
+              <path d="M0,-128 L0,-58" stroke="#a8567a" stroke-width="1.5" opacity=".55"/>
+              <path d="M-20,-124 Q-4,-130 0,-128 L0,-58 Q-8,-56 -17,-60 Z" fill="#fff" opacity=".07"/>
+              <path d="M2,-128 L20,-124 L17,-60 Q8,-56 2,-58 Z" fill="#000" opacity=".16"/>
+              
+              <path d="M-19,-122 Q-30,-100 -27,-70" fill="none" stroke="#d8789a" stroke-width="10" stroke-linecap="round"/>
+              <path d="M19,-122 Q30,-100 27,-72" fill="none" stroke="#d8789a" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-27" cy="-65" r="5" fill="#f0c19c"/><circle cx="27" cy="-67" r="5" fill="#e8b78f"/>
+              <rect x="-5" y="-136" width="10" height="12" fill="#e8b78f"/>
+              <ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f0c19c"/>
+              <ellipse cx="-12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/><ellipse cx="12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/>
+              <path d="M-13,-146 Q-14,-163 0,-163 Q14,-163 13,-146 Q12,-136 0,-134 Q-12,-136 -13,-146 Z" fill="#4a2f22"/><path d="M-4,-160 Q2,-164 6,-158" stroke="#6b4533" stroke-width="2" fill="none"/><path d="M0,-156 Q22,-150 16,-124 Q14,-112 8,-104 Q10,-122 6,-136 Z" fill="#4a2f22"/><rect x="-2" y="-158" width="6" height="4" rx="2" fill="#e8a0b4" transform="rotate(20 1 -156)"/>
+              
+            </g></g><g transform="translate(200,262)"><g class="fig3" id="figBoy3">
+              <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".28"/>
+              <path d="M-15,-64 L-1,-64 L-2,-8 L-16,-8 Z" fill="#2f333d"/>
+              <path d="M1,-64 L15,-64 L17,-8 L3,-8 Z" fill="#2f333d"/>
+              <path d="M-1,-64 L1,-64 L1.5,-30 L-1.5,-30 Z" fill="#000" opacity=".25"/>
+              <path d="M-18,-8 h16 l1,8 h-20 z" fill="#222"/>
+              <path d="M3,-8 h16 l2,8 h-19 z" fill="#222"/>
+              <path d="M-20,-124 Q0,-132 20,-124 L17,-60 Q0,-55 -17,-60 Z" fill="#3d5a80"/>
+              <path d="M0,-128 L0,-58" stroke="#2a4060" stroke-width="1.5" opacity=".55"/>
+              <path d="M-20,-124 Q-4,-130 0,-128 L0,-58 Q-8,-56 -17,-60 Z" fill="#fff" opacity=".07"/>
+              <path d="M2,-128 L20,-124 L17,-60 Q8,-56 2,-58 Z" fill="#000" opacity=".16"/>
+              <rect x="-17" y="-64" width="34" height="3" fill="#1b1b1b" opacity=".6"/>
+              <path d="M-19,-122 Q-30,-100 -27,-70" fill="none" stroke="#3d5a80" stroke-width="10" stroke-linecap="round"/>
+              <path d="M19,-122 Q30,-100 27,-72" fill="none" stroke="#3d5a80" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-27" cy="-65" r="5" fill="#f0c19c"/><circle cx="27" cy="-67" r="5" fill="#e8b78f"/>
+              <rect x="-5" y="-136" width="10" height="12" fill="#e8b78f"/>
+              <ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f0c19c"/>
+              <ellipse cx="-12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/><ellipse cx="12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/>
+              <path d="M-13,-147 Q-14,-163 0,-163 Q14,-163 13,-147 Q12,-141 8,-139 L-8,-139 Q-12,-141 -13,-147 Z" fill="#2a2420"/>
+              
+            </g></g><g transform="translate(200,262)"><g class="fig3" id="figNeut3">
+              <ellipse cx="0" cy="2" rx="30" ry="6" fill="#000" opacity=".28"/>
+              <path d="M-15,-64 L-1,-64 L-2,-8 L-16,-8 Z" fill="#16171b"/>
+              <path d="M1,-64 L15,-64 L17,-8 L3,-8 Z" fill="#16171b"/>
+              <path d="M-1,-64 L1,-64 L1.5,-30 L-1.5,-30 Z" fill="#000" opacity=".25"/>
+              <path d="M-18,-8 h16 l1,8 h-20 z" fill="#0a0a0a"/>
+              <path d="M3,-8 h16 l2,8 h-19 z" fill="#0a0a0a"/>
+              <path d="M-20,-124 Q0,-132 20,-124 L17,-60 Q0,-55 -17,-60 Z" fill="#16171b"/>
+              <path d="M0,-128 L0,-58" stroke="#000" stroke-width="1.5" opacity=".55"/>
+              <path d="M-20,-124 Q-4,-130 0,-128 L0,-58 Q-8,-56 -17,-60 Z" fill="#fff" opacity=".07"/>
+              <path d="M2,-128 L20,-124 L17,-60 Q8,-56 2,-58 Z" fill="#000" opacity=".16"/>
+              <path d="M-17,-60 Q0,-54 17,-60 L17,-56 Q0,-50 -17,-56 Z" fill="#0a0a0a"/>
+              <path d="M-19,-122 Q-30,-100 -27,-70" fill="none" stroke="#16171b" stroke-width="10" stroke-linecap="round"/>
+              <path d="M19,-122 Q30,-100 27,-72" fill="none" stroke="#16171b" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-27" cy="-65" r="5" fill="#f0c19c"/><circle cx="27" cy="-67" r="5" fill="#e8b78f"/>
+              <rect x="-5" y="-136" width="10" height="12" fill="#e8b78f"/>
+              <ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f0c19c"/>
+              <ellipse cx="-12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/><ellipse cx="12" cy="-145" rx="2.5" ry="4" fill="#e8b78f"/>
+              <path d="M-13,-147 Q-14,-163 0,-163 Q14,-163 13,-147 Q12,-141 8,-139 L-8,-139 Q-12,-141 -13,-147 Z" fill="#1f1b18"/>
+              <path d="M-5,-130 L0,-126 L5,-130" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M-20,-124 L-6,-129 L0,-90 L-8,-60 L-17,-60 Z" fill="#000" opacity=".25"/>
+            </g></g>
+        </svg>
+        <p class="dist" id="distText3"></p>
+      </div>
+      <div id="roadScene" style="display:none">
+        <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,150 Q100,128 200,140 T400,132 L400,210 L0,210 Z" fill="rgba(0,0,0,.22)"/>
+          <line x1="0" y1="178" x2="400" y2="178" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-dasharray="20 20" class="road-dash"/>
+          <g id="terrain"></g>
+          <g id="goalGroup">
+            <line x1="34" y1="150" x2="34" y2="96" stroke="#fff" stroke-width="4"/>
+            <path d="M34,96 L74,106 L34,118 Z" fill="#e9c46a"/>
+            <text x="34" y="88" font-size="20" text-anchor="middle">⭐</text>
+            <text id="dreamLabel" x="38" y="168" font-size="14" fill="#fff" text-anchor="middle" style="text-shadow:0 1px 6px rgba(0,0,0,.6)"></text>
+          </g>
+          <g id="runnerGroup">
+            <g class="fig fig-run" id="figGirl">
+              <path d="M-9,-38 a10,10 0 0,1 20,0 l1,7 -4,-2 -1,-4 -7,-1 -6,2 -2,5 z" fill="#4a3226"/>
+              <path d="M8,-46 l6,-7 3,7 z M14,-44 l7,-4 -1,8 z" fill="#e8a0b4"/>
+              <circle cx="1" cy="-32" r="10" fill="#ffd9b3"/>
+              <path d="M-8,-22 L10,-22 L15,6 L-13,6 Z" fill="#c2708e"/>
+              <line x1="-6" y1="-18" x2="-16" y2="-6" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="8" y1="-18" x2="16" y2="-9" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="-6" y1="6" x2="-16" y2="24" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+              <line x1="7" y1="6" x2="12" y2="22" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="-17" cy="26" r="3.4" fill="#fff"/>
+              <circle cx="13" cy="24" r="3.4" fill="#fff"/>
+            </g>
+            <g class="fig fig-run" id="figBoy">
+              <path d="M-9,-36 a10,10 0 0,1 20,0 l0,3 -20,0 z" fill="#2c2c34"/>
+              <circle cx="1" cy="-32" r="10" fill="#ffd9b3"/>
+              <rect x="-8" y="-22" width="18" height="18" rx="5" fill="#3d5a80"/>
+              <line x1="-6" y1="-18" x2="-16" y2="-6" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="8" y1="-18" x2="16" y2="-9" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="-7" y="-4" width="16" height="10" rx="3" fill="#2b3a55"/>
+              <line x1="-4" y1="6" x2="-16" y2="24" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+              <line x1="6" y1="6" x2="12" y2="22" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="-17" cy="26" r="3.4" fill="#fff"/>
+              <circle cx="13" cy="24" r="3.4" fill="#fff"/>
+            </g>
+            <g class="fig fig-run" id="figNeut">
+              <circle cx="1" cy="-32" r="10" fill="#ffd9b3"/>
+              <path d="M-9,-36 a10,10 0 0,1 20,0 l0,2 -20,0 z" fill="#5a5248"/>
+              <path d="M-8,-22 L10,-22 L12,4 L-10,4 Z" fill="#5f8a6e"/>
+              <line x1="-6" y1="-18" x2="-16" y2="-6" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="8" y1="-18" x2="16" y2="-9" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="-5" y1="4" x2="-16" y2="24" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+              <line x1="7" y1="4" x2="12" y2="22" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="-17" cy="26" r="3.4" fill="#fff"/>
+              <circle cx="13" cy="24" r="3.4" fill="#fff"/>
+            </g>
+          </g>
+        </svg>
+        <p class="dist" id="distText"></p>
+      </div>
+      <div class="streak" id="streakBox">
+        <span class="streakpill"><span id="streakIcon"></span><bdi class="streaknum" id="streakNum">٠</bdi></span>
+        <span class="streakcap" id="streakCap"></span>
+      </div>
+      <p class="quote" id="quote"></p>
+      <button id="exPill" class="expill" style="display:none"></button>
+      <div class="tsScenes" id="tsScenes"></div>
+      <button id="fsPill" class="fspill" type="button" aria-haspopup="dialog"><span class="ic sm" data-ic="sound-on"></span><span id="fsPillTxt">صوت التركيز</span></button>
+    <div id="subjBox" style="margin:8px 0 12px">
+      <span class="lbl">المادة</span>
+      <div class="chips" id="subjChips"></div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <input class="field" id="subjNew" type="text" placeholder="مادة تانية؟ اكتبيها" maxlength="24" style="flex:1">
+        <button class="outline" id="subjAdd" type="button">ضيف</button>
+      </div>
+      <p class="cap" id="subjToday" style="margin:8px 0 0"></p>
+    </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="startBtn">ابدأ</button>
+        <button class="btn btn-secondary" id="earlyBtn" style="display:none">إنهاء بدري</button>
+        <button class="btn btn-secondary" id="resetBtn">من الأول</button>
+        <button class="btn btn-secondary" id="quoteBtn">اقتباس جديد</button>
+      </div>
+      <p class="hint" id="startHint" style="display:none">ضيف مهمة من تبويب الإعداد الأول عشان تبدأ (اضغط هنا).</p>
+    </div>
+  </div>
+  <div class="note" id="brkCard" style="display:none;margin-top:12px">
+    <b>وقت الاستراحة ☕</b>
+    <span id="brkTxt"></span>
+    <div id="brkOfferBtns" style="display:flex;gap:8px;margin-top:8px">
+      <button class="gbtn" id="brkGo">ابدأ الاستراحة</button>
+      <button class="outline" id="brkSkip">مش دلوقتي</button>
+    </div>
+    <div id="brkRunBox" style="display:none;margin-top:8px;text-align:center">
+      <div id="brkClock" style="font-size:34px;font-weight:700;letter-spacing:1px">0:00</div>
+      <button class="outline" id="brkEnd" style="margin-top:6px">إنهاء الاستراحة بدري</button>
+    </div>
+  </div>
+  <div class="note" id="brkAsk" style="display:none;margin-top:12px">
+    <b>رجعتِ من الاستراحة ☕</b>
+    <p class="cap" id="brkAskTxt" style="margin:6px 0">كنتي فين وعملتي إيه؟ اكتبيها بسرعة، هتتحفظ مع يومك.</p>
+    <div class="chips" id="brkAskChips"></div>
+    <input class="field" id="brkAskIn" type="text" placeholder="مثال: صليت واتكلمت مع ماما" maxlength="120" style="margin-top:8px">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="gbtn" id="brkAskSave" type="button">احفظ</button>
+      <button class="outline" id="brkAskSkip" type="button">تخطي</button>
+    </div>
+    <p class="cap" id="brkAskList" style="margin:8px 0 0"></p>
+  </div>
+</div>
+
+</div>
+
+<div id="tabReview" style="display:none">
+  <h1>المراجعة</h1>
+  <p class="fact">المهام اللي خلصتها يوم بيوم</p>
+  <p class="intro">الرسم ده بيعدّ المهام اللي علّمت عليها ✓ كل يوم، مش وقت المذاكرة، عشان تشوف إذا كنت طالع ولا نازل.</p>
+  <p style="margin:0 0 14px"><button class="outline" id="achBtn" type="button" style="width:100%">🎉 كارت إنجاز النهارده</button></p>
+  <section>
+    <div class="chips" id="rangeSeg"></div>
+    <div class="chips" style="margin-top:-6px"><button class="chip sel" id="rvSegT">✓ المهام</button><button class="chip" id="rvSegH">⏱ الساعات</button></div>
+    <div id="rvSwipe">
+      <div id="rvTasks">
+        <div class="chart" id="chart"></div>
+        <div class="chartlbl" id="chartLbl"></div>
+      </div>
+      <div id="rvHours" style="display:none">
+        <div class="chart" id="hchart"></div>
+        <div class="chartlbl" id="hchartLbl"></div>
+        <div class="note" id="hDayMsg" style="margin-top:10px;display:none"></div>
+      </div>
+    </div>
+    <p class="cap" id="rvSwipeHint" style="text-align:center;margin:6px 0 0;display:none">قلّب بصباعك بين المهام والساعات ⇄</p>
+  </section>
+  <section>
+    <div class="note" id="trendMsg"></div>
+  </section>
+</div>
+<div id="tabCal" style="display:none">
+  <h1>التقويم 📅</h1>
+  <section id="calSec">
+    <p class="cap">دوس على أي يوم تشوف ذاكرت إيه فيه. اليوم اللي فيه مذاكرة بيتلوّن، وكل ما ذاكرت أكتر اللون بيغمق.</p>
+    <div class="calnav"><button class="calbtn" id="calPrev" aria-label="الشهر اللي قبله">›</button><b id="calTitle"></b><button class="calbtn" id="calNext" aria-label="الشهر اللي بعده">‹</button></div>
+    <div class="calgrid" id="calHead"></div>
+    <div class="calgrid" id="calGrid"></div>
+    <div class="note" id="calDetail" style="margin-top:12px"></div>
+  </section>
+</div>
+<div id="tabHimma" style="display:none">
+  <h1>خلّص بدري 🏁</h1>
+  <p class="cap">متأخرة في محاضرات يوتيوب؟ علّمي على اللي خلصتيه، ووزّعي الباقي على أيامك. الفيديوهات بتشتغل جوه التطبيق — والتشغيل محتاج نت.</p>
+  <div id="hmRoot"></div>
+  <div id="tcRoot"></div>
+</div>
+<div id="tabCamps" style="display:none">
+  <h1>المعسكرات 🏕️</h1>
+  <p class="cap">معسكرات وورش المدرّسين، مرتّبة بالمادة وبالباب. دوس على المادة، بعدين على الباب، تلاقي اللي عليه. الفيديوهات بتشتغل جوه التطبيق — والتشغيل محتاج نت.</p>
+  <div id="cpRoot"></div>
+</div>
+<div id="tabMushaf" style="display:none">
+  <section>
+    <h2>اقرأ كتاب ربك 📖</h2>
+    <div id="mWird" data-gk></div>
+    <div class="mtop">
+      <button id="mIdxBtn"><span class="ic sm" data-ic="list"></span> الفهرس</button>
+      <button id="mBm">🔖 علّمي الصفحة</button>
+      <button id="mZoom">🔍 ١×</button>
+    </div>
+    <div id="mWrap"><div id="mMsg">بيتحمّل…</div><img id="mImg" alt="صفحة من المصحف" style="display:none"></div>
+    <div class="mnav"><button id="mNext">◀ التالية</button><div id="mPg"></div><button id="mPrev">السابقة ▶</button></div>
+    <p class="cap" style="text-align:center">مصحف المدينة النبوية، مجمع الملك فهد لطباعة المصحف الشريف. النص زي ما هو من غير أي تعديل.</p>
+    <div class="note" style="margin-top:10px"><b>للقراءة من غير نت</b>
+      <span id="mDlTxt"></span>
+      <div id="mDl"><i></i></div>
+      <button class="outline" id="mDlBtn" style="width:100%;margin-top:8px">⬇ نزّلي المصحف (~٩٥ ميجا)</button>
+    </div>
+    <div class="note" style="margin-top:10px"><b>ورد القراءة اليومي</b>
+      عيّني وقت، ولما تفتحي التطبيق بعد الوقت ده هيفكّرك مرة واحدة في اليوم. (التنبيه من برّه التطبيق لسه مش شغّال.)
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><input type="time" id="mWTime" class="field" style="flex:1"><label><input type="checkbox" id="mWOn"> شغّال</label></div>
+    </div>
+  </section>
+  <div id="mIdx"><div class="sheet"><div class="tabs"><button data-k="s" class="sel">السور</button><button data-k="j">الأجزاء</button><button data-k="h">الأحزاب</button><button data-k="b">علاماتي</button></div><div id="mList" data-gk></div><button class="outline" id="mIdxX" style="margin:8px 0 0">إغلاق</button></div></div>
+</div>
+<div id="tabTasks" style="display:none">
+  <section style="padding-bottom:0"><h2>مهامي 📚</h2><p class="cap">دوسي على اسم المهمة تفتحلها تايمرها الخاص. تايمر واحد بس شغال في نفس الوقت: لما تفتحي مهمة تانية، التايمر الشغال بيقف ومكانه بيتحفظ.</p></div>
+</div>
+<div id="tabGuide" style="display:none"><section><h2>ازاي أشغّل التذكيرات 🔔</h2><p class="cap">اتبعي الخطوات دي بالترتيب عشان الإشعارات توصلك.</p><h3 style="margin:14px 0 6px">أولًا: شغّلي إشعارات Chrome</h3><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>١.</b> دوّسي مطوّلًا (اضغطي واستني) على أيقونة Chrome في الشاشة الرئيسية.</p><img src="./guide/g1.jpg" alt="خطوة ١" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٢.</b> هتطلعلك قايمة. اختاري «تفاصيل التطبيق» (عليها دايرة حمرا).</p><img src="./guide/g2.jpg" alt="خطوة ٢" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٣.</b> في صفحة Chrome اختاري «الإشعارات» (عليها دايرة حمرا).</p><img src="./guide/g3.jpg" alt="خطوة ٣" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٤.</b> هتلاقي مفاتيح الإشعارات. اتأكدي إن «السماح بالإشعارات» شغّال.</p><img src="./guide/g4.jpg" alt="خطوة ٤" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><div class="gstep" style="margin:12px 0"><p style="margin:0 0 6px"><b>٥.</b> دوري على موقع toka-timer.github.io وتأكدي إن المفتاح اللي جنبه شغّال، وعليه جرس.</p><img src="./guide/g5.jpg" alt="خطوة ٥" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></div><h3 style="margin:18px 0 6px">ثانيًا: الفيديوهات (شرح بالصوت والصورة)</h3><p class="cap">الفيديوهات دي جزء أساسي من الشرح. كل فيديو مش بيتحمّل غير لما تدوسي تشغيل، وحجمه مكتوب على الزرار.</p><div class="gvid" style="margin:14px 0"><p style="margin:0 0 4px"><b>إزاي تضيفي مهمة في Google Calendar</b></p><p class="cap" style="margin:0 0 6px">من زرار التقويم اللي جنب المهمة، وبعدين تحفظيها في تطبيق التقويم.</p><div class="gbox" data-v="v1"><img src="./guide/v1.jpg" alt="" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"><button class="gbtn gplay" data-v="v1" style="display:block;margin:8px auto 0">▶ شغّلي الفيديو (٥٫٠ ميجا، ٢:١٨)</button></div></div><div class="gvid" style="margin:14px 0"><p style="margin:0 0 4px"><b>إزاي تضبطي تذكير من التطبيق</b></p><p class="cap" style="margin:0 0 6px">افتحي القايمة، اختاري «تذكيراتي»، اكتبي التذكير، اختاري الوقت، وأضيفيه. وبعدها زرار التقويم والمهام.</p><div class="gbox" data-v="v2"><img src="./guide/v2.jpg" alt="" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"><button class="gbtn gplay" data-v="v2" style="display:block;margin:8px auto 0">▶ شغّلي الفيديو (٧٫١ ميجا، ٠:٥٨)</button></div></div></section></div>
+<div id="tabAdhkar" style="display:none">
+  <section>
+    <h2>الأذكار 🤲</h2>
+    <p class="cap">كل حاجة تخص الذكر في مكان واحد: أذكار بتظهر والتطبيق مفتوح، أصوات تذكير قصيرة، وأذكار الصباح والمساء كاملة بصوت مشاري راشد العفاسي.</p>
+  </section>
+  <section>
+    <h3>أذكار أثناء فتح التطبيق</h3>
+    <button class="outline" id="dkrBtn">الأذكار: شغّالة ✓</button>
+    <p class="cap">كل ١٠ دقايق والتطبيق مفتوح بيظهر ذكر، وبيفضل لحد ما علامة ✓ تتضغط. بتظهر جوه التطبيق بس.</p>
+  </section>
+  <section>
+    <h3>أصوات تذكير</h3>
+    <button class="outline" id="zkBtn">أصوات التذكير: مقفولة</button>
+    <p class="cap">لما تتشغّل، بيطلع ذكر بصوت هادي كل شوية والتطبيق مفتوح، وتظهر تحته بطاقة صغيرة فيها الذكر. مقفولة في الأول عشان متضايقش حد.</p>
+    <span class="lbl">كل قد إيه</span>
+    <div class="chips" id="zkEvery"></div>
+    <span class="lbl">الأصوات — دوس على الصوت</span>
+    <div class="chips" id="zkSounds"></div>
+    <p class="cap" id="zkMsg">الأصوات بتتحمّل مرة واحدة وبتشتغل من غير نت بعد كده.</p>
+  </section>
+  <section>
+    <h3>أذكار الصباح والمساء</h3>
+    <button class="outline" id="azBtn">أذكار الصباح والمساء: مقفولة</button>
+    <p class="cap">لما تتشغّل، الصوت بيشتغل لوحده في الوقت المحدد والتطبيق مفتوح. لو التطبيق مقفول خالص، مش هيشتغل على الموقع.</p>
+    <div class="azrow">
+      <span class="lbl">أذكار الصباح</span>
+      <input type="time" class="aztime" id="azSabahT" value="05:30">
+      <button class="outline" id="azSabahP">اسمع</button>
+    </div>
+    <div class="azrow">
+      <span class="lbl">أذكار المساء</span>
+      <input type="time" class="aztime" id="azMasaaT" value="17:30">
+      <button class="outline" id="azMasaaP">اسمع</button>
+    </div>
+    <p class="cap" id="azMsg">أول ما تتشغّل بتنزّل مرة واحدة، وبعد كده بتشتغل من غير نت.</p>
+  </section>
+</div>
+<div id="tabRemind" style="display:none">
+  <section>
+    <h2>تذكيراتي ⏰</h2>
+    <p class="cap">اكتبي التذكير واختاري الوقت. بيظهرلك جوه التطبيق، ولو شغّلتي الإشعارات بيجيلك إشعار كمان.</p>
+    <div class="chips" id="rChips"><button data-l="ورد القرآن">📖 ورد القرآن</button><button data-l="المذاكرة">📚 المذاكرة</button><button data-l="الأذكار">🤲 الأذكار</button><button data-l="مراجعة اليوم">📝 مراجعة اليوم</button></div>
+    <div class="taskadd"><input class="field" id="rLbl" type="text" maxlength="50" placeholder="التذكير، مثل: مراجعة الفيزياء"><input type="time" class="field" id="rTime" value="20:00" style="max-width:120px"><button id="rAdd">ضيف</button></div>
+    <div id="rList"></div>
+    <button class="outline" id="rWird" style="width:100%;margin-top:10px">📜 ورد القرآن اليومي (من تبويب اقرأ كتاب ربك)</button>
+    <button class="outline" data-cal="wird" style="width:100%">📅 ورد القرآن في التقويم</button>
+    <p class="cap">زرار «📅 تقويم» بيفتحلك تطبيق التقويم بالتذكير جاهز، وإنتي بتدوسي حفظ بس. (لو التقويم ما اتفتحش، بيفتح في المتصفح.)</p>
+  </section>
+    <section>
+    <h2>إشعارات على الموبايل 🔔</h2>
+    <p class="cap" id="pStat">بيتأكد...</p>
+    <button class="outline" id="pWhat" style="width:100%;margin-bottom:8px">📋 إيه اللي شغّال دلوقتي؟</button>
+    <div class="rmbtns"><button id="pOn" style="background:var(--ink);color:#fff;border:none">🔔 شغّلي إشعارات التذكير</button><button id="pOff">🔕 وقّفي الإشعارات</button></div>
+    <details class="note"><summary><b style="display:inline">إزاي أشغّل الإشعارات؟ (خطوات)</b></summary>
+      <ol style="padding-inline-start:20px;margin:6px 0">
+        <li>افتحي التطبيق من كروم على أندرويد (أو سفاري على آيفون).</li>
+        <li>ثبّتيه على الشاشة الرئيسية: من قايمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية» (آيفون: زرار المشاركة ثم «إضافة إلى الشاشة الرئيسية»). وافتحيه من الأيقونة.</li>
+        <li>اضغطي «شغّلي إشعارات التذكير» فوق، ووافقي لما الموبايل يسألك عن السماح بالإشعارات.</li>
+        <li>ضيفي تذكير بميعاد فوق. لما يجي الميعاد هيوصلك إشعار حتى والتطبيق مقفول.</li>
+      </ol></details>
+    <details class="note"><summary><b style="display:inline">إزاي بيشتغل وإيه اللي بيتخزن؟</b></summary>
+      إشعار فاضي بيتبعت لجهازك في الميعاد، والتطبيق هو اللي بيكتب نص التذكير على جهازك. الخادم مش بيعرف أسماء التذكيرات ولا اسمك. بيتخزن عليه بس: عنوان تقني لجهازك + ميعاد كل تذكير + منطقتك الزمنية. بتقدري توقّفيه في أي وقت من الزرار وبيتمسح من الخادم.
+      <br>لازم: نت وقت الإرسال، التطبيق متثبّت على الشاشة الرئيسية، وإذن الإشعارات مسموح. على أندرويد مع توفير بطارية شديد ممكن الإشعار يتأخر أو ميوصلش. الإشعار بيوصل من خلال خدمة إشعارات جوجل.
+    </details>
+  </section>
+
+</div>
+<div id="remBan"></div>
+<div id="actSheet" style="position:fixed;inset-inline:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:16px;z-index:9999;display:none;max-height:75vh;overflow:auto"><b>التذكيرات الشغّالة دلوقتي</b><div id="actBody" style="margin:10px 0;font-size:14px;line-height:1.9"></div><div class="rmbtns"><button id="actSync" style="background:var(--ink);color:#fff;border:none">🔄 حدّثي المواعيد دلوقتي</button><button id="actX">قفل</button></div><p class="cap" id="actN"></p></div>
+<div id="calSheet"><b id="csT"></b><div class="cr"><input type="date" class="field" id="csD"><input type="time" class="field" id="csH"></div><div class="rmbtns"><button id="csGo" style="background:var(--ink);color:#fff;border:none">📅 افتحي التقويم</button><button id="csX">إلغاء</button></div><p class="cap" id="csN"></p></div>
+<div id="tabRooms" style="display:none">
+  <section>
+    <h2>ذاكر مع صاحبك 🤝</h2>
+    <p class="cap">غرفة مقفولة لحد ٨ أشخاص. كل واحد بيظهر بحالته بس: بيذاكر أو في استراحة (والاستراحة بتعد). فيه شات نصي بسيط جوه الغرفة، من غير صور ولا أسماء مهام.</p>
+    <span class="lbl">الاسم اللي هيظهر لأصحابك</span>
+    <input class="field" id="rmName" type="text" maxlength="20" placeholder="اسم أو لقب">
+    <div class="rmbtns"><button id="rmCreate" style="background:var(--ink);color:#fff;border:none">➕ اعملي غرفة</button></div>
+    <span class="lbl">ادخلي غرفة بالكود</span>
+    <div class="taskadd"><input class="field" id="rmCode" type="text" maxlength="8" placeholder="الكود" style="direction:ltr;text-transform:uppercase"><button id="rmJoin">ادخلي</button></div>
+    <p id="rmErr"></p>
+    <div id="rmList"></div>
+    <div id="rmChats"></div>
+    <div class="rmcard" id="pubBox">
+      <b>🌐 الغرف العامة</b>
+      <p class="cap">غرف عملها ناس تانية وخلّوها عامة. دوّري بالاسم أو بالمادة، ولو عجبتك ابعتيلهم طلب انضمام — صاحب الغرفة هو اللي بيقبل.</p>
+      <div class="taskadd"><input class="field" id="pubQ" type="text" maxlength="30" placeholder="اسم الغرفة أو المادة"><button id="pubGo">دوّري</button></div>
+      <p class="cap" id="pubMsg"></p>
+      <div id="pubList"></div>
+    </div>
+    <div class="rmcard" id="stBox"><b>📊 إحصائيات المذاكرة</b>
+      <p class="cap">تقويم بساعات مذاكرتك. ساعات أي حد في غرفتك بتظهر لو هو شغّل المشاركة من الغرفة دي — وإنتي كمان بتختاري لكل غرفة لوحدها.</p>
+      <div class="rmbtns"><button id="stOpen">📅 الإحصائيات</button></div>
+    </div>
+    <div class="note" style="margin-top:10px"><b>اقري قبل ما تدخلي</b>
+      الغرفة بتشتغل على سيرفر كلاود فلير بتاعنا (Durable Object)، مش اتصال مباشر بين الأجهزة. ده معناه: (١) الغرفة بتشتغل على سيرفر كلاود فلير (مش اتصال مباشر بين الأجهزة)، فالـIP بتاع جهازك مش بيبان لحد. بس حالتك ورسايلك بتعدّي على السيرفر وبتتخزن هناك لحد ما الغرفة تتمسح. (٢) على نت الموبايل ممكن الاتصال ميتمش أو يقطع، ودي مجرّبة بس على الكمبيوتر. (٣) لازم نت. حالتك (مذاكرة أو استراحة ووقتها) بتتحفظ على جهازك، فلو خرجتي من التطبيق ورجعتي المؤقت بيكمل من توقيته. لكن التحديث الحي لصاحبك محتاج التطبيق مفتوح ومتصل: لو الموبايل وقّف التطبيق في الخلفية، صاحبك هيشوف آخر حالة معروفة مع تنبيه إنها مش متحدثة لحد ما ترجعي. (٤) حد الـ٨ أعضاء بيتفرض من السيرفر، بس اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لناس تعرفيهم. (٥) اللي بيعرف الكود يقدر يدخل، فمتبعتيش الكود إلا لصاحبك.
+    </div>
+  </section>
+</div>
+<div id="stOv" style="display:none"></div>
+<div id="tabQuran" style="display:none">
+  <section>
+    <h2>القرآن الكريم 📖</h2>
+    <p class="cap">تلات قرّاء: الحصري، والمنشاوي، وإسلام صبحي. اختاري القارئ من فوق، وتطلعلك سوره من الفاتحة للناس بالترتيب. كل سورة كاملة.</p>
+    <div class="qrecs" id="qRecs">
+      <button class="qrec" data-r="husary"><span class="qri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.4" width="13.6" height="15.6" rx="2" fill="currentColor"/><path d="M8.5 9h6M8.5 12.2h6M8.5 15.4h3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>الحصري</span></button>
+      <button class="qrec" data-r="minshawi"><span class="qri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 19V10.8a5.8 5.8 0 0 1 11.6 0V19z" fill="currentColor"/><path d="M9.9 19v-8a2.1 2.1 0 0 1 4.2 0v8z" fill="#fff" opacity=".9"/><rect x="4.4" y="18.6" width="15.2" height="2.1" rx="1.05" fill="currentColor"/></svg></span><span>المنشاوي</span></button>
+      <button class="qrec" data-r="sobhi"><span class="qri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.3" y="3.2" width="5.4" height="9.6" rx="2.7" fill="currentColor"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 17.2v3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>إسلام صبحي</span></button>
+    </div>
+    <p class="cap">مفيش حاجة بتتنزّل لوحدها. دوسي ⬇ على السورة اللي عايزاها وهتفضل على جهازك وتشتغل من غير نت. ▶ من غير تنزيل بتسمع بالنت.</p>
+    <label class="lbl">صوت القرآن (غير صوت المطر)</label>
+    <input type="range" id="qVol" min="0" max="100" step="5" style="width:100%">
+    <button class="outline" id="qAll" style="margin-top:10px;width:100%"></button>
+    <p class="cap" id="qStore"></p>
+    <p class="cap" id="qMsg" style="color:#b0455a"></p>
+    <details class="note" style="margin:10px 0"><summary><b>القرآن بيقف لما أخرج من التطبيق؟ 🔋</b></summary>
+      <p class="cap">موفّر البطارية في بعض الموبايلات بيقفل التطبيق في الخلفية، والتطبيق نفسه مش بيقدر يغيّر ده. من إعدادات الموبايل: <b>الإعدادات ← التطبيقات ← Chrome (أو اسم التطبيق لو مثبّتاه) ← البطارية ← غير مقيّد (Unrestricted)</b>. ده الاسم في سامسونج. في إنفينكس الخطوات قريبة بس الأسماء بتختلف (دوري على "البطارية" أو "تشغيل في الخلفية" لـ Chrome وسيبيه مسموح). ومتمسحيش التطبيق من الشاشة الأخيرة.</p>
+    </details>
+    <div id="qList"></div>
+  </section>
+</div>
+
+<div id="tabHudoo" style="display:none">
+  <section>
+    <h2>ركن هدوء 🌿</h2>
+    <p class="cap" id="hdDate"></p>
+    <div class="note hdq" id="hdQ"></div>
+    <label class="lbl" id="hdLbl"></label>
+    <textarea id="hdNote" maxlength="4000"></textarea>
+    <p class="cap" id="hdSaved" style="min-height:20px"></p>
+    <div class="note" style="margin-top:14px"><b id="hdHistT">إجاباتي اللي فاتت</b><div id="hdHist"></div></div>
+    <p class="cap" style="margin-top:10px">سؤال جديد كل يوم. تقدري تعدّلي إجابة النهارده لحد آخر اليوم، وبعد كده بتتقفل وتفضل للقراءة بس. كل اللي بتكتبيه بيتحفظ على جهازك بس ومبيروحش لأي مكان.</p>
+  </section>
+</div>
+<div id="tabDeen" style="display:none">
+  <section>
+    <h2>اعرف دينك أكتر 📖</h2>
+    <p class="cap">بتشغّلي الحلقة جوا التطبيق نفسه من غير ما تروحي لصفحة يوتيوب، فمفيش ريلز ولا اقتراحات من برّه. لازم نت، ومفيش حاجة بتشتغل لوحدها ولا بتتنزّل: الفيديو مبيحمّلش غير لما تدوسي تشغيل، وبياخد من باقة النت زي أي فيديو.</p>
+    <div class="dcard">
+      <h3>السيرة النبوية ﷺ</h3>
+      <div class="by">أحمد عامر</div>
+      <p>سلسلة السيرة النبوية بأسلوب مبسّط، حلقة بعد حلقة (٢٦ فيديو)، وبيبدأ من الدرس الأول. تقدري تتنقلي بين الحلقات من جوا المشغّل.</p>
+      <button class="dlink dplay" data-yt="https://www.youtube.com/playlist?list=PLSSxr3Rf2_X2oKwiy4UhzIdj4ACzB6dee" data-src="https://www.youtube-nocookie.com/embed/LI99lWP1zac?playlist=LI99lWP1zac,A6_y0HuwSQw,nqpVIANGU-o,YdWK45slrqc,6SiKw-qQ6mk,GLvr-pYGLOs,aliwSuClQRI,dZ1EkPuj91w,Tl1NmCYk1G4,mvwhozvTKd8,SlBo6bmtuTI,GGFse7G6cAs,3rzbyI2_cvc,7spRnIahHk4,b7YVYhcQdfU,Pt2EEsFtf5Y,EWvAT3HcUic,2XJ1102-9rg,XPql-o9tQ0s,mbsTyEaQmJY,3MF0xKJ2DWo,9SX9K1csx28,TSkXmxSs-pA,ySswp1_bn4A,ZrcxE10HVoQ,k8CLspkQSEk&rel=0&playsinline=1&iv_load_policy=3">▶ شغّلي هنا</button>
+      <div class="dembed"></div>
+    </div>
+    <div class="dcard">
+      <h3>أصحاب رسول الله ﷺ</h3>
+      <div class="by">أحمد عامر</div>
+      <p>سلسلة عن حياة الصحابة، ٢١ درس (حوالي ٢٥ إلى ٥٠ دقيقة للدرس)، من بلال بن رباح لحد عبد الله بن عباس. بيبدأ من الدرس الأول.</p>
+      <button class="dlink dplay" data-yt="https://www.youtube.com/playlist?list=PLSSxr3Rf2_X1KkCTVpfCVEVcoY16ACSuf" data-src="https://www.youtube-nocookie.com/embed/ySLr9IF1tk8?playlist=ySLr9IF1tk8,5kE1cDeWpGM,QxtIaaOi590,tBSXW4IqUNo,tLvXPDdr5nI,_PB38MUvciY,LKYmm4ZB17M,BZVPulJrJ78,Op4PVZnnqxU,5Y-mytv4Ze4,ffhsdPiGBDk,iLFCIWAJunk,x7wcsjpV9g8,8RRTcpHGpHA,XJF5M3ECU5s,dZh6h2fV_9c,cSlK_VY3PrM,5uflf6xl3Ms,QryW5qlvAHg,7VQHkZEFjxA,n4mvgMHEP20&rel=0&playsinline=1&iv_load_policy=3">▶ شغّلي هنا</button>
+      <div class="dembed"></div>
+    </div>
+    <div class="dcard">
+      <h3>قصص القرآن</h3>
+      <div class="by">أحمد عامر</div>
+      <p>١٠ دروس (حوالي ٣٠ إلى ٦٥ دقيقة للدرس): ٦ دروس عن بلعام وأصحاب السبت وبقرة بني إسرائيل وطالوت وجالوت وقارون، وبعدها ٤ دروس في سورة الكهف (أهل الكهف، صاحب الجنتين، موسى والخضر، ذو القرنين).</p>
+      <button class="dlink dplay" data-yt="https://www.youtube.com/playlist?list=PLSSxr3Rf2_X09k084XozCL-GIIil-lC4V" data-src="https://www.youtube-nocookie.com/embed/ejBKVRYtY_s?playlist=ejBKVRYtY_s,rUc_dl7p1PM,_1UC5_LHFnw,TwhvAvi6iPY,vwhpFqfjQTo,DJkRjzccm3M,Atx8H_b-cbU,4HX5U5GRANY,Njm4uKwrdnI,L-EuGScpsgg&rel=0&playsinline=1&iv_load_policy=3">▶ شغّلي هنا</button>
+      <div class="dembed"></div>
+    </div>
+    <div class="dcard">
+      <h3>بودكاست فاهم</h3>
+      <div class="by">تقديم هلال السيد</div>
+      <p>حلقات مع متخصصين عن الدين والحياة من منظور إسلامي. بيشغّل أحدث الحلقات، وتقدري تختاري غيرها من جوا المشغّل.</p>
+      <button class="dlink dplay" data-yt="https://www.youtube.com/playlist?list=UUuIayeub56xP83u7u-_d-SQ" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UUuIayeub56xP83u7u-_d-SQ&rel=0&playsinline=1&iv_load_policy=3">▶ شغّلي هنا</button>
+      <div class="dembed"></div>
+    </div>
+    <div class="dcard">
+      <h3>بودكاست إيه المشكلة؟</h3>
+      <div class="by">د. محمد الغليظ، د. أمير منير، م. ياسر ممدوح</div>
+      <p>أسئلة الشباب في الدين والعلاقات وتحديات الحياة. بيشغّل أحدث الحلقات، وتقدري تختاري غيرها من جوا المشغّل.</p>
+      <button class="dlink dplay" data-yt="https://www.youtube.com/playlist?list=UUQ2X_YPmdjBOjVq6dLbO0pQ" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UUQ2X_YPmdjBOjVq6dLbO0pQ&rel=0&playsinline=1&iv_load_policy=3">▶ شغّلي هنا</button>
+      <div class="dembed"></div>
+    </div>
+    <p class="cap" id="deenOff" style="color:#b0455a"></p>
+  </section>
+</div>
+<div id="tabXfer" style="display:none">
+  <h1>نقل البيانات</h1>
+  <section>
+    <p class="cap">لو عندك تليفون وتابلت وعايزة نفس الحاجات في الاتنين: من الجهاز اللي فيه بياناتك دوسي «انقل بياناتي» وهيطلعلك كود طويل، خزّنيه في ملاحظة أو ابعتيها لنفسك، وعلى الجهاز التاني دوسي «استقبل بيانات» والزقي الكود. من غير نت ومن غير حساب.</p>
+    <button class="outline" id="xfSendBtn" style="width:100%">انقل بياناتي</button>
+    <button class="outline" id="xfRecvBtn" style="width:100%">استقبل بيانات</button>
+    <p class="cap">بيتنقل: الاسم والحلم، المهام، السلسلة، سجل المذاكرة، التقييم، الإعدادات، الأذكار، والسبورات (الرسم والملاحظات والورق). اللي مش بيتنقل: الصور والـPDF والتسجيلات اللي جوه السبورات، والقرآن اللي نزّلتيه — دول بيفضلوا على الجهاز القديم، والقرآن بيتنزّل تاني على الجديد.</p>
+  </section>
+
+</div>
+
+</main>
+
+<div class="qmini" id="qMini"><button class="qb" id="qMiniP">▶</button><span class="qt" id="qMiniT"></span><button class="qb" id="qMiniN" aria-label="السورة اللي بعدها">⏭</button><button class="qb" id="qMiniB" aria-label="فتح القائمة">📖</button><button class="qx" id="qMiniX" aria-label="قفل شريط السورة">✕</button></div>
+
+<button id="menuBtn" aria-label="القائمة"><span class="ic bare" data-ic="menu"></span></button>
+<div id="drawerBg"></div>
+<aside id="drawer" aria-hidden="true">
+  <h3>القائمة</h3>
+  <button class="dritem" data-go="timer"><span class="dri">⏱️</span>التايمر</button>
+  <button class="dritem" data-go="quran"><span class="dri">📖</span>القرآن</button>
+  <button class="dritem" data-go="mushaf"><span class="dri">📜</span>اقرأ كتاب ربك</button>
+  <div class="drsep"></div>
+  <button class="dritem" data-go="setup"><span class="dri">⚙️</span>الإعدادات</button>
+  <button class="dritem" data-go="xfer"><span class="dri" data-ic="repeat"></span>نقل البيانات</button>
+  <button class="dritem" data-go="review"><span class="dri">📈</span>المراجعة</button>
+  <button class="dritem" data-go="cal"><span class="dri">📅</span>التقويم</button>
+<button class="dritem" data-go="himma"><span class="dri">🏁</span>خلّص بدري</button>
+  <button class="dritem" data-go="camps"><span class="dri">🏕️</span>المعسكرات</button>
+  <button class="dritem" data-go="hudoo"><span class="dri">🌿</span>ركن هدوء</button>
+  <button class="dritem" data-go="deen"><span class="dri" data-ic="deen"></span>اعرف دينك أكتر</button>
+  <button class="dritem" data-go="adhkar"><span class="dri" data-ic="adhkar"></span>الأذكار</button>
+  <a class="dritem" id="drGetApp" href="https://github.com/toka-timer/toka-timer.github.io/releases/latest/download/Rafeeq-El-Darb-latest.apk" rel="noopener">
+    <span class="dri" data-ic="download"></span>
+    <span class="drga"><span>احصل على التطبيق</span><span class="drgaS">التطبيق أحسن في الاستعمال</span></span>
+  </a>
+</aside>
+<nav class="tabbar">
+  <button class="tabbtn" id="tabBtnSetup" style="display:none"><span class="tbi">⚙️</span><span class="tbl">الإعداد</span></button>
+  <button class="tabbtn" id="tabBtnTimer"><span class="tbi">⏱️</span><span class="tbl">التايمر</span></button>
+  <button class="tabbtn" id="tabBtnReview" style="display:none"><span class="tbi">📈</span><span class="tbl">المراجعة</span></button>
+  <button class="tabbtn" id="tabBtnCal" style="display:none"><span class="tbi">📅</span><span class="tbl">التقويم</span></button>
+  <button class="tabbtn" id="tabBtnQuran"><span class="tbi">📖</span><span class="tbl">القرآن</span></button>
+</nav>
+
+<div class="overlay" id="overlay" style="display:none">
+  <div class="ocard">
+    <h2 id="oTitle"></h2>
+    <p id="oText"></p>
+    <input class="field" id="oInput" type="text" maxlength="40">
+    <button class="obtn" id="oBtn">كمّل</button>
+    <div class="gendrow" id="oGender" style="display:none">
+      <button class="obtn" id="oGirl">بنت 🌸</button>
+      <button class="obtn" id="oBoy">ولد ⭐</button>
+      <button class="obtn" id="oNeut">عادي 🌿</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/02-error-log.js"></script>
+
+<script src="js/03-study-room.js"></script>
+
+<div id="update-banner" style="display:none;position:fixed;bottom:16px;right:16px;left:16px;z-index:99999;background:#1d4f47;color:#fff;padding:14px 16px;border-radius:12px;text-align:center;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.35);direction:rtl;font-family:inherit">
+فيه نسخة جديدة من التطبيق ✨
+<button id="update-btn" style="margin-inline-start:10px;background:#fff;color:#1d4f47;border:none;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit">حدّث التطبيق</button>
+</div>
+<script src="js/04-notes-bridge.js"></script>
+<script src="js/05-visit-counter.js"></script>
+<script src="js/06-offline-indicator.js"></script>
+
+<div id="fsOvl" class="fsovl" aria-hidden="true">
+  <div class="fsbox" role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+    <div class="fsph"><b id="fsTitle">صوت التركيز</b><button class="fsclose" id="fsClose" type="button" aria-label="قفل">✕</button></div>
+    <p class="fscap">اختاري صوت يشتغل مع الجلسة ويقف لوحده في الاستراحة. كل صوت بيتحمّل مرة واحدة أول ما تختاريه، وبعدها بيشتغل من غير نت.</p>
+    <div id="fsList"></div>
+    <div class="fsvolrow"><span>الصوت</span><input type="range" id="fsVol" min="5" max="100" value="30" aria-label="مستوى الصوت"></div>
+    <button class="fsdone" id="fsDone" type="button">تمام</button>
+  </div>
+</div>
+
+<div id="achOvl" class="achovl" aria-hidden="true">
+  <div class="achbox" role="dialog" aria-modal="true" aria-labelledby="achTitle">
+    <div class="achph"><b id="achTitle">كارت إنجاز النهارده</b><button class="fsclose" id="achClose" type="button" aria-label="قفل">✕</button></div>
+    <canvas id="achCv" class="achcv" width="1080" height="1920"></canvas>
+    <div class="achbtns">
+      <button id="achShare" type="button">شاركيها</button>
+      <button id="achSave" type="button">حفظ الصورة</button>
+    </div>
+    <p class="achcap" id="achMsg">الكارت مقاس ستوري ١٠٨٠×١٩٢٠. «شاركيها» بيفتح قايمة المشاركة على الموبايل، ولو مش متاحة بينزّل الصورة.</p>
+  </div>
+</div>
+<div id="dkrLayer" aria-live="polite"><div id="dkrStack"></div></div>
+<div id="zkToast" aria-live="polite"></div>
+<div id="azNow"><div class="azcard"><div class="azttl" id="azNowT"></div><button class="outline" id="azNowStop">إيقاف</button></div></div>
+<script src="js/07-adhkar-popup.js"></script>
+<script src="js/08-reminder-sounds.js"></script>
+<script src="js/09-adhkar-schedule.js"></script>
+<script src="js/10-books.js"></script>
+<script src="js/11-quran.js"></script>
+<script src="rb.js"></script>
+<script src="js/12-recitation.js"></script>
+<script src="js/13-review.js"></script>
+
+
+<script src="js/14-hours-view.js"></script>
+<script src="js/15-himma-data.js"></script>
+<script src="js/32-himma-extra.js"></script>
+
+
+
+<script src="js/16-himma-ui.js"></script>
+
+
+
+
+
+<script src="js/17-timer-ui.js"></script>
+
+
+<script src="js/18-prayer-times.js"></script>
+
+<script src="js/19-timer-new.js"></script>
+
+<script src="js/20-fit.js"></script>
+<script src="js/21-icons.js"></script>
+<script src="js/22-tasks.js"></script>
+<script src="js/23-error-notebook.js"></script>
+<div id="xfLayer" role="dialog" aria-modal="true" aria-labelledby="xfTitle">
+  <div id="xfCard">
+    <h3 id="xfTitle"></h3>
+    <div id="xfBody"></div>
+    <div id="xfActs"></div>
+  </div>
+</div>
+<script src="js/24-settings.js"></script>
+<script src="js/25-data-transfer.js"></script>
+<script src="js/26-sidebar-order.js"></script>
+<script src="ask.js"></script>
+<script src="pf.js"></script>
+<script src="wb.js"></script>
+<script src="tour.js"></script>
+<script src="js/27-complaints.js"></script>
+
+<script src="js/28-devices-counter.js"></script>
+<script src="js/29-dream.js"></script>
+<script src="js/31-subjects.js"></script>
+
+
+<script src="js/33-embed-guard.js"></script>
+<script src="js/34-version.js"></script>
+</body>
+</html>
