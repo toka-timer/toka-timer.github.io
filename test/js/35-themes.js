@@ -90,6 +90,8 @@
           var best=ink,bc=rtCR(ink,bg);
           var c2=rtCR(ink2,bg); if(c2>bc){best=ink2;bc=c2;}
           var c3=rtCR(pink,bg); if(c3>bc){best=pink;bc=c3;}
+          var c4=rtCR([17,17,17],bg); if(c4>bc){best=[17,17,17];bc=c4;}
+          var c5=rtCR([255,255,255],bg); if(c5>bc){best=[255,255,255];bc=c5;}
           el.style.setProperty('color','rgb('+best[0]+','+best[1]+','+best[2]+')','important');
         }
       });
