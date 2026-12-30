@@ -6,9 +6,13 @@ function hesc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,
 function ARr(n){try{return ar(n);}catch(e){return String(n);}}
 function ARp(n,one,two,few,many){n=+n||0;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return ARr(n)+' '+few;return ARr(n)+' '+many;}
 function huid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
-var HM=read('himma-plan.v1',{s:null,t:null,c:null,mode:'days',days:7,until:'',added:{},done:{}});
-if(!HM.added)HM.added={};
-if(!HM.done)HM.done={};
+var HM=(function(){var d={s:null,t:null,c:null,mode:'days',days:7,until:'',added:{},done:{}};var v;
+ try{v=read('himma-plan.v1',d);}catch(e){v=d;}
+ if(!v||typeof v!=='object')v=d;
+ if(!v.added||typeof v.added!=='object')v.added={};
+ if(!v.done||typeof v.done!=='object')v.done={};
+ if(v.c!=null&&typeof v.c!=='number')v.c=null;
+ return v;})();
 var SH=read('himma-shared.v1',{sel:{},days:14,capType:'min',cap:120,plan:null,added:{}});
 if(!SH.sel)SH.sel={};if(!SH.added)SH.added={};if(!SH.excl)SH.excl={};if(!SH.exp)SH.exp={};
 function shsave(){store('himma-shared.v1',SH);}
@@ -80,7 +84,14 @@ function hDays(){
 function hItemHtml(it){
  return '<div class="hmlitem"><span class="hmvt"><span class="hmch">'+hesc(it.chap)+'</span>'+hesc(it.v[1])+'</span><button class="hmplay" data-ha="play" data-v="'+hesc(it.v[0])+'" data-t="'+hesc(it.v[1])+'">▶</button></div>';
 }
+function hmResetState(){try{HM.s=null;HM.t=null;HM.c=null;HM.sh=null;HM.added={};HM.done={};store('himma-plan.v1',HM);}catch(e){}}
 window.hmRender=function(){
+ var _R=document.getElementById('hmRoot');if(!_R)return;
+ try{ hmRenderBody(); }catch(e){ try{hmResetState();hmRenderBody();}catch(e2){} }
+ if(!_R.innerHTML.trim()){ try{hmResetState();hmRenderBody();}catch(e3){} }
+ if(!_R.innerHTML.trim()){ _R.innerHTML='<p class="cap" style="padding:18px;text-align:center">تعذّر تحميل الركن. دوسي «خلّص بدري» من القائمة تاني 🙏</p>'; }
+};
+function hmRenderBody(){
  var R=document.getElementById('hmRoot');if(!R)return;
  /* لو الحالة المحفوظة بتشاور على مادة/مدرس اتشالوا (زي دمج المدرسين) نرجّع لقايمة المواد بدل ما الصفحة تقع */
  try{ if(HM.t&&!hTeach())HM.t=null; if(HM.s&&!hSubj()){HM.s=null;HM.t=null;HM.c=null;} if(HM.t&&HM.c!=null&&!hChap())HM.c=null; }catch(e){}
