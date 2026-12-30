@@ -42,7 +42,22 @@
     ['كيب تاون','جنوب أفريقيا','ZA',-33.925,18.424],['لشبونة','البرتغال','PT',38.722,-9.139],
     ['دبلن','أيرلندا','IE',53.350,-6.260],['هلسنكي','فنلندا','FI',60.169,24.938],
     ['بيروت','لبنان','LB',33.893,35.502],['عمّان','الأردن','JO',31.956,35.945],
-    ['جاكرتا','إندونيسيا','ID',-6.208,106.846],['سانتياغو','تشيلي','CL',-33.449,-70.669],['أوسلو','النرويج','NO',59.914,10.752]
+    ['جاكرتا','إندونيسيا','ID',-6.208,106.846],['سانتياغو','تشيلي','CL',-33.449,-70.669],
+    ['الرباط','المغرب','MA',34.021,-6.836],['الجزائر','الجزائر','DZ',36.754,3.059],
+    ['جدة','السعودية','SA',21.485,39.193],['الرياض','السعودية','SA',24.713,46.675],
+    ['الدوحة','قطر','QA',25.285,51.531],['الكويت','الكويت','KW',29.376,47.978],
+    ['مسقط','عُمان','OM',23.588,58.383],['بغداد','العراق','IQ',33.315,44.366],
+    ['دمشق','سوريا','SY',33.513,36.292],['الخرطوم','السودان','SD',15.501,32.559],
+    ['أديس أبابا','إثيوبيا','ET',9.030,38.740],['لاغوس','نيجيريا','NG',6.524,3.379],
+    ['كييف','أوكرانيا','UA',50.450,30.523],['وارسو','بولندا','PL',52.230,21.012],
+    ['براغ','التشيك','CZ',50.076,14.437],['زيورخ','سويسرا','CH',47.377,8.542],
+    ['بروكسل','بلجيكا','BE',50.851,4.352],['كوبنهاغن','الدنمارك','DK',55.677,12.568],
+    ['نيودلهي','الهند','IN',28.614,77.209],['كوالالمبور','ماليزيا','MY',3.139,101.687],
+    ['مانيلا','الفلبين','PH',14.600,120.984],['أوساكا','اليابان','JP',34.694,135.502],
+    ['ملبورن','أستراليا','AU',-37.814,144.963],['أوكلاند','نيوزيلندا','NZ',-36.849,174.763],
+    ['تورونتو','كندا','CA',43.653,-79.383],['ميامي','أمريكا','US',25.762,-80.192],
+    ['سان فرانسيسكو','أمريكا','US',37.775,-122.419],['ليما','بيرو','PE',-12.046,-77.043],
+    ['بوغوتا','كولومبيا','CO',4.711,-74.072],['هافانا','كوبا','CU',23.113,-82.366],['أوسلو','النرويج','NO',59.914,10.752]
   ];
 
   function rd(k,d){ try{ if(typeof read==='function') return read(k,d); var v=localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } }
@@ -359,6 +374,34 @@
       }
 
       panel.__seg={p0:p0,p1:p1,ang:ang,t:t};
+    // v193: أسماء الأماكن على الخريطة — خط صغير، بعيد عن المسار والطيارة، وبدون تراكب
+    (function(){
+      var placed=[];
+      var fs=11*k;
+      var above=(p1[0]<p0[0]);
+      placed.push({x:pxy[0]-fs*1.6,y:pxy[1]-fs*1.6,w:fs*3.2,h:fs*3.2});
+      function box(txt,x,y){ return {x:x,y:y,w:txt.length*fs*0.52,h:fs*1.15}; }
+      function hit(a){ for(var q=0;q<placed.length;q++){ var o=placed[q]; if(a.x<o.x+o.w&&a.x+a.w>o.x&&a.y<o.y+o.h&&a.y+a.h>o.y) return true; } return false; }
+      for(var n3=0;n3<xy.length;n3++){
+        var pt=pts[n3]; if(!pt) continue;
+        var pp=xy[n3];
+        if(pp[0]<minx||pp[0]>minx+frameW||pp[1]<miny||pp[1]>miny+frameH) continue;
+        var base = (n3===0||!pt.country) ? pt.name : (pt.country+' — '+pt.name);
+        var kmTot = (typeof pt.cum==='number'&&isFinite(pt.cum)) ? pt.cum : 0;
+        var hrs = kmTot/500;
+        var txt = base + ' · ' + num(Math.round(hrs*10)/10) + ' س';
+        if(!txt) continue;
+        var w=txt.length*fs*0.52;
+        var cx=Math.max(minx+w/2+2, Math.min(minx+frameW-w/2-2, pp[0]));
+        var cy=above ? pp[1]-fs*0.9-fs*0.9 : pp[1]+fs*1.9;
+        var a=box(txt,cx-w/2,cy-fs);
+        if(cy<miny+2||cy+fs>miny+frameH-2) continue;
+        if(hit(a)) continue;
+        placed.push(a);
+        var tx=el('text',{x:cx.toFixed(1),y:cy.toFixed(1),'text-anchor':'middle','font-size':fs.toFixed(2),'font-weight':'700',fill:'#243447',stroke:'#ffffff','stroke-width':(fs*0.22).toFixed(2),'paint-order':'stroke','stroke-linejoin':'round'},dotsG);
+        tx.textContent=txt;
+      }
+    })();
     var gp=el('g',{transform:'translate('+pxy[0].toFixed(2)+','+pxy[1].toFixed(2)+')'},planeG);
       var scl=(40*k)/576;
       var pl=el('g',{transform:'rotate('+ang.toFixed(1)+') scale('+scl.toFixed(5)+') translate(-288,-256)','filter':'url(#dShadow)'},gp);
