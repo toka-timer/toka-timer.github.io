@@ -156,3 +156,11 @@ html[data-rtheme] main #tabTimer > div:first-child b,
 html[data-rtheme] main #tabTimer > div:first-child small{
   color:var(--rt-ink) !important;
 }
+/* شريط التنقل السفلي: العناوين كانت وردي فاتح على أبيض */
+html[data-rtheme] .tabbar .tabbtn, html[data-rtheme] .tabbar .tabbtn .tbl{ color:var(--rt-ink2) !important; }
+html[data-rtheme] .tabbar .tabbtn.sel, html[data-rtheme] .tabbar .tabbtn.sel .tbl{ color:var(--rt-primary) !important; }
+/* كروت البانل: حد رفيع عشان تبان على الخلفية الفاتحة */
+html[data-rtheme] main .panel{ box-shadow:0 0 0 1px var(--rt-hair) !important; }
+html[data-rtheme] main .panel > div, html[data-rtheme] main .panel div[style*="background:#fff"]{
+  border-color:var(--rt-hair) !important;
+}
