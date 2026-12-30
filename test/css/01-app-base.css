@@ -40,7 +40,7 @@
   .f-serif .clock, .f-serif .quote { font-family:Georgia,'Times New Roman',serif; }
   .f-system .clock, .f-system .quote { font-family:system-ui,'Segoe UI',sans-serif; }
   .f-mono .clock { font-family:'Courier New',ui-monospace,monospace; }
-  .overlay { position:fixed; inset:0; background:var(--page); z-index:10; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .overlay { position:fixed; inset:0; background:var(--page); z-index:10050; display:flex; align-items:center; justify-content:center; padding:24px; }
   .ocard { width:100%; max-width:420px; }
   .ocard h2 { font-size:22px; margin-bottom:6px; }
   .ocard p { color:var(--ink2); font-size:16px; line-height:1.9; margin-bottom:18px; }
