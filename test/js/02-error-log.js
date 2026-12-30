@@ -747,7 +747,8 @@ $('startBtn').onclick = function() {
   endAt = Date.now() + remaining * 1000;
   running = true; finished = false;
   askNotifyOnce();
-  timerId = setInterval(tick, 500);
+  if (timerId) { clearInterval(timerId); timerId = null; }
+    timerId = setInterval(tick, 500);
   startAmbient();
   saveRun();
   syncWakeLock();
@@ -1685,6 +1686,7 @@ if (savedRun && savedRun.endAt) {
   var left = Math.round((savedRun.endAt - Date.now()) / 1000);
   if (left > 0) {
     remaining = left; endAt = savedRun.endAt; running = true; finished = false;
+    if (timerId) { clearInterval(timerId); timerId = null; }
     timerId = setInterval(tick, 500);
     syncWakeLock();
     lastMediaBucket = null; updateMedia();

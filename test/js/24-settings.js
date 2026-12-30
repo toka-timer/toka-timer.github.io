@@ -264,7 +264,7 @@
         var k = localStorage.key(i);
         if (!k || k.indexOf('xf-') === 0) continue;
         if (k === 'timer-run.v1' || k === 'break-run.v1') continue;
-        ls[k] = localStorage.getItem(k);
+        var _v = localStorage.getItem(k); if (_v !== null) ls[k] = _v;
       }
     } catch(e){}
     return Promise.all([readWB(), readRem()]).then(function(r){
