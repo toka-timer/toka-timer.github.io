@@ -95,3 +95,14 @@ html[data-rtheme] .dri, html[data-rtheme] .dri *{
   border-color:var(--rt-hair) !important;
 }
 html[data-rtheme] .dritem .ic{ background-color:var(--rt-hair) !important; }
+/* النصوص الثانوية: كل اللي كان رمادي فاتح في الشكل الأصلي بياخد لون الثيم الثانوي،
+   عشان يفضل مقروء (AA للنص الصغير) في الثيمات الفاتحة والغامقة */
+html[data-rtheme] main .tccard span, html[data-rtheme] main .tccard small,
+html[data-rtheme] main .hmcard span, html[data-rtheme] main .hmcard small,
+html[data-rtheme] main button span, html[data-rtheme] main button small,
+html[data-rtheme] main .tsStatus, html[data-rtheme] main .tsUnit,
+html[data-rtheme] main .tsHint, html[data-rtheme] main .hint,
+html[data-rtheme] main .cap, html[data-rtheme] main .expill{
+  color:var(--rt-ink2) !important;
+}
+html[data-rtheme] main .tccard b, html[data-rtheme] main .hmcard b{ color:var(--rt-ink) !important; }
