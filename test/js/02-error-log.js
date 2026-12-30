@@ -1743,7 +1743,7 @@ function hideSplash() { var sp = $('splash'); if (!sp || sp.classList.contains('
 setTimeout(hideSplash, 1300);
 $('splash').addEventListener('click', hideSplash);
 
-/* v169: مؤشر تحميل لأركان المحتوى — بيانات المحاضرات 127 كيلو، وعلى نت ضعيف الركن بيفضل فاضي شوية */
+/* v170: مؤشر تحميل لأركان المحتوى — بره العنصر نفسه عشان ما يتمسحش مع كل إعادة رسم */
 (function(){
   var IDS=['hmRoot','cpRoot','tcRoot'];
   var started=Date.now();
@@ -1751,22 +1751,22 @@ $('splash').addEventListener('click', hideSplash);
     for(var i=0;i<IDS.length;i++){
       var el=document.getElementById(IDS[i]);
       if(!el) continue;
-      var others=el.innerText.replace(/\s+/g,'').length;
-      var box=el.querySelector('.rtLoad');
-      if(box){ if(others>0){ box.remove(); } continue; }
-      if(others>0) continue;
+      var host=el.parentNode; if(!host) continue;
+      var box=host.querySelector('.rtLoad[data-for="'+IDS[i]+'"]');
+      var hasContent=el.textContent.replace(/\s+/g,'').length>0;
+      if(hasContent){ if(box) box.remove(); continue; }
+      if(box) continue;
       var d=document.createElement('div');
-      d.className='rtLoad';
+      d.className='rtLoad'; d.setAttribute('data-for',IDS[i]);
       d.innerHTML='<span class="rtSpin"></span><b>بنجهّز المحتوى…</b><small>ثانية واحدة ويظهر كل حاجة</small>';
-      el.appendChild(d);
+      host.insertBefore(d, el);
     }
   }
   var t=setInterval(function(){
     try{ paint(); }catch(e){}
     if(Date.now()-started>20000) clearInterval(t);
-  },350);
-  setTimeout(function(){ try{ paint(); }catch(e){} },600);
-  /* لو حصل خطأ أو البيانات اتأخرت أكتر من 20 ثانية، المؤشر بيتشال وما يفضلش عمال بيلف */
+  },300);
+  setTimeout(function(){ try{ paint(); }catch(e){} },300);
   setTimeout(function(){
     var bs=document.querySelectorAll('.rtLoad');
     for(var i=0;i<bs.length;i++) bs[i].remove();
