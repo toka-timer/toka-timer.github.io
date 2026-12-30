@@ -89,7 +89,7 @@
   function prompt() { var g = genderOf(); return (g === 'f' ? PROMPT_F : g === 'n' ? PROMPT_N : PROMPT_M) + EXTRA; }
   var PROMPT = PROMPT_F;
 
-  var WORKER = 'https://rafeeq-ask.toka14361.workers.dev/';
+  var WORKER = 'https://rafeeq-ask-test.toka14361.workers.dev/';
   var QUOTA_KEY = 'ask-quota.v1';
   var DAILY = 11;
   var DEV_KEY = 'ask-device.v1';
@@ -414,6 +414,7 @@
     if (status === 400 && /api key|api_key|invalid key|incorrect api key|unauthorized|unauthenticated/.test(t)) return 'key';
     if (status === 429) return 'ratelimit';
     if (status === 402) return 'daily';
+    if (status === 409) return 'vision';
     if (status === 404) return 'model';
     if (status >= 500) return 'server';
     return 'other';
@@ -644,8 +645,12 @@
   }
 
   function workerChat(key, model, msgs, onDelta, signal) {
-    var out = msgs.filter(function (m) { return m && m.text; }).map(function (m) {
-      return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
+    var out = msgs.filter(function (m) { return m && (m.text || m.image); }).map(function (m) {
+      var o = { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text || '' };
+      if (m.image && m.image.data && m.role !== 'assistant') {
+        o.image = { mime: m.image.mime || 'image/jpeg', data: m.image.data };
+      }
+      return o;
     });
     var body = { messages: out, system: prompt(), device: deviceId(), fp: fpId() };
     return sse(WORKER, { 'Content-Type': 'application/json' }, body, function (o) {
@@ -716,7 +721,7 @@
       fr.onload = function () {
         var img = new Image();
         img.onload = function () {
-          var max = 1100;
+          var max = 800;
           var w = img.width, h = img.height;
           if (w > max || h > max) {
             var k = Math.min(max / w, max / h);
@@ -1151,7 +1156,7 @@
       novoice: ['المايك مش مدعوم في المتصفح ده.', 'افتح التطبيق في كروم، أو اكتب سؤالك.'],
       nomicauth: ['محتاج إذن المايك.', 'من إعدادات المتصفح، اسمح للتطبيق بالمايك وجرّب تاني.'],
       vision: (S.provider === 'rafeeq'
-        ? ['«رفيق» المجاني بيقرا الكلام بس — مش الصور.', 'الصور محتاجة مزوّد تاني (Gemini أو Groq) بمفتاحك من ⚙️ ← «متقدم — اختياري». أو اكتبي سؤالك بالكلام.']
+        ? ['الصور مش متاحة دلوقتي.', 'جرّبي تاني بعد شوية، أو اكتبي سؤالك بالكلام.']
         : ['الموديل اللي شغال دلوقتي مش بيقرا صور.', 'غيّري الموديل من ⚙️، أو اكتبي سؤالك بالكلام.']),
       photoerr: ['مقدرتش أقرا الصورة.', 'جرّب صورة تانية أو اكتب السؤال.'],
       key: ['المفتاح مش مقبول.', 'غيّر المفتاح من ⚙️.'],
@@ -1273,7 +1278,7 @@
   }
 
   function pickModel() {
-    if (S.provider === 'rafeeq') { S.model = 'rafeeq'; S.vision = false; return Promise.resolve('rafeeq'); }
+    if (S.provider === 'rafeeq') { S.model = 'rafeeq'; S.vision = true; return Promise.resolve('rafeeq'); }
     var t = S.provider === 'gemini' ? API.geminiTest : S.provider === 'groq' ? API.groqTest : API.orTest;
     return t(S.key).then(function (r) {
       S.model = r.model; S.vision = !!r.vision;
