@@ -206,9 +206,11 @@ html[data-rtheme] main .cap[style*="background"]{
 html[data-rtheme] .tabbar{ background:var(--rt-card) !important; box-shadow:0 -1px 0 var(--rt-hair) !important; }
 html[data-rtheme] .tabbar .tabbtn, html[data-rtheme] .tabbar .tabbtn .tbl{ color:var(--rt-ink2) !important; }
 html[data-rtheme] .tabbar .tabbtn.sel, html[data-rtheme] .tabbar .tabbtn.sel .tbl{ color:var(--rt-primary) !important; }
-/* v163: خانات الأرقام والأزرار ذات الإطار كانت بيضاء ثابتة في الثيمات الغامقة */
-html[data-rtheme] main input[type="number"], html[data-rtheme] main input[type="text"],
-html[data-rtheme] main input[type="time"], html[data-rtheme] main select, html[data-rtheme] main textarea{
-  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
-}
-html[data-rtheme] main .outline{ background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important; }
+/* v165: كروت المهام وسجل المذاكرة والشيبس كانت بيضاء ثابتة */
+html[data-rtheme] main .tkItem, html[data-rtheme] main .tkRow, html[data-rtheme] main .tkBar,
+html[data-rtheme] main .tkProg, html[data-rtheme] main .tkForm, html[data-rtheme] main .tkDiv,
+html[data-rtheme] main .tkLine{ background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important; }
+html[data-rtheme] main .tkTxt, html[data-rtheme] main .tkH{ color:var(--rt-ink) !important; }
+html[data-rtheme] main .tkSub, html[data-rtheme] main .tkMini, html[data-rtheme] main .tkLbl{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main .tkAdd, html[data-rtheme] main .tkSave, html[data-rtheme] main .tkGo{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
+html[data-rtheme] main .chartlbl, html[data-rtheme] main .chartlbl span, html[data-rtheme] main .barval{ color:var(--rt-ink2) !important; }
