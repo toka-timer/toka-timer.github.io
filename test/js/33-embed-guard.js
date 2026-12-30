@@ -107,7 +107,7 @@
         if(!camps) return true;
         var same=camps.filter(function(x){ return nrm(x.subject)===nrm(sub.n); });
         if(!same.length) return true;
-        if(CAMP.test(nrm(v[1]))){ same.forEach(function(x){ dropC.push(x); }); return false; } // يفضل في المعسكرات
+        if(CAMP.test(nrm(v[1]))){ return false; } // يفضل في المعسكرات (والمعسكر بيفضل مكانه)
         return true; // يفضل في خلّص بدري
       });
     }); }); });
