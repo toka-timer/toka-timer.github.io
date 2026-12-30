@@ -87,3 +87,11 @@ html[data-rtheme] .drawer .dri span, html[data-rtheme] #drawer .dri span{ color:
 /* الجولة الترحيبية: شكلها الأصلي زي ما هو في كل الثيمات */
 html[data-rtheme] main .rt-skip, html[data-rtheme] main .rt-skip *{ background:#ffffff !important; color:#251f21 !important; border-color:#eae9ea !important; }
 html[data-rtheme] main .rt-skip .mnav button{ background:#2f6b4f !important; color:#ffffff !important; }
+/* القائمة: النص لازم يفضل مقروء مهما كانت الطبقة اللي فوقها */
+html[data-rtheme] #drawer .dri, html[data-rtheme] #drawer .dri *,
+html[data-rtheme] .drawer .dri, html[data-rtheme] .drawer .dri *,
+html[data-rtheme] .rt-skip .dri, html[data-rtheme] .rt-skip .dri *{
+  color:var(--rt-ink) !important;
+  background-color:transparent !important;
+}
+html[data-rtheme] #drawer .dri .ic, html[data-rtheme] .drawer .dri .ic{ background-color:var(--rt-hair) !important; }
