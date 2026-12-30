@@ -16,7 +16,16 @@
     document.documentElement.setAttribute('data-rtheme',ok);
     var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', (LIST.filter(function(t){return t.id===ok;})[0]||LIST[0]).bg);
   }
+  function markSkip(){
+    // الجولة الترحيبية والشيتات بتفضل بشكلها الأصلي (خلفية بيضا ونص غامق) في كل الثيمات
+    try{
+      document.querySelectorAll('main section').forEach(function(s){
+        if(s.querySelector('.mnav') || s.id==='tabSetup'){ s.classList.add('rt-skip'); }
+      });
+    }catch(e){}
+  }
   function paint(){
+    markSkip();
     var box=document.getElementById('rtPick'); if(!box) return;
     var cur=get();
     box.querySelectorAll('.rt-chip').forEach(function(b){

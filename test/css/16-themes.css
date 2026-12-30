@@ -83,3 +83,7 @@ html[data-rtheme] .drawer .dri span, html[data-rtheme] #drawer .dri span{ color:
   border:1px solid #dcd6d0; background:#fff; color:#251f21; font:inherit; font-size:13px; cursor:pointer; }
 .rt-chip .rt-sw{ width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.15); display:inline-block; }
 .rt-chip.on{ outline:2px solid #251f21; outline-offset:1px; font-weight:700; }
+
+/* الجولة الترحيبية: شكلها الأصلي زي ما هو في كل الثيمات */
+html[data-rtheme] main .rt-skip, html[data-rtheme] main .rt-skip *{ background:#ffffff !important; color:#251f21 !important; border-color:#eae9ea !important; }
+html[data-rtheme] main .rt-skip .mnav button{ background:#2f6b4f !important; color:#ffffff !important; }
