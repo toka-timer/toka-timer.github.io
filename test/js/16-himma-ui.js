@@ -231,7 +231,7 @@ function hFbCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.
 var hmPTimer=null,hmPOk=false,hmPlayer=null,hmYTQ=null;
 function hmPClose(){ambDuck('hm',false);clearTimeout(hmPTimer);try{if(hmPlayer&&hmPlayer.destroy)hmPlayer.destroy();}catch(e){}hmPlayer=null;var o=document.getElementById('hmOvl');if(o)o.remove();}
 function hmParseVid(v){var m=/^([\w-]{11})(?:&t=(\d+)s?)?$/.exec(String(v||''));if(!m)return null;return{id:m[1],t:m[2]?+m[2]:0};}
-function hmFrom(v){var p=hmParseVid(v);if(!p||!p.t)return '';var t=p.t;var s2=Math.floor(t/3600)+':'+('0'+Math.floor((t%3600)/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);return '<span style=\"font-size:11px;opacity:.7;margin-inline-start:6px;white-space:nowrap\">من '+s2+'</span>';}
+function hmFrom(v){var p=hmParseVid(v);if(!p||!p.t)return '';var t=p.t;var s2=Math.floor(t/3600)+':'+('0'+Math.floor((t%3600)/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);return '<span class="hmfrom">من '+s2+'</span>';}
 function hmYTLoad(cb){
  if(window.YT&&window.YT.Player)return cb();
  if(!hmYTQ){hmYTQ=[];var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);window.onYouTubeIframeAPIReady=function(){var q=hmYTQ;hmYTQ='ready';q.forEach(function(f){try{f();}catch(e){}});};}
