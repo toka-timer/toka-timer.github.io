@@ -1745,7 +1745,7 @@ $('splash').addEventListener('click', hideSplash);
 
 /* v170: مؤشر تحميل لأركان المحتوى — بره العنصر نفسه عشان ما يتمسحش مع كل إعادة رسم */
 (function(){
-  var IDS=['hmRoot','cpRoot','tcRoot'];
+  var IDS=['hmRoot','cpRoot'];
   var started=Date.now();
   function paint(){
     for(var i=0;i<IDS.length;i++){
