@@ -63,7 +63,7 @@ var TC_ITEMS = [{"subject":"أحياء","teacher":"Ahmed Mokhtar - د.أحمد �
   var seen={};
   TC_ITEMS=TC_ITEMS.filter(function(x){
     var t=String(x.teacher||'');
-    var tn=t+' '+String(x.chan||'');   // المدرس أو اسم القناة
+    var tn=t||String(x.chan||'');   // اسم المدرس؛ القناة بس لو مفيش مدرس (قناة محمد جابر اسمها فيه «جمهورية الرياضيات» فمينفعش تتقارن)
     for(var i=0;i<REMOVED.length;i++){ if(tn.indexOf(REMOVED[i])>=0) return false; }
     var raw=String(x.ch||'');
     if(x.ch) x.ch=normCh(x.ch);
