@@ -407,3 +407,7 @@ document.addEventListener('click',function(e){
 });
 window.hmPlay=hmPlay;window.hmPClose=hmPClose;
 })();
+
+/* v114: ارسم الركن لو التاب مفتوح أصلاً وقت التحميل (كان بيطلع فاضي بعد reload) */
+(function(){function hmBoot(){try{var p=document.getElementById('tabHimma');if(p&&p.style.display!=='none'&&document.getElementById('hmRoot'))hmRender();}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hmBoot);else hmBoot();})();
