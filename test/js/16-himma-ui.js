@@ -160,7 +160,7 @@ function hmRenderBody(){
   h+='<div class="hmgrid">';
   for(var i=0;i<HIMMA_SUBJECTS.length;i++){var s=HIMMA_SUBJECTS[i],tv=0,v=0,pln=0;
    s.teachers.forEach(function(t){if(!t.disabled)tv++;if(t.pl)pln++;t.chapters.forEach(function(c){v+=c.vids.length;});});
-   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+ARp(tv,'مدرس واحد','مدرسان','مدرسين','مدرسًا')+' — '+(v?ARp(v,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'):ARr(pln)+' بلاي ليست')+'</span></button>';}
+   h+='<button class="hmcard" data-ha="s" data-id="'+s.id+'"><b>'+s.ic+' '+hesc(s.n)+'</b><span>'+ARp(tv,'مدرس واحد','مدرسان','مدرسين','مدرسًا')+' — '+(v?ARp(v,'محاضرة واحدة','محاضرتان','محاضرات','محاضرة'):ARr(pln)+' بلاي ليست')+'</span></button>';}
   h+='<button class="hmcard" data-ha="sh"><b>🧮 خطة مشتركة</b><span>خلّطي كذا مادة في خطة واحدة بحد يومي</span></button>';
  h+='</div>';
  }else if(!HM.t){
@@ -171,7 +171,7 @@ function hmRenderBody(){
    if(t.pl===''&&t.cu){h+='<button class="hmcard" data-ha="chn" data-u="'+hesc(t.cu)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>▶ القناة على يوتيوب</span></button>';return;}
    if(t.pl && !(t.chapters||[]).some(function(c){return (c.vids||[]).length;})){h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'" data-pl="'+hesc(t.pl)+'" data-t="'+hesc(t.n)+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+(t.pl?'▶ بلاي ليست':'▶ قناة')+' — '+ARr(t.nv||0)+' فيديو'+'</span></button>';return;}
    var v=0;t.chapters.forEach(function(c){v+=c.vids.length;});
-   var lbl=t.branches?(ARr(t.branches.length)+' فروع'):(ARp(t.chapters.length,'قسم واحد','قسمين','أقسام','قسمًا')+' — '+ARp(v,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة'));if(t.pl)lbl+=' · ▶ بلاي ليست';
+   var lbl=t.branches?(ARr(t.branches.length)+' فروع'):(ARp(t.chapters.length,'قسم واحد','قسمين','أقسام','قسمًا')+' — '+ARp(v,'محاضرة واحدة','محاضرتان','محاضرات','محاضرة'));if(t.pl)lbl+=' · ▶ بلاي ليست';
    h+='<button class="hmcard" data-ha="t" data-id="'+t.id+'"><b>'+hesc(t.n)+'</b>'+(t.note?'<span>'+hesc(t.note)+'</span>':'')+'<span>'+lbl+'</span></button>';
   });
  }else if(HM.c!=null){
