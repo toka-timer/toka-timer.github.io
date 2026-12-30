@@ -391,6 +391,7 @@
         var w=txt.length*fs*0.52;
         var cx=Math.max(minx+w/2+2, Math.min(minx+frameW-w/2-2, pp[0]));
         var cy=above ? pp[1]-fs*0.9-fs*0.9 : pp[1]+fs*1.9;
+        if(cy<miny+42){ cy=pp[1]+fs*2.2; }
         var a=box(txt,cx-w/2,cy-fs);
         if(cy<miny+2||cy+fs>miny+frameH-2) continue;
         if(hit(a)) continue;
