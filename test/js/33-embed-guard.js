@@ -79,3 +79,50 @@
     setTimeout(loop,250);
   })();
 })();
+
+/* ===== فلتر تكرار شامل: نفس الفيديو في الركنين + نفس العنوان بعد التطبيع ===== */
+(function(){
+  function nrm(s){
+    s=String(s||'');
+    s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+    s=s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+    s=s.replace(/[^\w\u0600-\u06FF ]/g,' ');
+    return s.replace(/\s+/g,' ').trim();
+  }
+  var CAMP=/معسكر|مراجعه|امتحان|كامل|ليله|نصف|شامل|استرشادي|ورشه|مراجعات/;
+  var tries=0;
+  (function loop(){
+    var H=window.HIMMA_SUBJECTS, C=window.TC_ITEMS;
+    if(!H||!C){ if(++tries<40) setTimeout(loop,250); return; }
+    // 1) نفس الـvideoId في الركنين
+    var byId={};
+    C.forEach(function(x){
+      var v=String(x.url||'').split('/').pop().split('?')[0];
+      if(v) (byId[v]=byId[v]||[]).push(x);
+    });
+    var dropC=[];
+    H.forEach(function(sub){ (sub.teachers||[]).forEach(function(t){ (t.chapters||[]).forEach(function(ch){
+      ch.vids=(ch.vids||[]).filter(function(v){
+        var id=String(v[0]).split('&')[0], camps=byId[id];
+        if(!camps) return true;
+        var same=camps.filter(function(x){ return nrm(x.subject)===nrm(sub.n); });
+        if(!same.length) return true;
+        if(CAMP.test(nrm(v[1]))){ same.forEach(function(x){ dropC.push(x); }); return false; } // يفضل في المعسكرات
+        return true; // يفضل في خلّص بدري
+      });
+    }); }); });
+    window.TC_ITEMS=C.filter(function(x){ return dropC.indexOf(x)<0; });
+    // 2) نفس العنوان بعد التطبيع عند نفس المدرس ونفس القسم
+    H.forEach(function(sub){ (sub.teachers||[]).forEach(function(t){ (t.chapters||[]).forEach(function(ch){
+      var seen={}, out=[];
+      (ch.vids||[]).forEach(function(v){ var k=nrm(v[1]); if(seen[k]) return; seen[k]=1; out.push(v); });
+      ch.vids=out;
+    }); }); });
+    var seenC={}, outC=[];
+    window.TC_ITEMS.forEach(function(x){
+      var k=nrm(x.subject)+'|'+nrm(x.teacher)+'|'+nrm(x.ch)+'|'+nrm(String(x.note||'').split('|')[0]);
+      if(seenC[k]) return; seenC[k]=1; outC.push(x);
+    });
+    window.TC_ITEMS=outC;
+  })();
+})();
