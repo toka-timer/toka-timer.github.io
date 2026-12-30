@@ -18,7 +18,7 @@ function sync(){var list=items();idbPut(list);var on=read('push-on.v1',false),ep
  return post('POST',{e:ep,tz:tz(),times:list.map(function(x){return x.t;})}).then(function(r){if(r.s===200){window.__pushN=r.j.n;window.__pushAt=Date.now();store('push-dirty.v1',false);ui();}else if(r.s===429){store('push-dirty.v1',true);setTimeout(function(){sync();},35000);}else if(r.s===503){stat('الخادم مليان دلوقتي. جرّبي بعدين.');}else{stat('حصلت مشكلة في تحديث المواعيد.');}}).catch(function(){store('push-dirty.v1',true);stat('مفيش نت دلوقتي، المواعيد هتتحدّث لما النت يرجع.');});}
 function later(){clearTimeout(timer);timer=setTimeout(sync,1500);}
 var _s=store;store=function(k,v){var r=_s(k,v);if(k==='reminders.v1'||k==='mushaf-wird.v1')later();return r;};
-$p('pOn').onclick=function(){if(!navigator.onLine){stat('محتاجة نت عشان تشغّلي الإشعارات.');return;}
+$p('pOn').onclick=function(){if(typeof Notification==='undefined'){stat('المتصفح ده مش بيدعم إشعارات الويب.');return;}if(!navigator.onLine){stat('محتاجة نت عشان تشغّلي الإشعارات.');return;}
  Notification.requestPermission().then(function(p){if(p!=='granted'){ui();return;}
   return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});});}).then(function(sub){_s('push-ep.v1',sub.endpoint);_s('push-on.v1',true);return idbPut(items()).then(sync);}).then(ui);
  }).catch(function(e){stat('معرفتش أشغّل الإشعارات (ممكن نت أو إعدادات المتصفح).');});};
