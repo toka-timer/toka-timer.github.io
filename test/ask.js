@@ -223,6 +223,21 @@
     photo: null      /* {mime, data} */
   };
 
+  /* استرجاع: قبل v33 كان المزوّد الافتراضي Gemini (وبيقرا صور). من v33 بقى «رفيق»
+     وهو نص بس — فاللي معاه مفتاح محفوظ من زمان لقى نفسه على رفيق وفقد الصور من غير ما يختار.
+     لو فيه مفتاح محفوظ ومفيش اختيار مزوّد صريح، نرجّعه لمزوّده. */
+  try {
+    var _provChosen = null;
+    try { _provChosen = localStorage.getItem(LSP); } catch (e) {}
+    if (_provChosen == null) {
+      var _ok = '';
+      try { _ok = JSON.parse(localStorage.getItem(LSK) || '""') || ''; } catch (e) {}
+      var _kp = /^AIza/.test(_ok) ? 'gemini' : /^gsk_/.test(_ok) ? 'groq' : /^sk-or-/.test(_ok) ? 'openrouter' : '';
+      if (!_kp) { if (S.keys && S.keys.gemini) _kp = 'gemini'; else if (S.keys && S.keys.groq) _kp = 'groq'; else if (S.keys && S.keys.openrouter) _kp = 'openrouter'; }
+      if (_kp) { S.provider = _kp; S.key = _ok || (S.keys && S.keys[_kp]) || ''; store(LSP, _kp); }
+    }
+  } catch (e) {}
+
   /* ترقية: أي موديل تقيل محفوظ من النسخة القديمة يتشال ويتختار غيره */
   try {
     if (S.model && /neon|carbon|helium|hydrogen|ultra|(^|\/)pro|pro-/i.test(S.model)) { S.model = ''; store(LSM, ''); }
