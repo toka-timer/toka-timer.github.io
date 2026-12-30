@@ -5,7 +5,7 @@ var HWD=['السبت','الأحد','الاثنين','الثلاثاء','الأر
 function hesc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function ARr(n){try{return ar(n);}catch(e){return String(n);}}
 function ARp(n,one,two,few,many){n=+n||0;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return ARr(n)+' '+few;return ARr(n)+' '+many;}
-function hCnt(n,one,two,few,many){n=+n||0;return ARr(n)+' '+(n===1?one:n===2?two:(n>=3&&n<=10?few:many));}
+function hCnt(n,one,two,few,many){n=+n||0;return n===2?two:(ARr(n)+' '+(n===1?one:(n>=3&&n<=10?few:many)));}
 function huid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 var HM=(function(){var d={s:null,t:null,c:null,mode:'days',days:7,until:'',added:{},done:{}};var v;
  try{v=read('himma-plan.v1',d);}catch(e){v=d;}
