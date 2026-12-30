@@ -1742,3 +1742,33 @@ render();
 function hideSplash() { var sp = $('splash'); if (!sp || sp.classList.contains('hide')) return; sp.classList.add('hide'); setTimeout(function(){ sp.style.display = 'none'; }, 600); }
 setTimeout(hideSplash, 1300);
 $('splash').addEventListener('click', hideSplash);
+
+/* v169: مؤشر تحميل لأركان المحتوى — بيانات المحاضرات 127 كيلو، وعلى نت ضعيف الركن بيفضل فاضي شوية */
+(function(){
+  var IDS=['hmRoot','cpRoot','tcRoot'];
+  var started=Date.now();
+  function paint(){
+    for(var i=0;i<IDS.length;i++){
+      var el=document.getElementById(IDS[i]);
+      if(!el) continue;
+      var others=el.innerText.replace(/\s+/g,'').length;
+      var box=el.querySelector('.rtLoad');
+      if(box){ if(others>0){ box.remove(); } continue; }
+      if(others>0) continue;
+      var d=document.createElement('div');
+      d.className='rtLoad';
+      d.innerHTML='<span class="rtSpin"></span><b>بنجهّز المحتوى…</b><small>ثانية واحدة ويظهر كل حاجة</small>';
+      el.appendChild(d);
+    }
+  }
+  var t=setInterval(function(){
+    try{ paint(); }catch(e){}
+    if(Date.now()-started>20000) clearInterval(t);
+  },350);
+  setTimeout(function(){ try{ paint(); }catch(e){} },600);
+  /* لو حصل خطأ أو البيانات اتأخرت أكتر من 20 ثانية، المؤشر بيتشال وما يفضلش عمال بيلف */
+  setTimeout(function(){
+    var bs=document.querySelectorAll('.rtLoad');
+    for(var i=0;i<bs.length;i++) bs[i].remove();
+  },20000);
+})();
