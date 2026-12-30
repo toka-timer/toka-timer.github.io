@@ -120,7 +120,7 @@
     }); }); });
     var seenC={}, outC=[];
     window.TC_ITEMS.forEach(function(x){
-      var k=nrm(x.subject)+'|'+nrm(x.teacher)+'|'+nrm(x.ch)+'|'+nrm(String(x.note||'').split('|')[0]);
+      var k=nrm(x.subject)+'|'+nrm(x.teacher)+'|'+nrm(x.ch)+'|'+nrm(String(x.note||'').split('|')[0])+'|'+String(x.url||'').split('/').pop().split('?')[0];
       if(seenC[k]) return; seenC[k]=1; outC.push(x);
     });
     window.TC_ITEMS=outC;
