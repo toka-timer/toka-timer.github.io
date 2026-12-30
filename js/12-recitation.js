@@ -10,7 +10,7 @@ function avKind(){try{return typeof avatarKind==='function'?avatarKind():'n';}ca
 function avHTML(kind){var k=(kind==='f'||kind==='m'||kind==='h')?kind:'n';var svg=window.RB?RB.avatar(k==='h'?'f':k):'';var src=AV_SRC[k];if(!src)return svg;
  return svg+'<img class="rbavi" src="'+src+'" alt="" width="52" height="52" decoding="async" onerror="this.remove()">';}
 var roomNames=read('rooms-names.v1',{});if(!roomNames||typeof roomNames!=='object')roomNames={};
-var ROOMS_WS='wss://rafeeq-rooms-pub-test.toka14361.workers.dev',ROOMS_HTTP='https://rafeeq-rooms-pub-test.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
+var ROOMS_WS='wss://rafeeq-rooms-chat.toka14361.workers.dev',ROOMS_HTTP='https://rafeeq-rooms-chat.toka14361.workers.dev',APP='toka-rafeeq-study-rooms-v1',MAXR=5,rooms=read('study-rooms.v1',[]),live={},lib=null,libP=null,myName=read('rooms-name.v1',typeof userName!=='undefined'&&userName?userName:'');
 if(!Array.isArray(rooms))rooms=[];
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=ALPHA[a[i]%ALPHA.length];return s;}
@@ -199,11 +199,15 @@ function pubModal(code){
   oo.pub=on?1:0;oo.sub=sub;ov.remove();err('');pubMsg(on?'الغرفة بقت عامة ✓':'الغرفة رجعت خاصة ✓');draw();
  };
 }
+var PUB_OK=null;
+function pubOff(){PUB_OK=false;try{document.body.classList.add('nopub');}catch(e){}var pb=$r('pubBox');if(pb)pb.style.display='none';var pl=$r('pubList');if(pl)pl.innerHTML='';}
+function pubProbe(){try{fetch(ROOMS_HTTP+'/pub?q=').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(){PUB_OK=true;}).catch(pubOff);}catch(e){pubOff();}}
+(function(){var st=document.createElement('style');st.textContent='body.nopub #pubBox,body.nopub [data-a="pub"]{display:none!important}';document.head.appendChild(st);})();
 function pubRender(){
  var box=$r('pubList');if(!box)return;
  var q=($r('pubQ')&&$r('pubQ').value||'').trim();
  box.innerHTML='<p class="cap">بندوّر…</p>';
- fetch(ROOMS_HTTP+'/pub?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){
+ fetch(ROOMS_HTTP+'/pub?q='+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
   var rs=(j&&j.rooms)||[];rs=rs.filter(function(x){return !live[x.code];});
   if(!rs.length){box.innerHTML='<p class="cap">مفيش غرف عامة'+(q?' بالاسم أو المادة دي':'')+' دلوقتي.</p>';return;}
   var h='';
@@ -214,7 +218,7 @@ function pubRender(){
     +'<div class="rmbtns">'+(pend?'<button type="button" disabled>طلبك مستني الموافقة</button>':'<button type="button" data-pj="'+x.code+'">اطلب انضمام</button>')+'</div></div>';
   });
   box.innerHTML=h;
- }).catch(function(){box.innerHTML='<p class="cap">مش قادرة أجيب الغرف دلوقتي — اتأكدي من النت.</p>';});
+ }).catch(function(){box.innerHTML='<p class="cap"></p>';});
 }
 (function(){
  var g=$r('pubGo'),qi=$r('pubQ'),pl=$r('pubList');
@@ -443,6 +447,7 @@ function fromHash(){var m=/[#&]room=([A-Za-z0-9]{8})/.exec(location.hash);if(!m)
  if(!myName){err('اكتبي الاسم اللي هيظهر وبعدين اضغطي ادخلي.');$r('rmCode').value=c;return;}join(c,false);}
 window.addEventListener('hashchange',fromHash);
 if(rooms.length&&navigator.onLine)setTimeout(function(){rooms.forEach(function(r){if(!live[r.c])join(r.c,r.mine);});},1500);
+setTimeout(pubProbe,900);
 setTimeout(fromHash,800);draw();
 var hiddenAt=0;
 function reconnect(c){var o=live[c];if(!o||!navigator.onLine)return;var prev={};Object.keys(o.members).forEach(function(u){var m=o.members[u];if(!m.self){m.off=true;m.offAt=m.offAt||Date.now();prev[u]=m;}});
