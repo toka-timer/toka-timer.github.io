@@ -1764,11 +1764,20 @@ $('splash').addEventListener('click', hideSplash);
   }
   var t=setInterval(function(){
     try{ paint(); }catch(e){}
-    if(Date.now()-started>20000) clearInterval(t);
-  },300);
+    var left=document.querySelectorAll('.rtLoad').length;
+    if(left===0 && Date.now()-started>3000) clearInterval(t);
+    if(Date.now()-started>120000) clearInterval(t);
+  },250);
   setTimeout(function(){ try{ paint(); }catch(e){} },300);
+  /* لو البيانات فشلت (مفيش محتوى خالص) المؤشر بيتشال بعد 45 ثانية وما يفضلش بيلف */
   setTimeout(function(){
-    var bs=document.querySelectorAll('.rtLoad');
-    for(var i=0;i<bs.length;i++) bs[i].remove();
-  },20000);
+    for(var i=0;i<IDS.length;i++){
+      var el=document.getElementById(IDS[i]);
+      if(!el) continue;
+      if(el.textContent.replace(/\s+/g,'').length>0){
+        var b=el.parentNode&&el.parentNode.querySelector('.rtLoad[data-for="'+IDS[i]+'"]');
+        if(b) b.remove();
+      }
+    }
+  },45000);
 })();
