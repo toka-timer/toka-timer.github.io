@@ -328,10 +328,7 @@
       var mw=box.clientWidth||330, mh=Math.min(Math.round(mw*0.72),420);
       box.querySelector('svg').setAttribute('viewBox','0 0 1000 500');
       var r=mh/mw;
-      var spanX=Math.abs(p1[0]-p0[0]), spanY=Math.abs(p1[1]-p0[1]);
-      var frameW=Math.max(spanX*1.85, spanY*1.85/r, 58);
-      if(frameW>150) frameW=150;
-      var frameH=frameW*r;
+      var frameW=1000, frameH=500;
       var k=frameW/mw;
       var cx=(p0[0]+p1[0])/2, cy=(p0[1]+p1[1])/2;
       var minx=cx-frameW/2, miny=cy-frameH/2;
@@ -377,7 +374,7 @@
     // v193: أسماء الأماكن على الخريطة — خط صغير، بعيد عن المسار والطيارة، وبدون تراكب
     (function(){
       var placed=[];
-      var fs=11*k;
+      var fs=frameW*0.0115;
       var above=(p1[0]<p0[0]);
       placed.push({x:pxy[0]-fs*1.6,y:pxy[1]-fs*1.6,w:fs*3.2,h:fs*3.2});
       function box(txt,x,y){ return {x:x,y:y,w:txt.length*fs*0.52,h:fs*1.15}; }
