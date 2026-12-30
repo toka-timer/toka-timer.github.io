@@ -220,3 +220,7 @@ html[data-rtheme] main .chartlbl, html[data-rtheme] main .chartlbl span, html[da
 .rtLoad small{ font-size:14px; opacity:.85; }
 .rtSpin{ width:26px; height:26px; border-radius:50%; border:3px solid var(--rt-hair,#E4DED6); border-top-color:var(--rt-primary,#800F2F); animation:rtspin .9s linear infinite; display:inline-block; }
 @keyframes rtspin{ to{ transform:rotate(360deg); } }
+
+/* v199: عناوين مجموعات الثيمات (نهاري / مظلم) */
+.rt-grp{ flex-basis:100%; font-size:14px; font-weight:700; opacity:.7; margin:6px 2px 0; }
+.rt-grph{ font-size:17px; font-weight:800; margin:14px 0 8px; opacity:.8; }

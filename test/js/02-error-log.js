@@ -502,15 +502,10 @@ function personalQuote() {
   return null;
 }
 
-function photoOn() { return timerStyle === 'photo' && (userGender === 'f' || userGender === 'm'); }
 function themeBackground() {
+  /* v199: خلفية كارت التايمر بقت من ثيمة التطبيق نفسها (css/16-themes.css) — مفيش صور أو تدرجات خاصة */
   var p = $('panel');
-  if (photoOn()) { p.style.backgroundImage = ''; return; }
-  if (IMGS[theme]) p.style.backgroundImage = 'linear-gradient(rgba(15,12,25,.30), rgba(15,12,25,.45)), url(' + IMGS[theme] + ')';
-  else if (theme === 'teal') p.style.backgroundImage = 'linear-gradient(160deg, #1d4f47 0%, #73a89a 60%, #2b6a5f 100%)';
-  else if (theme === 'rose') p.style.backgroundImage = 'linear-gradient(160deg, #8e4470 0%, #c2708e 55%, #e8a0b4 100%)';
-  else if (theme === 'navy') p.style.backgroundImage = 'linear-gradient(160deg, #16213e 0%, #2b3a55 55%, #4a5f8a 100%)';
-  else p.style.backgroundImage = 'linear-gradient(160deg, #3a2440 0%, #7a4a6e 55%, #4a2c52 100%)';
+  if (p) p.style.backgroundImage = '';
 }
 
 function currentQuote() {
@@ -557,9 +552,6 @@ function renderWho() {
 function applyGender() {
   document.body.classList.toggle('g-f', userGender === 'f');
   document.body.classList.toggle('g-m', userGender === 'm');
-  if (userGender === 'f' && theme === 'dawn') { theme = 'rose'; store('timer-theme.v1', theme); }
-  if (userGender === 'm' && theme === 'dawn') { theme = 'navy'; store('timer-theme.v1', theme); }
-  if (userGender === 'n' && theme === 'dawn') { theme = 'road'; store('timer-theme.v1', theme); }
   $('deco').textContent = userGender === 'f' ? '🎀  🌸  🌙' : (userGender === 'm' ? '⭐  ⚡  🏔️' : (userGender === 'n' ? '🌿  🍃  🏞️' : ''));
   try { renderAvatarChips(); } catch(e) {}
 }
@@ -607,9 +599,8 @@ function render() {
   }
   themeBackground();
   $('deco').textContent = userGender === 'f' ? '🎀  🌸  🌙' : (userGender === 'm' ? '⭐  ⚡  🏔️' : (userGender === 'n' ? '🌿  🍃  🏞️' : ''));
-  $('panel').className = 'panel' + (road ? ' road-on' : '') + (r3 ? ' road3-on' : '') + (photoOn() ? (userGender === 'f' ? ' ph-f' : ' ph-m') : '') + (r3 && running && !finished ? ' road3-run' : '') + (font === 'default' ? '' : ' f-' + font);
+  $('panel').className = 'panel' + (road ? ' road-on' : '') + (r3 ? ' road3-on' : '') +  + (r3 && running && !finished ? ' road3-run' : '') + (font === 'default' ? '' : ' f-' + font);
   markChips('presets', String(minutes));
-  markChips('themes', theme);
   markChips('tstyles', timerStyle);
   markChips('fonts', font);
   updateMedia();
@@ -738,7 +729,6 @@ function makeChips(id, items, cb) {
 }
 
 makeChips('presets', PRESETS.map(function(m){ return { v:String(m), l:String(m) }; }), function(v){ minutes = +v; remaining = minutes*60; running = false; finished = false; stopTick(); store('timer-minutes.v1', minutes); render(); });
-makeChips('themes', THEMES, function(v){ theme = v; store('timer-theme.v1', theme); render(); });
 makeChips('fonts', FONTS, function(v){ font = v; store('timer-font.v1', font); render(); });
 makeChips('tstyles', [ {v:'normal', l:'عادي'}, {v:'lofi', l:'Lofi 🎧'} ], function(v){ timerStyle = v; store('timer-style.v1', timerStyle); render(); });
 makeChips('ratings', RATINGS, function(v){ rating = { d: todayKey(), v: v }; store('day-rating.v1', rating); var te = studyDays[todayKey()] || (studyDays[todayKey()] = { m: 0, n: 0, f: 0 }); te.r = v; storeSave('study-days.v1', studyDays); render(); });
@@ -1747,12 +1737,7 @@ $('editWho').onclick = function() { openOnboarding(1); };
 
 var timerStyle = read('timer-style.v1', 'normal');
 if (timerStyle !== 'normal' && timerStyle !== 'lofi') { timerStyle = 'normal'; store('timer-style.v1', timerStyle); }
-var darkMode = read('ui-dark.v1', false);
-function applyMode() {
-  document.body.classList.toggle('dark', darkMode);
-  $('modeBtn').textContent = darkMode ? 'الوضع النهاري ☀️' : 'الوضع الليلي 🌙';
-}
-$('modeBtn').onclick = function() { darkMode = !darkMode; store('ui-dark.v1', darkMode); applyMode(); };
+/* v199: الوضع الليلي بقى جوه ثيمات التطبيق الخمسة نفسها (نهاري/مظلم) — مفيش زرار منفصل */
 
 var activeTab = read('active-tab.v1', '');
 
@@ -1902,7 +1887,6 @@ setInterval(function(){ quoteIdx = quoteIdx + 1; if (!finished) render(); }, 200
 try {
 try { buildTerrain(); } catch(terrErr) {}
 applyGender();
-applyMode();
 applySound();
 applyAmbient();
 applyWake();

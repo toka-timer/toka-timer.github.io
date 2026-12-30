@@ -3,17 +3,21 @@
 (function(){
   var KEY='rtheme.v1';
   var LIST=[
-    {id:'cream-navy',      n:'كريمي ونيڤي',      bg:'#FAF8F5', card:'#FFFFFF', ink:'#1B263B', pri:'#800F2F'},
-    {id:'soft-cream',      n:'كريمي وناعم',      bg:'#FFFDF7', card:'#F1F5F9', ink:'#0F172A', pri:'#1D3557'},
-    {id:'light-burgundy',  n:'فاتح نبيتي',        bg:'#FFF6F1', card:'#FFFFFF', ink:'#3D1024', pri:'#742747'},
-    {id:'dark-burgundy',   n:'غامق نبيتي',        bg:'#1E080B', card:'#381420', ink:'#FEF3ED', pri:'#CEA17A'},
-    {id:'warm-dark',       n:'غامق دافي',         bg:'#1E1528', card:'#292035', ink:'#FFF8F2', pri:'#C79E72'}
+    {id:'cream-navy',      n:'كريمي ونيڤي',      d:'light', bg:'#FAF8F5', card:'#FFFFFF', ink:'#1B263B', pri:'#800F2F'},
+    {id:'soft-cream',      n:'كريمي وناعم',      d:'light', bg:'#FFFDF7', card:'#F1F5F9', ink:'#0F172A', pri:'#1D3557'},
+    {id:'light-burgundy',  n:'فاتح نبيتي',        d:'light', bg:'#FFF6F1', card:'#FFFFFF', ink:'#3D1024', pri:'#742747'},
+    {id:'dark-burgundy',   n:'غامق نبيتي',        d:'dark',  bg:'#1E080B', card:'#381420', ink:'#FEF3ED', pri:'#CEA17A'},
+    {id:'warm-dark',       n:'غامق دافي',         d:'dark',  bg:'#1E1528', card:'#292035', ink:'#FFF8F2', pri:'#C79E72'}
   ];
+  var GROUPS=[{d:'light', n:'ثيمات نهارية ☀️'}, {d:'dark', n:'ثيمات مظلمة 🌙'}];
+  function of(id){ var a=LIST.filter(function(t){return t.id===id;}); return a.length?a[0]:LIST[0]; }
   function get(){ try{ return localStorage.getItem(KEY)||'cream-navy'; }catch(e){ return 'cream-navy'; } }
   function set(id){ try{ localStorage.setItem(KEY,id); }catch(e){} apply(id); paint(); }
   function apply(id){
     var ok=LIST.some(function(t){return t.id===id;})?id:'cream-navy';
     document.documentElement.setAttribute('data-rtheme',ok);
+    /* v199: الثيم الغامق هو اللي بيشغّل الوضع الليلي — مفيش زرار منفصل */
+    try{ document.body.classList.toggle('dark', of(ok).d==='dark'); }catch(e){}
     setTimeout(function(){try{rtFix();}catch(e){}},60);
     var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', (LIST.filter(function(t){return t.id===ok;})[0]||LIST[0]).bg);
   }
@@ -39,12 +43,17 @@
     if(!host || document.getElementById('rtPick')) return !!host;
     var wrap=document.createElement('div');
     wrap.id='rtPick'; wrap.className='rt-pick';
-    LIST.forEach(function(t){
-      var b=document.createElement('button');
-      b.type='button'; b.className='rt-chip'; b.setAttribute('data-rt',t.id);
-      b.innerHTML='<span class="rt-sw" style="background:'+t.bg+';border-color:'+t.pri+'"></span>'+t.n;
-      b.onclick=function(){ set(t.id); };
-      wrap.appendChild(b);
+    GROUPS.forEach(function(g){
+      var h=document.createElement('span');
+      h.className='rt-grp'; h.textContent=g.n;
+      wrap.appendChild(h);
+      LIST.filter(function(t){return t.d===g.d;}).forEach(function(t){
+        var b=document.createElement('button');
+        b.type='button'; b.className='rt-chip'; b.setAttribute('data-rt',t.id);
+        b.innerHTML='<span class="rt-sw" style="background:'+t.bg+';border-color:'+t.pri+'"></span>'+t.n;
+        b.onclick=function(){ set(t.id); };
+        wrap.appendChild(b);
+      });
     });
     var lbl=document.createElement('span');
     lbl.className='lbl'; lbl.textContent='ثيمات تقى';
@@ -80,13 +89,17 @@
     var p=document.createElement('p'); p.textContent='الشكل بيتحفظ على جهازك. تقدري تغيّريه في أي وقت من «السمات» في الإعدادات.';
     card.appendChild(h); card.appendChild(p);
     var cur=get();
-    LIST.forEach(function(t){
-      var b=document.createElement('button'); b.type='button'; b.className='rt-opt'+(t.id===cur?' on':'');
-      var d=document.createElement('span'); d.className='rt-dot'; d.style.background=t.bg; d.style.borderColor=t.pri;
-      var s=document.createElement('span'); s.textContent=t.n;
-      b.appendChild(d); b.appendChild(s);
-      b.onclick=function(){ set(t.id); close(); };
-      card.appendChild(b);
+    GROUPS.forEach(function(g){
+      var gh=document.createElement('h3'); gh.className='rt-grph'; gh.textContent=g.n;
+      card.appendChild(gh);
+      LIST.filter(function(t){return t.d===g.d;}).forEach(function(t){
+        var b=document.createElement('button'); b.type='button'; b.className='rt-opt'+(t.id===cur?' on':'');
+        var d=document.createElement('span'); d.className='rt-dot'; d.style.background=t.bg; d.style.borderColor=t.pri;
+        var s=document.createElement('span'); s.textContent=t.n;
+        b.appendChild(d); b.appendChild(s);
+        b.onclick=function(){ set(t.id); close(); };
+        card.appendChild(b);
+      });
     });
     var x=document.createElement('button'); x.type='button'; x.className='rt-x'; x.textContent='بعدين — خلّيني على الافتراضي';
     x.onclick=function(){ try{ localStorage.setItem(KEY,get()); }catch(e){} close(); };
