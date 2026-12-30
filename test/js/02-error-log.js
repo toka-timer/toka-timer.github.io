@@ -1588,7 +1588,7 @@ function deenStart(btn, mode) {
   if (mode === 1) src = src.replace('www.youtube-nocookie.com', 'www.youtube.com');
   src += '&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
   var yt = btn.getAttribute('data-yt') || 'https://www.youtube.com/';
-  box.innerHTML = '<div class="dwrap"><div class="dload">بيحمّل الفيديو... ممكن ياخد ثواني</div><iframe src="' + src + '" title="مشغّل الفيديو" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+  box.innerHTML = '<div class="dwrap"><div class="dload">بيحمّل الفيديو... ممكن ياخد ثواني</div><iframe src="' + src + '" title="مشغّل الفيديو" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
     '<div class="dmsg" style="display:none"></div>' +
     '<a class="dfb" href="' + yt + '" target="_blank" rel="noopener">مش بيشتغل؟ افتحي على يوتيوب</a>' +
     '<button class="dlink alt dclose">إغلاق المشغّل ✕</button>';
@@ -1703,7 +1703,7 @@ document.addEventListener('visibilitychange', function() { if (!document.hidden 
 window.addEventListener('focus', function() { if (running) tick(); });
 if (!userName) openOnboarding(1);
 else if (!userGender) openOnboarding(3);
-showTab(activeTab === 'setup' || activeTab === 'timer' || activeTab === 'review' || activeTab === 'cal' || activeTab === 'quran' || activeTab === 'hudoo' || activeTab === 'deen' || activeTab === 'tasks' || activeTab === 'remind' || activeTab === 'mushaf' || activeTab === 'rooms' || activeTab === 'himma' ? activeTab : (tasks.length ? 'timer' : 'setup'));
+showTab(activeTab === 'setup' || activeTab === 'timer' || activeTab === 'review' || activeTab === 'cal' || activeTab === 'quran' || activeTab === 'hudoo' || activeTab === 'deen' || activeTab === 'tasks' || activeTab === 'remind' || activeTab === 'mushaf' || activeTab === 'rooms' || activeTab === 'himma' || activeTab === 'camps' ? activeTab : (tasks.length ? 'timer' : 'setup'));
 render();
 } catch(startErr) {
   try { localStorage.setItem('timer-last-error.v1', JSON.stringify({ t: new Date().toISOString(), msg: 'بدء التشغيل: ' + String(startErr && startErr.message || startErr) })); } catch(x) {}

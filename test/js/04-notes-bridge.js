@@ -3,12 +3,16 @@
   try {
   if (!('serviceWorker' in navigator)) return;
   var refreshing = false;
+  // reload once per cache version, never within 3s of load (a surprise reload mid-study is worse than a stale page)
   navigator.serviceWorker.addEventListener('controllerchange', function(){
     if (refreshing) return;
+    try{ if((Date.now()-(window.__t0||0))<3000) return; }catch(e){}
+    var k='sw-reloaded:'+(window.__swVer||'v');
+    try{ if(localStorage.getItem(k)) return; localStorage.setItem(k,'1'); }catch(e){}
     refreshing = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=118', { updateViaCache: 'none' }).catch(function(){ return null; }).then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=125', { updateViaCache: 'none' }).catch(function(){ return null; }).then(function(reg){
   if (!reg) return;
     window.__swReg = reg;
     reg.update();
@@ -31,8 +35,8 @@
     function curVer(){
       try {
         return caches.keys().then(function(keys){
-          var cur = keys.filter(function(k){ return k.indexOf('toka-timer-') === 0; }).sort(function(x, y){ return parseInt(x.split('-v')[1] || 0, 10) - parseInt(y.split('-v')[1] || 0, 10); }).pop();
-          return cur ? cur.replace('toka-timer-v', '') : '؟';
+          var cur = keys.filter(function(k){ return k.indexOf('toka-timer-') === 0 || k.indexOf('rafeeq-test-') === 0 || k.indexOf('rafeeq-preview-') === 0; }).sort(function(x, y){ return parseInt(x.split('-v')[1] || 0, 10) - parseInt(y.split('-v')[1] || 0, 10); }).pop();
+          return cur ? cur.replace(/^toka-timer-v/,'').replace(/^rafeeq-test-v/,'').replace(/^rafeeq-preview-v/,'') : '؟';
         }).catch(function(){ return '؟'; });
       } catch(e) { return Promise.resolve('؟'); }
     }
