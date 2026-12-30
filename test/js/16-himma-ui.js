@@ -89,6 +89,7 @@ window.hmRender=function(){
  var _R=document.getElementById('hmRoot');if(!_R)return;
  try{ hmRenderBody(); }catch(e){ try{hmResetState();hmRenderBody();}catch(e2){} }
  if(!_R.innerHTML.trim()){ try{hmResetState();hmRenderBody();}catch(e3){} }
+ if(!_R.innerHTML.trim()){ try{HM.s=null;HM.t=null;HM.c=null;HM.sh=null;hmRenderBody();}catch(e4){} }
  if(!_R.innerHTML.trim()){ _R.innerHTML='<p class="cap" style="padding:18px;text-align:center">تعذّر تحميل الركن. دوسي «خلّص بدري» من القائمة تاني 🙏</p>'; }
 };
 function hmRenderBody(){

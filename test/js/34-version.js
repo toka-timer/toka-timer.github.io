@@ -1,6 +1,7 @@
 /* 34-version — رقم نسخة /test/ + فرض التحديث */
 (function(){
- var V='v112';
+ window.__t0=Date.now();
+ var V='v113';
  function badge(){
    if(document.getElementById('verBadge'))return;
    var d=document.createElement('div');
@@ -13,8 +14,9 @@
  setInterval(badge,2500);
  if('serviceWorker' in navigator){
    navigator.serviceWorker.addEventListener('controllerchange',function(){
-     var k='swc_'+V;
-     try{ if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1'); }catch(e){}
+     var k='sw-reloaded:'+V;
+     try{ if(localStorage.getItem(k))return; localStorage.setItem(k,'1'); }catch(e){}
+     try{ if((Date.now()-(window.__t0||0))<3000)return; }catch(e){}
      location.reload();
    });
    window.addEventListener('load',function(){
