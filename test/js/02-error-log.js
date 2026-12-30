@@ -1703,7 +1703,13 @@ document.addEventListener('visibilitychange', function() { if (!document.hidden 
 window.addEventListener('focus', function() { if (running) tick(); });
 if (!userName) openOnboarding(1);
 else if (!userGender) openOnboarding(3);
-showTab(activeTab === 'setup' || activeTab === 'timer' || activeTab === 'review' || activeTab === 'cal' || activeTab === 'quran' || activeTab === 'hudoo' || activeTab === 'deen' || activeTab === 'tasks' || activeTab === 'remind' || activeTab === 'mushaf' || activeTab === 'rooms' || activeTab === 'himma' || activeTab === 'camps' ? activeTab : (tasks.length ? 'timer' : 'setup'));
+(function(){
+  var _bootTab = activeTab === 'setup' || activeTab === 'timer' || activeTab === 'review' || activeTab === 'cal' || activeTab === 'quran' || activeTab === 'hudoo' || activeTab === 'deen' || activeTab === 'tasks' || activeTab === 'remind' || activeTab === 'mushaf' || activeTab === 'rooms' || activeTab === 'himma' || activeTab === 'camps' ? activeTab : (tasks.length ? 'timer' : 'setup');
+  // استعادة التاب بعد ما كل ملفات js تتحمل (hmRender/renderQuran/renderMushaf مش موجودين وقت تحميل الملف ده)
+  function _bootShow(){ try{ showTab(_bootTab); }catch(e){} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bootShow);
+  else setTimeout(_bootShow, 0);
+})();
 render();
 } catch(startErr) {
   try { localStorage.setItem('timer-last-error.v1', JSON.stringify({ t: new Date().toISOString(), msg: 'بدء التشغيل: ' + String(startErr && startErr.message || startErr) })); } catch(x) {}

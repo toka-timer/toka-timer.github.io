@@ -6,6 +6,7 @@
   // reload once per cache version, never within 3s of load (a surprise reload mid-study is worse than a stale page)
   navigator.serviceWorker.addEventListener('controllerchange', function(){
     if (refreshing) return;
+    if (!window.__swAccepted) return;   // reload only after an update the user accepted
     try{ if((Date.now()-(window.__t0||0))<3000) return; }catch(e){}
     var k='sw-reloaded:'+(window.__swVer||'v');
     try{ if(localStorage.getItem(k)) return; localStorage.setItem(k,'1'); }catch(e){}
@@ -52,13 +53,13 @@
       if (w) {
         done = true; clearTimeout(guard);
         say('لقيت نسخة جديدة، بتتثبّت دلوقتي. التطبيق هيعيد التشغيل لوحده...');
-        try { w.postMessage({type:'SKIP_WAITING'}); } catch(e) {}
+        try { window.__swAccepted = true; w.postMessage({type:'SKIP_WAITING'}); } catch(e) {}
         return;
       }
       setTimeout(function(){
         if (done) return;
         var w2 = reg.installing || reg.waiting;
-        if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
+        if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { window.__swAccepted = true; w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
         say('إنتي على آخر نسخة ✓ (الإصدار ٣٢)');
       }, 1500);
@@ -72,7 +73,7 @@
     var banner = document.getElementById('update-banner');
     if (!banner) return;
     banner.style.display = 'block';
-    var apply = function(){ worker.postMessage({type:'SKIP_WAITING'}); };
+    var apply = function(){ window.__swAccepted = true; worker.postMessage({type:'SKIP_WAITING'}); };
     document.getElementById('update-btn').onclick = apply;
     setTimeout(apply, 5000);
   }
