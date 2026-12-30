@@ -17,7 +17,7 @@ var HM=(function(){var d={s:null,t:null,c:null,mode:'days',days:7,until:'',added
 var SH=read('himma-shared.v1',{sel:{},days:14,capType:'min',cap:120,plan:null,added:{},exp:{},excl:{}});
 if(!SH.sel)SH.sel={};if(!SH.added)SH.added={};if(!SH.excl)SH.excl={};if(!SH.exp)SH.exp={};
 function shsave(){store('himma-shared.v1',SH);}
-function shDur(id){var s=HIMMA_DUR[String(id||'').split('&')[0]];return s?Math.max(1,Math.round(s/60)):35;}
+function shDur(id){var D=(typeof HIMMA_DUR!=='undefined'&&HIMMA_DUR)||{};var s=D[String(id||'').split('&')[0]];return s?Math.max(1,Math.round(s/60)):35;}
 function shRemItems(s,t){
  var out=[];var dk=s.id+'.'+t.id;var dm=(HM.done&&HM.done[dk])||{};
  var ex=(SH.excl&&SH.excl[dk])||[];
