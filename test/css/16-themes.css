@@ -202,3 +202,7 @@ html[data-rtheme] main section .cap, html[data-rtheme] main .note .cap, html[dat
 html[data-rtheme] main .cap[style*="background"]{
   background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
 }
+/* v162: شريط التنقل السفلي كان أبيض ثابت، فالعناوين بقت فاتحة على أبيض في الثيمين الغامقين */
+html[data-rtheme] .tabbar{ background:var(--rt-card) !important; box-shadow:0 -1px 0 var(--rt-hair) !important; }
+html[data-rtheme] .tabbar .tabbtn, html[data-rtheme] .tabbar .tabbtn .tbl{ color:var(--rt-ink2) !important; }
+html[data-rtheme] .tabbar .tabbtn.sel, html[data-rtheme] .tabbar .tabbtn.sel .tbl{ color:var(--rt-primary) !important; }
