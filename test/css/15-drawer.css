@@ -20,3 +20,11 @@
 #tabTimer .panel.ts-normal.bg-sea .fspill .ic svg,#tabTimer .panel.ts-normal.bg-sea .expill svg{fill:#0B2431;stroke:#0B2431}
 #tabTimer .panel.ts-normal.bg-sea .streakpill{background:rgba(255,255,255,.90);border:1px solid rgba(255,255,255,.95)}
 #tabTimer .panel.ts-normal.bg-sea .streaknum{color:#0B2431;text-shadow:none}
+
+
+/* 30 Dec: الشريط العائم للسورة وشريط التابات كانوا بيغطوا آخر المحتوى على الموبايل */
+@media (max-width:560px){
+  main{padding-bottom:132px!important}
+  main > section, main > div[id^="tab"]{padding-bottom:132px!important}
+  #qMini{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
