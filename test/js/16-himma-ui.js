@@ -3,8 +3,8 @@
 var HMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var HWD=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 function hesc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function ARr(n){try{return ar(n);}
-function ARp(n,one,two,few,many){n=+n||0;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return ARr(n)+' '+few;return ARr(n)+' '+many;}catch(e){return String(n);}}
+function ARr(n){try{return ar(n);}catch(e){return String(n);}}
+function ARp(n,one,two,few,many){n=+n||0;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return ARr(n)+' '+few;return ARr(n)+' '+many;}
 function huid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 var HM=read('himma-plan.v1',{s:null,t:null,c:null,mode:'days',days:7,until:'',added:{},done:{}});
 if(!HM.added)HM.added={};
@@ -93,7 +93,7 @@ window.hmRender=function(){
     var k=s.id+'.'+t.id;var items=shRemItems(s,t);var rem=items.length;
     var mins=0;items.forEach(function(it){mins+=it.dur;});
     var on=!!SH.sel[k];var exp=!!SH.exp[k];
-    rows+='<div class="hmrow"><button class="hmchk'+(on?' on':'')+'" data-ha="shsel" data-id="'+k+'">'+(on?'✓':'')+'</button><button class="hmrown" data-ha="shexp" data-id="'+k+'"><b>'+hesc(t.n)+'</b><span class="hmcnt">'+hesc(s.n)+' — '+ARp(rem,'محاضرة واحدة باقية','محاضرتين باقية','محاضرات باقية','محاضرة باقية') — ~'+ARr(mins)+' دقيقة '+(exp?'▴':'▾')+'</span></button></div>';
+    rows+='<div class="hmrow"><button class="hmchk'+(on?' on':'')+'" data-ha="shsel" data-id="'+k+'">'+(on?'✓':'')+'</button><button class="hmrown" data-ha="shexp" data-id="'+k+'"><b>'+hesc(t.n)+'</b><span class="hmcnt">'+hesc(s.n)+' — '+ARp(rem,'محاضرة واحدة باقية','محاضرتين باقية','محاضرات باقية','محاضرة باقية')+' — ~'+ARr(mins)+' دقيقة '+(exp?'▴':'▾')+'</span></button></div>';
     if(exp){
      var exl=(SH.excl&&SH.excl[k])||[];
      var dm2=(HM.done&&HM.done[k])||{};
@@ -102,7 +102,7 @@ window.hmRender=function(){
       c.vids.forEach(function(v){
        var vid=String(v[0]).split('&')[0];
        if(exl.indexOf(vid)>=0)return;
-       rows+='<div class="hmlitem"><span class="hmvt"><span class="hmch">'+hesc(c.n)+'</span>'+hesc(v[1])+'</span><span class="hmmins">'+ARr(shDur(v[0]))+' د</span><button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button><button class="hmx" data-ha="shx" data-id="'+k+'|'+vid+'" title="خلصتها — شيليها من الخطة">✕</button></div>';
+       rows+='<div class="hmlitem"><span class="hmvt"><span class="hmch">'+hesc(c.n)+'</span>'+hesc(v[1])+hmFrom(v[0])+'</span><span class="hmmins">'+ARr(shDur(v[0]))+' د</span><button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button><button class="hmx" data-ha="shx" data-id="'+k+'|'+vid+'" title="خلصتها — شيليها من الخطة">✕</button></div>';
       });
      });
      if(exl.length){
@@ -166,7 +166,7 @@ window.hmRender=function(){
   if(!c.vids.length&&c.pl){h+='<p class="hmsummary">الفرع ده قايمة فيديوهات كاملة ('+ARr(c.nv||0)+' فيديو) — افتحيها من تحت 👇</p><button class="hmact primary" data-ha="pl" data-pl="'+hesc(c.pl)+'" data-t="'+hesc(t.n)+'">▶ فتح بلاي ليست '+hesc(c.n)+'</button><p class="cap" id="hmMsg" style="margin-top:8px"></p>';R.innerHTML=h;return;}
   h+='<div class="hmvids">';
   c.vids.forEach(function(v,i){
-   h+='<div class="hmvid"'+(v[2]?' style="opacity:.55"':'')+'><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+(v[2]?' — مش بيتفتح جوه التطبيق':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+(v[2]?'<span style="font-size:11px;opacity:.72;margin-inline-start:6px;white-space:nowrap">🔒 بيتفتح على يوتيوب</span><a class="hmplay" href="https://youtu.be/'+hesc(String(v[0]).split('&')[0])+'" target="_blank" rel="noopener" title="الفيديو ده مش بيتفتح جوه التطبيق — دوسي يتفتح على يوتيوب">↗</a>':'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button>')+'</div>';
+   h+='<div class="hmvid"><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+hmFrom(v[0])+(v[2]?'<span style="font-size:11px;opacity:.7;margin-inline-start:6px;white-space:nowrap">🔒 ممكن يحتاج يوتيوب</span>':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button></div>';
   });
   h+='</div>';
  }else{
@@ -181,7 +181,7 @@ window.hmRender=function(){
    }else if(pv2.length){
     h+='<p class="cap">'+ARr(pv2.length)+' فيديو — دوسي على ▶ عشان يفتح جوه التطبيق.</p>';
     h+='<div class="hmvids">';
-    pv2.forEach(function(v,i){h+='<div class="hmvid"'+(v[2]?' style="opacity:.55"':'')+'><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+(v[2]?' — مش بيتفتح جوه التطبيق':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+(v[2]?'<span style="font-size:11px;opacity:.72;margin-inline-start:6px;white-space:nowrap">🔒 بيتفتح على يوتيوب</span><a class="hmplay" href="https://youtu.be/'+hesc(String(v[0]).split('&')[0])+'" target="_blank" rel="noopener" title="الفيديو ده مش بيتفتح جوه التطبيق — دوسي يتفتح على يوتيوب">↗</a>':'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button>')+'</div>';});
+    pv2.forEach(function(v,i){h+='<div class="hmvid"><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+hmFrom(v[0])+(v[2]?'<span style="font-size:11px;opacity:.7;margin-inline-start:6px;white-space:nowrap">🔒 ممكن يحتاج يوتيوب</span>':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button></div>';});
     h+='</div>';
    }else{
     h+='<p class="hmsummary">قايمة الدروس لسه بتتجهّز — لحد ما تيجي، تقدري تفتحي البلاي ليست كاملة من تحت 👇</p>';
@@ -231,6 +231,7 @@ function hFbCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.
 var hmPTimer=null,hmPOk=false,hmPlayer=null,hmYTQ=null;
 function hmPClose(){ambDuck('hm',false);clearTimeout(hmPTimer);try{if(hmPlayer&&hmPlayer.destroy)hmPlayer.destroy();}catch(e){}hmPlayer=null;var o=document.getElementById('hmOvl');if(o)o.remove();}
 function hmParseVid(v){var m=/^([\w-]{11})(?:&t=(\d+)s?)?$/.exec(String(v||''));if(!m)return null;return{id:m[1],t:m[2]?+m[2]:0};}
+function hmFrom(v){var p=hmParseVid(v);if(!p||!p.t)return '';var t=p.t;var s2=Math.floor(t/3600)+':'+('0'+Math.floor((t%3600)/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);return '<span style=\"font-size:11px;opacity:.7;margin-inline-start:6px;white-space:nowrap\">من '+s2+'</span>';}
 function hmYTLoad(cb){
  if(window.YT&&window.YT.Player)return cb();
  if(!hmYTQ){hmYTQ=[];var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);window.onYouTubeIframeAPIReady=function(){var q=hmYTQ;hmYTQ='ready';q.forEach(function(f){try{f();}catch(e){}});};}
