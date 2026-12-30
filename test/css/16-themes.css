@@ -164,3 +164,24 @@ html[data-rtheme] main .panel{ box-shadow:0 0 0 1px var(--rt-hair) !important; }
 html[data-rtheme] main .panel > div, html[data-rtheme] main .panel div[style*="background:#fff"]{
   border-color:var(--rt-hair) !important;
 }
+/* v159: الأزرار والشريط والنجمة جوه كارت التايمر كانت بتاخد لون الثيم الثانوي فوق خلفية غامقة */
+html[data-rtheme] main #tabTimer .ts-inner .btn{
+  background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; border-color:var(--rt-primary) !important;
+}
+html[data-rtheme] main #tabTimer .ts-inner .outline{
+  background:var(--rt-card) !important; color:var(--rt-ink) !important; border-color:var(--rt-hair) !important;
+}
+html[data-rtheme] main #tabTimer .ts-inner .outline span{ color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer .streak .streakpill,
+html[data-rtheme] main #tabTimer .streak .streaknum{ background:transparent !important; color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer .streak svg{ color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer .streak svg path,
+html[data-rtheme] main #tabTimer .streak svg use,
+html[data-rtheme] main #tabTimer .streak svg circle{ fill:currentColor !important; stroke:currentColor !important; }
+/* شريط المهمة المفتوحة فوق التايمر: كان أبيض صريح في الثيمات الغامقة */
+html[data-rtheme] main #tabTimer > div:first-child{
+  background:var(--rt-card) !important; box-shadow:0 0 0 1px var(--rt-hair) !important; border-radius:14px;
+}
+html[data-rtheme] main #tabTimer > div:first-child small{ color:var(--rt-ink2) !important; }
+html[data-rtheme] main #tabTimer > div:first-child b{ color:var(--rt-ink) !important; }
+html[data-rtheme] main #tabTimer > div:first-child button{ background:var(--rt-primary) !important; color:var(--rt-primary-ink) !important; }
