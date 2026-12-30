@@ -191,10 +191,10 @@ function hmRenderBody(){
    h+='<button class="hmback" data-ha="bt">‹ '+hesc(s.n)+'</button><h2 class="hmt">'+hesc(t.n)+'</h2>';
    if(t.note)h+='<p class="cap">'+hesc(t.note)+'</p>';
    if(pv2.length&&t.chapters&&t.chapters.length>1){
-    h+='<p class="cap">'+ARr(pv2.length)+' فيديو في '+ARp(t.chapters.length,'قسم واحد','قسمين','أقسام','قسمًا')+' — دوسي على القسم تشوفي فيديوهاته.</p>';
-    t.chapters.forEach(function(c,ci){h+='<div class="hmrow"><button class="hmrown" data-ha="c" data-id="'+ci+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+ARr(c.vids.length)+' فيديو</span></button></div>';});
+    h+='<p class="cap">'+ARp(pv2.length,'فيديو واحد','فيديوهان','فيديوهات','فيديو')+' في '+ARp(t.chapters.length,'قسم واحد','قسمين','أقسام','قسمًا')+' — دوسي على القسم تشوفي فيديوهاته.</p>';
+    t.chapters.forEach(function(c,ci){h+='<div class="hmrow"><button class="hmrown" data-ha="c" data-id="'+ci+'"><b>'+hesc(c.n)+'</b><span class="hmcnt">'+ARp(c.vids.length,'فيديو واحد','فيديوهان','فيديوهات','فيديو')+'</span></button></div>';});
    }else if(pv2.length){
-    h+='<p class="cap">'+ARr(pv2.length)+' فيديو — دوسي على ▶ عشان يفتح جوه التطبيق.</p>';
+    h+='<p class="cap">'+ARp(pv2.length,'فيديو واحد','فيديوهان','فيديوهات','فيديو')+' — دوسي على ▶ عشان يفتح جوه التطبيق.</p>';
     h+='<div class="hmvids">';
     pv2.forEach(function(v,i){h+='<div class="hmvid"><span class="hmnum">'+ARr(i+1)+'</span><span class="hmvt">'+hesc(v[1])+hmFrom(v[0])+(v[2]?'<span style="font-size:11px;opacity:.7;margin-inline-start:6px;white-space:nowrap">🔒 ممكن يحتاج يوتيوب</span>':'')+'</span>'+(v[3]?'<span class="hmdur">'+hesc(v[3])+'</span>':'')+'<button class="hmplay" data-ha="play" data-v="'+hesc(v[0])+'" data-t="'+hesc(v[1])+'">▶</button></div>';});
     h+='</div>';
@@ -202,7 +202,9 @@ function hmRenderBody(){
     h+='<p class="hmsummary">قايمة الدروس لسه بتتجهّز — لحد ما تيجي، تقدري تفتحي البلاي ليست كاملة من تحت 👇</p>';
    }
    h+='<button class="hmact primary" data-ha="pl" data-pl="'+hesc(t.pl)+'" data-t="'+hesc(t.n)+'">▶ فتح البلاي ليست كاملة</button>';
+   var ptot=0,pdn=0,prem=0;(t.chapters||[]).forEach(function(c,ci){ptot++;c.vids.forEach(function(v){if(hIsDone(ci))pdn++;else prem++;});});
    var rc=0;(t.chapters||[]).forEach(function(c,ci){if(!hIsDone(ci))rc++;});
+   h+='<p class="hmsummary">خلصتي '+ARr(ptot-rc)+' من '+ARp(ptot,'قسم واحد','قسمين','أقسام','قسمًا')+' — الباقي '+ARp(prem,'محاضرة واحدة','محاضرتين','محاضرات','محاضرة')+' في '+ARp(rc,'قسم واحد','قسمين','أقسام','قسمًا')+'</p>';
    h+=hmPlanHtml(rc);
    R.innerHTML=h;return;
   }
