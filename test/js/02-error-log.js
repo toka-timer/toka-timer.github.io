@@ -599,7 +599,21 @@ function render() {
   }
   themeBackground();
   $('deco').textContent = userGender === 'f' ? '🎀  🌸  🌙' : (userGender === 'm' ? '⭐  ⚡  🏔️' : (userGender === 'n' ? '🌿  🍃  🏞️' : ''));
-  $('panel').className = 'panel' + (road ? ' road-on' : '') + (r3 ? ' road3-on' : '') +  + (r3 && running && !finished ? ' road3-run' : '') + (font === 'default' ? '' : ' f-' + font);
+  var pnlEl = $('panel');
+  if (pnlEl) {
+    var pcls = ['panel'];
+    if (road) pcls.push('road-on');
+    if (r3) pcls.push('road3-on');
+    if (r3 && running && !finished) pcls.push('road3-run');
+    if (font !== 'default') pcls.push('f-' + font);
+    var pclsNow = String(pnlEl.className || '').split(/\s+/);
+    for (var pi = 0; pi < pclsNow.length; pi++) {
+      var pc = pclsNow[pi];
+      if (!pc || pc === 'panel' || pc === 'panel0' || pc === 'road-on' || pc === 'road3-on' || pc === 'road3-run' || pc.indexOf('f-') === 0) continue;
+      pcls.push(pc);
+    }
+    pnlEl.className = pcls.join(' ');
+  }
   markChips('presets', String(minutes));
   markChips('tstyles', timerStyle);
   markChips('fonts', font);
