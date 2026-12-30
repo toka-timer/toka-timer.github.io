@@ -18,8 +18,8 @@ body.dark .excard{background:#2a2531}
 .exgrid>div{flex:1;background:#fff;border:1px solid var(--hair,#e5e0ea);border-radius:14px;padding:12px 6px}
 body.dark .exgrid>div{background:#241f2b;border-color:#3a3540}
 .exbig{font-size:32px;font-weight:800;line-height:1.15;color:var(--ink,#2b2434)}
-.exlbl{font-size:12px;color:var(--ink2,#8a8496);margin-top:3px}
-.exsub{font-size:13px;line-height:1.9;color:var(--ink,#2b2434);margin-top:12px}
+.exlbl{font-size:14px;color:var(--ink2,#8a8496);margin-top:3px}
+.exsub{font-size:15px;line-height:1.9;color:var(--ink,#2b2434);margin-top:12px}
 .exwarn{font-size:12.5px;line-height:1.8;color:#8a6d1a;background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:8px 10px;margin-top:10px;text-align:right}
 body.dark .exwarn{background:#3a3320;border-color:#5c4f2a;color:#e8d9a8}
-#exPillTop{font-size:12px;color:var(--teal,#1f7a6d);font-weight:700;margin-bottom:6px}
+#exPillTop{font-size:14px;color:var(--teal,#1f7a6d);font-weight:700;margin-bottom:6px}

@@ -42,13 +42,13 @@
 <script src="js/01-teacher-corner-camps.js"></script>
 </head>
 <body>
-<div id="rainDbg" style="display:none;position:fixed;bottom:72px;right:12px;left:12px;z-index:95;background:#20242a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
+<div id="rainDbg" style="display:none;position:fixed;bottom:72px;right:12px;left:12px;z-index:95;background:#20242a;color:#fff;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.6;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
 <div id="splash">
   <img class="slogo" src="icon-maskable-512.png" alt="">
   <div class="sname">رفيق الدرب</div>
   <div class="stag">مساعدتك للوصول للحلم</div>
 </div>
-<div id="ownerNote" style="display:none;margin:8px 12px 0;padding:10px 74px 10px 40px;background:#fff6dd;color:#4a3b10;border:1px solid #ecd9a0;border-radius:12px;font-size:14px;line-height:1.7;position:relative"><span>📢 الدكتورة خديجة (الأونر) مش هتبقى موجودة يوم الأحد ويوم الاتنين بسبب الإنترنت، وهتكون موجودة يوم التلات إن شاء الله.</span><button id="ownerNoteX" aria-label="إخفاء" style="position:absolute;top:6px;left:6px;border:none;background:transparent;font-size:20px;line-height:1;color:#4a3b10;padding:4px 8px">×</button></div>
+<div id="ownerNote" style="display:none;margin:8px 12px 0;padding:10px 74px 10px 40px;background:#fff6dd;color:#4a3b10;border:1px solid #ecd9a0;border-radius:12px;font-size:16px;line-height:1.7;position:relative"><span>📢 الدكتورة خديجة (الأونر) مش هتبقى موجودة يوم الأحد ويوم الاتنين بسبب الإنترنت، وهتكون موجودة يوم التلات إن شاء الله.</span><button id="ownerNoteX" aria-label="إخفاء" style="position:absolute;top:6px;left:6px;border:none;background:transparent;font-size:20px;line-height:1;color:#4a3b10;padding:4px 8px">×</button></div>
 <main>
 <div id="tabSetup">
   <h1>رفيق الدرب</h1>
@@ -84,16 +84,16 @@
     <p class="cap">السلايدر من دقيقة لحد ساعتين. لو عايز أكتر:</p>
     <span class="lbl"><b>ادخل ساعاتك بنفسك</b> (لحد ١٢ ساعة)</span>
     <div class="cdur" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;direction:rtl">
-      <label>ساعات <input type="number" id="cH" inputmode="numeric" min="0" max="12" step="1" style="width:74px;padding:8px;font-size:16px;border:1px solid var(--hair);border-radius:10px"></label>
-      <label>دقايق <input type="number" id="cM" inputmode="numeric" min="0" max="59" step="1" style="width:74px;padding:8px;font-size:16px;border:1px solid var(--hair);border-radius:10px"></label>
+      <label>ساعات <input type="number" id="cH" inputmode="numeric" min="0" max="12" step="1" style="width:74px;padding:8px;font-size:17px;border:1px solid var(--hair);border-radius:10px"></label>
+      <label>دقايق <input type="number" id="cM" inputmode="numeric" min="0" max="59" step="1" style="width:74px;padding:8px;font-size:17px;border:1px solid var(--hair);border-radius:10px"></label>
       <button class="outline" id="cSet" type="button">تمام</button>
     </div>
     <p class="cap" id="cMsg" style="color:#b0455a"></p>
   </section>
 
   <section>
-    <h2 class="theme-h">السمات</h2><p class="cap" style="font-size:17px;line-height:1.7">اختاري شكل التطبيق من اللي تحت — بيتحفظ على جهازك، وتقدري تغيّريه من هنا في أي وقت.</p>
-    <div class="chips" id="themes"></div>
+    <h2 class="theme-h">السمات</h2><p class="cap" style="font-size:18px;line-height:1.7">اختاري شكل التطبيق من اللي تحت — بيتحفظ على جهازك، وتقدري تغيّريه من هنا في أي وقت.</p>
+    <div class="chips" id="themes" style="display:none"></div>
     <div class="chips" id="fonts" style="display:none"></div>
     <span class="lbl">شكل التايمر</span>
     <div class="chips" id="tstyles"></div>
@@ -122,7 +122,7 @@
     <button class="outline" id="wakeBtn">الشاشة صاحية وقت الجلسة: شغال ☀️</button>
     <p class="cap" id="wakeMsg"></p>
     <span class="lbl" style="margin-top:10px">الشغل بدون نت</span>
-    <p class="cap" id="offState" style="font-weight:700;font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid #cfd8d5;background:#f1f4f3;margin:6px 0">بنتأكد...</p>
+    <p class="cap" id="offState" style="font-weight:700;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #cfd8d5;background:#f1f4f3;margin:6px 0">بنتأكد...</p>
     <span class="lbl" style="margin-top:10px">التحديثات</span>
     <button class="outline" id="updBtn">دوّر على تحديث</button>
     <p class="cap" id="updMsg"></p>
@@ -566,7 +566,7 @@
 
 </div>
 <div id="remBan"></div>
-<div id="actSheet" style="position:fixed;inset-inline:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:16px;z-index:9999;display:none;max-height:75vh;overflow:auto"><b>التذكيرات الشغّالة دلوقتي</b><div id="actBody" style="margin:10px 0;font-size:14px;line-height:1.9"></div><div class="rmbtns"><button id="actSync" style="background:var(--ink);color:#fff;border:none">🔄 حدّثي المواعيد دلوقتي</button><button id="actX">قفل</button></div><p class="cap" id="actN"></p></div>
+<div id="actSheet" style="position:fixed;inset-inline:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:16px;z-index:9999;display:none;max-height:75vh;overflow:auto"><b>التذكيرات الشغّالة دلوقتي</b><div id="actBody" style="margin:10px 0;font-size:16px;line-height:1.9"></div><div class="rmbtns"><button id="actSync" style="background:var(--ink);color:#fff;border:none">🔄 حدّثي المواعيد دلوقتي</button><button id="actX">قفل</button></div><p class="cap" id="actN"></p></div>
 <div id="calSheet"><b id="csT"></b><div class="cr"><input type="date" class="field" id="csD"><input type="time" class="field" id="csH"></div><div class="rmbtns"><button id="csGo" style="background:var(--ink);color:#fff;border:none">📅 افتحي التقويم</button><button id="csX">إلغاء</button></div><p class="cap" id="csN"></p></div>
 <div id="tabRooms" style="display:none">
   <section>
@@ -736,9 +736,9 @@
 
 <script src="js/03-study-room.js"></script>
 
-<div id="update-banner" style="display:none;position:fixed;bottom:16px;right:16px;left:16px;z-index:99999;background:#1d4f47;color:#fff;padding:14px 16px;border-radius:12px;text-align:center;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.35);direction:rtl;font-family:inherit">
+<div id="update-banner" style="display:none;position:fixed;bottom:16px;right:16px;left:16px;z-index:99999;background:#1d4f47;color:#fff;padding:14px 16px;border-radius:12px;text-align:center;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.35);direction:rtl;font-family:inherit">
 فيه نسخة جديدة من التطبيق ✨
-<button id="update-btn" style="margin-inline-start:10px;background:#fff;color:#1d4f47;border:none;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit">حدّث التطبيق</button>
+<button id="update-btn" style="margin-inline-start:10px;background:#fff;color:#1d4f47;border:none;padding:8px 16px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit">حدّث التطبيق</button>
 </div>
 <script src="js/04-notes-bridge.js"></script>
 <script src="js/05-visit-counter.js"></script>

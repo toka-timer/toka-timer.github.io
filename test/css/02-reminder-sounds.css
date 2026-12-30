@@ -2,6 +2,6 @@
   #zkToast { position:fixed; left:0; right:0; bottom:88px; z-index:8600; display:flex; justify-content:center; padding:0 14px; pointer-events:none; }
   #zkToast .zkCard { pointer-events:auto; width:100%; max-width:420px; display:flex; align-items:center; gap:10px; background:#f4f9f7; color:var(--ink); border:1px solid #cfe3dd; border-radius:18px; padding:10px 12px; box-shadow:0 8px 22px rgba(0,0,0,.18); animation:dkrIn .3s ease; transition:opacity .25s, transform .25s; }
   #zkToast .zkCard.out { opacity:0; transform:translateY(10px); }
-  #zkToast .zkCard .dkrTxt { font-size:15px; line-height:1.7; }
+  #zkToast .zkCard .dkrTxt { font-size:16px; line-height:1.7; }
   body.dark #zkToast .zkCard { background:#2a2531; border-color:#3a3540; }
   

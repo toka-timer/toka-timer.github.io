@@ -80,7 +80,7 @@ html[data-rtheme] .drawer .dri span, html[data-rtheme] #drawer .dri span{ color:
 /* كارت اختيار الثيم */
 .rt-pick{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 10px; }
 .rt-chip{ display:flex; align-items:center; gap:7px; padding:8px 11px; border-radius:14px;
-  border:1px solid #dcd6d0; background:#fff; color:#251f21; font:inherit; font-size:13px; cursor:pointer; }
+  border:1px solid #dcd6d0; background:#fff; color:#251f21; font:inherit; font-size:15px; cursor:pointer; }
 .rt-chip .rt-sw{ width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.15); display:inline-block; }
 .rt-chip.on{ outline:2px solid #251f21; outline-offset:1px; font-weight:700; }
 
@@ -216,7 +216,7 @@ html[data-rtheme] main .tkAdd, html[data-rtheme] main .tkSave, html[data-rtheme]
 html[data-rtheme] main .chartlbl, html[data-rtheme] main .chartlbl span, html[data-rtheme] main .barval{ color:var(--rt-ink2) !important; }
 /* v169: مؤشر تحميل الأركان */
 .rtLoad{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:46px 16px; text-align:center; color:var(--rt-ink2,#41506B); }
-.rtLoad b{ font-size:15px; color:var(--rt-ink,#1B263B); }
-.rtLoad small{ font-size:12px; opacity:.85; }
+.rtLoad b{ font-size:16px; color:var(--rt-ink,#1B263B); }
+.rtLoad small{ font-size:14px; opacity:.85; }
 .rtSpin{ width:26px; height:26px; border-radius:50%; border:3px solid var(--rt-hair,#E4DED6); border-top-color:var(--rt-primary,#800F2F); animation:rtspin .9s linear infinite; display:inline-block; }
 @keyframes rtspin{ to{ transform:rotate(360deg); } }
