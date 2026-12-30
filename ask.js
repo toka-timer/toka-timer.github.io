@@ -223,21 +223,6 @@
     photo: null      /* {mime, data} */
   };
 
-  /* استرجاع: قبل v33 كان المزوّد الافتراضي Gemini (وبيقرا صور). من v33 بقى «رفيق»
-     وهو نص بس — فاللي معاه مفتاح محفوظ من زمان لقى نفسه على رفيق وفقد الصور من غير ما يختار.
-     لو فيه مفتاح محفوظ ومفيش اختيار مزوّد صريح، نرجّعه لمزوّده. */
-  try {
-    var _provChosen = null;
-    try { _provChosen = localStorage.getItem(LSP); } catch (e) {}
-    if (_provChosen == null) {
-      var _ok = '';
-      try { _ok = JSON.parse(localStorage.getItem(LSK) || '""') || ''; } catch (e) {}
-      var _kp = /^AIza/.test(_ok) ? 'gemini' : /^gsk_/.test(_ok) ? 'groq' : /^sk-or-/.test(_ok) ? 'openrouter' : '';
-      if (!_kp) { if (S.keys && S.keys.gemini) _kp = 'gemini'; else if (S.keys && S.keys.groq) _kp = 'groq'; else if (S.keys && S.keys.openrouter) _kp = 'openrouter'; }
-      if (_kp) { S.provider = _kp; S.key = _ok || (S.keys && S.keys[_kp]) || ''; store(LSP, _kp); }
-    }
-  } catch (e) {}
-
   /* ترقية: أي موديل تقيل محفوظ من النسخة القديمة يتشال ويتختار غيره */
   try {
     if (S.model && /neon|carbon|helium|hydrogen|ultra|(^|\/)pro|pro-/i.test(S.model)) { S.model = ''; store(LSM, ''); }
@@ -414,7 +399,6 @@
     if (status === 400 && /api key|api_key|invalid key|incorrect api key|unauthorized|unauthenticated/.test(t)) return 'key';
     if (status === 429) return 'ratelimit';
     if (status === 402) return 'daily';
-    if (status === 409) return 'vision';
     if (status === 404) return 'model';
     if (status >= 500) return 'server';
     return 'other';
@@ -645,12 +629,8 @@
   }
 
   function workerChat(key, model, msgs, onDelta, signal) {
-    var out = msgs.filter(function (m) { return m && (m.text || m.image); }).map(function (m) {
-      var o = { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text || '' };
-      if (m.image && m.image.data && m.role !== 'assistant') {
-        o.image = { mime: m.image.mime || 'image/jpeg', data: m.image.data };
-      }
-      return o;
+    var out = msgs.filter(function (m) { return m && m.text; }).map(function (m) {
+      return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
     });
     var body = { messages: out, system: prompt(), device: deviceId(), fp: fpId() };
     return sse(WORKER, { 'Content-Type': 'application/json' }, body, function (o) {
@@ -721,7 +701,7 @@
       fr.onload = function () {
         var img = new Image();
         img.onload = function () {
-          var max = 800;
+          var max = 1100;
           var w = img.width, h = img.height;
           if (w > max || h > max) {
             var k = Math.min(max / w, max / h);
@@ -1155,9 +1135,7 @@
     var m = {
       novoice: ['المايك مش مدعوم في المتصفح ده.', 'افتح التطبيق في كروم، أو اكتب سؤالك.'],
       nomicauth: ['محتاج إذن المايك.', 'من إعدادات المتصفح، اسمح للتطبيق بالمايك وجرّب تاني.'],
-      vision: (S.provider === 'rafeeq'
-        ? ['الصور مش متاحة دلوقتي.', 'جرّبي تاني بعد شوية، أو اكتبي سؤالك بالكلام.']
-        : ['الموديل اللي شغال دلوقتي مش بيقرا صور.', 'غيّري الموديل من ⚙️، أو اكتبي سؤالك بالكلام.']),
+      vision: ['الصور مش متاحة على ' + PROV[S.provider].name + ' دلوقتي.', 'اكتب سؤالك بالكلام.'],
       photoerr: ['مقدرتش أقرا الصورة.', 'جرّب صورة تانية أو اكتب السؤال.'],
       key: ['المفتاح مش مقبول.', 'غيّر المفتاح من ⚙️.'],
       ratelimit: ['المزوّد مشغول دلوقتي (عدد طلبات كتير في وقت قصير).', 'استنى دقيقة وجرّب تاني. مش حد النهارده، ده حد الدقيقة بس. أو غيّر المزوّد من الإعدادات (OpenRouter عنده allowance أوسع في الدقيقة).'],
@@ -1278,7 +1256,7 @@
   }
 
   function pickModel() {
-    if (S.provider === 'rafeeq') { S.model = 'rafeeq'; S.vision = true; return Promise.resolve('rafeeq'); }
+    if (S.provider === 'rafeeq') { S.model = 'rafeeq'; S.vision = false; return Promise.resolve('rafeeq'); }
     var t = S.provider === 'gemini' ? API.geminiTest : S.provider === 'groq' ? API.groqTest : API.orTest;
     return t(S.key).then(function (r) {
       S.model = r.model; S.vision = !!r.vision;
