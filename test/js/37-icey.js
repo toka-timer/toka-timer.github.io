@@ -6,6 +6,7 @@
   var KEY = 'icey.v1';
   var MIN = 30, MAX = 360, STEP = 30;
   var BASE_Y = 246, FULL_H = 168, FULL_W = 118;
+  var FABY_SCALE = 1.25;
   var VB_TOP = 30, VB_H = 260;
   var PLATE_Y = 256;
 
@@ -391,12 +392,15 @@
     iceyG.style.display = faby ? 'none' : '';
     fabyG.style.display = faby ? '' : 'none';
     if (faby){
-      var botRy = Math.max(3.2, h * 0.19), botRx = w * 0.5 * (1 + 0.10 * f);
-      var midRy = Math.max(2.8, h * 0.18), midRx = w * 0.38 * (1 + 0.06 * f);
-      var headRy = Math.max(2.6, h * 0.17), headRx = w * 0.29;
+      /* فابي بيتكبر شوية عن المكعب عشان يبان بنفس الوزن البصري على الشاشة */
+      var fh = Math.min(h * FABY_SCALE, bottom - 34);
+      var fw = w * FABY_SCALE;
+      var botRy = Math.max(3.2, fh * 0.19), botRx = fw * 0.5 * (1 + 0.10 * f);
+      var midRy = Math.max(2.8, fh * 0.18), midRx = fw * 0.38 * (1 + 0.06 * f);
+      var headRy = Math.max(2.6, fh * 0.17), headRx = fw * 0.29;
       var botCy = bottom - botRy;
-      var midCy = bottom - h * 0.47;
-      var headCy = y + h * 0.16;
+      var midCy = bottom - fh * 0.47;
+      var headCy = bottom - fh + fh * 0.16;
       fbBot.setAttribute('cx','110'); fbBot.setAttribute('cy', botCy.toFixed(1));
       fbBot.setAttribute('rx', botRx.toFixed(1)); fbBot.setAttribute('ry', botRy.toFixed(1));
       fbMid.setAttribute('cx','110'); fbMid.setAttribute('cy', midCy.toFixed(1));
@@ -409,7 +413,7 @@
       fbArmL.setAttribute('transform', 'translate(' + (110 - midRx + 2).toFixed(1) + ',' + midCy.toFixed(1) + ')');
       fbArmR.setAttribute('transform', 'translate(' + (110 + midRx - 2).toFixed(1) + ',' + midCy.toFixed(1) + ')');
       var fbRot = mood === 'sleepy' ? 18 : (mood === 'mid' ? 30 : 42);
-      var fbs = Math.max(0.6, Math.min(1.05, h / (FULL_H * 0.75)));
+      var fbs = Math.max(0.6, Math.min(1.15, fh / (FULL_H * 0.75)));
       fbArmLb.setAttribute('transform', 'rotate(' + fbRot + ') scale(' + fbs.toFixed(3) + ')');
       fbArmRb.setAttribute('transform', 'rotate(-' + fbRot + ') scale(' + fbs.toFixed(3) + ')');
       if (mood === 'sleepy'){ fbSmile.style.display='none'; fbO.style.display=''; }
