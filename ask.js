@@ -168,6 +168,19 @@
     store(QUOTA_KEY, q);
     return Math.max(0, DAILY - q.n);
   }
+  /* السيرفر بيرجّع السؤال لما الطلب يفشل (٤٠٩ صور مثلاً)، فالمفروض العدّاد المحلي يرجع كمان */
+  function quotaRefund() {
+    var q = read(QUOTA_KEY, null);
+    if (!q || q.d !== todayKey()) return;
+    q.n = Math.max(0, (q.n || 0) - 1);
+    store(QUOTA_KEY, q);
+    var p = $('akPill');
+    if (p && S.provider === 'rafeeq') {
+      var rem = DAILY - q.n;
+      p.textContent = rem > 0 ? 'رفيق · باقي ' + rem + (rem === 1 ? ' سؤال' : ' أسئلة') + ' النهاردة' : 'الحصة خلصت النهاردة';
+      p.className = 'akpill' + (rem > 0 ? '' : ' bad');
+    }
+  }
 
   var PROV = {
     rafeeq: { key: 'rafeeq', name: 'رفيق', badge: 'مجاني', keyUrl: '', hint: '', prefix: '' },
@@ -196,6 +209,27 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  /* ---------- سجل المحادثات: محلي على الجهاز بس، مفيش أي إرسال للسيرفر ---------- */
+  var LSH = 'ak-hist.v1', HMAX = 50, HBYTES = 400000;
+  function histAll() { var a = read(LSH, []); return Object.prototype.toString.call(a) === '[object Array]' ? a : []; }
+  function histSave() {
+    try {
+      var c = (S.conv || []).filter(function (m) { return !m.live && m.text; });
+      var fq = c.filter(function (m) { return m.role === 'user'; })[0];
+      if (!fq) return;
+      if (!S.hid) S.hid = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      var list = histAll().filter(function (x) { return x.id !== S.hid; });
+      list.unshift({
+        id: S.hid, t: Date.now(), q: String(fq.text || '').slice(0, 160),
+        msgs: c.map(function (m) { return { r: m.role === 'user' ? 'u' : 'a', t: String(m.text || '').slice(0, 6000) }; })
+      });
+      if (list.length > HMAX) list = list.slice(0, HMAX);
+      var js = JSON.stringify(list);
+      while (js.length > HBYTES && list.length > 1) { list.pop(); js = JSON.stringify(list); }
+      store(LSH, list);
+    } catch (e) {}
+  }
 
   var S = {
     provider: read(LSP, 'rafeeq'),
@@ -371,11 +405,13 @@
     + '      <h2>اسأل</h2>'
     + '      <span class="akpill" id="akPill">…</span>'
     + '      <button class="akico" id="akMineBtn" type="button">أسئلتي</button>'
+    + '      <button class="akico" id="akHistBtn" type="button">السجل</button>'
     + '      <button class="akico" id="akGear" type="button" aria-label="الإعداد">⚙️</button>'
     + '    </div>'
     + '    <div id="akSetup" style="display:none"></div>'
     + '    <div id="akAsk" style="display:none"></div>'
     + '    <div id="akMine" style="display:none"></div>'
+    + '    <div id="akHist" style="display:none"></div>'
     + '  </section>'
     + '</div>';
 
@@ -753,9 +789,11 @@
     $('akSetup').style.display = S.view === 'setup' ? 'block' : 'none';
     $('akAsk').style.display = S.view === 'ask' ? 'block' : 'none';
     $('akMine').style.display = S.view === 'mine' ? 'block' : 'none';
+    if ($('akHist')) $('akHist').style.display = S.view === 'hist' ? 'block' : 'none';
     if (S.view === 'setup') renderSetup();
     if (S.view === 'ask') renderAsk();
     if (S.view === 'mine') renderMine();
+    if (S.view === 'hist') renderHist();
   }
 
   function renderSetup() {
@@ -1024,7 +1062,7 @@
         if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = '✅ اتنسخ'; }, function () {});
       };
     });
-    log.querySelectorAll('[data-new]').forEach(function (b) { b.onclick = function () { S.conv = []; S.photo = null; renderAsk(); }; });
+    log.querySelectorAll('[data-new]').forEach(function (b) { b.onclick = function () { S.conv = []; S.photo = null; S.hid = null; renderAsk(); }; });
     log.querySelectorAll('[data-teacher]').forEach(function (b) { b.onclick = function () { ask('المستر قال غير كده. راجع المسألة من الأول بنفسك خطوة بخطوة وقارن. لو إجابتك صح قول إنك متأكد واشرح ليه ووقّف على موقفك، ولو غلط صحّح. ممنوع تعتذر قبل المراجعة، وممنوع تغيّر إجابتك لمجرد إني اعترضت.'); }; });
     var st = $('akStop'); if (st) st.onclick = function () { try { S.ctrl.abort(); } catch (e) {} };
     if (log.lastElementChild) log.lastElementChild.scrollIntoView({ block: 'nearest' });
@@ -1244,7 +1282,8 @@
     var img = S.photo;
     if (!q && !img) return;
     if (!navigator.onLine) { state('net'); return; }
-    if (S.provider === 'rafeeq') quotaUse();
+    S.qUsed = (S.provider === 'rafeeq');
+    if (S.qUsed) { if (!S.retryNoCharge) quotaUse(); S.retryNoCharge = false; }
     var text = q || 'اقرا الصورة دي وقولي إيه المطلوب فيها.';
     S.conv.push({ role: 'user', text: text, image: img || null });
     var ai = S.conv.length;
@@ -1292,7 +1331,7 @@
     if (!S.model) {
       pickModel().then(function () { request(attempt); }).catch(function (e) {
         var k = (e && e.kind) || (e && e.status ? errKind(e.status, e.body) : 'net');
-        S.conv.pop(); S.busy = false; paintLog(); state(k);
+        S.conv.pop(); S.busy = false; if (S.qUsed) { quotaRefund(); S.qUsed = false; } paintLog(); state(k);
       });
       return;
     }
@@ -1321,6 +1360,7 @@
       if (dirty && !S.retriedOnce) {
         /* فيه حروف غريبة كتير: نجرب مرة واحدة كمان */
         S.retriedOnce = true;
+        S.retryNoCharge = true;
         S.conv.pop(); S.conv.pop();
         S.busy = false;
         try { paintLog(); } catch (x) {}
@@ -1328,7 +1368,9 @@
         return;
       }
       S.busy = false;
+      S.qUsed = false;
       if ($('akQ') && $('akQ').value === S.lastText) $('akQ').value = '';
+      histSave();
       try { paintLog(); } catch (x) {}
       if (!last.text) state('other');
     }).catch(function (e) {
@@ -1360,6 +1402,7 @@
         if (wait > 90 || attempt >= 3) {
           S.conv.pop();
           S.busy = false;
+          if (S.qUsed) { quotaRefund(); S.qUsed = false; }
           if ($('akQ') && !$('akQ').value) $('akQ').value = S.lastText || '';
           paintLog();
           state('ratelimit', { retry: wait });
@@ -1370,6 +1413,7 @@
       }
       S.conv.pop();
       S.busy = false;
+      if (S.qUsed) { quotaRefund(); S.qUsed = false; }
       if ($('akQ') && !$('akQ').value) $('akQ').value = S.lastText || '';
       paintLog();
       state(k);
@@ -1485,6 +1529,63 @@
     });
   }
 
+    function msgWord(n){ return n === 1 ? 'رسالة واحدة' : (n === 2 ? 'رسالتين' : (n >= 3 && n <= 10 ? ARrCount(n) + ' رسائل' : ARrCount(n) + ' رسالة')); }
+function renderHist() {
+    var list = histAll();
+    var box = $('akHist');
+    if (!box) return;
+    var h = '<div class="akwarn">' + (list.length ? list.length + ' محادثة محفوظة على جهازك' : '') + '</div>';
+    if (!list.length) {
+      h += '<div class="akempty">لسه مفيش محادثات محفوظة. أول ما تسأل، المحادثة بتتحفظ هنا لوحدها.</div>';
+    } else {
+      var day = '';
+      list.forEach(function (x) {
+        var d = new Date(x.t);
+        var lbl = dayLabel(d);
+        if (lbl !== day) { day = lbl; h += '<div class="akday">' + esc(lbl) + '</div>'; }
+        h += '<div class="akitem" data-hid="' + esc(x.id) + '">'
+          + '<div class="tx"><b>' + esc(String(x.q || '').slice(0, 90)) + '</b><small>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · ' + msgWord((x.msgs || []).length)
+          + '<button class="del" data-hdel="' + esc(x.id) + '">🗑️</button></div>';
+      });
+      h += '<div style="margin:14px 0 4px"><button class="aklink" id="akHistClear" type="button">امسح كل السجل</button></div>';
+    }
+    h += '<div class="akwarn">المحادثات بتتحفظ على جهازك انت بس، ومش بتتبعت لأي حد.</div>';
+    box.innerHTML = h;
+    box.querySelectorAll('.akitem .tx b').forEach(function (b) {
+      b.style.cursor = 'pointer';
+      b.onclick = function () {
+        var id = b.closest('.akitem').getAttribute('data-hid');
+        var x = histAll().filter(function (y) { return y.id === id; })[0];
+        if (!x) return;
+        S.conv = (x.msgs || []).map(function (m) { return { role: m.r === 'u' ? 'user' : 'assistant', text: m.t }; });
+        S.hid = id; S.view = 'ask'; render();
+      };
+    });
+    box.querySelectorAll('[data-hdel]').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-hdel');
+        var it = b.closest('.akitem');
+        var cf = document.createElement('div');
+        cf.className = 'akconf';
+        cf.innerHTML = 'هتحذف المحادثة دي خالص؟<div class="r"><button class="d">حذف</button><button class="c">إلغاء</button></div>';
+        it.parentNode.insertBefore(cf, it.nextSibling);
+        cf.querySelector('.d').onclick = function () { store(LSH, histAll().filter(function (x) { return x.id !== id; })); renderHist(); };
+        cf.querySelector('.c').onclick = function () { cf.remove(); };
+      };
+    });
+    var cl = $('akHistClear');
+    if (cl) cl.onclick = function () {
+      var cf = document.createElement('div');
+      cf.className = 'akconf';
+      cf.innerHTML = 'هتمسح كل المحادثات المحفوظة؟ مش هتقدر ترجعها تاني.<div class="r"><button class="d">امسح الكل</button><button class="c">إلغاء</button></div>';
+      box.insertBefore(cf, box.firstChild);
+      cf.querySelector('.d').onclick = function () { store(LSH, []); renderHist(); };
+      cf.querySelector('.c').onclick = function () { cf.remove(); };
+    };
+  }
+
+  function ARrCount(n) { try { return ar(n); } catch (e) { return String(n); } }
+
   function dayLabel(d) {
     var n = new Date();
     var a = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
@@ -1501,6 +1602,7 @@
     inject();
     $('akGear').onclick = function () { S.setupOpen = true; S.view = 'setup'; S.step = 1; render(); };
     $('akMineBtn').onclick = function () { S.view = S.view === 'mine' ? 'ask' : 'mine'; render(); };
+    if ($('akHistBtn')) $('akHistBtn').onclick = function () { S.view = S.view === 'hist' ? 'ask' : 'hist'; render(); };
     migrateKeys();
     applyPick();
     S.view = (S.provider === 'rafeeq' || S.key) ? 'ask' : 'setup';
