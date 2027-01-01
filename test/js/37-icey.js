@@ -99,9 +99,9 @@
       '.iceystage{position:relative;height:300px;margin:6px 0 0;display:flex;align-items:center;justify-content:center}',
       '.iceystage svg{max-height:300px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
       '#icBreath{transform-origin:110px 250px;animation:icb 3.6s ease-in-out infinite alternate}',
-      '@keyframes icb{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-2px) scaleY(1.012)}}',
+      '@keyframes icb{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3px) scale(1.015,1.03)}}',
       '.iceystage.touch #icBreath{animation:ict .55s ease-out}',
-      '@keyframes ict{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-1.4deg)}60%{transform:translateY(1px) rotate(1.1deg)}100%{transform:translateY(0) rotate(0)}}',
+      '@keyframes ict{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-2.4deg) scale(1.03,0.97)}55%{transform:translateY(2px) rotate(1.8deg) scale(0.98,1.03)}100%{transform:translateY(0) rotate(0)}}',
       '.iceytime{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}',
       '.iceytime b{font-size:24px;color:#166b86}',
       '.iceytime span{font-size:12px;color:#8aa4b1}',
@@ -136,8 +136,12 @@
   /* ---------- الرسم ---------- */
   function draw(){
     var f = melted();
-    var h = FULL_H * (1 - 0.86 * f);
-    var w = FULL_W * (1 + 0.34 * f);
+    /* حجم المكعب الأساسي بيعتمد على عدد الساعات المختار، وبعدين بيسيح منه */
+    var sel = (S.min - MIN) / (MAX - MIN);
+    var baseH = FULL_H * (0.34 + 0.66 * sel);
+    var baseW = FULL_W * (0.84 + 0.16 * sel);
+    var h = baseH * (1 - 0.86 * f);
+    var w = baseW * (1 + 0.34 * f);
     var y = BASE_Y - h;
     var x = 110 - w / 2;
     var rx = 12 + 10 * f;
@@ -212,6 +216,22 @@
 
   /* ---------- لمسة: تنفّس + قطرة ---------- */
   function drop(){
+    for (var k = 0; k < 3; k++) setTimeout(oneDrop, k * 90);
+    pudPulse();
+    plink();
+  }
+  function pudPulse(){
+    var rx0 = parseFloat(pud.getAttribute('rx')) || 30;
+    var t0 = Date.now();
+    (function anim(){
+      var p = Math.min(1, (Date.now() - t0) / 520);
+      var k2 = Math.sin(p * Math.PI) * 6;
+      pud.setAttribute('rx', (rx0 + k2).toFixed(1));
+      if (p < 1) requestAnimationFrame(anim);
+      else pud.setAttribute('rx', rx0.toFixed(1));
+    })();
+  }
+  function oneDrop(){
     var f = melted();
     var w = FULL_W * (1 + 0.34 * f);
     var cx = 110 + (Math.random() - 0.5) * w * 0.6;
@@ -235,7 +255,6 @@
     void stage.offsetWidth;
     stage.classList.add('touch');
     setTimeout(function(){ stage.classList.remove('touch'); }, 620);
-    plink();
   }
   svg.addEventListener('click', drop);
   svg.addEventListener('touchstart', function(e){ e.preventDefault(); drop(); }, { passive: false });
