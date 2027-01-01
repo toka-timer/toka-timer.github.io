@@ -35,8 +35,8 @@
   if (typeof S.min !== 'number' || S.min < MIN || S.min > MAX) S.min = 90;
   S.elapsed = S.elapsed || 0; S.start = S.start || 0; S.running = !!S.running;
 
-  /* كلام Icey — مصري بسيط يصلح لأي طالب (مذكر) */
-  var LINES = {
+  /* كلام Icey وفابي — نفس الجُمل، والصياغة بتتبع اختيار بنت/ولد/محايد (user-gender.v1) */
+  var LINES_M = {
     ready:   ['يلا بينا، أنا مستنيك.', 'أنا مستعد، ابدأ لمّا تحب.'],
     early:   ['كمّل، أنا معاك.', 'خطوة خطوة، إحنا كويسين.'],
     halfway: ['شغل حلو، فضل شوية.', 'فضل شوية وخلصنا، كمّل.'],
@@ -45,6 +45,36 @@
     done:    ['خلصنا! برافو عليك.'],
     tap:     ['أيوه كده، كمّل.', 'أهلاً بيك، كمّل بقى.']
   };
+  var LINES_F = {
+    ready:   ['يلا بينا، أنا مستنياكي.', 'أنا مستعدة، ابدأي لمّا تحبي.'],
+    early:   ['كمّلي، أنا معاكي.', 'خطوة خطوة، إحنا كويسين.'],
+    halfway: ['شغل حلو، فضل شوية.', 'فضل شوية وخلصنا، كمّلي.'],
+    low:     ['أنا بسيح، متسيبهنيش أسيح على الفاضي.', 'لسه في وقت، خلّصي اللي في إيدك.'],
+    lowFaby: ['أنا بدوب، متسيبهنيش أدوب على الفاضي.', 'لسه في وقت، خلّصي اللي في إيدك.'],
+    done:    ['خلصنا! برافو عليكي.'],
+    tap:     ['أيوه كده، كمّلي.', 'أهلاً بيكي، كمّلي بقى.']
+  };
+  var LINES_N = {
+    ready:   ['يلا بينا، مستني أبدأ معاك.', 'جاهز، ابدأ في الوقت اللي يناسبك.'],
+    early:   ['كمّل خطوة كمان، إحنا مع بعض.', 'خطوة خطوة، إحنا كويسين.'],
+    halfway: ['شغل حلو، فضل شوية.', 'فضل شوية وخلصنا، كمّل لحد الآخر.'],
+    low:     ['أنا بسيح، متسيبنيش أسيح على الفاضي.', 'لسه في وقت، خلّي اللي في إيدك يخلص.'],
+    lowFaby: ['أنا بدوب، متسيبنيش أدوب على الفاضي.', 'لسه في وقت، خلّي اللي في إيدك يخلص.'],
+    done:    ['خلصنا! برافو، شغل تمام.'],
+    tap:     ['أيوه كده، كمّل كمان.', 'أهلاً بيك، كمّل بقى.']
+  };
+  var gPick = '', gAt = 0;
+  function gender(){
+    var now = Date.now();
+    if (now - gAt < 3000 && gPick) return gPick;
+    gAt = now;
+    var g = '';
+    try { g = localStorage.getItem('user-gender.v1') || ''; } catch(e){}
+    if (!g){ try { if (window.parent && window.parent !== window) g = window.parent.localStorage.getItem('user-gender.v1') || ''; } catch(e){} }
+    gPick = (g === 'f' || g === 'm' || g === 'n') ? g : 'm';
+    return gPick;
+  }
+  function lines(){ var g = gender(); return g === 'f' ? LINES_F : (g === 'n' ? LINES_N : LINES_M); }
   function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
 
   /* ---------- الشاشة ---------- */
@@ -493,7 +523,7 @@
   function paint(){ draw(); paintText(); }
 
   /* ---------- كلام Icey ---------- */
-  var sayKey = null, sayIdx = 0, sayAt = 0, tapUntil = 0, sayFadeT = null;
+  var sayKey = null, sayIdx = 0, sayAt = 0, tapUntil = 0, sayFadeT = null, sayG = null;
   function moodKey(){
     var f = melted(), rem = 1 - f;
     if (totalMs() > 0 && S.elapsed >= totalMs() && !S.running) return 'done';
@@ -516,7 +546,9 @@
     if (now < tapUntil) return;
     var k = moodKey();
     if (k === 'low' && isFaby()) k = 'lowFaby';
-    var list = LINES[k] || LINES.ready;
+    var gNow = gender();
+    if (gNow !== sayG){ sayG = gNow; sayKey = null; }
+    var list = lines()[k] || lines().ready;
     if (k !== sayKey){ sayKey = k; sayIdx = 0; sayAt = now; sayShow(list[0]); return; }
     if (now - sayAt > 9000){
       sayIdx = (sayIdx + 1) % list.length; sayAt = now; sayShow(list[sayIdx]);
@@ -567,7 +599,7 @@
   function drop(){
     for (var k = 0; k < 3; k++) setTimeout(oneDrop, k * 90);
     plink();
-    tapUntil = Date.now() + 3200; sayKey = null; sayShow(pick(LINES.tap));
+    tapUntil = Date.now() + 3200; sayKey = null; sayShow(pick(lines().tap));
   }
   function oneDrop(){
     var f = melted();
