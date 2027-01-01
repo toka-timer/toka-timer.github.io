@@ -168,6 +168,19 @@
     store(QUOTA_KEY, q);
     return Math.max(0, DAILY - q.n);
   }
+  /* السيرفر بيرجّع السؤال لما الطلب يفشل (٤٠٩ صور مثلاً)، فالمفروض العدّاد المحلي يرجع كمان */
+  function quotaRefund() {
+    var q = read(QUOTA_KEY, null);
+    if (!q || q.d !== todayKey()) return;
+    q.n = Math.max(0, (q.n || 0) - 1);
+    store(QUOTA_KEY, q);
+    var p = $('akPill');
+    if (p && S.provider === 'rafeeq') {
+      var rem = DAILY - q.n;
+      p.textContent = rem > 0 ? 'رفيق · باقي ' + rem + (rem === 1 ? ' سؤال' : ' أسئلة') + ' النهاردة' : 'الحصة خلصت النهاردة';
+      p.className = 'akpill' + (rem > 0 ? '' : ' bad');
+    }
+  }
 
   var PROV = {
     rafeeq: { key: 'rafeeq', name: 'رفيق', badge: 'مجاني', keyUrl: '', hint: '', prefix: '' },
@@ -1244,7 +1257,8 @@
     var img = S.photo;
     if (!q && !img) return;
     if (!navigator.onLine) { state('net'); return; }
-    if (S.provider === 'rafeeq') quotaUse();
+    S.qUsed = (S.provider === 'rafeeq');
+    if (S.qUsed) { if (!S.retryNoCharge) quotaUse(); S.retryNoCharge = false; }
     var text = q || 'اقرا الصورة دي وقولي إيه المطلوب فيها.';
     S.conv.push({ role: 'user', text: text, image: img || null });
     var ai = S.conv.length;
@@ -1292,7 +1306,7 @@
     if (!S.model) {
       pickModel().then(function () { request(attempt); }).catch(function (e) {
         var k = (e && e.kind) || (e && e.status ? errKind(e.status, e.body) : 'net');
-        S.conv.pop(); S.busy = false; paintLog(); state(k);
+        S.conv.pop(); S.busy = false; if (S.qUsed) { quotaRefund(); S.qUsed = false; } paintLog(); state(k);
       });
       return;
     }
@@ -1321,6 +1335,7 @@
       if (dirty && !S.retriedOnce) {
         /* فيه حروف غريبة كتير: نجرب مرة واحدة كمان */
         S.retriedOnce = true;
+        S.retryNoCharge = true;
         S.conv.pop(); S.conv.pop();
         S.busy = false;
         try { paintLog(); } catch (x) {}
@@ -1328,6 +1343,7 @@
         return;
       }
       S.busy = false;
+      S.qUsed = false;
       if ($('akQ') && $('akQ').value === S.lastText) $('akQ').value = '';
       try { paintLog(); } catch (x) {}
       if (!last.text) state('other');
@@ -1360,6 +1376,7 @@
         if (wait > 90 || attempt >= 3) {
           S.conv.pop();
           S.busy = false;
+          if (S.qUsed) { quotaRefund(); S.qUsed = false; }
           if ($('akQ') && !$('akQ').value) $('akQ').value = S.lastText || '';
           paintLog();
           state('ratelimit', { retry: wait });
@@ -1370,6 +1387,7 @@
       }
       S.conv.pop();
       S.busy = false;
+      if (S.qUsed) { quotaRefund(); S.qUsed = false; }
       if ($('akQ') && !$('akQ').value) $('akQ').value = S.lastText || '';
       paintLog();
       state(k);
