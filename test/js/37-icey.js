@@ -34,6 +34,8 @@
   var S = rd(KEY, null) || { min: 90, start: 0, elapsed: 0, running: false, sound: false };
   if (typeof S.min !== 'number' || S.min < MIN || S.min > MAX) S.min = 90;
   S.elapsed = S.elapsed || 0; S.start = S.start || 0; S.running = !!S.running;
+  /* v228: لو الجلسة اللي فاتت خلصت واتخزنت، الشخصية ترجع لحجمها الكامل أول ما الصفحة تفتح */
+  if (!S.running && S.min > 0 && S.elapsed >= S.min * 60000) { S.elapsed = 0; S.start = 0; wr(KEY, S); }
 
   /* كلام Icey وفابي — نفس الجُمل، والصياغة بتتبع اختيار بنت/ولد/محايد (user-gender.v1) */
   var LINES_M = {
@@ -483,7 +485,7 @@
       sayBox.style.top = top.toFixed(0) + 'px';
     }catch(e){}
   }
-  function draw(){ drawRig(rigCorner, melted(), { min: S.min, cel: celebrating, finished: totalMs() > 0 && S.elapsed >= totalMs() && !S.running }); }
+  function draw(){ try { drawRig(rigCorner, melted(), { min: S.min, cel: celebrating, finished: totalMs() > 0 && S.elapsed >= totalMs() && !S.running }); } catch(e){} }
 
 
   var celebrating = false, celT = null;
