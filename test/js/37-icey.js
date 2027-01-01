@@ -731,6 +731,9 @@
       + 'max-width:140px;text-align:center;opacity:0;transition:opacity .25s;';
     var clone = svg.cloneNode(true);
     clone.removeAttribute('id');
+    /* v231: نسخة الرسم جوه التايمر بتشيل defs بتاعتها — تكرار نفس الـ id كان بيمنع تدرّج اللون من إنه يترسم فالشخصية كانت بتبان باهتة */
+    var cdefs = clone.querySelector('defs');
+    if (cdefs) cdefs.parentNode.removeChild(cdefs);
     clone.style.width = '128px';
     clone.style.height = 'auto';
     clone.style.maxHeight = '158px';
