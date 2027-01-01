@@ -1529,7 +1529,8 @@
     });
   }
 
-  function renderHist() {
+    function msgWord(n){ return n === 1 ? 'رسالة واحدة' : (n === 2 ? 'رسالتين' : (n >= 3 && n <= 10 ? ARrCount(n) + ' رسائل' : ARrCount(n) + ' رسالة')); }
+function renderHist() {
     var list = histAll();
     var box = $('akHist');
     if (!box) return;
@@ -1543,7 +1544,7 @@
         var lbl = dayLabel(d);
         if (lbl !== day) { day = lbl; h += '<div class="akday">' + esc(lbl) + '</div>'; }
         h += '<div class="akitem" data-hid="' + esc(x.id) + '">'
-          + '<div class="tx"><b>' + esc(String(x.q || '').slice(0, 90)) + '</b><small>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · ' + ARrCount((x.msgs || []).length) + ' رسالة</small></div>'
+          + '<div class="tx"><b>' + esc(String(x.q || '').slice(0, 90)) + '</b><small>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · ' + msgWord((x.msgs || []).length)
           + '<button class="del" data-hdel="' + esc(x.id) + '">🗑️</button></div>';
       });
       h += '<div style="margin:14px 0 4px"><button class="aklink" id="akHistClear" type="button">امسح كل السجل</button></div>';
