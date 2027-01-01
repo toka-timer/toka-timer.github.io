@@ -127,6 +127,11 @@
   +           '<path id="icSmile" d="M -11 15 Q 0 25 11 15" fill="none" stroke="#16394a" stroke-width="2.8" stroke-linecap="round"></path>'
   +           '<ellipse id="icO" cx="0" cy="19" rx="4.6" ry="5.2" fill="none" stroke="#16394a" stroke-width="2.4" style="display:none"></ellipse>'
   +         '</g>'
+  +         '<g id="icTrickles" style="opacity:0">'
+  +           '<g id="icTrL" transform="translate(0,0)"><g class="ictr ictr1"><rect x="-1.5" y="0" width="3" height="11" rx="1.5" fill="#bfe9f7"></rect></g></g>'
+  +           '<g id="icTrR" transform="translate(0,0)"><g class="ictr ictr2"><rect x="-1.5" y="0" width="3" height="11" rx="1.5" fill="#bfe9f7"></rect></g></g>'
+  +           '<g id="icTrC" transform="translate(0,0)"><g class="ictr ictr3"><rect x="-1.5" y="0" width="2.6" height="9" rx="1.3" fill="#cdeefb"></rect></g></g>'
+  +         '</g>'
   +       '</g>'
   +       '<g id="icDrops"></g>'
   +     '</svg>'
@@ -169,6 +174,10 @@
       '.iceystage .icswayR{animation-name:icswR}',
       '@keyframes icsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}',
       '@keyframes icswR{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}',
+      '.iceystage .ictr{animation:icdrip 3.6s linear infinite}',
+      '.iceystage .ictr2{animation-duration:4.4s;animation-delay:.9s}',
+      '.iceystage .ictr3{animation-duration:3.1s;animation-delay:1.7s}',
+      '@keyframes icdrip{0%{transform:translateY(-3px);opacity:0}10%{opacity:.95}85%{opacity:.9}100%{transform:translateY(var(--dh,40px));opacity:0}}',
       '.iceystage .icmood{transform-box:fill-box;transform-origin:center;transition:transform .45s ease}',
       '.iceystage .icblink{transform-box:fill-box;transform-origin:center;animation:icbl 5.6s infinite}',
       '@keyframes icbl{0%,92%{transform:scaleY(1)}95%{transform:scaleY(.08)}100%{transform:scaleY(1)}}',
@@ -185,8 +194,8 @@
       '.iceytime b{font-size:24px;color:#166b86}',
       '.iceytime span{font-size:12px;color:#8aa4b1}',
       '.iceybtns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}',
-      '.iceygo{background:#166b86;color:#fff;border:none;border-radius:12px;padding:11px 26px;font-size:15px;cursor:pointer}',
-      '.iceyghost{background:#f2f9fc;color:#166b86;border:1px solid #d7ebf3;border-radius:12px;padding:11px 16px;font-size:14px;cursor:pointer}',
+      '.iceygo{background:#166b86;color:#fff;border:none;border-radius:12px;padding:11px 26px;font-size:15px;cursor:pointer;touch-action:manipulation;position:relative;z-index:6;-webkit-tap-highlight-color:rgba(0,0,0,0)}',
+      '.iceyghost{background:#f2f9fc;color:#166b86;border:1px solid #d7ebf3;border-radius:12px;padding:11px 16px;font-size:14px;cursor:pointer;touch-action:manipulation;position:relative;z-index:6;-webkit-tap-highlight-color:rgba(0,0,0,0)}',
       '.iceyhint{margin-top:12px;font-size:11px;color:#9db3be;text-align:center}',
       '@media (max-width:420px){.iceystage{height:232px}.iceystage svg{max-height:232px}.iceywrap h1{font-size:22px}.iceysay{font-size:12px;padding:5px 10px}}',
       '@media (max-width:420px) and (max-height:660px){.iceystage{height:200px}.iceystage svg{max-height:200px}}'
@@ -204,6 +213,8 @@
   var b1 = panel.querySelector('#icB1'), b2 = panel.querySelector('#icB2');
   var water = panel.querySelector('#icWater'), water2 = panel.querySelector('#icWater2');
   var plateWrap = panel.querySelector('#icPlateWrap');
+  var tricklesEl = panel.querySelector('#icTrickles');
+  var trL = panel.querySelector('#icTrL'), trR = panel.querySelector('#icTrR'), trC = panel.querySelector('#icTrC');
   var drops = panel.querySelector('#icDrops');
   var faceEl = panel.querySelector('#icFace');
   var smileEl = panel.querySelector('#icSmile');
@@ -231,18 +242,18 @@
     var baseH = FULL_H * (0.42 + 0.58 * sel);
     var baseW = FULL_W * (0.74 + 0.26 * sel);
     var fEff = celebrating ? Math.min(f, 0.5) : f;
-    var h = baseH * (1 - 0.72 * fEff);
-    var w = baseW * (1 + 0.34 * fEff);
+    var h = baseH * (1 - 0.88 * fEff) + 4 * fEff;
+    var w = baseW * (1 - 0.16 * fEff);
     var y = BASE_Y - h;
     var x = 110 - w / 2;
-    var rx = 16 + 12 * f;
+    var rx = Math.min(w * 0.5, 16 + (h * 0.5 - 16) * f);
     bodyEl.setAttribute('x', x.toFixed(1));
     bodyEl.setAttribute('y', y.toFixed(1));
     bodyEl.setAttribute('width', w.toFixed(1));
     bodyEl.setAttribute('height', h.toFixed(1));
     bodyEl.setAttribute('rx', rx.toFixed(1));
     var ox = 9 * (1 - 0.6 * f), oy = 11 * (1 - 0.75 * f);
-    topEl.setAttribute('opacity', (1 - 0.95 * f).toFixed(2));
+    topEl.setAttribute('opacity', Math.max(0, 1 - 1.7 * f).toFixed(2));
     topEl.setAttribute('points',
       (x + ox + rx * 0.9).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
       (x + w + ox - rx * 0.9).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
@@ -261,7 +272,7 @@
     b2.setAttribute('cx', (x + w * 0.36).toFixed(1)); b2.setAttribute('cy', (y + h * 0.44).toFixed(1));
 
     /* المية بتتجمّع في الطبق وبتعلى كل ما المكعب يسيح */
-    var wrx = 10 + 44 * f, wry = 2.6 + 6.4 * f, wcy = PLATE_Y - 1 - 5 * f;
+    var wrx = 14 + 42 * f, wry = 2.8 + 6.6 * f, wcy = PLATE_Y - 1 - 5.5 * f;
     var pkx = Math.max(1.0, Math.min(2.0, w / 72));
     plateWrap.setAttribute('transform', 'translate(110,' + PLATE_Y + ') scale(' + pkx.toFixed(3) + ',1) translate(-110,-' + PLATE_Y + ')');
     water.setAttribute('cx', '110'); water.setAttribute('cy', wcy.toFixed(1));
@@ -269,6 +280,15 @@
     water.setAttribute('opacity', (0.55 + 0.45 * f).toFixed(2));
     water2.setAttribute('cy', (wcy - 1.6).toFixed(1));
     water2.setAttribute('rx', (wrx * 0.55).toFixed(1)); water2.setAttribute('ry', (wry * 0.5).toFixed(1));
+
+    if (tricklesEl){
+      var trOn = f > 0.03;
+      tricklesEl.style.opacity = trOn ? (0.55 + 0.45 * f).toFixed(2) : '0';
+      tricklesEl.style.setProperty('--dh', Math.max(10, h * 0.82).toFixed(1) + 'px');
+      trL.setAttribute('transform', 'translate(' + (x + w * 0.2).toFixed(1) + ',' + (y + h * 0.16).toFixed(1) + ')');
+      trR.setAttribute('transform', 'translate(' + (x + w * 0.78).toFixed(1) + ',' + (y + h * 0.26).toFixed(1) + ')');
+      trC.setAttribute('transform', 'translate(' + (x + w * 0.52).toFixed(1) + ',' + (y + h * 0.34).toFixed(1) + ')');
+    }
 
     var rem = 1 - f;
     var finished = totalMs() > 0 && S.elapsed >= totalMs() && !S.running;
@@ -444,7 +464,10 @@
 
   goBtn.addEventListener('click', startTimer);
   var resetT = null;
-  resetBtn.addEventListener('click', function(){
+  var lastReset = 0;
+  function doReset(){
+    if (Date.now() - lastReset < 350) return;
+    lastReset = Date.now();
     S.running = false; S.elapsed = 0; S.start = 0; stopTicker(); wr(KEY, S);
     celebrating = false; clearTimeout(celT); stage.classList.remove('cel');
     tapUntil = 0; sayKey = null;
@@ -454,7 +477,10 @@
     stage.classList.remove('touch'); void stage.offsetWidth; stage.classList.add('touch');
     clearTimeout(resetT);
     resetT = setTimeout(function(){ paintText(); }, 1500);
-  });
+  }
+  resetBtn.addEventListener('click', doReset);
+  resetBtn.addEventListener('pointerup', function(e){ if (e.pointerType && e.pointerType !== 'mouse') doReset(); });
+  resetBtn.addEventListener('touchend', function(e){ e.preventDefault(); doReset(); }, { passive: false });
   soundBtn.addEventListener('click', function(){
     S.sound = !S.sound; wr(KEY, S);
     soundBtn.textContent = S.sound ? '🔊 صوت' : '🔇 صوت';
