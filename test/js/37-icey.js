@@ -6,6 +6,7 @@
   var KEY = 'icey.v1';
   var MIN = 30, MAX = 360, STEP = 30;
   var BASE_Y = 246, FULL_H = 168, FULL_W = 118;
+  var VB_TOP = 30, VB_H = 260;
   var PLATE_Y = 256;
 
   var AR = function(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
@@ -67,9 +68,14 @@
   +     '<input id="icRange" class="iceyrange" type="range" min="' + MIN + '" max="' + MAX + '" step="' + STEP + '" value="' + S.min + '" aria-label="عدد ساعات المذاكرة">'
   +     '<div class="iceyscale"><span>نص ساعة</span><span>٦ ساعات</span></div>'
   +   '</div>'
+  +   '<div class="iceybtns">'
+  +     '<button id="icGo" type="button" class="iceygo">ابدأ</button>'
+  +     '<button id="icReset" type="button" class="iceyghost">صفّر</button>'
+  +     '<button id="icSound" type="button" class="iceyghost" aria-pressed="false">🔇 صوت</button>'
+  +   '</div>'
   +   '<div class="iceystage" id="icStage">'
   +     '<div class="iceysay" id="icSay"><span id="icSayTxt">يلا بينا، أنا مستنيك.</span></div>'
-  +     '<svg id="icSvg" viewBox="0 0 220 300" width="100%" height="100%" role="img" aria-label="مكعب تلج بيسيح على طبق">'
+  +     '<svg id="icSvg" viewBox="-30 30 280 260" width="100%" height="100%" role="img" aria-label="مكعب تلج بيسيح على طبق">'
   +       '<defs>'
   +         '<linearGradient id="icGrad" x1="0" y1="0" x2="0.2" y2="1">'
   +           '<stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#e9faff"/>'
@@ -85,23 +91,24 @@
   +           '<stop offset="0" stop-color="#ff9db4" stop-opacity="0.8"/><stop offset="1" stop-color="#ff9db4" stop-opacity="0"/>'
   +         '</radialGradient>'
   +         '<linearGradient id="icPlateG" x1="0" y1="0" x2="0" y2="1">'
-  +           '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf6fb"/>'
+  +           '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceff8"/>'
   +         '</linearGradient>'
   +         '<linearGradient id="icWaterG" x1="0" y1="0" x2="0" y2="1">'
-  +           '<stop offset="0" stop-color="#bfeafa"/><stop offset="1" stop-color="#8fd6ee"/>'
+  +           '<stop offset="0" stop-color="#a9e6f8"/><stop offset="1" stop-color="#6cc8e6"/>'
   +         '</linearGradient>'
-  +         '<clipPath id="icPlateClip"><ellipse cx="110" cy="' + (PLATE_Y - 1) + '" rx="52" ry="9"></ellipse></clipPath>'
+  +         '<clipPath id="icPlateClip"><ellipse cx="110" cy="' + (PLATE_Y - 1) + '" rx="56" ry="9"></ellipse></clipPath>'
   +       '</defs>'
-  +       '<g id="icPlate">'
-  +         '<ellipse id="icPlateOuter" cx="110" cy="' + PLATE_Y + '" rx="66" ry="12.5" fill="url(#icPlateG)" stroke="#c6e3ef" stroke-width="1.6"></ellipse>'
-  +         '<ellipse id="icPlateIn" cx="110" cy="' + (PLATE_Y - 1) + '" rx="52" ry="9" fill="#dff2fa"></ellipse>'
+  +       '<g id="icPlateWrap"><g id="icPlate">'
+  +         '<ellipse cx="110" cy="' + (PLATE_Y + 16) + '" rx="58" ry="8" fill="#a9cfdf" opacity="0.42"></ellipse>'
+  +         '<ellipse id="icPlateOuter" cx="110" cy="' + PLATE_Y + '" rx="61" ry="15" fill="url(#icPlateG)" stroke="#9bcede" stroke-width="1.9"></ellipse>'
+  +         '<ellipse id="icPlateIn" cx="110" cy="' + (PLATE_Y - 1) + '" rx="56" ry="9" fill="#bfe4f4"></ellipse>'
   +         '<g clip-path="url(#icPlateClip)"><g id="icWaterG">'
   +           '<ellipse id="icWater" cx="110" cy="' + (PLATE_Y + 1) + '" rx="12" ry="2.6" fill="url(#icWaterG)"></ellipse>'
-  +           '<ellipse id="icWater2" cx="110" cy="' + (PLATE_Y - 1) + '" rx="7" ry="1.6" fill="#d6f3fd" opacity="0.9"></ellipse>'
+  +           '<ellipse id="icWater2" cx="110" cy="' + (PLATE_Y - 1) + '" rx="7" ry="1.6" fill="#e6f8ff" opacity="0.9"></ellipse>'
   +         '</g></g>'
-  +         '<path id="icPlateFront" d="M 44 253 Q 110 281 176 253" fill="#fbfeff" stroke="#c6e3ef" stroke-width="1.4"></path>'
-  +         '<path d="M 58 250 Q 110 244 162 250" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"></path>'
-  +       '</g>'
+  +         '<path id="icPlateFront" d="M 54 258 Q 110 279 166 258" fill="#fdfeff" stroke="#9bcede" stroke-width="1.7"></path>'
+  +         '<path d="M 62 250 Q 110 245 158 250" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"></path>'
+  +       '</g></g>'
   +       '<g id="icBreath">'
   +         '<g id="icArmL">' + ARM('L') + '</g>'
   +         '<g id="icArmR">' + ARM('R') + '</g>'
@@ -125,11 +132,6 @@
   +     '</svg>'
   +   '</div>'
   +   '<div class="iceytime"><b id="icLeft">ساعة ونص</b><span id="icState">جاهز</span></div>'
-  +   '<div class="iceybtns">'
-  +     '<button id="icGo" type="button" class="iceygo">ابدأ</button>'
-  +     '<button id="icReset" type="button" class="iceyghost">صفّر</button>'
-  +     '<button id="icSound" type="button" class="iceyghost" aria-pressed="false">🔇 صوت</button>'
-  +   '</div>'
   +   '<p class="cap iceyhint">نصيحة: خليها على التاب أو الموبايل جانبك، ولمّا تحسي إنك هتسيبي المذاكرة دوسي على المكعب مرة.</p>'
   + '</div>';
   var main = document.querySelector('main') || document.body;
@@ -186,8 +188,8 @@
       '.iceygo{background:#166b86;color:#fff;border:none;border-radius:12px;padding:11px 26px;font-size:15px;cursor:pointer}',
       '.iceyghost{background:#f2f9fc;color:#166b86;border:1px solid #d7ebf3;border-radius:12px;padding:11px 16px;font-size:14px;cursor:pointer}',
       '.iceyhint{margin-top:12px;font-size:11px;color:#9db3be;text-align:center}',
-      '@media (max-width:420px){.iceystage{height:230px}.iceystage svg{max-height:230px}.iceywrap h1{font-size:22px}.iceysay{font-size:12px;padding:5px 10px}}',
-      '@media (max-width:420px) and (max-height:700px){.iceystage{height:200px}.iceystage svg{max-height:200px}}'
+      '@media (max-width:420px){.iceystage{height:232px}.iceystage svg{max-height:232px}.iceywrap h1{font-size:22px}.iceysay{font-size:12px;padding:5px 10px}}',
+      '@media (max-width:420px) and (max-height:660px){.iceystage{height:200px}.iceystage svg{max-height:200px}}'
     ].join('\n');
     document.head.appendChild(st);
   })();
@@ -201,6 +203,7 @@
   var sparkEl = panel.querySelector('#icSpark');
   var b1 = panel.querySelector('#icB1'), b2 = panel.querySelector('#icB2');
   var water = panel.querySelector('#icWater'), water2 = panel.querySelector('#icWater2');
+  var plateWrap = panel.querySelector('#icPlateWrap');
   var drops = panel.querySelector('#icDrops');
   var faceEl = panel.querySelector('#icFace');
   var smileEl = panel.querySelector('#icSmile');
@@ -225,8 +228,8 @@
     var f = melted();
     /* حجم المكعب الأساسي بيعتمد على عدد الساعات المختار، وبعدين بيسيح منه */
     var sel = (S.min - MIN) / (MAX - MIN);
-    var baseH = FULL_H * (0.34 + 0.66 * sel);
-    var baseW = FULL_W * (0.84 + 0.16 * sel);
+    var baseH = FULL_H * (0.42 + 0.58 * sel);
+    var baseW = FULL_W * (0.74 + 0.26 * sel);
     var fEff = celebrating ? Math.min(f, 0.5) : f;
     var h = baseH * (1 - 0.72 * fEff);
     var w = baseW * (1 + 0.34 * fEff);
@@ -258,10 +261,12 @@
     b2.setAttribute('cx', (x + w * 0.36).toFixed(1)); b2.setAttribute('cy', (y + h * 0.44).toFixed(1));
 
     /* المية بتتجمّع في الطبق وبتعلى كل ما المكعب يسيح */
-    var wrx = 12 + 40 * f, wry = 2.6 + 6.4 * f, wcy = PLATE_Y + 1 - 5 * f;
+    var wrx = 10 + 44 * f, wry = 2.6 + 6.4 * f, wcy = PLATE_Y - 1 - 5 * f;
+    var pkx = Math.max(1.0, Math.min(2.0, w / 72));
+    plateWrap.setAttribute('transform', 'translate(110,' + PLATE_Y + ') scale(' + pkx.toFixed(3) + ',1) translate(-110,-' + PLATE_Y + ')');
     water.setAttribute('cx', '110'); water.setAttribute('cy', wcy.toFixed(1));
     water.setAttribute('rx', wrx.toFixed(1)); water.setAttribute('ry', wry.toFixed(1));
-    water.setAttribute('opacity', (0.7 + 0.3 * f).toFixed(2));
+    water.setAttribute('opacity', (0.55 + 0.45 * f).toFixed(2));
     water2.setAttribute('cy', (wcy - 1.6).toFixed(1));
     water2.setAttribute('rx', (wrx * 0.55).toFixed(1)); water2.setAttribute('ry', (wry * 0.5).toFixed(1));
 
@@ -287,8 +292,8 @@
     }
 
     var as = Math.max(0.7, Math.min(1.05, h / (FULL_H * 0.8)));
-    var baseRot = mood === 'sleepy' ? 20 : (mood === 'mid' ? 30 : 40);
-    var shY = (y + h * 0.48).toFixed(1);
+    var baseRot = mood === 'sleepy' ? 28 : (mood === 'mid' ? 44 : 58);
+    var shY = (y + h * 0.42).toFixed(1);
     armL.setAttribute('transform', 'translate(' + (x + 1).toFixed(1) + ',' + shY + ')');
     armR.setAttribute('transform', 'translate(' + (x + w - 1).toFixed(1) + ',' + shY + ')');
     armLb.setAttribute('transform', 'rotate(' + baseRot + ') scale(' + as.toFixed(3) + ')');
@@ -297,8 +302,8 @@
     /* كلام Icey يفضل قريب من دماغه */
     try{
       var stageH = stage.clientHeight || 240;
-      var headPx = y * (stageH / 300);
-      var top = Math.max(2, Math.min(stageH - 70, headPx - 42));
+      var headPx = (y - VB_TOP) * (stageH / VB_H);
+      var top = Math.max(2, Math.min(stageH - 70, headPx - 46));
       sayBox.style.top = top.toFixed(0) + 'px';
     }catch(e){}
   }
@@ -401,8 +406,8 @@
   function oneDrop(){
     var f = melted();
     var sel = (S.min - MIN) / (MAX - MIN);
-    var h = FULL_H * (0.34 + 0.66 * sel) * (1 - 0.72 * f);
-    var w = FULL_W * (0.84 + 0.16 * sel) * (1 + 0.34 * f);
+    var h = FULL_H * (0.42 + 0.58 * sel) * (1 - 0.72 * f);
+    var w = FULL_W * (0.74 + 0.26 * sel) * (1 + 0.34 * f);
     var y0 = BASE_Y - h * 0.85;
     var cx = 110 + (Math.random() - 0.5) * w * 0.5;
     var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
