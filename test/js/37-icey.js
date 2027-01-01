@@ -71,7 +71,8 @@
     var g = '';
     try { g = localStorage.getItem('user-gender.v1') || ''; } catch(e){}
     if (!g){ try { if (window.parent && window.parent !== window) g = window.parent.localStorage.getItem('user-gender.v1') || ''; } catch(e){} }
-    gPick = (g === 'f' || g === 'm' || g === 'n') ? g : 'm';
+    g = String(g).replace(/"/g, '').trim();
+    gPick = (g === 'f' || g === 'm' || g === 'n') ? g : 'n';
     return gPick;
   }
   function lines(){ var g = gender(); return g === 'f' ? LINES_F : (g === 'n' ? LINES_N : LINES_M); }
