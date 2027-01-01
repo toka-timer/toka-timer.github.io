@@ -319,8 +319,8 @@
   var sayTxt = panel.querySelector('#icSayTxt');
   function mkRig(root){
     function q(s){ return root.querySelector(s); }
-    return { stage: q('#icStage') || root, body: q('#icBody'), top: q('#icTopFace'), shine: q('#icShineBar'),
-      gloss: q('#icGlossTop'), spark: q('#icSpark'), b1: q('#icB1'), b2: q('#icB2'),
+    return { stage: q('#icStage') || root, bodyEl: q('#icBody'), topEl: q('#icTopFace'), shineEl: q('#icShineBar'),
+      glossEl: q('#icGlossTop'), sparkEl: q('#icSpark'), b1: q('#icB1'), b2: q('#icB2'),
       water: q('#icWater'), water2: q('#icWater2'), plateWrap: q('#icPlateWrap'),
       trickles: q('#icTrickles'), trL: q('#icTrL'), trR: q('#icTrR'), trC: q('#icTrC'),
       spL: q('#icSpL'), spR: q('#icSpR'), spC: q('#icSpC'), sag: q('#icSag'),
@@ -328,7 +328,7 @@
       face: q('#icFace'), smile: q('#icSmile'), mouth: q('#icO'),
       icey: q('#icIcey'), faby: q('#icFaby') };
   }
-  var rigCorner = { stage: stage, body: bodyEl, top: topEl, shine: shineEl, gloss: glossEl, spark: sparkEl,
+  var rigCorner = { stage: stage, bodyEl: bodyEl, topEl: topEl, shineEl: shineEl, glossEl: glossEl, sparkEl: sparkEl,
     b1: b1, b2: b2, water: water, water2: water2, plateWrap: plateWrap, trickles: tricklesEl,
     trL: trL, trR: trR, trC: trC, spL: spL, spR: spR, spC: spC, sag: sagEl, waterF: waterF,
     level: levelEl, ripple: rippleEl, face: faceEl, smile: smileEl, mouth: mouthO, icey: iceyG, faby: fabyG };
@@ -738,7 +738,7 @@
     else p.appendChild(slot);
     tsSlot = slot; tsBubble = bub;
     tsRig = mkRig(clone);
-    if (!tsRig.body) tsRig = null;
+    if (!tsRig.bodyEl) tsRig = null;
     return true;
   }
   function tsMood(frac){
