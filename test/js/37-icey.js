@@ -317,19 +317,34 @@
   var soundBtn = panel.querySelector('#icSound');
   var sayBox = panel.querySelector('#icSay');
   var sayTxt = panel.querySelector('#icSayTxt');
+  function mkRig(root){
+    function q(s){ return root.querySelector(s); }
+    return { stage: q('#icStage') || root, body: q('#icBody'), top: q('#icTopFace'), shine: q('#icShineBar'),
+      gloss: q('#icGlossTop'), spark: q('#icSpark'), b1: q('#icB1'), b2: q('#icB2'),
+      water: q('#icWater'), water2: q('#icWater2'), plateWrap: q('#icPlateWrap'),
+      trickles: q('#icTrickles'), trL: q('#icTrL'), trR: q('#icTrR'), trC: q('#icTrC'),
+      spL: q('#icSpL'), spR: q('#icSpR'), spC: q('#icSpC'), sag: q('#icSag'),
+      waterF: q('#icWaterF'), level: q('#icLevel'), ripple: q('#icRipple'),
+      face: q('#icFace'), smile: q('#icSmile'), mouth: q('#icO'),
+      icey: q('#icIcey'), faby: q('#icFaby') };
+  }
+  var rigCorner = { stage: stage, body: bodyEl, top: topEl, shine: shineEl, gloss: glossEl, spark: sparkEl,
+    b1: b1, b2: b2, water: water, water2: water2, plateWrap: plateWrap, trickles: tricklesEl,
+    trL: trL, trR: trR, trC: trC, spL: spL, spR: spR, spC: spC, sag: sagEl, waterF: waterF,
+    level: levelEl, ripple: rippleEl, face: faceEl, smile: smileEl, mouth: mouthO, icey: iceyG, faby: fabyG };
 
   function isFaby(){ return S.char === 'faby'; }
   function totalMs(){ return S.min * 60000; }
   function melted(){ return Math.max(0, Math.min(1, S.elapsed / totalMs())); }
 
   /* ---------- الرسم ---------- */
-  function draw(){
-    var f = melted();
+  function drawRig(R, f, o){
+    
     /* حجم المكعب الأساسي بيعتمد على عدد الساعات المختار، وبعدين بيسيح منه */
-    var sel = (S.min - MIN) / (MAX - MIN);
+    var sel = (o.min - MIN) / (MAX - MIN);
     var baseH = FULL_H * (0.42 + 0.58 * sel);
     var baseW = FULL_W * (0.74 + 0.26 * sel);
-    var fEff = celebrating ? Math.min(f, 0.5) : f;
+    var fEff = o.cel ? Math.min(f, 0.5) : f;
     var sink = 11 * fEff;
     var bottom = BASE_Y + sink;
     var h = baseH * (1 - 0.9 * fEff) + 5 * fEff;
@@ -337,84 +352,84 @@
     var y = bottom - h;
     var x = 110 - w / 2;
     var rx = Math.min(w * 0.5, 16 + (h * 0.5 - 16) * f);
-    bodyEl.setAttribute('x', x.toFixed(1));
-    bodyEl.setAttribute('y', y.toFixed(1));
-    bodyEl.setAttribute('width', w.toFixed(1));
-    bodyEl.setAttribute('height', h.toFixed(1));
-    bodyEl.setAttribute('rx', rx.toFixed(1));
+    R.bodyEl.setAttribute('x', x.toFixed(1));
+    R.bodyEl.setAttribute('y', y.toFixed(1));
+    R.bodyEl.setAttribute('width', w.toFixed(1));
+    R.bodyEl.setAttribute('height', h.toFixed(1));
+    R.bodyEl.setAttribute('rx', rx.toFixed(1));
     var ox = 9 * (1 - 0.6 * f), oy = 11 * (1 - 0.75 * f);
-    topEl.setAttribute('opacity', Math.max(0, 1 - 1.7 * f).toFixed(2));
-    topEl.setAttribute('points',
+    R.topEl.setAttribute('opacity', Math.max(0, 1 - 1.7 * f).toFixed(2));
+    R.topEl.setAttribute('points',
       (x + ox + rx * 0.9).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
       (x + w + ox - rx * 0.9).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
       (x + w - rx * 0.9).toFixed(1) + ',' + y.toFixed(1) + ' ' +
       (x + rx * 0.9).toFixed(1) + ',' + y.toFixed(1));
-    shineEl.setAttribute('x', (x + 13).toFixed(1));
-    shineEl.setAttribute('y', (y + 14).toFixed(1));
-    shineEl.setAttribute('height', Math.max(6, h * 0.62).toFixed(1));
-    shineEl.setAttribute('opacity', (0.85 - 0.5 * f).toFixed(2));
-    glossEl.setAttribute('cx', (x + w * 0.32).toFixed(1));
-    glossEl.setAttribute('cy', (y + h * 0.2).toFixed(1));
-    glossEl.setAttribute('rx', (w * 0.26).toFixed(1));
-    glossEl.setAttribute('ry', (h * 0.16).toFixed(1));
-    sparkEl.setAttribute('transform', 'translate(' + (x + w - 16).toFixed(1) + ',' + (y + 16).toFixed(1) + ')');
-    b1.setAttribute('cx', (x + w * 0.52).toFixed(1)); b1.setAttribute('cy', (y + h * 0.82).toFixed(1));
-    b2.setAttribute('cx', (x + w * 0.36).toFixed(1)); b2.setAttribute('cy', (y + h * 0.44).toFixed(1));
+    R.shineEl.setAttribute('x', (x + 13).toFixed(1));
+    R.shineEl.setAttribute('y', (y + 14).toFixed(1));
+    R.shineEl.setAttribute('height', Math.max(6, h * 0.62).toFixed(1));
+    R.shineEl.setAttribute('opacity', (0.85 - 0.5 * f).toFixed(2));
+    R.glossEl.setAttribute('cx', (x + w * 0.32).toFixed(1));
+    R.glossEl.setAttribute('cy', (y + h * 0.2).toFixed(1));
+    R.glossEl.setAttribute('rx', (w * 0.26).toFixed(1));
+    R.glossEl.setAttribute('ry', (h * 0.16).toFixed(1));
+    R.sparkEl.setAttribute('transform', 'translate(' + (x + w - 16).toFixed(1) + ',' + (y + 16).toFixed(1) + ')');
+    R.b1.setAttribute('cx', (x + w * 0.52).toFixed(1)); R.b1.setAttribute('cy', (y + h * 0.82).toFixed(1));
+    R.b2.setAttribute('cx', (x + w * 0.36).toFixed(1)); R.b2.setAttribute('cy', (y + h * 0.44).toFixed(1));
 
     /* المية بتتجمّع في الطبق وبتعلى كل ما المكعب يسيح */
     var wrx = 14 + 42 * f, wry = 2.8 + 6.6 * f, wcy = PLATE_Y - 1 - 5.5 * f;
     var pkx = Math.max(1.0, Math.min(2.0, w / 72));
-    plateWrap.setAttribute('transform', 'translate(110,' + PLATE_Y + ') scale(' + pkx.toFixed(3) + ',1) translate(-110,-' + PLATE_Y + ')');
-    water.setAttribute('cx', '110'); water.setAttribute('cy', wcy.toFixed(1));
-    water.setAttribute('rx', wrx.toFixed(1)); water.setAttribute('ry', wry.toFixed(1));
-    water.setAttribute('opacity', (0.55 + 0.45 * f).toFixed(2));
-    water2.setAttribute('cy', (wcy - 1.6).toFixed(1));
-    water2.setAttribute('rx', (wrx * 0.55).toFixed(1)); water2.setAttribute('ry', (wry * 0.5).toFixed(1));
+    R.plateWrap.setAttribute('transform', 'translate(110,' + PLATE_Y + ') scale(' + pkx.toFixed(3) + ',1) translate(-110,-' + PLATE_Y + ')');
+    R.water.setAttribute('cx', '110'); R.water.setAttribute('cy', wcy.toFixed(1));
+    R.water.setAttribute('rx', wrx.toFixed(1)); R.water.setAttribute('ry', wry.toFixed(1));
+    R.water.setAttribute('opacity', (0.55 + 0.45 * f).toFixed(2));
+    R.water2.setAttribute('cy', (wcy - 1.6).toFixed(1));
+    R.water2.setAttribute('rx', (wrx * 0.55).toFixed(1)); R.water2.setAttribute('ry', (wry * 0.5).toFixed(1));
 
-    if (tricklesEl){
+    if (R.trickles){
       var trOn = f > 0.03;
-      tricklesEl.style.opacity = trOn ? (0.75 + 0.25 * f).toFixed(2) : '0';
-      tricklesEl.style.setProperty('--dh', Math.max(12, h * 0.72).toFixed(1) + 'px');
+      R.trickles.style.opacity = trOn ? (0.75 + 0.25 * f).toFixed(2) : '0';
+      R.trickles.style.setProperty('--dh', Math.max(12, h * 0.72).toFixed(1) + 'px');
       var yL = y + h * 0.08, yR = y + h * 0.18, yC = y + h * 0.28;
-      trL.setAttribute('transform', 'translate(' + (x + w * 0.2).toFixed(1) + ',' + yL.toFixed(1) + ')');
-      trR.setAttribute('transform', 'translate(' + (x + w * 0.8).toFixed(1) + ',' + yR.toFixed(1) + ')');
-      trC.setAttribute('transform', 'translate(' + (x + w * 0.52).toFixed(1) + ',' + yC.toFixed(1) + ')');
+      R.trL.setAttribute('transform', 'translate(' + (x + w * 0.2).toFixed(1) + ',' + yL.toFixed(1) + ')');
+      R.trR.setAttribute('transform', 'translate(' + (x + w * 0.8).toFixed(1) + ',' + yR.toFixed(1) + ')');
+      R.trC.setAttribute('transform', 'translate(' + (x + w * 0.52).toFixed(1) + ',' + yC.toFixed(1) + ')');
       var yb = (bottom - 2).toFixed(1);
-      spL.setAttribute('transform', 'translate(' + (x + w * 0.2).toFixed(1) + ',' + yb + ')');
-      spR.setAttribute('transform', 'translate(' + (x + w * 0.8).toFixed(1) + ',' + yb + ')');
-      spC.setAttribute('transform', 'translate(' + (x + w * 0.52).toFixed(1) + ',' + yb + ')');
+      R.spL.setAttribute('transform', 'translate(' + (x + w * 0.2).toFixed(1) + ',' + yb + ')');
+      R.spR.setAttribute('transform', 'translate(' + (x + w * 0.8).toFixed(1) + ',' + yb + ')');
+      R.spC.setAttribute('transform', 'translate(' + (x + w * 0.52).toFixed(1) + ',' + yb + ')');
     }
-    if (sagEl) sagEl.setAttribute('transform', 'rotate(' + (3.6 * fEff).toFixed(2) + ',110,' + bottom.toFixed(1) + ')');
-    if (waterF){
-      waterF.setAttribute('cy', (PLATE_Y - 1 - 5.5 * f).toFixed(1));
-      waterF.setAttribute('rx', (14 + 42 * f).toFixed(1));
-      waterF.setAttribute('ry', (2.8 + 6.6 * f).toFixed(1));
-      levelEl.setAttribute('cy', (PLATE_Y - 2 - 5.5 * f).toFixed(1));
-      levelEl.setAttribute('rx', (13 + 42 * f).toFixed(1));
-      levelEl.setAttribute('ry', (2.4 + 6.2 * f).toFixed(1));
-      rippleEl.setAttribute('cy', levelEl.getAttribute('cy'));
-      rippleEl.setAttribute('rx', levelEl.getAttribute('rx'));
-      rippleEl.setAttribute('ry', levelEl.getAttribute('ry'));
+    if (R.sag) R.sag.setAttribute('transform', 'rotate(' + (3.6 * fEff).toFixed(2) + ',110,' + bottom.toFixed(1) + ')');
+    if (R.waterF){
+      R.waterF.setAttribute('cy', (PLATE_Y - 1 - 5.5 * f).toFixed(1));
+      R.waterF.setAttribute('rx', (14 + 42 * f).toFixed(1));
+      R.waterF.setAttribute('ry', (2.8 + 6.6 * f).toFixed(1));
+      R.level.setAttribute('cy', (PLATE_Y - 2 - 5.5 * f).toFixed(1));
+      R.level.setAttribute('rx', (13 + 42 * f).toFixed(1));
+      R.level.setAttribute('ry', (2.4 + 6.2 * f).toFixed(1));
+      R.ripple.setAttribute('cy', R.level.getAttribute('cy'));
+      R.ripple.setAttribute('rx', R.level.getAttribute('rx'));
+      R.ripple.setAttribute('ry', R.level.getAttribute('ry'));
     }
 
     var rem = 1 - f;
-    var finished = totalMs() > 0 && S.elapsed >= totalMs() && !S.running;
+    var finished = o.finished;
     var mood = 'happy';
-    if (!celebrating && !finished){
+    if (!o.cel && !finished){
       if (rem <= 0.15) mood = 'sleepy';
       else if (rem <= 0.5) mood = 'mid';
     }
-    stage.classList.remove('m-mid', 'm-sleepy');
-    if (mood === 'mid') stage.classList.add('m-mid');
-    else if (mood === 'sleepy') stage.classList.add('m-sleepy');
+    R.stage.classList.remove('m-mid', 'm-sleepy');
+    if (mood === 'mid') R.stage.classList.add('m-mid');
+    else if (mood === 'sleepy') R.stage.classList.add('m-sleepy');
 
     var fs = Math.min(1.05, Math.max(0.34, Math.min(w / 100, h / 46)));
-    faceEl.setAttribute('transform', 'translate(110,' + (y + h * 0.4).toFixed(1) + ') scale(' + fs.toFixed(3) + ')');
+    R.face.setAttribute('transform', 'translate(110,' + (y + h * 0.4).toFixed(1) + ') scale(' + fs.toFixed(3) + ')');
     if (mood === 'sleepy'){
-      smileEl.style.display = 'none'; mouthO.style.display = '';
+      R.smile.style.display = 'none'; R.mouth.style.display = '';
     } else {
-      smileEl.style.display = ''; mouthO.style.display = 'none';
-      smileEl.setAttribute('d', celebrating ? 'M -14 11 Q 0 29 14 11'
+      R.smile.style.display = ''; R.mouth.style.display = 'none';
+      R.smile.setAttribute('d', o.cel ? 'M -14 11 Q 0 29 14 11'
         : (mood === 'happy' ? 'M -12 14 Q 0 26 12 14' : 'M -10 17 Q 0 21 10 17'));
     }
 
@@ -449,7 +464,7 @@
       fbArmRb.setAttribute('transform', 'rotate(-' + fbRot + ') scale(' + fbs.toFixed(3) + ')');
       if (mood === 'sleepy'){ fbSmile.style.display='none'; fbO.style.display=''; }
       else { fbSmile.style.display=''; fbO.style.display='none';
-        fbSmile.setAttribute('d', celebrating ? 'M -5.6 5.6 Q 0 11 5.6 5.6' : (mood === 'happy' ? 'M -4.6 6 Q 0 9.8 4.6 6' : 'M -4 7.6 Q 0 9.2 4 7.6')); }
+        fbSmile.setAttribute('d', o.cel ? 'M -5.6 5.6 Q 0 11 5.6 5.6' : (mood === 'happy' ? 'M -4.6 6 Q 0 9.8 4.6 6' : 'M -4 7.6 Q 0 9.2 4 7.6')); }
     }
 
     var as = Math.max(0.7, Math.min(1.05, h / (FULL_H * 0.8)));
@@ -462,12 +477,14 @@
 
     /* كلام Icey يفضل قريب من دماغه */
     try{
-      var stageH = stage.clientHeight || 240;
+      var stageH = R.stage.clientHeight || 240;
       var headPx = (y - VB_TOP) * (stageH / VB_H);
       var top = Math.max(2, Math.min(stageH - 70, headPx - 46));
       sayBox.style.top = top.toFixed(0) + 'px';
     }catch(e){}
   }
+  function draw(){ drawRig(rigCorner, melted(), { min: S.min, cel: celebrating, finished: totalMs() > 0 && S.elapsed >= totalMs() && !S.running }); }
+
 
   var celebrating = false, celT = null;
   function celebrate(){
@@ -692,6 +709,73 @@
     }catch(e){}
     if (typeof prevShow === 'function') return prevShow.apply(this, arguments);
   };
+
+  /* ---------- الشخصية جوه التايمر العادي ---------- */
+  var tsRig = null, tsSlot = null, tsBubble = null, tsSayKey = null, tsSayAt = 0, tsDone = false;
+  function tsMount(){
+    var p = document.getElementById('panel');
+    if (!p) return false;
+    if (document.getElementById('tsCharSlot')) return true;
+    if (!svg) return false;
+    var slot = document.createElement('div');
+    slot.id = 'tsCharSlot';
+    slot.style.cssText = 'position:absolute;left:50%;margin-left:-72px;bottom:72px;width:144px;'
+      + 'display:flex;flex-direction:column;align-items:center;justify-content:flex-end;'
+      + 'pointer-events:none;z-index:2;';
+    var bub = document.createElement('div');
+    bub.id = 'tsCharSay';
+    bub.style.cssText = 'font-family:inherit;font-size:12px;line-height:1.5;background:#fff;'
+      + 'border:1px solid #d7ebf3;border-radius:10px;padding:3px 8px;color:#166b86;margin-bottom:3px;'
+      + 'max-width:140px;text-align:center;opacity:0;transition:opacity .25s;';
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.style.width = '128px';
+    clone.style.height = 'auto';
+    clone.style.maxHeight = '158px';
+    slot.appendChild(bub); slot.appendChild(clone);
+    if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
+    p.appendChild(slot);
+    tsSlot = slot; tsBubble = bub;
+    tsRig = mkRig(clone);
+    if (!tsRig.body) tsRig = null;
+    return true;
+  }
+  function tsMood(frac){
+    if (frac >= 1) return 'done';
+    if (frac <= 0) return 'ready';
+    var rem = 1 - frac;
+    if (rem <= 0.15) return 'low';
+    if (rem <= 0.5) return 'halfway';
+    return 'early';
+  }
+  function drawTimer(){
+    var tabT = document.getElementById('tabTimer');
+    if (!tabT || tabT.style.display === 'none') return;
+    if (!tsSlot && !tsMount()) return;
+    if (!tsRig) return;
+    var mins = (typeof minutes === 'number' && minutes > 0) ? minutes : 25;
+    var total = mins * 60;
+    var left = (typeof remaining === 'number') ? remaining : total;
+    var frac = Math.max(0, Math.min(1, (total - left) / total));
+    var done = (typeof finished !== 'undefined' && finished) || left <= 0;
+    var f = done ? 1 : frac;
+    drawRig(tsRig, f, { min: Math.max(MIN, Math.min(MAX, mins)), cel: false, finished: done });
+    var faby = S.char === 'faby';
+    if (tsRig.icey) tsRig.icey.style.display = faby ? 'none' : '';
+    if (tsRig.faby) tsRig.faby.style.display = faby ? '' : 'none';
+    var k = tsMood(f);
+    if (k === 'low' && faby) k = 'lowFaby';
+    var now = Date.now();
+    if (k !== tsSayKey || now - tsSayAt > 9000){
+      var list = lines()[k] || lines().ready;
+      var idx = (k === tsSayKey) ? (Math.floor(Math.random() * list.length)) : 0;
+      tsSayKey = k; tsSayAt = now;
+      if (tsBubble){ tsBubble.textContent = list[idx]; tsBubble.style.opacity = '1'; }
+    }
+    if (done && !tsDone){ tsDone = true; if (tsSlot) tsSlot.classList.add('cel'); }
+    else if (!done && tsDone){ tsDone = false; if (tsSlot) tsSlot.classList.remove('cel'); }
+  }
+  setInterval(function(){ try { drawTimer(); } catch(e){} }, 700);
 
   /* ---------- الإقلاع ---------- */
   range.value = S.min;
