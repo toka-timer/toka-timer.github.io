@@ -140,13 +140,13 @@
     var w = FULL_W * (1 + 0.34 * f);
     var y = BASE_Y - h;
     var x = 110 - w / 2;
-    var rx = 12 + 16 * f;
+    var rx = 12 + 10 * f;
     bodyEl.setAttribute('x', x.toFixed(1));
     bodyEl.setAttribute('y', y.toFixed(1));
     bodyEl.setAttribute('width', w.toFixed(1));
     bodyEl.setAttribute('height', h.toFixed(1));
     bodyEl.setAttribute('rx', rx.toFixed(1));
-    var ox = 10 - 4 * f, oy = 14 - 6 * f;
+    var ox = 10 * (1 - 0.6 * f), oy = 14 * (1 - 0.75 * f);
     topEl.setAttribute('points',
       (x + ox).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
       (x + w + ox).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
