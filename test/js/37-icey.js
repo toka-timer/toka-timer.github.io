@@ -23,7 +23,8 @@
   }
   function mmss(sec){
     sec = Math.max(0, Math.round(sec));
-    var m = Math.floor(sec / 60), s = sec % 60;
+    var hh = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (hh > 0) return AR(hh) + ':' + AR((m < 10 ? '0' : '') + m) + ':' + AR((s < 10 ? '0' : '') + s);
     return AR(m) + ':' + AR((s < 10 ? '0' : '') + s);
   }
 
@@ -32,6 +33,8 @@
   S.elapsed = S.elapsed || 0; S.start = S.start || 0; S.running = !!S.running;
 
   /* ---------- الشاشة ---------- */
+  var EYE = '<g class="icmood"><g class="icblink"><ellipse rx="11" ry="12.5" fill="#ffffff" stroke="#a8dcee" stroke-width="1.4"></ellipse><circle cy="1.6" r="5.6" fill="#1d3b48"></circle><circle cx="-2.4" cy="-2.4" r="2.1" fill="#ffffff" opacity="0.95"></circle></g></g>';
+  var ARM = function(s){ return '<g class="icsway icsway' + s + '"><g id="icArm' + s + 'b"><rect x="-5.5" y="-2" width="11" height="25" rx="5.5" fill="url(#icGrad)" stroke="#bfe6f5" stroke-width="1.4"></rect></g></g>'; };
   var panel = document.createElement('div');
   panel.id = 'tabIcey';
   panel.style.display = 'none';
@@ -60,11 +63,19 @@
   +       '<ellipse id="icPuddle" cx="110" cy="256" rx="34" ry="7" fill="#bfe9f7" opacity="0.75"></ellipse>'
   +       '<ellipse id="icPuddle2" cx="110" cy="256" rx="22" ry="4" fill="#8fd6ee" opacity="0.55"></ellipse>'
   +       '<g id="icBreath">'
+  +         '<g id="icArmL">' + ARM('L') + '</g>'
+  +         '<g id="icArmR">' + ARM('R') + '</g>'
   +         '<polygon id="icTopFace" points="" fill="url(#icTop)" stroke="#bfe6f5" stroke-width="1.5"></polygon>'
   +         '<rect id="icBody" x="51" y="82" width="118" height="168" rx="12" fill="url(#icGrad)" stroke="#bfe6f5" stroke-width="1.5"></rect>'
-  +         '<rect id="icShine" x="64" y="96" width="26" height="110" rx="12" fill="url(#icShine)"></rect>'
+  +         '<rect id="icShineBar" x="64" y="96" width="26" height="110" rx="12" fill="url(#icShine)"></rect>'
   +         '<circle id="icB1" cx="112" cy="200" r="3" fill="#ffffff" opacity="0.8"></circle>'
   +         '<circle id="icB2" cx="96" cy="150" r="2" fill="#ffffff" opacity="0.65"></circle>'
+  +         '<g id="icFace">'
+  +           '<g id="icEyeL" transform="translate(-17,0)">' + EYE + '</g>'
+  +           '<g id="icEyeR" transform="translate(17,0)">' + EYE + '</g>'
+  +           '<path id="icSmile" d="M -11 15 Q 0 24 11 15" fill="none" stroke="#1d3b48" stroke-width="2.6" stroke-linecap="round"></path>'
+  +           '<ellipse id="icO" cx="0" cy="19" rx="4.4" ry="4.9" fill="none" stroke="#1d3b48" stroke-width="2.4" style="display:none"></ellipse>'
+  +         '</g>'
   +       '</g>'
   +       '<g id="icDrops"></g>'
   +     '</svg>'
@@ -101,6 +112,21 @@
       '#icBreath{transform-origin:110px 250px;animation:icb 3.6s ease-in-out infinite alternate}',
       '@keyframes icb{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3px) scale(1.015,1.03)}}',
       '.iceystage.touch #icBreath{animation:ict .55s ease-out}',
+      '.iceystage .icsway{transform-box:fill-box;transform-origin:50% 8%;transition:transform .32s ease;animation:icsw 4.6s ease-in-out infinite alternate}',
+      '.iceystage .icswayR{animation-name:icswR}',
+      '@keyframes icsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}',
+      '@keyframes icswR{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}',
+      '.iceystage .icmood{transform-box:fill-box;transform-origin:center;transition:transform .45s ease}',
+      '.iceystage .icblink{transform-box:fill-box;transform-origin:center;animation:icbl 5.6s infinite}',
+      '@keyframes icbl{0%,92%{transform:scaleY(1)}95%{transform:scaleY(.08)}100%{transform:scaleY(1)}}',
+      '.iceystage.m-mid .icmood{transform:scaleY(.52)}',
+      '.iceystage.m-sleepy .icmood{transform:scaleY(.13)}',
+      '.iceystage.cel .icblink{animation:none;transform:scaleY(1.12)}',
+      '.iceystage.cel .icsway{animation:none}',
+      '.iceystage.cel .icswayL{transform:rotate(148deg)}',
+      '.iceystage.cel .icswayR{transform:rotate(-148deg)}',
+      '.iceystage.cel #icBreath{animation:ichop 1.5s ease-in-out}',
+      '@keyframes ichop{0%{transform:translateY(0)}22%{transform:translateY(-16px) scale(1.02,1.02)}45%{transform:translateY(0)}64%{transform:translateY(-7px)}100%{transform:translateY(0)}}',
       '@keyframes ict{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-2.4deg) scale(1.03,0.97)}55%{transform:translateY(2px) rotate(1.8deg) scale(0.98,1.03)}100%{transform:translateY(0) rotate(0)}}',
       '.iceytime{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}',
       '.iceytime b{font-size:24px;color:#166b86}',
@@ -118,10 +144,15 @@
   var stage = panel.querySelector('#icStage');
   var bodyEl = panel.querySelector('#icBody');
   var topEl = panel.querySelector('#icTopFace');
-  var shineEl = panel.querySelector('#icShine');
+  var shineEl = panel.querySelector('#icShineBar');
   var pud = panel.querySelector('#icPuddle');
   var pud2 = panel.querySelector('#icPuddle2');
   var drops = panel.querySelector('#icDrops');
+  var faceEl = panel.querySelector('#icFace');
+  var smileEl = panel.querySelector('#icSmile');
+  var mouthO = panel.querySelector('#icO');
+  var armL = panel.querySelector('#icArmL'), armR = panel.querySelector('#icArmR');
+  var armLb = panel.querySelector('#icArmLb'), armRb = panel.querySelector('#icArmRb');
   var range = panel.querySelector('#icRange');
   var valEl = panel.querySelector('#icVal');
   var leftEl = panel.querySelector('#icLeft');
@@ -140,8 +171,9 @@
     var sel = (S.min - MIN) / (MAX - MIN);
     var baseH = FULL_H * (0.34 + 0.66 * sel);
     var baseW = FULL_W * (0.84 + 0.16 * sel);
-    var h = baseH * (1 - 0.86 * f);
-    var w = baseW * (1 + 0.34 * f);
+    var fEff = celebrating ? Math.min(f, 0.5) : f;
+    var h = baseH * (1 - 0.72 * fEff);
+    var w = baseW * (1 + 0.34 * fEff);
     var y = BASE_Y - h;
     var x = 110 - w / 2;
     var rx = 12 + 10 * f;
@@ -150,12 +182,13 @@
     bodyEl.setAttribute('width', w.toFixed(1));
     bodyEl.setAttribute('height', h.toFixed(1));
     bodyEl.setAttribute('rx', rx.toFixed(1));
-    var ox = 10 * (1 - 0.6 * f), oy = 14 * (1 - 0.75 * f);
+    var ox = 9 * (1 - 0.6 * f), oy = 11 * (1 - 0.75 * f);
+    topEl.setAttribute('opacity', (1 - 0.95 * f).toFixed(2));
     topEl.setAttribute('points',
-      (x + ox).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
-      (x + w + ox).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
-      (x + w).toFixed(1) + ',' + y.toFixed(1) + ' ' +
-      x.toFixed(1) + ',' + y.toFixed(1));
+      (x + ox + rx * 0.9).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
+      (x + w + ox - rx * 0.9).toFixed(1) + ',' + (y - oy).toFixed(1) + ' ' +
+      (x + w - rx * 0.9).toFixed(1) + ',' + y.toFixed(1) + ' ' +
+      (x + rx * 0.9).toFixed(1) + ',' + y.toFixed(1));
     shineEl.setAttribute('x', (x + 13).toFixed(1));
     shineEl.setAttribute('y', (y + 14).toFixed(1));
     shineEl.setAttribute('height', Math.max(6, h * 0.62).toFixed(1));
@@ -164,6 +197,44 @@
     pud.setAttribute('rx', prx.toFixed(1)); pud.setAttribute('ry', pry.toFixed(1));
     pud2.setAttribute('rx', (prx * 0.6).toFixed(1)); pud2.setAttribute('ry', (pry * 0.55).toFixed(1));
     pud.setAttribute('opacity', (0.6 + 0.3 * f).toFixed(2));
+
+    var rem = 1 - f;
+    var finished = totalMs() > 0 && S.elapsed >= totalMs() && !S.running;
+    var mood = 'happy';
+    if (!celebrating && !finished){
+      if (rem <= 0.15) mood = 'sleepy';
+      else if (rem <= 0.5) mood = 'mid';
+    }
+    stage.classList.remove('m-mid', 'm-sleepy');
+    if (mood === 'mid') stage.classList.add('m-mid');
+    else if (mood === 'sleepy') stage.classList.add('m-sleepy');
+
+    var fs = Math.min(1.05, Math.max(0.34, Math.min(w / 100, h / 46)));
+    faceEl.setAttribute('transform', 'translate(110,' + (y + h * 0.4).toFixed(1) + ') scale(' + fs.toFixed(3) + ')');
+    if (mood === 'sleepy'){
+      smileEl.style.display = 'none'; mouthO.style.display = '';
+    } else {
+      smileEl.style.display = ''; mouthO.style.display = 'none';
+      smileEl.setAttribute('d', celebrating ? 'M -13 12 Q 0 27 13 12'
+        : (mood === 'happy' ? 'M -11 15 Q 0 24 11 15' : 'M -9 17 Q 0 21 9 17'));
+    }
+
+    var as = Math.max(0.7, Math.min(1.05, h / (FULL_H * 0.8)));
+    var baseRot = mood === 'sleepy' ? 20 : (mood === 'mid' ? 30 : 40);
+    var shY = (y + h * 0.48).toFixed(1);
+    armL.setAttribute('transform', 'translate(' + (x + 1).toFixed(1) + ',' + shY + ')');
+    armR.setAttribute('transform', 'translate(' + (x + w - 1).toFixed(1) + ',' + shY + ')');
+    armLb.setAttribute('transform', 'rotate(' + baseRot + ') scale(' + as.toFixed(3) + ')');
+    armRb.setAttribute('transform', 'rotate(-' + baseRot + ') scale(' + as.toFixed(3) + ')');
+  }
+
+  var celebrating = false, celT = null;
+  function celebrate(){
+    celebrating = true;
+    stage.classList.add('cel');
+    draw();
+    clearTimeout(celT);
+    celT = setTimeout(function(){ celebrating = false; stage.classList.remove('cel'); draw(); }, 1700);
   }
 
   function paintText(){
@@ -183,7 +254,7 @@
     S.elapsed = Math.min(totalMs(), Date.now() - S.start);
     if (S.elapsed >= totalMs()){
       S.running = false; S.elapsed = totalMs(); S.start = 0;
-      wr(KEY, S); paint(); stateEl.textContent = 'خلصت ✓'; return;
+      wr(KEY, S); paint(); stateEl.textContent = 'خلصت ✓'; celebrate(); return;
     }
     wr(KEY, S);
     paint();
