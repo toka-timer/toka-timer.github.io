@@ -1,11 +1,12 @@
-/* 37-icey — ركن Icey: مكعب تلج بيتنفس وبيسيح بالراحة مع التايمر.
+/* 37-icey — ركن Icey: مكعب تلج كارتوني بيتنفس وبيسيح على طبق مع التايمر.
    SVG + CSS بس، مفيش أي صورة ولا ملف خارجي. */
 (function(){
   if (document.getElementById('tabIcey')) return;
 
   var KEY = 'icey.v1';
   var MIN = 30, MAX = 360, STEP = 30;
-  var BASE_Y = 250, FULL_H = 168, FULL_W = 118;
+  var BASE_Y = 246, FULL_H = 168, FULL_W = 118;
+  var PLATE_Y = 256;
 
   var AR = function(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   function rd(k, d){ try{ var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
@@ -32,49 +33,92 @@
   if (typeof S.min !== 'number' || S.min < MIN || S.min > MAX) S.min = 90;
   S.elapsed = S.elapsed || 0; S.start = S.start || 0; S.running = !!S.running;
 
+  /* كلام Icey — مصري بسيط يصلح لأي طالب (مذكر) */
+  var LINES = {
+    ready:   ['يلا بينا، أنا مستنيك.', 'أنا مستعد، ابدأ لمّا تحب.'],
+    early:   ['كمّل، أنا معاك.', 'خطوة خطوة، إحنا كويسين.'],
+    halfway: ['شغل حلو، فضل شوية.', 'فضل شوية وخلصنا، كمّل.'],
+    low:     ['أنا بسيح، متسيبنيش أسيح على الفاضي.', 'لسه في وقت، خلّص اللي في إيدك.'],
+    done:    ['خلصنا! برافو عليك.'],
+    tap:     ['أيوه كده، كمّل.', 'أهلاً بيك، كمّل بقى.']
+  };
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+
   /* ---------- الشاشة ---------- */
-  var EYE = '<g class="icmood"><g class="icblink"><ellipse rx="11" ry="12.5" fill="#ffffff" stroke="#a8dcee" stroke-width="1.4"></ellipse><circle cy="1.6" r="5.6" fill="#1d3b48"></circle><circle cx="-2.4" cy="-2.4" r="2.1" fill="#ffffff" opacity="0.95"></circle></g></g>';
-  var ARM = function(s){ return '<g class="icsway icsway' + s + '"><g id="icArm' + s + 'b"><rect x="-5.5" y="-2" width="11" height="25" rx="5.5" fill="url(#icGrad)" stroke="#bfe6f5" stroke-width="1.4"></rect></g></g>'; };
+  var EYE = '<g class="icmood"><g class="icblink">'
+    + '<ellipse rx="13" ry="15" fill="#ffffff" stroke="#a9dcee" stroke-width="1.6"></ellipse>'
+    + '<circle cy="1.4" r="6.6" fill="#16394a"></circle>'
+    + '<circle cx="-2.8" cy="-2.6" r="2.6" fill="#ffffff" opacity="0.96"></circle>'
+    + '<circle cx="3.1" cy="3.4" r="1.3" fill="#ffffff" opacity="0.6"></circle>'
+    + '</g></g>';
+  var ARM = function(s){ return '<g class="icsway icsway' + s + '"><g id="icArm' + s + 'b">'
+    + '<rect x="-6" y="-3" width="12" height="24" rx="6" fill="url(#icGrad)" stroke="#bfe6f5" stroke-width="1.4"></rect>'
+    + '<circle cy="-2" r="5.4" fill="#f2fcff" stroke="#bfe6f5" stroke-width="1.2"></circle>'
+    + '</g></g>'; };
   var panel = document.createElement('div');
   panel.id = 'tabIcey';
   panel.style.display = 'none';
   panel.innerHTML =
     '<div class="iceywrap">'
   +   '<h1>Icey <span class="iceyflake">❄</span></h1>'
-  +   '<p class="cap">حرّكي الشريط تختاري قد إيه هتذاكري، والمكعب هيطول ويقصر معاك. أول ما تبدئي، المكعب يسيح بالراحة مع الوقت — مش بينقص فجأة. دوسي عليه بين كل شوية، هيتنفس ويجيب مية.</p>'
+  +   '<p class="cap">حرّكي الشريط تختاري قد إيه هتذاكري، والمكعب هيطول ويقصر معاك. أول ما تبدئي يسيح بالراحة على الطبق — ودوسي عليه بين كل شوية.</p>'
   +   '<div class="iceycard">'
   +     '<div class="iceyrow"><b>كام ساعة؟</b><span id="icVal" class="iceyval">ساعة ونص</span></div>'
   +     '<input id="icRange" class="iceyrange" type="range" min="' + MIN + '" max="' + MAX + '" step="' + STEP + '" value="' + S.min + '" aria-label="عدد ساعات المذاكرة">'
   +     '<div class="iceyscale"><span>نص ساعة</span><span>٦ ساعات</span></div>'
   +   '</div>'
   +   '<div class="iceystage" id="icStage">'
-  +     '<svg id="icSvg" viewBox="0 0 220 300" width="100%" height="100%" role="img" aria-label="مكعب تلج بيسيح">'
+  +     '<div class="iceysay" id="icSay"><span id="icSayTxt">يلا بينا، أنا مستنيك.</span></div>'
+  +     '<svg id="icSvg" viewBox="0 0 220 300" width="100%" height="100%" role="img" aria-label="مكعب تلج بيسيح على طبق">'
   +       '<defs>'
-  +         '<linearGradient id="icGrad" x1="0" y1="0" x2="0" y2="1">'
-  +           '<stop offset="0" stop-color="#f4fdff"/><stop offset="0.45" stop-color="#d7f2fb"/><stop offset="1" stop-color="#a9dff2"/>'
+  +         '<linearGradient id="icGrad" x1="0" y1="0" x2="0.2" y2="1">'
+  +           '<stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#e9faff"/>'
+  +           '<stop offset="0.78" stop-color="#c7ecf9"/><stop offset="1" stop-color="#a9dff2"/>'
   +         '</linearGradient>'
   +         '<linearGradient id="icTop" x1="0" y1="0" x2="1" y2="1">'
   +           '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f7ff"/>'
   +         '</linearGradient>'
-  +         '<radialGradient id="icShine" cx="0.3" cy="0.2" r="0.7">'
+  +         '<radialGradient id="icShine" cx="0.32" cy="0.18" r="0.75">'
   +           '<stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>'
   +         '</radialGradient>'
+  +         '<radialGradient id="icBlush">'
+  +           '<stop offset="0" stop-color="#ff9db4" stop-opacity="0.8"/><stop offset="1" stop-color="#ff9db4" stop-opacity="0"/>'
+  +         '</radialGradient>'
+  +         '<linearGradient id="icPlateG" x1="0" y1="0" x2="0" y2="1">'
+  +           '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf6fb"/>'
+  +         '</linearGradient>'
+  +         '<linearGradient id="icWaterG" x1="0" y1="0" x2="0" y2="1">'
+  +           '<stop offset="0" stop-color="#bfeafa"/><stop offset="1" stop-color="#8fd6ee"/>'
+  +         '</linearGradient>'
+  +         '<clipPath id="icPlateClip"><ellipse cx="110" cy="' + (PLATE_Y - 1) + '" rx="52" ry="9"></ellipse></clipPath>'
   +       '</defs>'
-  +       '<ellipse id="icPuddle" cx="110" cy="256" rx="34" ry="7" fill="#bfe9f7" opacity="0.75"></ellipse>'
-  +       '<ellipse id="icPuddle2" cx="110" cy="256" rx="22" ry="4" fill="#8fd6ee" opacity="0.55"></ellipse>'
+  +       '<g id="icPlate">'
+  +         '<ellipse id="icPlateOuter" cx="110" cy="' + PLATE_Y + '" rx="66" ry="12.5" fill="url(#icPlateG)" stroke="#c6e3ef" stroke-width="1.6"></ellipse>'
+  +         '<ellipse id="icPlateIn" cx="110" cy="' + (PLATE_Y - 1) + '" rx="52" ry="9" fill="#dff2fa"></ellipse>'
+  +         '<g clip-path="url(#icPlateClip)"><g id="icWaterG">'
+  +           '<ellipse id="icWater" cx="110" cy="' + (PLATE_Y + 1) + '" rx="12" ry="2.6" fill="url(#icWaterG)"></ellipse>'
+  +           '<ellipse id="icWater2" cx="110" cy="' + (PLATE_Y - 1) + '" rx="7" ry="1.6" fill="#d6f3fd" opacity="0.9"></ellipse>'
+  +         '</g></g>'
+  +         '<path id="icPlateFront" d="M 44 253 Q 110 281 176 253" fill="#fbfeff" stroke="#c6e3ef" stroke-width="1.4"></path>'
+  +         '<path d="M 58 250 Q 110 244 162 250" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"></path>'
+  +       '</g>'
   +       '<g id="icBreath">'
   +         '<g id="icArmL">' + ARM('L') + '</g>'
   +         '<g id="icArmR">' + ARM('R') + '</g>'
-  +         '<polygon id="icTopFace" points="" fill="url(#icTop)" stroke="#bfe6f5" stroke-width="1.5"></polygon>'
-  +         '<rect id="icBody" x="51" y="82" width="118" height="168" rx="12" fill="url(#icGrad)" stroke="#bfe6f5" stroke-width="1.5"></rect>'
-  +         '<rect id="icShineBar" x="64" y="96" width="26" height="110" rx="12" fill="url(#icShine)"></rect>'
+  +         '<polygon id="icTopFace" points="" fill="url(#icTop)" stroke="#bfe6f5" stroke-width="1.5" stroke-linejoin="round"></polygon>'
+  +         '<rect id="icBody" x="51" y="78" width="118" height="168" rx="18" fill="url(#icGrad)" stroke="#b9e2f2" stroke-width="1.6"></rect>'
+  +         '<ellipse id="icGlossTop" cx="90" cy="110" rx="26" ry="18" fill="url(#icShine)" opacity="0.55"></ellipse>'
+  +         '<rect id="icShineBar" x="64" y="96" width="22" height="110" rx="11" fill="url(#icShine)"></rect>'
   +         '<circle id="icB1" cx="112" cy="200" r="3" fill="#ffffff" opacity="0.8"></circle>'
   +         '<circle id="icB2" cx="96" cy="150" r="2" fill="#ffffff" opacity="0.65"></circle>'
+  +         '<path id="icSpark" d="M 0 -7 L 1.8 -1.8 L 7 0 L 1.8 1.8 L 0 7 L -1.8 1.8 L -7 0 L -1.8 -1.8 Z" fill="#ffffff" opacity="0.9"></path>'
   +         '<g id="icFace">'
-  +           '<g id="icEyeL" transform="translate(-17,0)">' + EYE + '</g>'
-  +           '<g id="icEyeR" transform="translate(17,0)">' + EYE + '</g>'
-  +           '<path id="icSmile" d="M -11 15 Q 0 24 11 15" fill="none" stroke="#1d3b48" stroke-width="2.6" stroke-linecap="round"></path>'
-  +           '<ellipse id="icO" cx="0" cy="19" rx="4.4" ry="4.9" fill="none" stroke="#1d3b48" stroke-width="2.4" style="display:none"></ellipse>'
+  +           '<ellipse cx="-33" cy="11" rx="9.5" ry="6" fill="url(#icBlush)"></ellipse>'
+  +           '<ellipse cx="33" cy="11" rx="9.5" ry="6" fill="url(#icBlush)"></ellipse>'
+  +           '<g id="icEyeL" transform="translate(-18,0)">' + EYE + '</g>'
+  +           '<g id="icEyeR" transform="translate(18,0)">' + EYE + '</g>'
+  +           '<path id="icSmile" d="M -11 15 Q 0 25 11 15" fill="none" stroke="#16394a" stroke-width="2.8" stroke-linecap="round"></path>'
+  +           '<ellipse id="icO" cx="0" cy="19" rx="4.6" ry="5.2" fill="none" stroke="#16394a" stroke-width="2.4" style="display:none"></ellipse>'
   +         '</g>'
   +       '</g>'
   +       '<g id="icDrops"></g>'
@@ -97,21 +141,28 @@
     var st = document.createElement('style');
     st.id = 'iceyStyle';
     st.textContent = [
-      '.iceywrap{max-width:520px;margin:0 auto;padding:6px 2px 40px;text-align:right}',
-      '.iceywrap h1{font-size:26px;margin:6px 0 4px}',
+      '.iceywrap{max-width:520px;margin:0 auto;padding:6px 2px calc(96px + env(safe-area-inset-bottom));text-align:right}',
+      '.iceywrap h1{font-size:26px;margin:4px 0 2px}',
       '.iceyflake{color:#7fd0ea}',
-      '.iceycard{background:#fff;border:1px solid #e2eef4;border-radius:16px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 2px rgba(16,54,72,.05)}',
-      '.iceyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}',
+      '.iceycard{background:#fff;border:1px solid #e2eef4;border-radius:16px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 2px rgba(16,54,72,.05)}',
+      '.iceyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}',
       '.iceyval{background:#eaf8fd;color:#166b86;border-radius:999px;padding:3px 12px;font-size:13px}',
       '.iceyrange{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,#bfe9f7,#7fd0ea);outline:none}',
       '.iceyrange::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #48b6d8;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}',
       '.iceyrange::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #48b6d8;cursor:pointer}',
       '.iceyscale{display:flex;justify-content:space-between;font-size:11px;color:#8aa4b1;margin-top:4px}',
-      '.iceystage{position:relative;height:300px;margin:6px 0 0;display:flex;align-items:center;justify-content:center}',
-      '.iceystage svg{max-height:300px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
-      '#icBreath{transform-origin:110px 250px;animation:icb 3.6s ease-in-out infinite alternate}',
+      '.iceystage{position:relative;height:280px;margin:2px 0 0;display:flex;align-items:center;justify-content:center}',
+      '.iceystage svg{max-height:280px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '.iceysay{position:absolute;left:50%;top:2px;transform:translateX(-50%);max-width:86%;background:#fff;border:1.5px solid #cfe9f3;border-radius:14px;padding:6px 12px;font-size:12.5px;line-height:1.5;color:#14556b;box-shadow:0 2px 8px rgba(22,84,107,.10);text-align:center;pointer-events:none;transition:opacity .22s ease,top .3s ease;z-index:2}',
+      '.iceysay:after{content:"";position:absolute;left:50%;bottom:-6px;width:11px;height:11px;margin-left:-5.5px;background:#fff;border-right:1.5px solid #cfe9f3;border-bottom:1.5px solid #cfe9f3;transform:rotate(45deg);border-bottom-right-radius:3px}',
+      '.iceysay.fade{opacity:0}',
+      '#icBreath{transform-origin:110px 246px;animation:icb 3.6s ease-in-out infinite alternate}',
       '@keyframes icb{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-3px) scale(1.015,1.03)}}',
       '.iceystage.touch #icBreath{animation:ict .55s ease-out}',
+      '#icWaterG{animation:icwv 3.4s ease-in-out infinite alternate}',
+      '@keyframes icwv{from{transform:translateY(0)}to{transform:translateY(-0.7px)}}',
+      '#icSpark{transform-box:fill-box;transform-origin:center;animation:icsp 2.8s ease-in-out infinite}',
+      '@keyframes icsp{0%,100%{opacity:.15;transform:scale(.65)}50%{opacity:.95;transform:scale(1)}}',
       '.iceystage .icsway{transform-box:fill-box;transform-origin:50% 8%;transition:transform .32s ease;animation:icsw 4.6s ease-in-out infinite alternate}',
       '.iceystage .icswayR{animation-name:icswR}',
       '@keyframes icsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}',
@@ -128,14 +179,15 @@
       '.iceystage.cel #icBreath{animation:ichop 1.5s ease-in-out}',
       '@keyframes ichop{0%{transform:translateY(0)}22%{transform:translateY(-16px) scale(1.02,1.02)}45%{transform:translateY(0)}64%{transform:translateY(-7px)}100%{transform:translateY(0)}}',
       '@keyframes ict{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-2.4deg) scale(1.03,0.97)}55%{transform:translateY(2px) rotate(1.8deg) scale(0.98,1.03)}100%{transform:translateY(0) rotate(0)}}',
-      '.iceytime{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}',
+      '.iceytime{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px}',
       '.iceytime b{font-size:24px;color:#166b86}',
       '.iceytime span{font-size:12px;color:#8aa4b1}',
-      '.iceybtns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}',
+      '.iceybtns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}',
       '.iceygo{background:#166b86;color:#fff;border:none;border-radius:12px;padding:11px 26px;font-size:15px;cursor:pointer}',
       '.iceyghost{background:#f2f9fc;color:#166b86;border:1px solid #d7ebf3;border-radius:12px;padding:11px 16px;font-size:14px;cursor:pointer}',
-      '.iceyhint{margin-top:14px;font-size:11px;color:#9db3be;text-align:center}',
-      '@media (max-width:420px){.iceystage{height:260px}.iceywrap h1{font-size:22px}}'
+      '.iceyhint{margin-top:12px;font-size:11px;color:#9db3be;text-align:center}',
+      '@media (max-width:420px){.iceystage{height:230px}.iceystage svg{max-height:230px}.iceywrap h1{font-size:22px}.iceysay{font-size:12px;padding:5px 10px}}',
+      '@media (max-width:420px) and (max-height:700px){.iceystage{height:200px}.iceystage svg{max-height:200px}}'
     ].join('\n');
     document.head.appendChild(st);
   })();
@@ -145,8 +197,10 @@
   var bodyEl = panel.querySelector('#icBody');
   var topEl = panel.querySelector('#icTopFace');
   var shineEl = panel.querySelector('#icShineBar');
-  var pud = panel.querySelector('#icPuddle');
-  var pud2 = panel.querySelector('#icPuddle2');
+  var glossEl = panel.querySelector('#icGlossTop');
+  var sparkEl = panel.querySelector('#icSpark');
+  var b1 = panel.querySelector('#icB1'), b2 = panel.querySelector('#icB2');
+  var water = panel.querySelector('#icWater'), water2 = panel.querySelector('#icWater2');
   var drops = panel.querySelector('#icDrops');
   var faceEl = panel.querySelector('#icFace');
   var smileEl = panel.querySelector('#icSmile');
@@ -160,6 +214,8 @@
   var goBtn = panel.querySelector('#icGo');
   var resetBtn = panel.querySelector('#icReset');
   var soundBtn = panel.querySelector('#icSound');
+  var sayBox = panel.querySelector('#icSay');
+  var sayTxt = panel.querySelector('#icSayTxt');
 
   function totalMs(){ return S.min * 60000; }
   function melted(){ return Math.max(0, Math.min(1, S.elapsed / totalMs())); }
@@ -176,7 +232,7 @@
     var w = baseW * (1 + 0.34 * fEff);
     var y = BASE_Y - h;
     var x = 110 - w / 2;
-    var rx = 12 + 10 * f;
+    var rx = 16 + 12 * f;
     bodyEl.setAttribute('x', x.toFixed(1));
     bodyEl.setAttribute('y', y.toFixed(1));
     bodyEl.setAttribute('width', w.toFixed(1));
@@ -193,10 +249,21 @@
     shineEl.setAttribute('y', (y + 14).toFixed(1));
     shineEl.setAttribute('height', Math.max(6, h * 0.62).toFixed(1));
     shineEl.setAttribute('opacity', (0.85 - 0.5 * f).toFixed(2));
-    var prx = 30 + 62 * f, pry = 6 + 8 * f;
-    pud.setAttribute('rx', prx.toFixed(1)); pud.setAttribute('ry', pry.toFixed(1));
-    pud2.setAttribute('rx', (prx * 0.6).toFixed(1)); pud2.setAttribute('ry', (pry * 0.55).toFixed(1));
-    pud.setAttribute('opacity', (0.6 + 0.3 * f).toFixed(2));
+    glossEl.setAttribute('cx', (x + w * 0.32).toFixed(1));
+    glossEl.setAttribute('cy', (y + h * 0.2).toFixed(1));
+    glossEl.setAttribute('rx', (w * 0.26).toFixed(1));
+    glossEl.setAttribute('ry', (h * 0.16).toFixed(1));
+    sparkEl.setAttribute('transform', 'translate(' + (x + w - 16).toFixed(1) + ',' + (y + 16).toFixed(1) + ')');
+    b1.setAttribute('cx', (x + w * 0.52).toFixed(1)); b1.setAttribute('cy', (y + h * 0.82).toFixed(1));
+    b2.setAttribute('cx', (x + w * 0.36).toFixed(1)); b2.setAttribute('cy', (y + h * 0.44).toFixed(1));
+
+    /* المية بتتجمّع في الطبق وبتعلى كل ما المكعب يسيح */
+    var wrx = 12 + 40 * f, wry = 2.6 + 6.4 * f, wcy = PLATE_Y + 1 - 5 * f;
+    water.setAttribute('cx', '110'); water.setAttribute('cy', wcy.toFixed(1));
+    water.setAttribute('rx', wrx.toFixed(1)); water.setAttribute('ry', wry.toFixed(1));
+    water.setAttribute('opacity', (0.7 + 0.3 * f).toFixed(2));
+    water2.setAttribute('cy', (wcy - 1.6).toFixed(1));
+    water2.setAttribute('rx', (wrx * 0.55).toFixed(1)); water2.setAttribute('ry', (wry * 0.5).toFixed(1));
 
     var rem = 1 - f;
     var finished = totalMs() > 0 && S.elapsed >= totalMs() && !S.running;
@@ -215,8 +282,8 @@
       smileEl.style.display = 'none'; mouthO.style.display = '';
     } else {
       smileEl.style.display = ''; mouthO.style.display = 'none';
-      smileEl.setAttribute('d', celebrating ? 'M -13 12 Q 0 27 13 12'
-        : (mood === 'happy' ? 'M -11 15 Q 0 24 11 15' : 'M -9 17 Q 0 21 9 17'));
+      smileEl.setAttribute('d', celebrating ? 'M -14 11 Q 0 29 14 11'
+        : (mood === 'happy' ? 'M -12 14 Q 0 26 12 14' : 'M -10 17 Q 0 21 10 17'));
     }
 
     var as = Math.max(0.7, Math.min(1.05, h / (FULL_H * 0.8)));
@@ -226,6 +293,14 @@
     armR.setAttribute('transform', 'translate(' + (x + w - 1).toFixed(1) + ',' + shY + ')');
     armLb.setAttribute('transform', 'rotate(' + baseRot + ') scale(' + as.toFixed(3) + ')');
     armRb.setAttribute('transform', 'rotate(-' + baseRot + ') scale(' + as.toFixed(3) + ')');
+
+    /* كلام Icey يفضل قريب من دماغه */
+    try{
+      var stageH = stage.clientHeight || 240;
+      var headPx = y * (stageH / 300);
+      var top = Math.max(2, Math.min(stageH - 70, headPx - 42));
+      sayBox.style.top = top.toFixed(0) + 'px';
+    }catch(e){}
   }
 
   var celebrating = false, celT = null;
@@ -247,6 +322,37 @@
 
   function paint(){ draw(); paintText(); }
 
+  /* ---------- كلام Icey ---------- */
+  var sayKey = null, sayIdx = 0, sayAt = 0, tapUntil = 0, sayFadeT = null;
+  function moodKey(){
+    var f = melted(), rem = 1 - f;
+    if (totalMs() > 0 && S.elapsed >= totalMs() && !S.running) return 'done';
+    if (S.elapsed <= 0) return 'ready';
+    if (rem <= 0.15) return 'low';
+    if (rem <= 0.5) return 'halfway';
+    return 'early';
+  }
+  function sayShow(txt){
+    if (!sayTxt || sayTxt.textContent === txt) return;
+    sayBox.classList.add('fade');
+    clearTimeout(sayFadeT);
+    sayFadeT = setTimeout(function(){
+      sayTxt.textContent = txt;
+      sayBox.classList.remove('fade');
+    }, 200);
+  }
+  function sayTick(){
+    var now = Date.now();
+    if (now < tapUntil) return;
+    var k = moodKey();
+    var list = LINES[k] || LINES.ready;
+    if (k !== sayKey){ sayKey = k; sayIdx = 0; sayAt = now; sayShow(list[0]); return; }
+    if (now - sayAt > 9000){
+      sayIdx = (sayIdx + 1) % list.length; sayAt = now; sayShow(list[sayIdx]);
+    }
+  }
+  setInterval(sayTick, 700);
+
   /* ---------- التايمر ---------- */
   var tmr = null;
   function tick(){
@@ -254,7 +360,7 @@
     S.elapsed = Math.min(totalMs(), Date.now() - S.start);
     if (S.elapsed >= totalMs()){
       S.running = false; S.elapsed = totalMs(); S.start = 0;
-      wr(KEY, S); paint(); stateEl.textContent = 'خلصت ✓'; celebrate(); return;
+      wr(KEY, S); paint(); stateEl.textContent = 'خلصت ✓'; celebrate(); sayKey = null; sayTick(); return;
     }
     wr(KEY, S);
     paint();
@@ -264,6 +370,7 @@
     if (S.elapsed >= totalMs()) S.elapsed = 0;
     S.start = Date.now() - S.elapsed;
     S.running = true; wr(KEY, S); startTicker(); paint();
+    sayKey = null; sayTick();
   }
   function startTicker(){ stopTicker(); tmr = setInterval(tick, 500); }
   function stopTicker(){ if (tmr){ clearInterval(tmr); tmr = null; } }
@@ -285,40 +392,32 @@
     }catch(e){}
   }
 
-  /* ---------- لمسة: تنفّس + قطرة ---------- */
+  /* ---------- لمسة: تنفّس + قطرات في الطبق ---------- */
   function drop(){
     for (var k = 0; k < 3; k++) setTimeout(oneDrop, k * 90);
-    pudPulse();
     plink();
-  }
-  function pudPulse(){
-    var rx0 = parseFloat(pud.getAttribute('rx')) || 30;
-    var t0 = Date.now();
-    (function anim(){
-      var p = Math.min(1, (Date.now() - t0) / 520);
-      var k2 = Math.sin(p * Math.PI) * 6;
-      pud.setAttribute('rx', (rx0 + k2).toFixed(1));
-      if (p < 1) requestAnimationFrame(anim);
-      else pud.setAttribute('rx', rx0.toFixed(1));
-    })();
+    tapUntil = Date.now() + 3200; sayKey = null; sayShow(pick(LINES.tap));
   }
   function oneDrop(){
     var f = melted();
-    var w = FULL_W * (1 + 0.34 * f);
-    var cx = 110 + (Math.random() - 0.5) * w * 0.6;
+    var sel = (S.min - MIN) / (MAX - MIN);
+    var h = FULL_H * (0.34 + 0.66 * sel) * (1 - 0.72 * f);
+    var w = FULL_W * (0.84 + 0.16 * sel) * (1 + 0.34 * f);
+    var y0 = BASE_Y - h * 0.85;
+    var cx = 110 + (Math.random() - 0.5) * w * 0.5;
     var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     c.setAttribute('cx', cx.toFixed(1));
-    c.setAttribute('cy', (BASE_Y - 6).toFixed(1));
+    c.setAttribute('cy', y0.toFixed(1));
     c.setAttribute('r', '3.2');
     c.setAttribute('fill', '#9fdcf0');
     c.setAttribute('opacity', '0.95');
     drops.appendChild(c);
-    var t0 = Date.now();
+    var t0 = Date.now(), dur = 560;
     (function anim(){
-      var p = Math.min(1, (Date.now() - t0) / 620);
-      c.setAttribute('cy', (BASE_Y - 6 + p * 12).toFixed(1));
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      c.setAttribute('cy', (y0 + p * (PLATE_Y - 2 - y0)).toFixed(1));
       c.setAttribute('r', (3.2 - 1.4 * p).toFixed(1));
-      c.setAttribute('opacity', (0.95 * (1 - p)).toFixed(2));
+      c.setAttribute('opacity', (0.95 * (1 - p * 0.9)).toFixed(2));
       if (p < 1) requestAnimationFrame(anim);
       else if (c.parentNode) c.parentNode.removeChild(c);
     })();
@@ -335,12 +434,21 @@
     S.min = parseInt(range.value, 10) || 90;
     if (S.elapsed > totalMs()) S.elapsed = 0;
     if (S.running){ S.start = Date.now() - S.elapsed; }
-    wr(KEY, S); paint();
+    wr(KEY, S); paint(); sayKey = null; sayTick();
   });
 
   goBtn.addEventListener('click', startTimer);
+  var resetT = null;
   resetBtn.addEventListener('click', function(){
-    S.running = false; S.elapsed = 0; S.start = 0; stopTicker(); wr(KEY, S); paint();
+    S.running = false; S.elapsed = 0; S.start = 0; stopTicker(); wr(KEY, S);
+    celebrating = false; clearTimeout(celT); stage.classList.remove('cel');
+    tapUntil = 0; sayKey = null;
+    paint();
+    sayTick();
+    stateEl.textContent = 'اتصفّر ✓';
+    stage.classList.remove('touch'); void stage.offsetWidth; stage.classList.add('touch');
+    clearTimeout(resetT);
+    resetT = setTimeout(function(){ paintText(); }, 1500);
   });
   soundBtn.addEventListener('click', function(){
     S.sound = !S.sound; wr(KEY, S);
@@ -385,5 +493,6 @@
     if (S.elapsed >= totalMs()){ S.running = false; S.start = 0; wr(KEY, S); }
   }
   paint();
+  sayTick();
   if (S.running) startTicker();
 })();
