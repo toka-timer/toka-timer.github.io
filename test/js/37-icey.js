@@ -719,7 +719,7 @@
     if (!svg) return false;
     var slot = document.createElement('div');
     slot.id = 'tsCharSlot';
-    slot.style.cssText = 'position:absolute;left:50%;margin-left:-72px;bottom:72px;width:144px;'
+    slot.style.cssText = 'position:relative;margin:4px auto 0;width:144px;'
       + 'display:flex;flex-direction:column;align-items:center;justify-content:flex-end;'
       + 'pointer-events:none;z-index:2;';
     var bub = document.createElement('div');
@@ -733,8 +733,9 @@
     clone.style.height = 'auto';
     clone.style.maxHeight = '158px';
     slot.appendChild(bub); slot.appendChild(clone);
-    if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
-    p.appendChild(slot);
+    var boxes = p.querySelector('#tsBoxes');
+    if (boxes && boxes.parentNode) boxes.parentNode.insertBefore(slot, boxes.nextSibling);
+    else p.appendChild(slot);
     tsSlot = slot; tsBubble = bub;
     tsRig = mkRig(clone);
     if (!tsRig.body) tsRig = null;
