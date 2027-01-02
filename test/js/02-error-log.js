@@ -1689,14 +1689,21 @@ function achMaybeShow() {
     setTimeout(function(){ try { achOpen(); } catch(e) {} }, 900);
   } catch(e) {}
 }
-(function(){
-  var rb = document.getElementById('achBtn'); if (rb) rb.onclick = achOpen;
-  var c = document.getElementById('achClose'); if (c) c.onclick = achClose;
-  var sh = document.getElementById('achShare'); if (sh) sh.onclick = achShare;
-  var sv = document.getElementById('achSave'); if (sv) sv.onclick = achDownload;
-  var ov = document.getElementById('achOvl');
-  if (ov) ov.addEventListener('click', function(e){ if (e.target === ov) achClose(); });
-})();
+/* الأزرار دي بتتزرع في الصفحة بعد تحميل الملف ده، فالربط المباشر كان بيرجع null،
+   وبالتالي ✕ و«حفظ الصورة» و«شاركيها» ما كانوش شغالين والكارت بيفضل ماسك الشاشة. */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var btn = t.closest('#achClose,#achShare,#achSave,#achBtn');
+  if (btn) {
+    if (btn.id === 'achClose') achClose();
+    else if (btn.id === 'achShare') achShare();
+    else if (btn.id === 'achSave') achDownload();
+    else achOpen();
+    return;
+  }
+  if (t.id === 'achOvl') achClose();
+});
 
 
 var oStep = 0;
