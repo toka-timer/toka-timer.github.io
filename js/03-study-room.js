@@ -215,7 +215,7 @@ $q('qVol').addEventListener('input', function(){ qvol = Math.max(0, Math.min(1, 
 window.renderQuran = function() { refreshHave().then(function(){ renderPicker(); render(); }); };
 var last = read('quran-last.v1', 0); if (last >= 1 && last <= 114) { cur = last; }
 window.__qa = audio;
-try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ٣٢'; } catch(e) {}
+try { var um = document.getElementById('updMsg'); if (um && !um.textContent) um.textContent = 'النسخة اللي عندك: الإصدار ' + (window.__swVer || '؟'); } catch(e) {}
 renderPicker(); render(); refreshHave().then(render);
 
 })();

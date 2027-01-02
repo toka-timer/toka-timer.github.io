@@ -61,7 +61,7 @@
         var w2 = reg.installing || reg.waiting;
         if (w2) { done = true; clearTimeout(guard); say('لقيت نسخة جديدة، بتتثبّت دلوقتي...'); try { window.__swAccepted = true; w2.postMessage({type:'SKIP_WAITING'}); } catch(e) {} return; }
         done = true; clearTimeout(guard);
-        say('إنتي على آخر نسخة ✓ (الإصدار ٣٢)');
+        say('إنتي على آخر نسخة ✓ (الإصدار ' + (window.__swVer || '؟') + ')');
       }, 1500);
     }).catch(function(){
       if (done) return;
