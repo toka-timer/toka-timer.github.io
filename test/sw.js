@@ -67,6 +67,21 @@ self.addEventListener('message', function(e){
   if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
+// حماية من index.html المقطوع: لو الـCDN رجّع الصفحة ناقصة (بيحصل لحظة البناء) واتخزنت،
+// التطبيق بيفضل يفتح من غير تنسيق. بنخزّن بس لو الصفحة كاملة وفيها </html>.
+function putIndexSafe(key, r){
+  try{
+    var copy = r.clone();
+    copy.text().then(function(txt){
+      if(!txt || txt.length < 20000) return;
+      if(txt.slice(-400).indexOf('</html>') === -1) return;
+      caches.open(CACHE_NAME).then(function(c){
+        c.put(key, new Response(txt, {status:200, headers:{'Content-Type':'text/html; charset=utf-8'}}));
+      }).catch(function(){});
+    }).catch(function(){});
+  }catch(e){}
+}
+
 // cache-first for our own GET files: app works fully offline after first load
 self.addEventListener('fetch', function(e){
   if (e.request.method !== 'GET') return;
@@ -79,7 +94,7 @@ self.addEventListener('fetch', function(e){
   e.respondWith(
     (e.request.mode === 'navigate'
       ? fetch(e.request).then(function(r){
-          try{ if(r && r.ok && r.status===200){ caches.open(CACHE_NAME).then(function(c){ c.put('./index.html', r.clone()); }); } }catch(x){}
+          try{ if(r && r.ok && r.status===200) putIndexSafe('./index.html', r); }catch(x){}
           return r;
         }).catch(function(){
           return caches.match(e.request).then(function(r){ return r || caches.match('./index.html'); });
@@ -91,7 +106,7 @@ self.addEventListener('fetch', function(e){
           var fresh=/\/js\/(15-himma-data|01-teacher-corner-camps|16-himma-ui|33-embed-guard|34-version)\.js$/.test(p)||/\/index\.html$/.test(p)||p.slice(-1)==='/';
           if(fresh){
             return fetch(e.request,{cache:'no-store'}).then(function(r){
-              try{ if(r&&r.ok){ caches.open(CACHE_NAME).then(function(c){ c.put(e.request,r.clone()); }); } }catch(x){}
+              try{ if(r&&r.ok){ var pp=new URL(e.request.url).pathname; if(/\/index\.html$/.test(pp) || pp.slice(-1)==='/'){ putIndexSafe(e.request, r); } else { caches.open(CACHE_NAME).then(function(c){ c.put(e.request,r.clone()); }); } } }catch(x){}
               return r;
             }).catch(function(){ return caches.match(e.request).then(function(r){ return r || Response.error(); }); });
           }
